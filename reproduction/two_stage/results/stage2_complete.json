@@ -1,0 +1,9 @@
+{
+  "stage": 2,
+  "global_step": 125000,
+  "encoder_bitwise_unchanged": true,
+  "optimizer_steps": {
+    "quota": 125000,
+    "legacy": 125000
+  }
+}

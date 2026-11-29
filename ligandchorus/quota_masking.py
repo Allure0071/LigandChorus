@@ -14,6 +14,14 @@ def masked_training_input(native, valid, stage, generator=None):
     return native.masked_fill(~reveal, 20), known / lengths.clamp_min(1), valid & ~reveal
 
 
+def masked_token_loss(model, encoded, mask, native, noisy, t, hidden):
+    """Score the masked, labelled positions using only the twenty residue classes."""
+    if not hidden.any():
+        raise ValueError("Masked training needs at least one labelled position")
+    logits = model.decode(encoded, mask, noisy, t)
+    return torch.nn.functional.cross_entropy(logits[hidden][:, :model.mask_token].float(), native[hidden])
+
+
 def quota_trajectory(model, encoded, mask, design, temperature, generator):
     state = torch.full_like(design, 20, dtype=torch.long)
     lengths = design.sum(-1)

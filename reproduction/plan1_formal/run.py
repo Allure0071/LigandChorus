@@ -19,7 +19,7 @@ from e18_formal_benchmark_runner import SEED_BASE, rows_for_panel
 from ligandchorus.benchmark import AA, score_panel
 from ligandchorus.features import load_record, structure_to_feature_dict
 from ligandchorus.model import build_model
-from ligandchorus.quota_masking import masked_training_input, quota_trajectory
+from ligandchorus.quota_masking import masked_training_input, masked_token_loss, quota_trajectory
 from ligandchorus.records import RecordStore, targeted_training_entries
 from ligandchorus.sampling import regional_temperature, sample
 from ligandchorus.train import save_weights, training_features
@@ -45,6 +45,7 @@ def gpu(features):
 
 @torch.no_grad()
 def blind_encode(model, f):
+    model.ligandmpnn.eval()
     return model.ligandmpnn.encode({**f, "S": torch.full_like(f["S"], 20)})
 
 
@@ -86,8 +87,8 @@ def train(out, model, store, entries, labels, validation, cfg, smoke):
             native = native.to(DEVICE)
             stage = int(torch.randint(1, 6, (), device=DEVICE))
             noisy, t, hidden = masked_training_input(native, targets.to(DEVICE), stage)
-            loss = model.compute_substitution_loss({"mask": mask.to(DEVICE), "chain_mask": hidden},
-                         native, noisy, t, encoded=tuple(x.to(DEVICE) for x in enc))
+            loss = masked_token_loss(model, tuple(x.to(DEVICE) for x in enc), mask.to(DEVICE),
+                                     native, noisy, t, hidden)
             losses.append(loss)
         loss = torch.stack(losses).mean()
         optimizer.zero_grad()
@@ -221,7 +222,7 @@ def main():
     assets = read(PEER / "assets.json")
     files = assets["files"]
     torch.manual_seed(cfg["training_seed"])
-    model = build_model(DEVICE)
+    model = build_model(DEVICE).eval()
     encoder = Path(files["official_ligandmpnn"]["path"])
     assert digest(encoder) == files["official_ligandmpnn"]["sha256"]
     model.ligandmpnn.load_state_dict(torch.load(encoder, map_location="cpu", weights_only=True)["model_state_dict"])

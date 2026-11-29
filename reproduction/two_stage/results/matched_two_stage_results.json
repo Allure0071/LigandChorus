@@ -1,0 +1,174 @@
+{
+  "enzyme": {
+    "quota": {
+      "pocket_recovery": {
+        "enzyme_only_median": 0.5,
+        "two_stage_median": 0.619375,
+        "difference_in_medians_pp": 11.9375,
+        "paired_mean_pp": 11.25372064607649,
+        "paired_median_pp": 10.277777777777779,
+        "improved": 73,
+        "unchanged": 0,
+        "declined": 7
+      },
+      "chain_recovery": {
+        "enzyme_only_median": 0.46022074911722016,
+        "two_stage_median": 0.49497481684981687,
+        "difference_in_medians_pp": 3.4754067732596705,
+        "paired_mean_pp": 3.9393356876223895,
+        "paired_median_pp": 3.9117693648027863,
+        "improved": 79,
+        "unchanged": 0,
+        "declined": 1
+      },
+      "pocket_diversity": {
+        "enzyme_only_median": 0.1476657329598506,
+        "two_stage_median": 0.13,
+        "difference_in_medians_pp": -1.7665732959850606,
+        "paired_mean_pp": -1.922020664186557,
+        "paired_median_pp": -2.4877450980392153,
+        "improved": 29,
+        "unchanged": 1,
+        "declined": 50
+      },
+      "chain_diversity": {
+        "enzyme_only_median": 0.19780527708159287,
+        "two_stage_median": 0.229045771479982,
+        "difference_in_medians_pp": 3.1240494398389136,
+        "paired_mean_pp": 3.409990819914226,
+        "paired_median_pp": 3.393278941229566,
+        "improved": 78,
+        "unchanged": 0,
+        "declined": 2
+      }
+    },
+    "legacy": {
+      "pocket_recovery": {
+        "enzyme_only_median": 0.5058333333333334,
+        "two_stage_median": 0.6225,
+        "difference_in_medians_pp": 11.66666666666667,
+        "paired_mean_pp": 10.312938201826553,
+        "paired_median_pp": 9.393382352941178,
+        "improved": 69,
+        "unchanged": 1,
+        "declined": 10
+      },
+      "chain_recovery": {
+        "enzyme_only_median": 0.45429166666666665,
+        "two_stage_median": 0.5125584112149533,
+        "difference_in_medians_pp": 5.826674454828662,
+        "paired_mean_pp": 5.579080069145139,
+        "paired_median_pp": 5.45875420875421,
+        "improved": 80,
+        "unchanged": 0,
+        "declined": 0
+      },
+      "pocket_diversity": {
+        "enzyme_only_median": 0.14441004471964225,
+        "two_stage_median": 0.13842592592592592,
+        "difference_in_medians_pp": -0.5984118793716325,
+        "paired_mean_pp": -0.7341822324800912,
+        "paired_median_pp": -1.045751633986928,
+        "improved": 32,
+        "unchanged": 2,
+        "declined": 46
+      },
+      "chain_diversity": {
+        "enzyme_only_median": 0.2020586785009862,
+        "two_stage_median": 0.21330235998428218,
+        "difference_in_medians_pp": 1.1243681483295993,
+        "paired_mean_pp": 0.8958787858377563,
+        "paired_median_pp": 0.890011846753884,
+        "improved": 57,
+        "unchanged": 0,
+        "declined": 23
+      }
+    }
+  },
+  "nonenzyme": {
+    "quota": {
+      "pocket_recovery": {
+        "enzyme_only_median": 0.48777777777777775,
+        "two_stage_median": 0.5722222222222222,
+        "difference_in_medians_pp": 8.444444444444443,
+        "paired_mean_pp": 7.607474549668485,
+        "paired_median_pp": 6.356107660455484,
+        "improved": 46,
+        "unchanged": 1,
+        "declined": 13
+      },
+      "chain_recovery": {
+        "enzyme_only_median": 0.43404842113056674,
+        "two_stage_median": 0.4653788919413919,
+        "difference_in_medians_pp": 3.1330470810825184,
+        "paired_mean_pp": 4.253431037678406,
+        "paired_median_pp": 3.67089903747696,
+        "improved": 60,
+        "unchanged": 0,
+        "declined": 0
+      },
+      "pocket_diversity": {
+        "enzyme_only_median": 0.1484617340452581,
+        "two_stage_median": 0.14660368870895185,
+        "difference_in_medians_pp": -0.18580453363062355,
+        "paired_mean_pp": -0.9057242284746735,
+        "paired_median_pp": -0.12345679012345581,
+        "improved": 27,
+        "unchanged": 2,
+        "declined": 31
+      },
+      "chain_diversity": {
+        "enzyme_only_median": 0.21140520985722222,
+        "two_stage_median": 0.2562196401194222,
+        "difference_in_medians_pp": 4.48144302622,
+        "paired_mean_pp": 3.957140643562532,
+        "paired_median_pp": 3.911229846269217,
+        "improved": 57,
+        "unchanged": 0,
+        "declined": 3
+      }
+    },
+    "legacy": {
+      "pocket_recovery": {
+        "enzyme_only_median": 0.4803405572755418,
+        "two_stage_median": 0.5560386473429952,
+        "difference_in_medians_pp": 7.569809006745343,
+        "paired_mean_pp": 9.091560296758676,
+        "paired_median_pp": 6.899313501144166,
+        "improved": 52,
+        "unchanged": 0,
+        "declined": 8
+      },
+      "chain_recovery": {
+        "enzyme_only_median": 0.4303096274794388,
+        "two_stage_median": 0.4780277425714688,
+        "difference_in_medians_pp": 4.771811509203,
+        "paired_mean_pp": 5.204454482540427,
+        "paired_median_pp": 4.960857487583825,
+        "improved": 60,
+        "unchanged": 0,
+        "declined": 0
+      },
+      "pocket_diversity": {
+        "enzyme_only_median": 0.18053221288515406,
+        "two_stage_median": 0.15507246376811595,
+        "difference_in_medians_pp": -2.5459749117038104,
+        "paired_mean_pp": -2.5820023692721157,
+        "paired_median_pp": -2.5925925925925926,
+        "improved": 20,
+        "unchanged": 0,
+        "declined": 40
+      },
+      "chain_diversity": {
+        "enzyme_only_median": 0.24122185806396335,
+        "two_stage_median": 0.23702273702273702,
+        "difference_in_medians_pp": -0.4199121041226328,
+        "paired_mean_pp": 0.15035577941589032,
+        "paired_median_pp": 0.38274574657345406,
+        "improved": 34,
+        "unchanged": 0,
+        "declined": 26
+      }
+    }
+  }
+}

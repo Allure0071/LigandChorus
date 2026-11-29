@@ -5,3 +5,6 @@ reproduction/2026-11-27/configs/calibration.json -text -eol
 reproduction/2026-11-27/configs/temperature_lock.json -text -eol
 reproduction/2026-11-27/results/calibration_selection.json -text -eol
 reproduction/2026-11-27/scripts/calibrate.py -text -eol
+
+# This manifest is verified byte for byte by the training runner.
+reproduction/two_stage/split/stage1_manifest.jsonl -text -eol

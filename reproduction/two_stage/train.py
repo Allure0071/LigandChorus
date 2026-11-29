@@ -26,7 +26,7 @@ from reproduction.plan1_formal.run import (
     read,
 )
 from ligandchorus.model import build_model
-from ligandchorus.quota_masking import masked_training_input
+from ligandchorus.quota_masking import masked_token_loss, masked_training_input
 from ligandchorus.records import (
     RecordStore,
     manifest_entries,
@@ -216,13 +216,7 @@ def train(args):
                         noisy, t, hidden = masked_training_input(
                             native, valid, k, generators[mode]
                         )
-                        loss = model.compute_substitution_loss(
-                            {"mask": mask, "chain_mask": hidden},
-                            native,
-                            noisy,
-                            t,
-                            encoded=enc,
-                        )
+                        loss = masked_token_loss(model, enc, mask, native, noisy, t, hidden)
                     else:
                         with patch.object(model.ligandmpnn, "encode", return_value=enc):
                             loss = model.compute_loss(

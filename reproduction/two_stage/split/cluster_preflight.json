@@ -1,0 +1,20 @@
+{
+  "base_sha": "9b447b041182e510074ecaa64d3a67479570ca2b3372464c879005b960f9a69d",
+  "enzyme_manifest_sha": "e7541c687f75d514de06308309acffa1a71a5374d2b203a64a7dad9029d6751d",
+  "test_panel_sha": "0db87bfde49d33fddb25d9826b170191b6302db419b21c57d3f781242064658a",
+  "pool_assemblies": 204571,
+  "train2_overlap_keys": 4973,
+  "train2_overlap_assemblies_by_pdb": 5253,
+  "removed_pdb_overlap_all": 5253,
+  "after_pdb_exclusion": 199318,
+  "with_cluster_annotation": 192635,
+  "without_cluster_annotation": 6683,
+  "direct_pool_protected_provided_cluster_or_exact_sequence_exclusions": 19902,
+  "remaining_cluster_annotated_assemblies": 172733,
+  "remaining_distinct_provided_chain_clusters": 19214,
+  "remaining_distinct_provided_chain_sequences": 75572,
+  "optimistic_one_per_chain_cluster_upper_bound": 25897,
+  "max_target": 50000,
+  "validation_pdb": 128,
+  "test_pdb": 140
+}

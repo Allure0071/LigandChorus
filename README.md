@@ -1,5 +1,7 @@
 # LigandChorus
 
+[两阶段训练与 140 个结构的正式结果](reproduction/two_stage/README.md) · [实验报告 PDF](reproduction/two_stage/REPORT.pdf)
+
 LigandChorus is the E18 research implementation of structure-aware parallel decoding for ligand-conditioned fixed-backbone enzyme sequence design. It freezes the LigandMPNN encoder and trains a three-layer graph decoder to recover masked residues. Inference starts from an all-mask sequence, reuses the structural encoding, and applies region-specific sampling temperatures.
 
 The [2026-11-27 reproducibility package](reproduction/2026-11-27/README.md) records the enzyme-trained E18 checkpoint, its validation-calibrated inference settings, and the completed four-model comparison on 80 enzyme and 60 nonenzyme structures. It includes replay commands, server asset paths and checksums, and the aggregate and per-structure reports.

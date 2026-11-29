@@ -1,0 +1,34 @@
+{
+  "legacy_best.pt": {
+    "sha256": "a469f01d9d9f5ca3b01e7620043ff060532a2720c80e28521621585de070aa2f",
+    "bytes": 13635874
+  },
+  "legacy_stage1_last.pt": {
+    "sha256": "2146a862448eece77e9823b5cd9833392e751c31007b6a3634767ad13832bd6e",
+    "bytes": 13635874
+  },
+  "legacy_stage2_last.pt": {
+    "sha256": "54e07066008e3e96317a8b4b907f0d477ca04f3594aa61e12d8eafc8e7f11b04",
+    "bytes": 13635874
+  },
+  "quota_best.pt": {
+    "sha256": "2869ae96992dd4be15b27efe77b3b9b62314509159c6477ad54d8f5ec16d7590",
+    "bytes": 13635874
+  },
+  "quota_stage1_last.pt": {
+    "sha256": "cc3fac08117c6d2d0406b223c8ac20468e98e7f8218c8505244be30c2566f7c8",
+    "bytes": 13635874
+  },
+  "quota_stage2_last.pt": {
+    "sha256": "4a5187034078e4baee1a4d07f659fe7745e2f77634827d1b3498370065583663",
+    "bytes": 13635874
+  },
+  "resume.pt": {
+    "sha256": "6099742e9a7c3a3fb90d6e95a64a5e0920f6b424ed0f4dd6d1de980b4eafd328",
+    "bytes": 17686308
+  },
+  "stage1_transfer.pt": {
+    "sha256": "8f41241ab64f9444e79a176aaa5b02db17b65c41542f5bd2916b930fa86c287b",
+    "bytes": 17686244
+  }
+}

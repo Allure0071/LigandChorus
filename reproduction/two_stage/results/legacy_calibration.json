@@ -1,0 +1,634 @@
+{
+  "official_ligandmpnn": {
+    "chain_diversity": 0.20364174497080967,
+    "pocket_diversity": 0.16547129846730968,
+    "chain_recovery": 0.552570705069229,
+    "pocket_recovery": 0.5978142750682309
+  },
+  "selected": {
+    "name": "0.18_0.29",
+    "inside": 0.18,
+    "outside": 0.29,
+    "chain_diversity": 0.20678679377306253,
+    "pocket_diversity": 0.1711846024991246,
+    "chain_recovery": 0.5210158568806946,
+    "pocket_recovery": 0.5212619324447587,
+    "diversity_gaps_pp": {
+      "chain_diversity": 0.3145048802252859,
+      "pocket_diversity": 0.5713304031814914
+    },
+    "max_absolute_gap_pp": 0.5713304031814914,
+    "sum_absolute_gaps_pp": 0.8858352834067773,
+    "within_one_pp": true
+  },
+  "previous": {
+    "name": "0.29_0.24",
+    "inside": 0.29,
+    "outside": 0.24,
+    "chain_diversity": 0.17760447651380673,
+    "pocket_diversity": 0.1818234810634749,
+    "chain_recovery": 0.5240748226642609,
+    "pocket_recovery": 0.5184619255596772,
+    "diversity_gaps_pp": {
+      "chain_diversity": -2.603726845700294,
+      "pocket_diversity": 1.6352182596165221
+    },
+    "max_absolute_gap_pp": 2.603726845700294,
+    "sum_absolute_gaps_pp": 4.238945105316816,
+    "within_one_pp": false
+  },
+  "best_uniform": {
+    "name": "0.24_0.24",
+    "inside": 0.24,
+    "outside": 0.24,
+    "chain_diversity": 0.17610133916605264,
+    "pocket_diversity": 0.16746580936887767,
+    "chain_recovery": 0.5242376597598195,
+    "pocket_recovery": 0.5207405510591343,
+    "diversity_gaps_pp": {
+      "chain_diversity": -2.754040580475703,
+      "pocket_diversity": 0.19945109015679918
+    },
+    "max_absolute_gap_pp": 2.754040580475703,
+    "sum_absolute_gaps_pp": 2.953491670632502,
+    "within_one_pp": false
+  },
+  "ranking": [
+    {
+      "name": "0.18_0.29",
+      "inside": 0.18,
+      "outside": 0.29,
+      "chain_diversity": 0.20678679377306253,
+      "pocket_diversity": 0.1711846024991246,
+      "chain_recovery": 0.5210158568806946,
+      "pocket_recovery": 0.5212619324447587,
+      "diversity_gaps_pp": {
+        "chain_diversity": 0.3145048802252859,
+        "pocket_diversity": 0.5713304031814914
+      },
+      "max_absolute_gap_pp": 0.5713304031814914,
+      "sum_absolute_gaps_pp": 0.8858352834067773,
+      "within_one_pp": true
+    },
+    {
+      "name": "0.12_0.29",
+      "inside": 0.12,
+      "outside": 0.29,
+      "chain_diversity": 0.20478823024313897,
+      "pocket_diversity": 0.15364125312044052,
+      "chain_recovery": 0.5211515231058002,
+      "pocket_recovery": 0.5237103165127337,
+      "diversity_gaps_pp": {
+        "chain_diversity": 0.11464852723293006,
+        "pocket_diversity": -1.1830045346869156
+      },
+      "max_absolute_gap_pp": 1.1830045346869156,
+      "sum_absolute_gaps_pp": 1.2976530619198456,
+      "within_one_pp": false
+    },
+    {
+      "name": "0.22_0.29",
+      "inside": 0.22,
+      "outside": 0.29,
+      "chain_diversity": 0.20815610024146736,
+      "pocket_diversity": 0.1824297842249507,
+      "chain_recovery": 0.5208737892098725,
+      "pocket_recovery": 0.5195022021653131,
+      "diversity_gaps_pp": {
+        "chain_diversity": 0.45143552706576884,
+        "pocket_diversity": 1.6958485757641029
+      },
+      "max_absolute_gap_pp": 1.6958485757641029,
+      "sum_absolute_gaps_pp": 2.1472841028298717,
+      "within_one_pp": false
+    },
+    {
+      "name": "0.24_0.29",
+      "inside": 0.24,
+      "outside": 0.29,
+      "chain_diversity": 0.20855253899935633,
+      "pocket_diversity": 0.18641104416747112,
+      "chain_recovery": 0.5208205801900476,
+      "pocket_recovery": 0.5187556837918237,
+      "diversity_gaps_pp": {
+        "chain_diversity": 0.4910794028546661,
+        "pocket_diversity": 2.093974570016144
+      },
+      "max_absolute_gap_pp": 2.093974570016144,
+      "sum_absolute_gaps_pp": 2.58505397287081,
+      "within_one_pp": false
+    },
+    {
+      "name": "0.29_0.24",
+      "inside": 0.29,
+      "outside": 0.24,
+      "chain_diversity": 0.17760447651380673,
+      "pocket_diversity": 0.1818234810634749,
+      "chain_recovery": 0.5240748226642609,
+      "pocket_recovery": 0.5184619255596772,
+      "diversity_gaps_pp": {
+        "chain_diversity": -2.603726845700294,
+        "pocket_diversity": 1.6352182596165221
+      },
+      "max_absolute_gap_pp": 2.603726845700294,
+      "sum_absolute_gaps_pp": 4.238945105316816,
+      "within_one_pp": false
+    },
+    {
+      "name": "0.24_0.24",
+      "inside": 0.24,
+      "outside": 0.24,
+      "chain_diversity": 0.17610133916605264,
+      "pocket_diversity": 0.16746580936887767,
+      "chain_recovery": 0.5242376597598195,
+      "pocket_recovery": 0.5207405510591343,
+      "diversity_gaps_pp": {
+        "chain_diversity": -2.754040580475703,
+        "pocket_diversity": 0.19945109015679918
+      },
+      "max_absolute_gap_pp": 2.754040580475703,
+      "sum_absolute_gaps_pp": 2.953491670632502,
+      "within_one_pp": false
+    },
+    {
+      "name": "0.22_0.24",
+      "inside": 0.22,
+      "outside": 0.24,
+      "chain_diversity": 0.1757049011066556,
+      "pocket_diversity": 0.1634845489024883,
+      "chain_recovery": 0.5242908687796444,
+      "pocket_recovery": 0.5214870689669624,
+      "diversity_gaps_pp": {
+        "chain_diversity": -2.793684386415407,
+        "pocket_diversity": -0.19867495648213662
+      },
+      "max_absolute_gap_pp": 2.793684386415407,
+      "sum_absolute_gaps_pp": 2.9923593428975437,
+      "within_one_pp": false
+    },
+    {
+      "name": "0.18_0.24",
+      "inside": 0.18,
+      "outside": 0.24,
+      "chain_diversity": 0.17433559364872053,
+      "pocket_diversity": 0.15223936740949284,
+      "chain_recovery": 0.5244329366832972,
+      "pocket_recovery": 0.5232467997120693,
+      "diversity_gaps_pp": {
+        "chain_diversity": -2.9306151322089136,
+        "pocket_diversity": -1.3231931057816837
+      },
+      "max_absolute_gap_pp": 2.9306151322089136,
+      "sum_absolute_gaps_pp": 4.253808237990597,
+      "within_one_pp": false
+    },
+    {
+      "name": "0.12_0.24",
+      "inside": 0.12,
+      "outside": 0.24,
+      "chain_diversity": 0.17233703058445826,
+      "pocket_diversity": 0.13469601877295645,
+      "chain_recovery": 0.5245686022099108,
+      "pocket_recovery": 0.5256951834307984,
+      "diversity_gaps_pp": {
+        "chain_diversity": -3.1304714386351407,
+        "pocket_diversity": -3.077527969435323
+      },
+      "max_absolute_gap_pp": 3.1304714386351407,
+      "sum_absolute_gaps_pp": 6.207999408070464,
+      "within_one_pp": false
+    },
+    {
+      "name": "0.36_0.24",
+      "inside": 0.36,
+      "outside": 0.24,
+      "chain_diversity": 0.17953509785002097,
+      "pocket_diversity": 0.19951575412414968,
+      "chain_recovery": 0.5238313663285226,
+      "pocket_recovery": 0.5157856181031093,
+      "diversity_gaps_pp": {
+        "chain_diversity": -2.4106647120788693,
+        "pocket_diversity": 3.404445565684
+      },
+      "max_absolute_gap_pp": 3.404445565684,
+      "sum_absolute_gaps_pp": 5.815110277762869,
+      "within_one_pp": false
+    },
+    {
+      "name": "0.29_0.29",
+      "inside": 0.29,
+      "outside": 0.29,
+      "chain_diversity": 0.21005567640531808,
+      "pocket_diversity": 0.2007687154255109,
+      "chain_recovery": 0.5206577451899648,
+      "pocket_recovery": 0.516477060620673,
+      "diversity_gaps_pp": {
+        "chain_diversity": 0.6413931434508413,
+        "pocket_diversity": 3.529741695820121
+      },
+      "max_absolute_gap_pp": 3.529741695820121,
+      "sum_absolute_gaps_pp": 4.171134839270962,
+      "within_one_pp": false
+    },
+    {
+      "name": "0.36_0.22",
+      "inside": 0.36,
+      "outside": 0.22,
+      "chain_diversity": 0.1662926577264443,
+      "pocket_diversity": 0.19270997488638386,
+      "chain_recovery": 0.5251359427347779,
+      "pocket_recovery": 0.5161741049960256,
+      "diversity_gaps_pp": {
+        "chain_diversity": -3.7349087244365364,
+        "pocket_diversity": 2.723867641907418
+      },
+      "max_absolute_gap_pp": 3.7349087244365364,
+      "sum_absolute_gaps_pp": 6.458776366343955,
+      "within_one_pp": false
+    },
+    {
+      "name": "0.29_0.22",
+      "inside": 0.29,
+      "outside": 0.22,
+      "chain_diversity": 0.16436203545890749,
+      "pocket_diversity": 0.1750177024077857,
+      "chain_recovery": 0.5253794055897743,
+      "pocket_recovery": 0.5188504124525934,
+      "diversity_gaps_pp": {
+        "chain_diversity": -3.9279709511902183,
+        "pocket_diversity": 0.9546403940476011
+      },
+      "max_absolute_gap_pp": 3.9279709511902183,
+      "sum_absolute_gaps_pp": 4.8826113452378195,
+      "within_one_pp": false
+    },
+    {
+      "name": "0.24_0.22",
+      "inside": 0.24,
+      "outside": 0.22,
+      "chain_diversity": 0.16285889892606065,
+      "pocket_diversity": 0.16066003033483867,
+      "chain_recovery": 0.52554223802872,
+      "pocket_recovery": 0.5211290388833731,
+      "diversity_gaps_pp": {
+        "chain_diversity": -4.078284604474902,
+        "pocket_diversity": -0.4811268132471014
+      },
+      "max_absolute_gap_pp": 4.078284604474902,
+      "sum_absolute_gaps_pp": 4.5594114177220035,
+      "within_one_pp": false
+    },
+    {
+      "name": "0.22_0.22",
+      "inside": 0.22,
+      "outside": 0.22,
+      "chain_diversity": 0.16246246016817167,
+      "pocket_diversity": 0.1566787701594876,
+      "chain_recovery": 0.5255954472813755,
+      "pocket_recovery": 0.5218755565583706,
+      "diversity_gaps_pp": {
+        "chain_diversity": -4.117928480263799,
+        "pocket_diversity": -0.8792528307822067
+      },
+      "max_absolute_gap_pp": 4.117928480263799,
+      "sum_absolute_gaps_pp": 4.997181311046006,
+      "within_one_pp": false
+    },
+    {
+      "name": "0.18_0.22",
+      "inside": 0.18,
+      "outside": 0.22,
+      "chain_diversity": 0.16109315335052088,
+      "pocket_diversity": 0.14543358898663428,
+      "chain_recovery": 0.5257375142537057,
+      "pocket_recovery": 0.5236352854408324,
+      "diversity_gaps_pp": {
+        "chain_diversity": -4.254859162028879,
+        "pocket_diversity": -2.0037709480675403
+      },
+      "max_absolute_gap_pp": 4.254859162028879,
+      "sum_absolute_gaps_pp": 6.258630110096419,
+      "within_one_pp": false
+    },
+    {
+      "name": "0.12_0.36",
+      "inside": 0.12,
+      "outside": 0.36,
+      "chain_diversity": 0.24707126955036074,
+      "pocket_diversity": 0.18261614908988122,
+      "chain_recovery": 0.5156649693381041,
+      "pocket_recovery": 0.520569919841364,
+      "diversity_gaps_pp": {
+        "chain_diversity": 4.342952457955107,
+        "pocket_diversity": 1.714485062257154
+      },
+      "max_absolute_gap_pp": 4.342952457955107,
+      "sum_absolute_gaps_pp": 6.057437520212261,
+      "within_one_pp": false
+    },
+    {
+      "name": "0.12_0.22",
+      "inside": 0.12,
+      "outside": 0.22,
+      "chain_diversity": 0.15909459005342796,
+      "pocket_diversity": 0.12789023966615787,
+      "chain_recovery": 0.5258731818757951,
+      "pocket_recovery": 0.526083669741638,
+      "diversity_gaps_pp": {
+        "chain_diversity": -4.45471549173817,
+        "pocket_diversity": -3.758105880115181
+      },
+      "max_absolute_gap_pp": 4.45471549173817,
+      "sum_absolute_gaps_pp": 8.212821371853352,
+      "within_one_pp": false
+    },
+    {
+      "name": "0.18_0.36",
+      "inside": 0.18,
+      "outside": 0.36,
+      "chain_diversity": 0.24906983238179237,
+      "pocket_diversity": 0.20015949847584125,
+      "chain_recovery": 0.5155293038114905,
+      "pocket_recovery": 0.5181215351913124,
+      "diversity_gaps_pp": {
+        "chain_diversity": 4.54280874109827,
+        "pocket_diversity": 3.4688200008531567
+      },
+      "max_absolute_gap_pp": 4.54280874109827,
+      "sum_absolute_gaps_pp": 8.011628741951426,
+      "within_one_pp": false
+    },
+    {
+      "name": "0.22_0.36",
+      "inside": 0.22,
+      "outside": 0.36,
+      "chain_diversity": 0.25043914013076574,
+      "pocket_diversity": 0.211404678717372,
+      "chain_recovery": 0.5153872345108539,
+      "pocket_recovery": 0.5163618053775281,
+      "diversity_gaps_pp": {
+        "chain_diversity": 4.679739515995607,
+        "pocket_diversity": 4.593338025006233
+      },
+      "max_absolute_gap_pp": 4.679739515995607,
+      "sum_absolute_gaps_pp": 9.27307754100184,
+      "within_one_pp": false
+    },
+    {
+      "name": "0.24_0.36",
+      "inside": 0.24,
+      "outside": 0.36,
+      "chain_diversity": 0.2508355777245015,
+      "pocket_diversity": 0.215385939591215,
+      "chain_recovery": 0.5153340240940452,
+      "pocket_recovery": 0.5156152889830992,
+      "diversity_gaps_pp": {
+        "chain_diversity": 4.719383275369182,
+        "pocket_diversity": 4.991464112390531
+      },
+      "max_absolute_gap_pp": 4.991464112390531,
+      "sum_absolute_gaps_pp": 9.710847387759713,
+      "within_one_pp": false
+    },
+    {
+      "name": "0.36_0.29",
+      "inside": 0.36,
+      "outside": 0.29,
+      "chain_diversity": 0.21198629844002426,
+      "pocket_diversity": 0.21846098836977035,
+      "chain_recovery": 0.5204142828006297,
+      "pocket_recovery": 0.5138007524656132,
+      "diversity_gaps_pp": {
+        "chain_diversity": 0.8344553469214588,
+        "pocket_diversity": 5.298968990246067
+      },
+      "max_absolute_gap_pp": 5.298968990246067,
+      "sum_absolute_gaps_pp": 6.133424337167526,
+      "within_one_pp": false
+    },
+    {
+      "name": "0.29_0.36",
+      "inside": 0.29,
+      "outside": 0.36,
+      "chain_diversity": 0.2523387158289552,
+      "pocket_diversity": 0.22974361189699266,
+      "chain_recovery": 0.5151711890939623,
+      "pocket_recovery": 0.5133366623194888,
+      "diversity_gaps_pp": {
+        "chain_diversity": 4.8696970858145505,
+        "pocket_diversity": 6.427231342968298
+      },
+      "max_absolute_gap_pp": 6.427231342968298,
+      "sum_absolute_gaps_pp": 11.296928428782849,
+      "within_one_pp": false
+    },
+    {
+      "name": "0.36_0.18",
+      "inside": 0.36,
+      "outside": 0.18,
+      "chain_diversity": 0.13931064278585836,
+      "pocket_diversity": 0.17570838594110683,
+      "chain_recovery": 0.5271788141690195,
+      "pocket_recovery": 0.5176170207560062,
+      "diversity_gaps_pp": {
+        "chain_diversity": -6.4331102184951305,
+        "pocket_diversity": 1.0237087473797146
+      },
+      "max_absolute_gap_pp": 6.4331102184951305,
+      "sum_absolute_gaps_pp": 7.456818965874845,
+      "within_one_pp": false
+    },
+    {
+      "name": "0.29_0.18",
+      "inside": 0.29,
+      "outside": 0.18,
+      "chain_diversity": 0.13738002080935985,
+      "pocket_diversity": 0.1580161133169895,
+      "chain_recovery": 0.5274222714360803,
+      "pocket_recovery": 0.5202933258842677,
+      "diversity_gaps_pp": {
+        "chain_diversity": -6.626172416144982,
+        "pocket_diversity": -0.7455185150320176
+      },
+      "max_absolute_gap_pp": 6.626172416144982,
+      "sum_absolute_gaps_pp": 7.371690931177,
+      "within_one_pp": false
+    },
+    {
+      "name": "0.24_0.18",
+      "inside": 0.24,
+      "outside": 0.18,
+      "chain_diversity": 0.13587688357802108,
+      "pocket_diversity": 0.1436584415641846,
+      "chain_recovery": 0.5275851071346551,
+      "pocket_recovery": 0.5225719509180635,
+      "diversity_gaps_pp": {
+        "chain_diversity": -6.776486139278859,
+        "pocket_diversity": -2.1812856903125066
+      },
+      "max_absolute_gap_pp": 6.776486139278859,
+      "sum_absolute_gaps_pp": 8.957771829591366,
+      "within_one_pp": false
+    },
+    {
+      "name": "0.22_0.18",
+      "inside": 0.22,
+      "outside": 0.18,
+      "chain_diversity": 0.13548044546041638,
+      "pocket_diversity": 0.13967718127241824,
+      "chain_recovery": 0.5276383182499558,
+      "pocket_recovery": 0.5233184681273997,
+      "diversity_gaps_pp": {
+        "chain_diversity": -6.816129951039329,
+        "pocket_diversity": -2.579411719489144
+      },
+      "max_absolute_gap_pp": 6.816129951039329,
+      "sum_absolute_gaps_pp": 9.395541670528473,
+      "within_one_pp": false
+    },
+    {
+      "name": "0.18_0.18",
+      "inside": 0.18,
+      "outside": 0.18,
+      "chain_diversity": 0.13411113852635026,
+      "pocket_diversity": 0.12843200012866873,
+      "chain_recovery": 0.5277803833596408,
+      "pocket_recovery": 0.5250782002694905,
+      "diversity_gaps_pp": {
+        "chain_diversity": -6.953060644445941,
+        "pocket_diversity": -3.7039298338640947
+      },
+      "max_absolute_gap_pp": 6.953060644445941,
+      "sum_absolute_gaps_pp": 10.656990478310036,
+      "within_one_pp": false
+    },
+    {
+      "name": "0.12_0.18",
+      "inside": 0.12,
+      "outside": 0.18,
+      "chain_diversity": 0.132112575287465,
+      "pocket_diversity": 0.11088865105557488,
+      "chain_recovery": 0.5279160474892706,
+      "pocket_recovery": 0.5275265843374655,
+      "diversity_gaps_pp": {
+        "chain_diversity": -7.152916968334466,
+        "pocket_diversity": -5.45826474117348
+      },
+      "max_absolute_gap_pp": 7.152916968334466,
+      "sum_absolute_gaps_pp": 12.611181709507946,
+      "within_one_pp": false
+    },
+    {
+      "name": "0.36_0.36",
+      "inside": 0.36,
+      "outside": 0.36,
+      "chain_diversity": 0.2542693365830928,
+      "pocket_diversity": 0.24743588408455253,
+      "chain_recovery": 0.5149277313612401,
+      "pocket_recovery": 0.5106603564927354,
+      "diversity_gaps_pp": {
+        "chain_diversity": 5.062759161228314,
+        "pocket_diversity": 8.196458561724285
+      },
+      "max_absolute_gap_pp": 8.196458561724285,
+      "sum_absolute_gaps_pp": 13.259217722952599,
+      "within_one_pp": false
+    },
+    {
+      "name": "0.36_0.12",
+      "inside": 0.36,
+      "outside": 0.12,
+      "chain_diversity": 0.09724587557138875,
+      "pocket_diversity": 0.14873049163725227,
+      "chain_recovery": 0.5290846105199307,
+      "pocket_recovery": 0.5189223455963656,
+      "diversity_gaps_pp": {
+        "chain_diversity": -10.639586939942092,
+        "pocket_diversity": -1.6740806830057409
+      },
+      "max_absolute_gap_pp": 10.639586939942092,
+      "sum_absolute_gaps_pp": 12.313667622947833,
+      "within_one_pp": false
+    },
+    {
+      "name": "0.29_0.12",
+      "inside": 0.29,
+      "outside": 0.12,
+      "chain_diversity": 0.09531525295460597,
+      "pocket_diversity": 0.13103821921686176,
+      "chain_recovery": 0.5293280687183142,
+      "pocket_recovery": 0.5215986504917964,
+      "diversity_gaps_pp": {
+        "chain_diversity": -10.83264920162037,
+        "pocket_diversity": -3.4433079250447918
+      },
+      "max_absolute_gap_pp": 10.83264920162037,
+      "sum_absolute_gaps_pp": 14.275957126665162,
+      "within_one_pp": false
+    },
+    {
+      "name": "0.24_0.12",
+      "inside": 0.24,
+      "outside": 0.12,
+      "chain_diversity": 0.0938121156359557,
+      "pocket_diversity": 0.11668054784240667,
+      "chain_recovery": 0.5294909046497196,
+      "pocket_recovery": 0.5238772771554068,
+      "diversity_gaps_pp": {
+        "chain_diversity": -10.982962933485396,
+        "pocket_diversity": -4.879075062490301
+      },
+      "max_absolute_gap_pp": 10.982962933485396,
+      "sum_absolute_gaps_pp": 15.862037995975697,
+      "within_one_pp": false
+    },
+    {
+      "name": "0.22_0.12",
+      "inside": 0.22,
+      "outside": 0.12,
+      "chain_diversity": 0.093415677518351,
+      "pocket_diversity": 0.11269928711408284,
+      "chain_recovery": 0.5295441132038832,
+      "pocket_recovery": 0.5246237938990816,
+      "diversity_gaps_pp": {
+        "chain_diversity": -11.022606745245866,
+        "pocket_diversity": -5.277201135322684
+      },
+      "max_absolute_gap_pp": 11.022606745245866,
+      "sum_absolute_gaps_pp": 16.29980788056855,
+      "within_one_pp": false
+    },
+    {
+      "name": "0.18_0.12",
+      "inside": 0.18,
+      "outside": 0.12,
+      "chain_diversity": 0.09204637046786956,
+      "pocket_diversity": 0.10145410614495631,
+      "chain_recovery": 0.529686183668673,
+      "pocket_recovery": 0.5263835241785273,
+      "diversity_gaps_pp": {
+        "chain_diversity": -11.15953745029401,
+        "pocket_diversity": -6.401719232235337
+      },
+      "max_absolute_gap_pp": 11.15953745029401,
+      "sum_absolute_gaps_pp": 17.561256682529347,
+      "within_one_pp": false
+    },
+    {
+      "name": "0.12_0.12",
+      "inside": 0.12,
+      "outside": 0.12,
+      "chain_diversity": 0.09004780734539963,
+      "pocket_diversity": 0.08391075667896075,
+      "chain_recovery": 0.5298218510579318,
+      "pocket_recovery": 0.5288319087121636,
+      "diversity_gaps_pp": {
+        "chain_diversity": -11.359393762541004,
+        "pocket_diversity": -8.156054178834893
+      },
+      "max_absolute_gap_pp": 11.359393762541004,
+      "sum_absolute_gaps_pp": 19.515447941375896,
+      "within_one_pp": false
+    }
+  ]
+}

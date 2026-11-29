@@ -1,0 +1,8 @@
+{
+  "records_matching_original": 50000,
+  "overlapping_protected_pdbs": 0,
+  "assemblies_sharing_identical_chain": 0,
+  "selected_source_sequence_hit_pdbs": 0,
+  "selected_observed_or_native_chain_hits": 0,
+  "manifest_sha256": "e23ba020c9ceb979b9c5b3a0845285aeb6ff32f9a35d39d299236a079457f3c6"
+}

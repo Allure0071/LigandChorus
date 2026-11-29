@@ -37,7 +37,7 @@ from ligandchorus.validation import load_validation
 from calibrate import digest
 
 
-def train(args):
+def train(args, *, modes=MODES, substitution=None, sample_fn=draw):
     assets = read(PEER / "assets.json")
     cfg = read(PEER / "configs/training.json")
     files = assets["files"]
@@ -84,7 +84,7 @@ def train(args):
         "model_state_dict"
     ]
     models, optimizers, generators = {}, {}, {}
-    for mode in MODES:
+    for mode in modes:
         torch.manual_seed(cfg["training_seed"])
         model = build_model(DEVICE)
         model.ligandmpnn.load_state_dict(official, strict=True)
@@ -98,7 +98,7 @@ def train(args):
             cfg["training_seed"]
         )
     rng = np.random.RandomState(cfg["training_seed"])
-    best = {mode: {"score": -1, "step": 0} for mode in MODES}
+    best = {mode: {"score": -1, "step": 0} for mode in modes}
     protocol = {
         "stage1_sha256": split_audit["stage1_sha256"],
         "enzyme_sha256": files["training_manifest"]["sha256"],
@@ -108,6 +108,8 @@ def train(args):
         "seed": cfg["training_seed"],
         "batch": batch_size,
     }
+    if substitution is not None:
+        protocol["denoising"] = "GraDe-IF 500 stages, stride 100, terminal argmax"
     saved = 0
     ckpt = out / "resume.pt"
     if args.resume:
@@ -119,7 +121,7 @@ def train(args):
         saved = state["global_step"]
         best = state["best"]
         rng.set_state(state["rng"])
-        for mode in MODES:
+        for mode in modes:
             models[mode].load_state_dict(
                 {**models[mode].state_dict(), **state["heads"][mode]}
             )
@@ -174,7 +176,7 @@ def train(args):
                         case,
                         tuple(
                             t.cpu()
-                            for t in blind_encode(models["quota"], gpu(case.features))
+                            for t in blind_encode(models[modes[0]], gpu(case.features))
                         ),
                     )
                 )
@@ -184,7 +186,7 @@ def train(args):
         cache_limit = 16 * 1024**3
         start = time.monotonic()
         for step in range(max(saved - offset, 0) + 1, budgets[stage - 1] + 1):
-            totals = dict.fromkeys(MODES, 0.0)
+            totals = dict.fromkeys(modes, 0.0)
             for opt in optimizers.values():
                 opt.zero_grad(set_to_none=True)
             for idx in rng.choice(len(pool), batch_size, replace=False):
@@ -197,7 +199,7 @@ def train(args):
                     cache[idx] = record, size
                     enc = tuple(t.to(DEVICE) for t in record)
                 else:
-                    enc = blind_encode(models["quota"], gpu(cpu))
+                    enc = blind_encode(models[modes[0]], gpu(cpu))
                     record = tuple(t.cpu() for t in enc)
                     size = sum(t.numel() * t.element_size() for t in record)
                     while cache and cache_bytes + size > cache_limit:
@@ -205,9 +207,11 @@ def train(args):
                     if size <= cache_limit:
                         cache[idx] = record, size
                         cache_bytes += size
-                for mode in MODES:
+                for mode in modes:
                     model = models[mode]
-                    if mode == "quota":
+                    if mode == "grade":
+                        loss = substitution(model, enc, mask, native, valid, generators[mode])
+                    elif mode == "quota":
                         k = int(
                             torch.randint(
                                 1, 6, (), device=DEVICE, generator=generators[mode]
@@ -227,7 +231,7 @@ def train(args):
                             )
                     (loss / batch_size).backward()
                     totals[mode] += loss.detach().item() / batch_size
-            for mode in MODES:
+            for mode in modes:
                 torch.nn.utils.clip_grad_norm_(
                     models[mode].parameters(), 1.0, error_if_nonfinite=True
                 )
@@ -249,12 +253,12 @@ def train(args):
             if step % interval != 0 and step != budgets[stage - 1]:
                 continue
             if stage == 2:
-                for mode in MODES:
+                for mode in modes:
                     model = models[mode].eval()
                     scores = []
                     for i, (case, stored) in enumerate(validation):
                         f = gpu(case.features)
-                        pred = draw(
+                        pred = sample_fn(
                             model,
                             f,
                             tuple(t.to(DEVICE) for t in stored),
@@ -297,7 +301,7 @@ def train(args):
                         for k, t in models[m].state_dict().items()
                         if not k.startswith("ligandmpnn.")
                     }
-                    for m in MODES
+                    for m in modes
                 },
                 "optimizers": {m: o.state_dict() for m, o in optimizers.items()},
                 "generators": {m: g.get_state() for m, g in generators.items()},
@@ -310,7 +314,7 @@ def train(args):
                 transfer = out / "stage1_transfer.pt"
                 shutil.copyfile(ckpt, transfer.with_suffix(".tmp"))
                 transfer.with_suffix(".tmp").replace(transfer)
-        for mode in MODES:
+        for mode in modes:
             for k, t in models[mode].ligandmpnn.state_dict().items():
                 torch.testing.assert_close(t.cpu(), official[k], rtol=0, atol=0)
             p = out / f"{mode}_stage{stage}_last.pt"

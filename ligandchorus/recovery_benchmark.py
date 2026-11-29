@@ -16,7 +16,7 @@ from .features import structure_to_feature_dict
 from .model import build_model
 from .quota_masking import masked_training_input, quota_trajectory
 from .sampling import regional_temperature
-from .substitution_schedule import benchmark_schedule
+from .substitution_schedule import load_schedule, reverse_trajectory
 
 
 def verified_json(path, digest):
@@ -85,24 +85,7 @@ def main():
     if args.plan1:
         grid = (0, 1, 2, 3, 4, 5)
     else:
-        matrix = args.blosum.read_bytes()
-        if (
-            hashlib.sha256(matrix).hexdigest()
-            != "85510d3846ee6d5f4778e425cf8daf6e0dbb889b306f2d13434e1254780efb40"
-        ):
-            raise ValueError("Expected Biopython BLOSUM62 (half-bit units)")
-        lines = [
-            line.split()
-            for line in matrix.decode().splitlines()
-            if line.strip() and not line.startswith("#")
-        ]
-        table = {line[0]: line[1:] for line in lines[1:]}
-        alphabet = "ACDEFGHIKLMNPQRSTVWY"
-        scores = torch.tensor(
-            [[int(table[a][lines[0].index(b)]) for b in alphabet] for a in alphabet],
-            dtype=torch.float64,
-        )
-        forward_weights, products, transitions, grid = benchmark_schedule(scores, args.grade_table)
+        forward_weights, products, transitions, grid = load_schedule(args.blosum, args.grade_table)
     horizon = grid[-1]
 
     if args.resume and not args.generation:
@@ -166,26 +149,7 @@ def main():
         generator = torch.Generator(device=device).manual_seed(seed)
         if args.plan1:
             return quota_trajectory(model, encoded, mask, design, temperature, generator)
-        state = torch.randint(20, mask.shape, generator=generator, device=device)
-        state = state.masked_fill(~design, model.mask_token)
-        history = [state]
-        for interval in reversed(range(len(grid) - 1)):
-            s, k = grid[interval:interval + 2]
-            clock = torch.full((samples,), k / horizon, device=device)
-            logits = model.decode(encoded, mask, state, clock)[..., :20].float()
-            clean = (logits / temperature).softmax(-1)
-            # Mix q(x[k-1] | x[k], x[0]) using the decoder's distribution over x[0].
-            if s == 0 and readout == "argmax":
-                draw = logits.argmax(-1)
-            else:
-                j = state.clamp_max(19)
-                previous = ((clean / products[k].T[j]) @ products[s]) * transitions[interval].T[j]
-                if s == 0 and args.grade_table:
-                    previous = clean  # matched stochastic readout of the same terminal logits
-                draw = torch.multinomial(previous.reshape(-1, 20), 1, generator=generator)
-            state = draw.reshape_as(state).masked_fill(~design, model.mask_token)
-            history.append(state)
-        return torch.stack(history)
+        return reverse_trajectory(model, encoded, mask, design, temperature, generator, products, transitions, grid, readout, bool(args.grade_table))
 
     steps = 8 if args.smoke else args.updates
     train_rows = rows[:16] if args.smoke else rows

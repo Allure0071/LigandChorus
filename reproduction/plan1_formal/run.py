@@ -118,7 +118,7 @@ def train(out, model, store, entries, labels, validation, cfg, smoke):
 
 
 @torch.inference_mode()
-def calibrate(out, model, validation, assets, smoke):
+def calibrate(out, model, validation, assets, smoke, *, modes=MODES, sample_fn=draw):
     protocol = read(PEER / "configs/calibration.json")
     ar_file = Path(assets["directories"]["calibration_run"]) / "run/structure_metrics.jsonl"
     reference = [json.loads(s)["ar_reference"] for s in ar_file.read_text().splitlines()]
@@ -130,7 +130,7 @@ def calibrate(out, model, validation, assets, smoke):
         configs = {"0.29_0.24": (0.29, 0.24), "0.24_0.24": (0.24, 0.24)}
     pairs = torch.triu_indices(10, 10, 1, device=DEVICE)
     locks = {}
-    for mode in MODES:
+    for mode in modes:
         weights = out / f"{mode}_best.pt"
         model.load_state_dict(torch.load(weights, map_location="cpu", weights_only=True))
         model.eval()
@@ -140,7 +140,7 @@ def calibrate(out, model, validation, assets, smoke):
             f = gpu(case.features)
             enc = tuple(x.to(DEVICE) for x in enc)
             for name, (a,b) in configs.items():
-                tokens = draw(model, f, enc, mode, protocol["base_seed"] + i, a, b)
+                tokens = sample_fn(model, f, enc, mode, protocol["base_seed"] + i, a, b)
                 scores[name].append(metrics(tokens, f["S"], case.chain_mask[0].to(DEVICE),
                                              case.pocket_positions.to(DEVICE), pairs))
         result = summarize(scores, "0.29_0.24", configs)
@@ -150,7 +150,7 @@ def calibrate(out, model, validation, assets, smoke):
 
 
 @torch.inference_mode()
-def score(out, model, smoke):
+def score(out, model, smoke, *, modes=MODES, sample_fn=draw):
     config = read(PEER / "configs/resident_benchmark.json")
     locks = read(out / "temperature_lock.json")
     cases = list(rows_for_panel(config))
@@ -173,7 +173,7 @@ def score(out, model, smoke):
         inputs.append((row, ref, idx, f, model.ligandmpnn.encode(f)))
     rows = {}
     pairs = np.triu_indices(10, k=1)
-    for mode in (*MODES, "archived_e18_replay"):
+    for mode in (*modes, "archived_e18_replay"):
         if mode == "archived_e18_replay":
             e18 = config["models"]["e18"]
             w = Path(e18["checkpoint"]["server_path"])
@@ -187,7 +187,8 @@ def score(out, model, smoke):
         model.eval()
         for i,(row, ref, idx, f, enc) in enumerate(inputs):
             decoder = "legacy" if mode == "archived_e18_replay" else mode
-            tokens = draw(model, f, enc, decoder, SEED_BASE + i, lock["inside"], lock["outside"])[:,idx].cpu().numpy()
+            sampler = draw if mode == "archived_e18_replay" else sample_fn
+            tokens = sampler(model, f, enc, decoder, SEED_BASE + i, lock["inside"], lock["outside"])[:,idx].cpu().numpy()
             if not np.all((tokens >= 0) & (tokens < 20)):
                 raise ValueError(f"{row['key']}: unfilled target residue")
             seqs = ["".join(AA[t] for t in s) for s in tokens]

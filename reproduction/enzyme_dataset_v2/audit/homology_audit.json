@@ -1,0 +1,39 @@
+{
+  "exact_pdb_disjointness": {
+    "train_vs_general_50k": 0,
+    "train_vs_val_128": 0,
+    "train_vs_old_test_140": 0,
+    "train_vs_new_temporal_test": 0,
+    "new_temporal_test_vs_historical": 0
+  },
+  "mmseqs_posthoc_observed_newtest_vs_pre202508_history": {
+    "cov_mode_0_hits": 0,
+    "cov_mode_1_hits": 0,
+    "cov_mode_2_hits": 0
+  },
+  "mmseqs_posthoc_observed_train_vs_all_eval": {
+    "cov_mode_0_hits": 0,
+    "cov_mode_1_hits": 0,
+    "cov_mode_2_hits": 0
+  },
+  "mmseqs_newtest_internal_offdiag_30pct_hits": 0,
+  "newtest_self_offdiag_sample": [],
+  "mmseqs_posthoc_observed_allchains_train_vs_newtest": {
+    "cov_mode_0_hits": 0,
+    "cov_mode_1_hits": 0,
+    "cov_mode_2_hits": 0
+  },
+  "mmseqs_posthoc_observed_allchains_newtest_self": {
+    "cov_mode_0_cross_pdb_hits": 0,
+    "cov_mode_1_cross_pdb_hits": 0,
+    "cov_mode_2_cross_pdb_hits": 0
+  },
+  "mmseqs_posthoc_observed_allchains_newtest_vs_pre202508_history": {
+    "cov_mode_0_hits": 0,
+    "cov_mode_1_hits": 0,
+    "cov_mode_2_hits": 0
+  },
+  "final_obs2obs_purged_train_pdb": [
+    "6oe2"
+  ]
+}

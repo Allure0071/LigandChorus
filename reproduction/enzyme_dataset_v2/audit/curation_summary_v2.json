@@ -1,0 +1,232 @@
+{
+  "stage2_funnel": {
+    "metadata_funnel": {
+      "post202508": {
+        "raw": 9183,
+        "pass_metadata": 6735,
+        "src_rcsb_rule_organic": 1056,
+        "src_biolip2": 5679,
+        "drop_res": 167,
+        "drop_no_valid_ligand": 758,
+        "drop_no_enz_chain_80_800": 632,
+        "drop_huge_entry": 871,
+        "drop_method": 20
+      },
+      "gap_enzymes": {
+        "raw": 16396,
+        "pass_metadata": 11698,
+        "src_biolip2": 11602,
+        "drop_no_valid_ligand": 1789,
+        "src_rcsb_rule_organic": 96,
+        "drop_no_enz_chain_80_800": 1082,
+        "drop_res": 401,
+        "drop_huge_entry": 1383,
+        "drop_method": 43
+      },
+      "pool73k": {
+        "raw": 73401,
+        "drop_no_enz_chain_80_800": 26757,
+        "pass_metadata": 35217,
+        "src_biolip2": 35211,
+        "drop_no_valid_ligand": 6712,
+        "drop_res": 3166,
+        "drop_huge_entry": 1549,
+        "src_rcsb_rule_organic": 6
+      }
+    },
+    "ref_all_history_seqs": 434254,
+    "post202508_vs_all_history": {
+      "eligible_after_meta_and_id": 6715,
+      "cov_mode_0_hit_pdbs": 6440,
+      "cov_mode_1_hit_pdbs": 6542,
+      "cov_mode_2_hit_pdbs": 6471,
+      "truly_novel_pdbs": 154,
+      "truly_novel_30pct_families": 69,
+      "novel_families_by_primary_ec1": {
+        "1": 10,
+        "2": 24,
+        "3": 24,
+        "4": 2,
+        "5": 5,
+        "6": 3,
+        "7": 1
+      },
+      "novel_families_by_stratum": {
+        "organic_ligand": 51,
+        "functional_inorganic": 6,
+        "catalytic_metal_only": 12
+      },
+      "reserved_test_families": 66,
+      "reserved_test_family_total_pdbs": 150
+    },
+    "train_v2_selection": {
+      "merged_disjoint_pdbs": 53243,
+      "cov_mode_0_hit_pdbs": 993,
+      "cov_mode_1_hit_pdbs": 1468,
+      "cov_mode_2_hit_pdbs": 1326,
+      "isolated_pdbs": 51444,
+      "isolated_30pct_clusters": 4092,
+      "selected_after_cluster_cap": 9462,
+      "selected_by_stratum": {
+        "organic_ligand": 7641,
+        "catalytic_metal_only": 1205,
+        "functional_inorganic": 616
+      },
+      "selected_by_source_pool": {
+        "post202508": 898,
+        "server_pool_mined": 6340,
+        "gap_20221217_20250731": 1760,
+        "existing_5044_cleaned": 464
+      },
+      "selected_by_ec1": {
+        "1": 1712,
+        "2": 3033,
+        "3": 3159,
+        "4": 915,
+        "5": 525,
+        "6": 474,
+        "7": 182
+      }
+    },
+    "elapsed_sec": 449.9
+  },
+  "stage3b_train_build": {
+    "candidates_attempted": 9462,
+    "verified_ok": 8487,
+    "distinct_pdbs": 8487,
+    "distinct_30pct_clusters": 3768,
+    "assemblies_per_pdb_max": 1,
+    "drop_reasons": {
+      "drop_assembly_gt_2048": 570,
+      "drop_zero_contact_or_5char_ccd": 305,
+      "drop_no_nonpoly_in_assembly": 54,
+      "drop_no_matched_enz_chain_80_800": 26,
+      "drop_posthoc_observed_eval_hit": 16,
+      "drop_assembly_lt_80": 4
+    },
+    "by_stratum": {
+      "organic_ligand": 7083,
+      "catalytic_metal_only": 1053,
+      "functional_inorganic": 351
+    },
+    "by_context_mode": {
+      "single_designated_ligand": 6658,
+      "primary_ligand_plus_cocatalytic_metals": 1829
+    },
+    "by_source_pool": {
+      "post202508": 745,
+      "server_pool_mined": 5761,
+      "existing_5044_cleaned": 439,
+      "gap_20221217_20250731": 1542
+    },
+    "by_method": {
+      "X-RAY": 7969,
+      "EM": 518
+    },
+    "by_ec1_multilabel": {
+      "1": 1549,
+      "2": 2763,
+      "3": 2811,
+      "4": 809,
+      "5": 459,
+      "6": 403,
+      "7": 140
+    },
+    "by_ec1_primary": {
+      "1": 1549,
+      "2": 2708,
+      "3": 2677,
+      "4": 703,
+      "5": 383,
+      "6": 360,
+      "7": 107
+    },
+    "biolip_confirmed": 8436,
+    "mcsa_catalytic_annotated": 2583,
+    "ligand_has_carbon": 7152,
+    "ligand_carbon_free_functional_or_metal": 1335,
+    "zero_contact_entries": 0,
+    "residues_min_median_max": [
+      80,
+      506,
+      2048
+    ],
+    "pocket_min_median_max": [
+      3,
+      14,
+      47
+    ],
+    "ligand_atoms_min_median_max": [
+      1,
+      24,
+      113
+    ],
+    "resolution_median": 1.93,
+    "total_supervised_residues": 3073729
+  },
+  "new_temporal_enzyme_test": {
+    "total": 59,
+    "by_stratum": {
+      "organic_ligand": 46,
+      "functional_inorganic": 3,
+      "catalytic_metal_only": 10
+    },
+    "by_primary_ec1": {
+      "1": 8,
+      "2": 21,
+      "3": 21,
+      "4": 2,
+      "5": 3,
+      "6": 4
+    },
+    "by_method": {
+      "EM": 18,
+      "X-RAY": 41
+    },
+    "min_release_date": "2025-08-06",
+    "max_release_date": "2026-11-25",
+    "min_pocket": 4,
+    "median_pocket": 14,
+    "max_total_residues": 1898
+  },
+  "homology_audit": {
+    "exact_pdb_disjointness": {
+      "train_vs_general_50k": 0,
+      "train_vs_val_128": 0,
+      "train_vs_old_test_140": 0,
+      "train_vs_new_temporal_test": 0,
+      "new_temporal_test_vs_historical": 0
+    },
+    "mmseqs_posthoc_observed_newtest_vs_pre202508_history": {
+      "cov_mode_0_hits": 0,
+      "cov_mode_1_hits": 0,
+      "cov_mode_2_hits": 0
+    },
+    "mmseqs_posthoc_observed_train_vs_all_eval": {
+      "cov_mode_0_hits": 0,
+      "cov_mode_1_hits": 0,
+      "cov_mode_2_hits": 0
+    },
+    "mmseqs_newtest_internal_offdiag_30pct_hits": 0,
+    "newtest_self_offdiag_sample": [],
+    "mmseqs_posthoc_observed_allchains_train_vs_newtest": {
+      "cov_mode_0_hits": 0,
+      "cov_mode_1_hits": 0,
+      "cov_mode_2_hits": 0
+    },
+    "mmseqs_posthoc_observed_allchains_newtest_self": {
+      "cov_mode_0_cross_pdb_hits": 0,
+      "cov_mode_1_cross_pdb_hits": 0,
+      "cov_mode_2_cross_pdb_hits": 0
+    },
+    "mmseqs_posthoc_observed_allchains_newtest_vs_pre202508_history": {
+      "cov_mode_0_hits": 0,
+      "cov_mode_1_hits": 0,
+      "cov_mode_2_hits": 0
+    },
+    "final_obs2obs_purged_train_pdb": [
+      "6oe2"
+    ]
+  },
+  "elapsed_sec": 323.3
+}

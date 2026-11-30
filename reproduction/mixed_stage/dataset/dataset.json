@@ -1,0 +1,96 @@
+{
+  "name": "ligandchorus_planA_mixed_dataset_20261129",
+  "plan": "Plan A — Frozen 50,000-assembly general pool + 5,044-assembly enzyme pool for paired 80/20 mixed training",
+  "code_baseline_target": "origin/cloud@4bc27d4ec8aa40484ceca4b68699cb90b296d1cb",
+  "historical_two_stage_reference": "origin/main@889d38d50f18964e04cdbf36dc0c13e4a0c2a7f2",
+  "counts": {
+    "train_general": 50000,
+    "train_enzyme": 5044,
+    "train_total": 55044,
+    "validation": 128,
+    "test": {
+      "enzyme": 80,
+      "nonenzyme": 60,
+      "total": 140
+    },
+    "all_partitions_total": 55312
+  },
+  "distinct_pdbs": {
+    "general": 49447,
+    "enzyme": 3570,
+    "validation": 128,
+    "test": 140
+  },
+  "mixing_protocol": {
+    "general_ratio": 0.8,
+    "enzyme_ratio": 0.2,
+    "batch_size": 4,
+    "cycle_steps": 5,
+    "cycle_slots": {
+      "general": 16,
+      "enzyme": 4,
+      "total": 20
+    },
+    "total_optimizer_steps": 125000,
+    "total_draws": {
+      "general": 400000,
+      "enzyme": 100000,
+      "total": 500000
+    },
+    "expected_exposures_per_assembly": {
+      "general": 8.0,
+      "enzyme": 19.8255
+    },
+    "matches_two_stage_exposure_exactly": true
+  },
+  "partitions": {
+    "general": {
+      "manifest": "train_general.jsonl",
+      "shard_root": "/data_raid/yxhuang/ligandmpnn_formal_abc/data",
+      "supervision": "All valid masked positions with native standard AA labels (residue_mask & 0 <= S < 20)"
+    },
+    "enzyme": {
+      "manifest": "train_enzyme.jsonl",
+      "legacy_combined_manifest": "structures_enzyme_and_val.jsonl",
+      "targets": "train_enzyme_targets.jsonl",
+      "shard_root": "/data_raid/yxhuang/ligandmpnn_formal_abc/data",
+      "supervision": "Valid labelled masked positions on designated enzyme target chains only; non-target chains & ligand kept as structure context"
+    },
+    "validation": {
+      "structures": "validation_structures.jsonl",
+      "targets": "validation.jsonl",
+      "legacy_combined_manifest": "structures_enzyme_and_val.jsonl",
+      "shard_root": "/data_raid/yxhuang/ligandmpnn_formal_abc/data",
+      "usage": "Training monitoring (fixed T=0.29/0.24), checkpoint selection, and post-training regional temperature calibration"
+    },
+    "test": {
+      "panel": "test_panel.jsonl",
+      "coordinate_store": "/data_raid/yxhuang/ligandchorus_baseline_integration_20261127.Q63llc/formal_inputs_20261127.v40feGpQ",
+      "enzyme_references": "scoring_references_enzyme.jsonl",
+      "nonenzyme_references": "scoring_references_nonenzyme.jsonl",
+      "usage": "Frozen retest panel evaluated strictly after checkpoint and temperature lock"
+    }
+  },
+  "shared_readonly_assets": {
+    "training_shard_root": "/data_raid/yxhuang/ligandmpnn_formal_abc/data",
+    "official_ligandmpnn_weights": "/data/yxhuang/enzyme_design/建模/03_LigandMPNN/复现准备/官方代码/LigandMPNN/model_params/ligandmpnn_v_32_010_25.pt",
+    "official_ligandmpnn_sha256": "161cd264061fda9680cbb940255522ae42f2966c552d045d87913d9452a80970",
+    "calibration_ar_reference_metrics": "/data_raid/yxhuang/ligandchorus_e18_temperature_20261127.MXbwh7/run/structure_metrics.jsonl"
+  },
+  "combined_structure_index": "structures.jsonl",
+  "audits": {
+    "cluster_preflight.json": "audits/cluster_preflight.json",
+    "selection_audit.json": "audits/selection_audit.json",
+    "independent_verification.json": "audits/independent_verification.json"
+  },
+  "source_manifest_sha256": {
+    "general": "e23ba020c9ceb979b9c5b3a0845285aeb6ff32f9a35d39d299236a079457f3c6",
+    "structures": "e7541c687f75d514de06308309acffa1a71a5374d2b203a64a7dad9029d6751d",
+    "enzyme_targets": "527c26869833dc9c939a4fb2960483bf3ea2626b726d2537fbabf8d5be40dfac",
+    "validation": "0b0e54e43a03cc93b0fbfdd6040785aa18b462287421f57348ae1bf21df1e74c",
+    "test": "0db87bfde49d33fddb25d9826b170191b6302db419b21c57d3f781242064658a",
+    "ref_enzyme": "7c284d33a26f1877840b81cbdb79921baf908ca0effbf4bc1956de5df00b72f9",
+    "ref_nonenzyme": "96075839015476a0f20f34889a546ca1483558e6f2f964b354e6acddca7535d3",
+    "official_ligandmpnn": "161cd264061fda9680cbb940255522ae42f2966c552d045d87913d9452a80970"
+  }
+}

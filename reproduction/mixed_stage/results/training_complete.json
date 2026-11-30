@@ -1,0 +1,84 @@
+{
+  "global_step": 125000,
+  "encoder_bitwise_unchanged": true,
+  "optimizer_steps": {
+    "quota": 125000,
+    "legacy": 125000
+  },
+  "cumulative_draws": {
+    "general": 400000,
+    "enzyme": 100000
+  },
+  "cumulative_supervised_residues": {
+    "general": 211641096,
+    "enzyme": 68572544
+  },
+  "best": {
+    "quota": {
+      "score": 0.5392307937145233,
+      "step": 90000
+    },
+    "legacy": {
+      "score": 0.5384615659713745,
+      "step": 120000
+    }
+  },
+  "weights": {
+    "legacy_best.pt": {
+      "sha256": "79a6328724f7104bf521d208b4d68b7e7a38224387e0f76ea9ae1539126cba19",
+      "bytes": 13635874
+    },
+    "legacy_last.pt": {
+      "sha256": "f186f86c236c337fb6c0eee06437f27404af6e3247d292d7b9a27b40cf07d2da",
+      "bytes": 13635874
+    },
+    "legacy_step100000.pt": {
+      "sha256": "9be08634b54ea77ae07ab7ae1d8b57b19461fddaf22cb8d02a81db375f61afa2",
+      "bytes": 13635874
+    },
+    "legacy_step125000.pt": {
+      "sha256": "f186f86c236c337fb6c0eee06437f27404af6e3247d292d7b9a27b40cf07d2da",
+      "bytes": 13635874
+    },
+    "legacy_step25000.pt": {
+      "sha256": "796aed8c2ceda6d478cd7016eec5b4115662cbebf8395e427afcdada2fbe59d3",
+      "bytes": 13635874
+    },
+    "legacy_step50000.pt": {
+      "sha256": "7933890faf53dbe61a9a526c5a4fb4565276e47d7c31b2fc8a30146484bf2634",
+      "bytes": 13635874
+    },
+    "legacy_step75000.pt": {
+      "sha256": "c1edc8832c8426d470d825309bf45385c80ebb9591cdc444fec20c5eb965537c",
+      "bytes": 13635874
+    },
+    "quota_best.pt": {
+      "sha256": "329bd0ed47bbd02cd046ac0fbfacfd35ee47ec10510ae24ae877efd7b19a7cf5",
+      "bytes": 13635874
+    },
+    "quota_last.pt": {
+      "sha256": "cd3f9a1dbc33538fdf30abfff7c9e149246a92a172a701a03114e239e147a8a4",
+      "bytes": 13635874
+    },
+    "quota_step100000.pt": {
+      "sha256": "65862ba7b1df5086b818714eadf633065382ab8af0e3947c3a56c01bb87e66ee",
+      "bytes": 13635874
+    },
+    "quota_step125000.pt": {
+      "sha256": "cd3f9a1dbc33538fdf30abfff7c9e149246a92a172a701a03114e239e147a8a4",
+      "bytes": 13635874
+    },
+    "quota_step25000.pt": {
+      "sha256": "522b6ad5f39678b0bd90494ac0946b716f16b75d55f0b90694afd41a43860ecf",
+      "bytes": 13635874
+    },
+    "quota_step50000.pt": {
+      "sha256": "5ba4dc539dda688b158fbffd9d710522dcbeaa50254c9728c6bc146c2a336739",
+      "bytes": 13635874
+    },
+    "quota_step75000.pt": {
+      "sha256": "e6008914a342ea97e8dd0d6c4bdd3e5de4d73b14778a91e53032cf15ca563451",
+      "bytes": 13635874
+    }
+  }
+}

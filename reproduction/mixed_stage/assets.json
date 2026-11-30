@@ -1,0 +1,105 @@
+{
+  "run_commit_on_cloud_base": {
+    "base_commit": "4bc27d4ec8aa40484ceca4b68699cb90b296d1cb",
+    "run_commit": "ac52401b4222e591bb4365d5bcadcbb326aa21f3",
+    "server_repo": "/data_raid/yxhuang/ligandchorus_mixed_20261129/repo"
+  },
+  "server_directories": {
+    "dataset_package": "/data_raid/yxhuang/ligandchorus_planA_dataset_20261129",
+    "training_shard_root": "/data_raid/yxhuang/ligandmpnn_formal_abc/data",
+    "formal_output_dir": "/data_raid/yxhuang/ligandchorus_mixed_20261129/formal",
+    "formal_log_dir": "/data_raid/yxhuang/ligandchorus_mixed_20261129/formal_logs",
+    "runner_script": "/data_raid/yxhuang/ligandchorus_mixed_20261129/run_formal.sh"
+  },
+  "shared_readonly_inputs": {
+    "official_ligandmpnn_weights": {
+      "path": "/data/yxhuang/enzyme_design/\u5efa\u6a21/03_LigandMPNN/\u590d\u73b0\u51c6\u5907/\u5b98\u65b9\u4ee3\u7801/LigandMPNN/model_params/ligandmpnn_v_32_010_25.pt",
+      "sha256": "161cd264061fda9680cbb940255522ae42f2966c552d045d87913d9452a80970"
+    },
+    "calibration_ar_reference_metrics": {
+      "path": "/data_raid/yxhuang/ligandchorus_e18_temperature_20261127.MXbwh7/run/structure_metrics.jsonl"
+    },
+    "source_manifest_sha256": {
+      "general": "e23ba020c9ceb979b9c5b3a0845285aeb6ff32f9a35d39d299236a079457f3c6",
+      "structures": "e7541c687f75d514de06308309acffa1a71a5374d2b203a64a7dad9029d6751d",
+      "enzyme_targets": "527c26869833dc9c939a4fb2960483bf3ea2626b726d2537fbabf8d5be40dfac",
+      "validation": "0b0e54e43a03cc93b0fbfdd6040785aa18b462287421f57348ae1bf21df1e74c",
+      "test": "0db87bfde49d33fddb25d9826b170191b6302db419b21c57d3f781242064658a",
+      "ref_enzyme": "7c284d33a26f1877840b81cbdb79921baf908ca0effbf4bc1956de5df00b72f9",
+      "ref_nonenzyme": "96075839015476a0f20f34889a546ca1483558e6f2f964b354e6acddca7535d3",
+      "official_ligandmpnn": "161cd264061fda9680cbb940255522ae42f2966c552d045d87913d9452a80970"
+    }
+  },
+  "checkpoints": {
+    "legacy_best.pt": {
+      "server_path": "/data_raid/yxhuang/ligandchorus_mixed_20261129/formal/legacy_best.pt",
+      "bytes": 13635874,
+      "sha256": "79a6328724f7104bf521d208b4d68b7e7a38224387e0f76ea9ae1539126cba19"
+    },
+    "legacy_last.pt": {
+      "server_path": "/data_raid/yxhuang/ligandchorus_mixed_20261129/formal/legacy_last.pt",
+      "bytes": 13635874,
+      "sha256": "f186f86c236c337fb6c0eee06437f27404af6e3247d292d7b9a27b40cf07d2da"
+    },
+    "legacy_step100000.pt": {
+      "server_path": "/data_raid/yxhuang/ligandchorus_mixed_20261129/formal/legacy_step100000.pt",
+      "bytes": 13635874,
+      "sha256": "9be08634b54ea77ae07ab7ae1d8b57b19461fddaf22cb8d02a81db375f61afa2"
+    },
+    "legacy_step125000.pt": {
+      "server_path": "/data_raid/yxhuang/ligandchorus_mixed_20261129/formal/legacy_step125000.pt",
+      "bytes": 13635874,
+      "sha256": "f186f86c236c337fb6c0eee06437f27404af6e3247d292d7b9a27b40cf07d2da"
+    },
+    "legacy_step25000.pt": {
+      "server_path": "/data_raid/yxhuang/ligandchorus_mixed_20261129/formal/legacy_step25000.pt",
+      "bytes": 13635874,
+      "sha256": "796aed8c2ceda6d478cd7016eec5b4115662cbebf8395e427afcdada2fbe59d3"
+    },
+    "legacy_step50000.pt": {
+      "server_path": "/data_raid/yxhuang/ligandchorus_mixed_20261129/formal/legacy_step50000.pt",
+      "bytes": 13635874,
+      "sha256": "7933890faf53dbe61a9a526c5a4fb4565276e47d7c31b2fc8a30146484bf2634"
+    },
+    "legacy_step75000.pt": {
+      "server_path": "/data_raid/yxhuang/ligandchorus_mixed_20261129/formal/legacy_step75000.pt",
+      "bytes": 13635874,
+      "sha256": "c1edc8832c8426d470d825309bf45385c80ebb9591cdc444fec20c5eb965537c"
+    },
+    "quota_best.pt": {
+      "server_path": "/data_raid/yxhuang/ligandchorus_mixed_20261129/formal/quota_best.pt",
+      "bytes": 13635874,
+      "sha256": "329bd0ed47bbd02cd046ac0fbfacfd35ee47ec10510ae24ae877efd7b19a7cf5"
+    },
+    "quota_last.pt": {
+      "server_path": "/data_raid/yxhuang/ligandchorus_mixed_20261129/formal/quota_last.pt",
+      "bytes": 13635874,
+      "sha256": "cd3f9a1dbc33538fdf30abfff7c9e149246a92a172a701a03114e239e147a8a4"
+    },
+    "quota_step100000.pt": {
+      "server_path": "/data_raid/yxhuang/ligandchorus_mixed_20261129/formal/quota_step100000.pt",
+      "bytes": 13635874,
+      "sha256": "65862ba7b1df5086b818714eadf633065382ab8af0e3947c3a56c01bb87e66ee"
+    },
+    "quota_step125000.pt": {
+      "server_path": "/data_raid/yxhuang/ligandchorus_mixed_20261129/formal/quota_step125000.pt",
+      "bytes": 13635874,
+      "sha256": "cd3f9a1dbc33538fdf30abfff7c9e149246a92a172a701a03114e239e147a8a4"
+    },
+    "quota_step25000.pt": {
+      "server_path": "/data_raid/yxhuang/ligandchorus_mixed_20261129/formal/quota_step25000.pt",
+      "bytes": 13635874,
+      "sha256": "522b6ad5f39678b0bd90494ac0946b716f16b75d55f0b90694afd41a43860ecf"
+    },
+    "quota_step50000.pt": {
+      "server_path": "/data_raid/yxhuang/ligandchorus_mixed_20261129/formal/quota_step50000.pt",
+      "bytes": 13635874,
+      "sha256": "5ba4dc539dda688b158fbffd9d710522dcbeaa50254c9728c6bc146c2a336739"
+    },
+    "quota_step75000.pt": {
+      "server_path": "/data_raid/yxhuang/ligandchorus_mixed_20261129/formal/quota_step75000.pt",
+      "bytes": 13635874,
+      "sha256": "e6008914a342ea97e8dd0d6c4bdd3e5de4d73b14778a91e53032cf15ca563451"
+    }
+  }
+}

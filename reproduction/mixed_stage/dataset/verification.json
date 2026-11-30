@@ -1,0 +1,132 @@
+{
+  "verified_at_unix": 1795954340,
+  "elapsed_seconds": 106.89,
+  "all_upstream_sha256_matched": true,
+  "payload_checks_completed": {
+    "general": 50000,
+    "enzyme": 5044,
+    "validation": 128,
+    "test": 140
+  },
+  "distinct_pdbs": {
+    "general": 49447,
+    "enzyme": 3570,
+    "validation": 128,
+    "test": 140
+  },
+  "cross_partition_pdb_overlaps": {
+    "general__enzyme": 0,
+    "general__validation": 0,
+    "general__test": 0,
+    "enzyme__validation": 0,
+    "enzyme__test": 0,
+    "validation__test": 0
+  },
+  "general_stats": {
+    "assemblies": 50000,
+    "unique_pdbs": 49447,
+    "shard_files_referenced": 2596,
+    "total_residues": 26848907,
+    "total_known_supervised_positions": 26455137,
+    "with_nonzero_context_atoms": 36580,
+    "with_zero_context_atoms": 13420,
+    "nonzero_context_ratio": 0.7316,
+    "assembly_length_dist": {
+      "min": 2,
+      "p25": 203.0,
+      "median": 344.0,
+      "mean": 536.97814,
+      "p75": 615.0,
+      "p95": 1660.0999999999913,
+      "max": 5985
+    },
+    "known_positions_dist": {
+      "min": 1,
+      "p25": 199.0,
+      "median": 338.0,
+      "mean": 529.10274,
+      "p75": 606.0,
+      "p95": 1635.0499999999956,
+      "max": 5978
+    },
+    "context_atoms_dist": {
+      "min": 0,
+      "p25": 0.0,
+      "median": 20.0,
+      "mean": 126.3974,
+      "p75": 66.0,
+      "p95": 394.04999999999563,
+      "max": 103071
+    },
+    "linclust_clusters_covered": 26934,
+    "max_assemblies_per_cluster": 12
+  },
+  "enzyme_stats": {
+    "assemblies": 5044,
+    "unique_pdbs": 3570,
+    "shard_files_referenced": 533,
+    "total_residues": 3585090,
+    "total_target_chain_supervised_positions": 3460336,
+    "with_nonzero_context_atoms": 5044,
+    "with_zero_context_atoms": 0,
+    "assembly_length_dist": {
+      "min": 48,
+      "p25": 318.0,
+      "median": 603.5,
+      "mean": 710.7632831086439,
+      "p75": 924.0,
+      "p95": 1792.5499999999984,
+      "max": 7440
+    },
+    "supervised_positions_dist": {
+      "min": 48,
+      "p25": 315.0,
+      "median": 561.5,
+      "mean": 686.03013481364,
+      "p75": 898.0,
+      "p95": 1700.8499999999995,
+      "max": 2236
+    },
+    "context_atoms_dist": {
+      "min": 1,
+      "p25": 24.0,
+      "median": 52.0,
+      "mean": 77.31919111816019,
+      "p75": 96.0,
+      "p95": 232.0,
+      "max": 1635
+    }
+  },
+  "validation_stats": {
+    "assemblies": 128,
+    "unique_pdbs": 128,
+    "pocket_positions_dist": {
+      "min": 4,
+      "p25": 13.0,
+      "median": 15.0,
+      "mean": 15.625,
+      "p75": 18.25,
+      "p95": 25.0,
+      "max": 33
+    }
+  },
+  "test_stats": {
+    "total": 140,
+    "groups": {
+      "enzyme": 80,
+      "nonenzyme": 60
+    },
+    "enzyme_families": 8,
+    "nonenzyme_families": 7,
+    "all_input_sha256_verified": true,
+    "scoring_references_matched": true
+  },
+  "homology_audit": {
+    "records_matching_original": 50000,
+    "overlapping_protected_pdbs": 0,
+    "assemblies_sharing_identical_chain": 0,
+    "selected_source_sequence_hit_pdbs": 0,
+    "selected_observed_or_native_chain_hits": 0,
+    "manifest_sha256": "e23ba020c9ceb979b9c5b3a0845285aeb6ff32f9a35d39d299236a079457f3c6"
+  }
+}

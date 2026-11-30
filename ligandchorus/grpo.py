@@ -1,0 +1,277 @@
+"""Group Relative Policy Optimization (GRPO) for LigandChorus parallel decoders.
+
+Compatible with both V1 (LigandChorus frozen-encoder 3-layer decoder) and duck-typed
+V2 (LigandChorusV2 virtual-Cbeta 4-layer edge-updated decoder).
+
+Key mathematical properties:
+- Exact Schulman k3 KL estimator: exp(log_ref - log_pi) - (log_ref - log_pi) - 1 >= 0
+  (strictly non-negative, zero iff pi == ref; avoids CatIF-RL's clipped MSE proxy).
+- Group-relative advantage with zero-variance guard.
+- Optional higher KL protection on M-CSA catalytic positions and optional SFT anchor loss.
+"""
+
+from dataclasses import dataclass
+from typing import Mapping, Sequence
+
+import numpy as np
+import torch
+import torch.nn.functional as F
+
+from .sampling import sample as sample_v1
+
+
+@dataclass
+class GRPOConfig:
+    group_size: int = 8
+    clip_eps: float = 0.2
+    kl_beta: float = 0.04
+    catalytic_kl_mult: float = 2.0
+    sft_anchor_weight: float = 0.1
+    sample_inside_temp: float = 0.22
+    sample_outside_temp: float = 0.28
+    sample_steps: int = 20
+    eval_mask_fraction: float = 0.5
+    max_grad_norm: float = 1.0
+    lock_catalytic_positions: bool = False
+
+
+def compute_group_advantages(rewards: Sequence[float] | np.ndarray | torch.Tensor, eps: float = 1e-6) -> torch.Tensor:
+    """Compute zero-mean unit-variance group-relative advantages with zero-variance guard."""
+    r = torch.as_tensor(rewards, dtype=torch.float32)
+    if r.ndim != 1 or r.numel() == 0:
+        raise ValueError("rewards must be a non-empty 1D sequence")
+    std = r.std(unbiased=False)
+    if float(std.item()) < eps:
+        return torch.zeros_like(r)
+    return (r - r.mean()) / (std + eps)
+
+
+def k3_kl_divergence(log_pi: torch.Tensor, log_ref: torch.Tensor) -> torch.Tensor:
+    """Exact non-negative Schulman k3 KL estimator per token: exp(log_r) - log_r - 1 >= 0."""
+    log_ratio = (log_ref - log_pi).clamp(-20.0, 20.0)
+    return torch.exp(log_ratio) - log_ratio - 1.0
+
+
+def _encode_structure(model, feature_dict: Mapping[str, torch.Tensor]):
+    """Uniform encode wrapper supporting both V2 (model.encode) and V1 (frozen ligandmpnn.encode)."""
+    if hasattr(model, "encode"):
+        return model.encode(feature_dict)
+    with torch.no_grad():
+        return model.ligandmpnn.encode(feature_dict)
+
+
+def _decode_logits(model, encoded, mask: torch.Tensor, noisy: torch.Tensor, clock: torch.Tensor) -> torch.Tensor:
+    """Uniform decode wrapper supporting both V1 and V2 models."""
+    return model.decode(encoded, mask, noisy, clock)[:, :, :20]
+
+
+def candidate_token_logprobs(
+    model,
+    feature_dict: Mapping[str, torch.Tensor],
+    candidates: torch.Tensor,
+    eval_mask: torch.Tensor,
+    context_keep_mask: torch.Tensor,
+    *,
+    encoded=None,
+) -> torch.Tensor:
+    """Compute per-token log P_model(candidate_i | context_keep) on eval_mask positions.
+
+    Args:
+        model: LigandChorus V1 or V2 module.
+        feature_dict: Single-structure feature dict ([1, L, ...]).
+        candidates: [G, L] integer token sequences in 0..19.
+        eval_mask: [G, L] bool mask of positions whose log-probs are evaluated.
+        context_keep_mask: [G, L] bool mask of unmasked context positions visible to decoder.
+        encoded: Optional cached encoder output for the single structure.
+
+    Returns:
+        [G, L] float32 log-probabilities (0.0 outside eval_mask).
+    """
+    device = candidates.device
+    g, length = candidates.shape
+    if encoded is None:
+        encoded = _encode_structure(model, feature_dict)
+
+    mask = feature_dict["mask"].to(device).expand(g, -1)
+    if isinstance(encoded, tuple) and len(encoded) == 5:
+        h_V, h_E, E_idx, vcb_emb, shell = encoded
+        enc_g = (
+            h_V.expand(g, *h_V.shape[1:]),
+            h_E.expand(g, *h_E.shape[1:]),
+            E_idx.expand(g, *E_idx.shape[1:]),
+            vcb_emb.expand(g, *vcb_emb.shape[1:]) if vcb_emb is not None else None,
+            shell.expand(g, *shell.shape[1:]),
+        )
+    else:
+        h_V, h_E, E_idx = encoded
+        enc_g = (
+            h_V.expand(g, *h_V.shape[1:]),
+            h_E.expand(g, *h_E.shape[1:]),
+            E_idx.expand(g, *E_idx.shape[1:]),
+        )
+
+    noisy = candidates.clone()
+    noisy[~context_keep_mask] = 20
+    valid_total = (eval_mask | context_keep_mask).sum(dim=-1).clamp_min(1).float()
+    clock = context_keep_mask.sum(dim=-1).float() / valid_total
+
+    logits = _decode_logits(model, enc_g, mask, noisy, clock).float()  # [G, L, 20]
+    log_probs = F.log_softmax(logits, dim=-1)
+    safe_tok = candidates.clamp(0, 19)
+    tok_lp = log_probs.gather(-1, safe_tok.unsqueeze(-1)).squeeze(-1)
+    return torch.where(eval_mask, tok_lp, torch.zeros_like(tok_lp))
+
+
+@torch.inference_mode()
+def draw_group_candidates(
+    policy_model,
+    feature_dict: Mapping[str, torch.Tensor],
+    native: torch.Tensor,
+    target_mask: torch.Tensor,
+    cfg: GRPOConfig,
+    *,
+    seed: int,
+    catalytic_positions: Sequence[int] | None = None,
+) -> torch.Tensor:
+    """Sample G candidate sequences for one enzyme backbone (supporting V1 and V2 models)."""
+    was_training = policy_model.training
+    policy_model.eval()
+    try:
+        device = feature_dict["X"].device
+        if hasattr(policy_model, "sample_v2"):
+            enc = policy_model.encode(feature_dict)
+            mask = feature_dict["mask"].to(device)
+            design = mask.bool() & target_mask.unsqueeze(0).bool().to(device)
+            candidates = policy_model.sample_v2(
+                enc,
+                mask,
+                design,
+                samples=cfg.group_size,
+                inside=cfg.sample_inside_temp,
+                outside=cfg.sample_outside_temp,
+                seed=seed,
+            )
+        else:
+            candidates = sample_v1(
+                policy_model,
+                feature_dict,
+                samples=cfg.group_size,
+                steps=cfg.sample_steps,
+                seed=seed,
+                inside=cfg.sample_inside_temp,
+                outside=cfg.sample_outside_temp,
+            )
+        # Preserve native tokens outside supervised target chain (and optionally lock catalytic motif)
+        non_target = ~target_mask.bool().to(device)
+        if non_target.any():
+            candidates[:, non_target] = native.to(device)[non_target].unsqueeze(0)
+        if cfg.lock_catalytic_positions and catalytic_positions:
+            c_idx = torch.as_tensor(catalytic_positions, dtype=torch.long, device=device)
+            candidates[:, c_idx] = native.to(device)[c_idx].unsqueeze(0)
+        return candidates
+    finally:
+        if was_training:
+            policy_model.train()
+            if not getattr(policy_model, "unfreeze_encoder", False) and hasattr(policy_model, "ligandmpnn"):
+                policy_model.ligandmpnn.eval()
+
+
+def build_grpo_eval_masks(
+    target_mask: torch.Tensor,
+    group_size: int,
+    mask_fraction: float,
+    generator: torch.Generator,
+) -> tuple[torch.Tensor, torch.Tensor]:
+    """Sample shared-structure masked evaluation positions for parallel-decoder log-prob."""
+    device = target_mask.device
+    valid = target_mask.bool().unsqueeze(0).expand(group_size, -1)
+    u = torch.rand((group_size, target_mask.shape[0]), device=device, generator=generator)
+    eval_mask = valid & (u < mask_fraction)
+    # Guarantee at least one evaluated position per candidate
+    empty_rows = ~eval_mask.any(dim=-1)
+    if empty_rows.any():
+        first_valid = torch.nonzero(target_mask.bool(), as_tuple=False)[0, 0]
+        eval_mask[empty_rows, first_valid] = True
+    context_keep = valid & ~eval_mask
+    return eval_mask, context_keep
+
+
+def grpo_loss_for_group(
+    policy_model,
+    ref_model,
+    feature_dict: Mapping[str, torch.Tensor],
+    native: torch.Tensor,
+    target_mask: torch.Tensor,
+    candidates: torch.Tensor,
+    rewards: Sequence[float] | np.ndarray | torch.Tensor,
+    cfg: GRPOConfig,
+    *,
+    generator: torch.Generator,
+    old_logprobs: torch.Tensor | None = None,
+    eval_mask: torch.Tensor | None = None,
+    context_keep: torch.Tensor | None = None,
+    catalytic_positions: Sequence[int] | None = None,
+) -> tuple[torch.Tensor, dict[str, float]]:
+    """Compute clipped GRPO surrogate loss + exact k3 KL + optional SFT anchor."""
+    device = candidates.device
+    g, length = candidates.shape
+    advantages = compute_group_advantages(rewards).to(device)
+
+    if eval_mask is None or context_keep is None:
+        eval_mask, context_keep = build_grpo_eval_masks(
+            target_mask, g, cfg.eval_mask_fraction, generator
+        )
+
+    pol_enc = _encode_structure(policy_model, feature_dict)
+    pol_lp = candidate_token_logprobs(
+        policy_model, feature_dict, candidates, eval_mask, context_keep, encoded=pol_enc
+    )
+
+    with torch.no_grad():
+        ref_lp = candidate_token_logprobs(
+            ref_model, feature_dict, candidates, eval_mask, context_keep
+        )
+        base_lp = old_logprobs.to(device) if old_logprobs is not None else pol_lp.detach()
+
+    # Per-sequence mean log-prob ratio over evaluated tokens
+    tok_counts = eval_mask.sum(dim=-1).clamp_min(1).float()
+    seq_log_ratio = ((pol_lp - base_lp) * eval_mask.float()).sum(dim=-1) / tok_counts
+    ratio = torch.exp(seq_log_ratio.clamp(-10.0, 10.0))
+    unclipped = ratio * advantages
+    clipped = ratio.clamp(1.0 - cfg.clip_eps, 1.0 + cfg.clip_eps) * advantages
+    pg_loss = -torch.minimum(unclipped, clipped).mean()
+
+    # Token-level exact k3 KL with optional higher weight on M-CSA catalytic residues
+    kl_tok = k3_kl_divergence(pol_lp, ref_lp)
+    kl_w = eval_mask.float()
+    if catalytic_positions and cfg.catalytic_kl_mult != 1.0:
+        c_idx = torch.as_tensor(catalytic_positions, dtype=torch.long, device=device)
+        kl_w = kl_w.clone()
+        kl_w[:, c_idx] = kl_w[:, c_idx] * float(cfg.catalytic_kl_mult)
+    kl_mean = (kl_tok * kl_w).sum() / kl_w.sum().clamp_min(1.0)
+
+    total_loss = pg_loss + cfg.kl_beta * kl_mean
+
+    # Optional supervised anchor on native sequence to prevent catastrophic drift
+    sft_val = 0.0
+    if cfg.sft_anchor_weight > 0.0 and hasattr(policy_model, "compute_loss"):
+        sft_loss = policy_model.compute_loss(
+            feature_dict,
+            native.unsqueeze(0).to(device),
+            loss_mask=target_mask.unsqueeze(0).bool().to(device),
+            generator=generator,
+        )
+        total_loss = total_loss + cfg.sft_anchor_weight * sft_loss
+        sft_val = float(sft_loss.item())
+
+    stats = {
+        "total_loss": float(total_loss.item()),
+        "pg_loss": float(pg_loss.item()),
+        "kl_k3": float(kl_mean.item()),
+        "sft_anchor": sft_val,
+        "reward_mean": float(torch.as_tensor(rewards, dtype=torch.float32).mean().item()),
+        "reward_std": float(torch.as_tensor(rewards, dtype=torch.float32).std(unbiased=False).item()),
+        "adv_abs_mean": float(advantages.abs().mean().item()),
+        "ratio_mean": float(ratio.mean().item()),
+    }
+    return total_loss, stats

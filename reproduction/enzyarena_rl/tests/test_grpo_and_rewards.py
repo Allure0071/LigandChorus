@@ -1,0 +1,243 @@
+"""Unit and integration tests for EnzyArena-grounded rewards and GRPO."""
+
+import copy
+from pathlib import Path
+import sys
+import unittest
+
+import numpy as np
+import torch
+
+REPO = Path(__file__).resolve().parents[3]
+if str(REPO) not in sys.path:
+    sys.path.insert(0, str(REPO))
+
+from ligandchorus.features import structure_to_feature_dict
+from ligandchorus.grpo import (
+    GRPOConfig,
+    build_grpo_eval_masks,
+    candidate_token_logprobs,
+    compute_group_advantages,
+    draw_group_candidates,
+    grpo_loss_for_group,
+    k3_kl_divergence,
+)
+from ligandchorus.model import build_model
+from ligandchorus.rl_rewards import (
+    CatalyticSiteReward,
+    CompositeEnzymeReward,
+    ConsensusRankAggregator,
+    RewardWeights,
+    StabilityGate,
+    rank_percentiles,
+)
+
+
+def make_synthetic_enzyme(length: int = 40, seed: int = 7):
+    rng = np.random.RandomState(seed)
+    t = np.linspace(0.0, 4.0 * np.pi, length, dtype=np.float32)
+    ca = np.stack([3.8 * np.cos(t), 3.8 * np.sin(t), 1.5 * t], axis=-1)
+    X = np.stack(
+        [
+            ca + np.array([-1.2, 0.2, -0.3], dtype=np.float32),
+            ca,
+            ca + np.array([1.2, -0.2, 0.3], dtype=np.float32),
+            ca + np.array([1.4, 0.9, 0.4], dtype=np.float32),
+        ],
+        axis=1,
+    )
+    S = rng.randint(0, 20, size=(length,), dtype=np.int64)
+    # Place catalytic residues H(7), D(2), S(15) near ligand
+    S[10], S[11], S[12] = 7, 2, 15
+    Y = ca[10:15] + np.array([2.5, 0.0, 0.0], dtype=np.float32)
+    Y_t = np.array([6, 6, 7, 8, 6], dtype=np.int64)
+    return {
+        "X": X,
+        "S": S,
+        "Y": Y,
+        "Y_t": Y_t,
+        "residue_mask": np.ones(length, dtype=np.float32),
+        "chain_labels": np.zeros(length, dtype=np.int64),
+    }
+
+
+class TestRLRewards(unittest.TestCase):
+    def test_rank_percentiles_and_consensus(self):
+        p = rank_percentiles([10.0, 30.0, 20.0, 20.0])
+        np.testing.assert_allclose(p, [0.0, 1.0, 0.5, 0.5])
+
+        agg = ConsensusRankAggregator({"esm1v": 0.6, "saprot": 0.4})
+        out = agg.aggregate({"esm1v": [1.0, 2.0, 3.0], "saprot": [3.0, 2.0, 1.0]})
+        # Candidate 2 wins under higher esm1v weight (0.6 vs 0.4)
+        self.assertGreater(out[2], out[0])
+        self.assertAlmostEqual(out[1], 0.5, places=6)
+
+    def test_stability_gate_hinge(self):
+        gate = StabilityGate(floor=-1.0, soft_scale=1.0, min_gate=0.05)
+        vals = gate([-5.0, -2.0, -1.0, 0.0, 5.0])
+        # Above or at floor: strictly clamped at 1.0 (no unbounded maximization)
+        self.assertAlmostEqual(vals[2], 1.0)
+        self.assertAlmostEqual(vals[3], 1.0)
+        self.assertAlmostEqual(vals[4], 1.0)
+        # Below floor: monotonic penalty
+        self.assertLess(vals[0], vals[1])
+        self.assertLess(vals[1], 1.0)
+        self.assertGreaterEqual(vals[0], 0.05)
+
+    def test_catalytic_site_and_metal_coordination_reward(self):
+        rew = CatalyticSiteReward(catalytic_weight=0.7, pocket_weight=0.3)
+        native = torch.tensor([0, 7, 2, 15, 1, 5, 6, 8], dtype=torch.long)
+        cands = torch.stack([
+            native.clone(),                                         # perfect
+            torch.tensor([0, 7, 2, 0, 1, 5, 6, 8], dtype=torch.long),  # 1 catalytic mismatch
+            torch.tensor([3, 0, 0, 0, 0, 0, 0, 0], dtype=torch.long),  # all wrong
+        ])
+        out = rew.score_group(cands, native, pocket_positions=[1, 2, 3, 4], catalytic_positions=[1, 2, 3])
+        self.assertAlmostEqual(out["catalytic_retention"][0], 1.0)
+        self.assertAlmostEqual(out["catalytic_retention"][1], 2.0 / 3.0)
+        self.assertAlmostEqual(out["catalytic_retention"][2], 0.0)
+        self.assertGreater(out["catalytic_score"][0], out["catalytic_score"][1])
+        self.assertGreater(out["catalytic_score"][1], out["catalytic_score"][2])
+
+        # Metal-site fallback tracks H(7)/C(1)/D(2)/E(3) preservation
+        out_m = rew.score_group(cands, native, pocket_positions=[1, 2, 4], is_metal_site=True)
+        self.assertAlmostEqual(out_m["catalytic_retention"][0], 1.0)
+        self.assertAlmostEqual(out_m["catalytic_retention"][2], 0.0)
+
+    def test_composite_reward_decomposition(self):
+        native = torch.tensor([0, 7, 2, 15, 4, 5], dtype=torch.long)
+        cands = torch.stack([native.clone(), torch.tensor([1, 7, 2, 15, 4, 5]), torch.zeros(6, dtype=torch.long)])
+        target_mask = torch.ones(6, dtype=torch.bool)
+        comp = CompositeEnzymeReward(
+            weights=RewardWeights(zero_shot_consensus=0.5, catalytic_site=0.5, ligand_structure=0.0, microenv_penalty=0.1),
+            stability_gate=StabilityGate(floor=-1.0, soft_scale=1.0),
+        )
+        bundle = comp.score_group(
+            candidates=cands,
+            native=native,
+            target_mask=target_mask,
+            pocket_positions=[1, 2, 3],
+            catalytic_positions=[1, 2],
+            precomputed_zero_shot={"esm1v": [2.0, 1.0, -3.0], "saprot": [1.5, 1.0, -2.0]},
+            precomputed_stability=[0.0, -0.5, -4.0],
+        )
+        self.assertEqual(bundle.total.shape, (3,))
+        self.assertIn("zs_consensus", bundle.components)
+        self.assertIn("catalytic_retention", bundle.components)
+        self.assertGreater(bundle.total[0], bundle.total[1])
+        self.assertGreater(bundle.total[1], bundle.total[2])
+        self.assertAlmostEqual(bundle.gate[0], 1.0)
+        self.assertLess(bundle.gate[2], 0.2)
+
+
+class TestGRPO(unittest.TestCase):
+    def test_advantages_and_k3_kl_invariants(self):
+        adv = compute_group_advantages([1.0, 2.0, 3.0, 4.0])
+        self.assertAlmostEqual(float(adv.mean()), 0.0, places=5)
+        self.assertAlmostEqual(float(adv.std(unbiased=False)), 1.0, places=4)
+        # Zero-variance tie guard
+        tie_adv = compute_group_advantages([2.5, 2.5, 2.5])
+        self.assertTrue(torch.allclose(tie_adv, torch.zeros(3)))
+
+        # Exact k3 KL is strictly non-negative and zero at equality
+        lp = torch.tensor([-2.0, -0.5, -4.0, -1.2])
+        self.assertTrue(torch.allclose(k3_kl_divergence(lp, lp), torch.zeros_like(lp), atol=1e-6))
+        ref = torch.tensor([-1.0, -2.5, -0.3, -3.8])
+        kl = k3_kl_divergence(lp, ref)
+        self.assertTrue(bool((kl >= -1e-7).all()))
+        self.assertGreater(float(kl.mean()), 0.0)
+
+    def test_end_to_end_ligandchorus_grpo_step_and_grad_flow(self):
+        torch.manual_seed(0)
+        device = torch.device("cpu")
+        rec = make_synthetic_enzyme(length=36)
+        feat = structure_to_feature_dict(rec, device)
+        native = feat["S"][0]
+        target_mask = feat["mask"][0].bool()
+
+        policy = build_model(device)
+        policy.train()
+        policy.ligandmpnn.eval()
+        ref = copy.deepcopy(policy).eval()
+        for p in ref.parameters():
+            p.requires_grad_(False)
+
+        cfg = GRPOConfig(group_size=4, clip_eps=0.2, kl_beta=0.05, sft_anchor_weight=0.1, sample_steps=4)
+        gen = torch.Generator(device=device).manual_seed(42)
+
+        cands = draw_group_candidates(policy, feat, native, target_mask, cfg, seed=11, catalytic_positions=[10, 11, 12])
+        self.assertEqual(tuple(cands.shape), (4, 36))
+
+        comp = CompositeEnzymeReward(
+            weights=RewardWeights(zero_shot_consensus=0.4, catalytic_site=0.4, ligand_structure=0.2, microenv_penalty=0.0),
+        )
+        bundle = comp.score_group(
+            candidates=cands,
+            native=native,
+            target_mask=target_mask,
+            pocket_positions=[10, 11, 12, 13, 14],
+            catalytic_positions=[10, 11, 12],
+            ref_model=ref,
+            feature_dict=feat,
+            precomputed_zero_shot={"esm1v": [0.1, 0.5, -0.2, 0.9], "saprot": [0.2, 0.3, -0.4, 0.8]},
+            precomputed_stability=[-0.5, -0.2, -3.0, 0.1],
+        )
+
+        eval_mask, ctx_keep = build_grpo_eval_masks(target_mask, cfg.group_size, 0.5, gen)
+        with torch.no_grad():
+            old_lp = candidate_token_logprobs(policy, feat, cands, eval_mask, ctx_keep).detach()
+
+        loss, stats = grpo_loss_for_group(
+            policy,
+            ref,
+            feat,
+            native,
+            target_mask,
+            cands,
+            bundle.total,
+            cfg,
+            generator=gen,
+            old_logprobs=old_lp,
+            eval_mask=eval_mask,
+            context_keep=ctx_keep,
+            catalytic_positions=[10, 11, 12],
+        )
+        self.assertTrue(torch.isfinite(loss))
+        # Before first optimizer step, policy == ref so KL == 0 and ratio == 1
+        self.assertAlmostEqual(stats["kl_k3"], 0.0, places=5)
+        self.assertAlmostEqual(stats["ratio_mean"], 1.0, places=4)
+
+        opt = torch.optim.AdamW([p for p in policy.parameters() if p.requires_grad], lr=1e-3)
+        opt.zero_grad()
+        loss.backward()
+
+        # Verify frozen encoder receives NO grads and decoder receives finite non-zero grads
+        enc_grads = [p.grad for p in policy.ligandmpnn.parameters() if p.grad is not None]
+        self.assertEqual(len(enc_grads), 0)
+        dec_grads = [p.grad for p in policy.parameters() if p.requires_grad and p.grad is not None]
+        self.assertGreater(len(dec_grads), 0)
+        self.assertTrue(all(torch.isfinite(g).all() for g in dec_grads))
+        opt.step()
+
+        # Second step with updated policy must produce strictly positive KL and shifted ratio
+        loss2, stats2 = grpo_loss_for_group(
+            policy,
+            ref,
+            feat,
+            native,
+            target_mask,
+            cands,
+            bundle.total,
+            cfg,
+            generator=gen,
+            old_logprobs=old_lp,
+            eval_mask=eval_mask,
+            context_keep=ctx_keep,
+            catalytic_positions=[10, 11, 12],
+        )
+        self.assertTrue(torch.isfinite(loss2))
+        self.assertGreater(stats2["kl_k3"], 0.0)
+
+
+if __name__ == "__main__":
+    unittest.main()

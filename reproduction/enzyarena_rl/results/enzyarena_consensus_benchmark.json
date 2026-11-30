@@ -1,0 +1,734 @@
+{
+  "independent_papers": {
+    "csv": "Benchmarking_multiple_models_from_papers.csv",
+    "total_datasets": 25,
+    "individual_models": [
+      {
+        "category": "Zero-shot Fitness",
+        "model": "ESM1V",
+        "n_datasets": 25,
+        "fisher_z": 0.487,
+        "median_rho": 0.2,
+        "positive_datasets": "17/25",
+        "top20_precision_mean": 0.53
+      },
+      {
+        "category": "Zero-shot Fitness",
+        "model": "VESPA",
+        "n_datasets": 25,
+        "fisher_z": 0.4352,
+        "median_rho": 0.1515,
+        "positive_datasets": "13/25",
+        "top20_precision_mean": 0.536
+      },
+      {
+        "category": "Zero-shot Fitness",
+        "model": "GEMME",
+        "n_datasets": 25,
+        "fisher_z": 0.3651,
+        "median_rho": 0.1905,
+        "positive_datasets": "16/25",
+        "top20_precision_mean": 0.648
+      },
+      {
+        "category": "Zero-shot Fitness",
+        "model": "SaProt",
+        "n_datasets": 25,
+        "fisher_z": 0.323,
+        "median_rho": 0.0857,
+        "positive_datasets": "15/25",
+        "top20_precision_mean": 0.538
+      },
+      {
+        "category": "Zero-shot Fitness",
+        "model": "ProSST",
+        "n_datasets": 25,
+        "fisher_z": 0.2432,
+        "median_rho": 0.0857,
+        "positive_datasets": "18/25",
+        "top20_precision_mean": 0.592
+      },
+      {
+        "category": "Stability",
+        "model": "ThermoMPNN",
+        "n_datasets": 25,
+        "fisher_z": 0.2859,
+        "median_rho": 0.1429,
+        "positive_datasets": "17/25",
+        "top20_precision_mean": 0.554
+      },
+      {
+        "category": "Stability",
+        "model": "Rasp",
+        "n_datasets": 25,
+        "fisher_z": 0.235,
+        "median_rho": 0.1429,
+        "positive_datasets": "16/25",
+        "top20_precision_mean": 0.508
+      },
+      {
+        "category": "Stability",
+        "model": "Pythia",
+        "n_datasets": 25,
+        "fisher_z": 0.1524,
+        "median_rho": 0.0967,
+        "positive_datasets": "13/25",
+        "top20_precision_mean": 0.556
+      },
+      {
+        "category": "Stability",
+        "model": "DDGun",
+        "n_datasets": 25,
+        "fisher_z": 0.1411,
+        "median_rho": 0.1011,
+        "positive_datasets": "16/25",
+        "top20_precision_mean": 0.57
+      },
+      {
+        "category": "Stability",
+        "model": "FoldX",
+        "n_datasets": 25,
+        "fisher_z": 0.099,
+        "median_rho": 0.2037,
+        "positive_datasets": "18/25",
+        "top20_precision_mean": 0.58
+      },
+      {
+        "category": "Kinetics",
+        "model": "EITLEM-Kinetics",
+        "n_datasets": 25,
+        "fisher_z": 0.1791,
+        "median_rho": 0.0857,
+        "positive_datasets": "16/25",
+        "top20_precision_mean": 0.412
+      },
+      {
+        "category": "Kinetics",
+        "model": "CataPro",
+        "n_datasets": 25,
+        "fisher_z": 0.137,
+        "median_rho": 0.0357,
+        "positive_datasets": "13/25",
+        "top20_precision_mean": 0.522
+      },
+      {
+        "category": "Kinetics",
+        "model": "UniKP",
+        "n_datasets": 25,
+        "fisher_z": 0.1088,
+        "median_rho": -0.0857,
+        "positive_datasets": "11/25",
+        "top20_precision_mean": 0.464
+      },
+      {
+        "category": "Kinetics",
+        "model": "DLKcat",
+        "n_datasets": 9,
+        "fisher_z": 0.0555,
+        "median_rho": 0.0857,
+        "positive_datasets": "6/9",
+        "top20_precision_mean": 0.5556
+      },
+      {
+        "category": "Kinetics",
+        "model": "CatPred",
+        "n_datasets": 18,
+        "fisher_z": -0.2407,
+        "median_rho": -0.2831,
+        "positive_datasets": "5/18",
+        "top20_precision_mean": 0.3333
+      },
+      {
+        "category": "Binding Affinity",
+        "model": "DSDP",
+        "n_datasets": 25,
+        "fisher_z": 0.0327,
+        "median_rho": -0.1152,
+        "positive_datasets": "12/25",
+        "top20_precision_mean": 0.408
+      },
+      {
+        "category": "Binding Affinity",
+        "model": "PSICHIC",
+        "n_datasets": 25,
+        "fisher_z": 0.029,
+        "median_rho": 0.0286,
+        "positive_datasets": "14/25",
+        "top20_precision_mean": 0.548
+      },
+      {
+        "category": "Binding Affinity",
+        "model": "SMINA",
+        "n_datasets": 25,
+        "fisher_z": -0.0006,
+        "median_rho": 0.0,
+        "positive_datasets": "13/25",
+        "top20_precision_mean": 0.414
+      },
+      {
+        "category": "Binding Affinity",
+        "model": "DynamicBind",
+        "n_datasets": 25,
+        "fisher_z": -0.013,
+        "median_rho": -0.0061,
+        "positive_datasets": "12/25",
+        "top20_precision_mean": 0.562
+      },
+      {
+        "category": "Binding Affinity",
+        "model": "Boltz-2",
+        "n_datasets": 25,
+        "fisher_z": -0.0463,
+        "median_rho": -0.0286,
+        "positive_datasets": "12/25",
+        "top20_precision_mean": 0.432
+      }
+    ],
+    "consensus_strategies": [
+      {
+        "strategy": "CatIF-RL Kinetics Consensus (UniKP+CataPro+DLKcat)",
+        "n_datasets": 25,
+        "fisher_z": 0.1878,
+        "median_rho": 0.1429,
+        "positive_datasets": "15/25",
+        "top20_precision_mean": 0.474
+      },
+      {
+        "strategy": "Kinetics + Stability (CataPro+EITLEM+ThermoMPNN)",
+        "n_datasets": 25,
+        "fisher_z": 0.317,
+        "median_rho": 0.1449,
+        "positive_datasets": "16/25",
+        "top20_precision_mean": 0.626
+      },
+      {
+        "strategy": "Zero-Shot Pair (ESM1V+SaProt)",
+        "n_datasets": 25,
+        "fisher_z": 0.4416,
+        "median_rho": 0.2029,
+        "positive_datasets": "16/25",
+        "top20_precision_mean": 0.546
+      },
+      {
+        "strategy": "Zero-Shot Triad (ESM1V+SaProt+GEMME)",
+        "n_datasets": 25,
+        "fisher_z": 0.4348,
+        "median_rho": 0.2,
+        "positive_datasets": "18/25",
+        "top20_precision_mean": 0.51
+      },
+      {
+        "strategy": "Zero-Shot Full-5 Consensus",
+        "n_datasets": 25,
+        "fisher_z": 0.4407,
+        "median_rho": 0.1739,
+        "positive_datasets": "18/25",
+        "top20_precision_mean": 0.63
+      },
+      {
+        "strategy": "Proposed Reward Core (ESM1V+SaProt + Hinge ThermoMPNN)",
+        "n_datasets": 25,
+        "fisher_z": 0.4465,
+        "median_rho": 0.2029,
+        "positive_datasets": "16/25",
+        "top20_precision_mean": 0.546
+      },
+      {
+        "strategy": "Proposed Reward Full (ESM1V+SaProt+GEMME + Hinge ThermoMPNN)",
+        "n_datasets": 25,
+        "fisher_z": 0.4451,
+        "median_rho": 0.2,
+        "positive_datasets": "18/25",
+        "top20_precision_mean": 0.51
+      }
+    ]
+  },
+  "brenda": {
+    "csv": "Benchmarking_multiple_models_from_brenda.csv",
+    "total_datasets": 293,
+    "individual_models": [
+      {
+        "category": "Zero-shot Fitness",
+        "model": "ESM1V",
+        "n_datasets": 293,
+        "fisher_z": 0.2553,
+        "median_rho": 0.2188,
+        "positive_datasets": "204/293",
+        "top20_precision_mean": 0.5993
+      },
+      {
+        "category": "Zero-shot Fitness",
+        "model": "VESPA",
+        "n_datasets": 293,
+        "fisher_z": 0.2542,
+        "median_rho": 0.2167,
+        "positive_datasets": "208/293",
+        "top20_precision_mean": 0.5771
+      },
+      {
+        "category": "Zero-shot Fitness",
+        "model": "GEMME",
+        "n_datasets": 293,
+        "fisher_z": 0.2553,
+        "median_rho": 0.2427,
+        "positive_datasets": "205/293",
+        "top20_precision_mean": 0.6127
+      },
+      {
+        "category": "Zero-shot Fitness",
+        "model": "SaProt",
+        "n_datasets": 293,
+        "fisher_z": 0.2866,
+        "median_rho": 0.2536,
+        "positive_datasets": "222/293",
+        "top20_precision_mean": 0.6001
+      },
+      {
+        "category": "Zero-shot Fitness",
+        "model": "ProSST",
+        "n_datasets": 293,
+        "fisher_z": 0.1457,
+        "median_rho": 0.1339,
+        "positive_datasets": "190/293",
+        "top20_precision_mean": 0.4887
+      },
+      {
+        "category": "Stability",
+        "model": "ThermoMPNN",
+        "n_datasets": 293,
+        "fisher_z": 0.1371,
+        "median_rho": 0.1545,
+        "positive_datasets": "188/293",
+        "top20_precision_mean": 0.5445
+      },
+      {
+        "category": "Stability",
+        "model": "Rasp",
+        "n_datasets": 293,
+        "fisher_z": 0.1094,
+        "median_rho": 0.1118,
+        "positive_datasets": "179/293",
+        "top20_precision_mean": 0.5224
+      },
+      {
+        "category": "Stability",
+        "model": "Pythia",
+        "n_datasets": 293,
+        "fisher_z": 0.0674,
+        "median_rho": 0.0667,
+        "positive_datasets": "157/293",
+        "top20_precision_mean": 0.5385
+      },
+      {
+        "category": "Stability",
+        "model": "DDGun",
+        "n_datasets": 293,
+        "fisher_z": 0.1615,
+        "median_rho": 0.1513,
+        "positive_datasets": "191/293",
+        "top20_precision_mean": 0.5541
+      },
+      {
+        "category": "Stability",
+        "model": "FoldX",
+        "n_datasets": 293,
+        "fisher_z": -0.0131,
+        "median_rho": 0.0022,
+        "positive_datasets": "147/293",
+        "top20_precision_mean": 0.433
+      },
+      {
+        "category": "Kinetics",
+        "model": "EITLEM-Kinetics",
+        "n_datasets": 293,
+        "fisher_z": 0.7715,
+        "median_rho": 0.7308,
+        "positive_datasets": "261/293",
+        "top20_precision_mean": 0.788
+      },
+      {
+        "category": "Kinetics",
+        "model": "CataPro",
+        "n_datasets": 293,
+        "fisher_z": 0.1749,
+        "median_rho": 0.2024,
+        "positive_datasets": "202/293",
+        "top20_precision_mean": 0.5096
+      },
+      {
+        "category": "Kinetics",
+        "model": "UniKP",
+        "n_datasets": 293,
+        "fisher_z": 0.0215,
+        "median_rho": 0.0091,
+        "positive_datasets": "149/293",
+        "top20_precision_mean": 0.5005
+      },
+      {
+        "category": "Kinetics",
+        "model": "DLKcat",
+        "n_datasets": 96,
+        "fisher_z": 0.2151,
+        "median_rho": 0.1568,
+        "positive_datasets": "62/96",
+        "top20_precision_mean": 0.5573
+      },
+      {
+        "category": "Kinetics",
+        "model": "CatPred",
+        "n_datasets": 218,
+        "fisher_z": 0.05,
+        "median_rho": 0.016,
+        "positive_datasets": "111/218",
+        "top20_precision_mean": 0.4768
+      },
+      {
+        "category": "Binding Affinity",
+        "model": "DSDP",
+        "n_datasets": 293,
+        "fisher_z": 0.048,
+        "median_rho": 0.0455,
+        "positive_datasets": "163/293",
+        "top20_precision_mean": 0.4975
+      },
+      {
+        "category": "Binding Affinity",
+        "model": "PSICHIC",
+        "n_datasets": 293,
+        "fisher_z": -0.0254,
+        "median_rho": -0.066,
+        "positive_datasets": "124/293",
+        "top20_precision_mean": 0.4315
+      },
+      {
+        "category": "Binding Affinity",
+        "model": "SMINA",
+        "n_datasets": 293,
+        "fisher_z": 0.0385,
+        "median_rho": 0.0281,
+        "positive_datasets": "152/293",
+        "top20_precision_mean": 0.4627
+      },
+      {
+        "category": "Binding Affinity",
+        "model": "DynamicBind",
+        "n_datasets": 293,
+        "fisher_z": 0.0011,
+        "median_rho": -0.017,
+        "positive_datasets": "142/293",
+        "top20_precision_mean": 0.4828
+      },
+      {
+        "category": "Binding Affinity",
+        "model": "Boltz-2",
+        "n_datasets": 293,
+        "fisher_z": 0.0509,
+        "median_rho": 0.0552,
+        "positive_datasets": "166/293",
+        "top20_precision_mean": 0.5048
+      }
+    ],
+    "consensus_strategies": [
+      {
+        "strategy": "CatIF-RL Kinetics Consensus (UniKP+CataPro+DLKcat)",
+        "n_datasets": 293,
+        "fisher_z": 0.1329,
+        "median_rho": 0.1265,
+        "positive_datasets": "186/293",
+        "top20_precision_mean": 0.5291
+      },
+      {
+        "strategy": "Kinetics + Stability (CataPro+EITLEM+ThermoMPNN)",
+        "n_datasets": 293,
+        "fisher_z": 0.4961,
+        "median_rho": 0.4741,
+        "positive_datasets": "262/293",
+        "top20_precision_mean": 0.7054
+      },
+      {
+        "strategy": "Zero-Shot Pair (ESM1V+SaProt)",
+        "n_datasets": 293,
+        "fisher_z": 0.2876,
+        "median_rho": 0.2605,
+        "positive_datasets": "216/293",
+        "top20_precision_mean": 0.601
+      },
+      {
+        "strategy": "Zero-Shot Triad (ESM1V+SaProt+GEMME)",
+        "n_datasets": 293,
+        "fisher_z": 0.2943,
+        "median_rho": 0.2737,
+        "positive_datasets": "210/293",
+        "top20_precision_mean": 0.6382
+      },
+      {
+        "strategy": "Zero-Shot Full-5 Consensus",
+        "n_datasets": 293,
+        "fisher_z": 0.292,
+        "median_rho": 0.25,
+        "positive_datasets": "212/293",
+        "top20_precision_mean": 0.6258
+      },
+      {
+        "strategy": "Proposed Reward Core (ESM1V+SaProt + Hinge ThermoMPNN)",
+        "n_datasets": 293,
+        "fisher_z": 0.2884,
+        "median_rho": 0.2594,
+        "positive_datasets": "217/293",
+        "top20_precision_mean": 0.601
+      },
+      {
+        "strategy": "Proposed Reward Full (ESM1V+SaProt+GEMME + Hinge ThermoMPNN)",
+        "n_datasets": 293,
+        "fisher_z": 0.2961,
+        "median_rho": 0.2737,
+        "positive_datasets": "213/293",
+        "top20_precision_mean": 0.6382
+      }
+    ]
+  },
+  "sabio_rk": {
+    "csv": "Benchmarking_multiple_models_from_sabio-rk.csv",
+    "total_datasets": 121,
+    "individual_models": [
+      {
+        "category": "Zero-shot Fitness",
+        "model": "ESM1V",
+        "n_datasets": 121,
+        "fisher_z": 0.2466,
+        "median_rho": 0.2879,
+        "positive_datasets": "92/121",
+        "top20_precision_mean": 0.6485
+      },
+      {
+        "category": "Zero-shot Fitness",
+        "model": "VESPA",
+        "n_datasets": 121,
+        "fisher_z": 0.3344,
+        "median_rho": 0.2848,
+        "positive_datasets": "93/121",
+        "top20_precision_mean": 0.5665
+      },
+      {
+        "category": "Zero-shot Fitness",
+        "model": "GEMME",
+        "n_datasets": 121,
+        "fisher_z": 0.3424,
+        "median_rho": 0.3772,
+        "positive_datasets": "98/121",
+        "top20_precision_mean": 0.6406
+      },
+      {
+        "category": "Zero-shot Fitness",
+        "model": "SaProt",
+        "n_datasets": 121,
+        "fisher_z": 0.3576,
+        "median_rho": 0.3167,
+        "positive_datasets": "98/121",
+        "top20_precision_mean": 0.664
+      },
+      {
+        "category": "Zero-shot Fitness",
+        "model": "ProSST",
+        "n_datasets": 121,
+        "fisher_z": 0.1563,
+        "median_rho": 0.1733,
+        "positive_datasets": "85/121",
+        "top20_precision_mean": 0.5613
+      },
+      {
+        "category": "Stability",
+        "model": "ThermoMPNN",
+        "n_datasets": 121,
+        "fisher_z": 0.072,
+        "median_rho": 0.0909,
+        "positive_datasets": "77/121",
+        "top20_precision_mean": 0.5117
+      },
+      {
+        "category": "Stability",
+        "model": "Rasp",
+        "n_datasets": 121,
+        "fisher_z": 0.1996,
+        "median_rho": 0.159,
+        "positive_datasets": "84/121",
+        "top20_precision_mean": 0.584
+      },
+      {
+        "category": "Stability",
+        "model": "Pythia",
+        "n_datasets": 121,
+        "fisher_z": 0.0507,
+        "median_rho": 0.0545,
+        "positive_datasets": "66/121",
+        "top20_precision_mean": 0.5321
+      },
+      {
+        "category": "Stability",
+        "model": "DDGun",
+        "n_datasets": 121,
+        "fisher_z": 0.1994,
+        "median_rho": 0.1624,
+        "positive_datasets": "78/121",
+        "top20_precision_mean": 0.5497
+      },
+      {
+        "category": "Stability",
+        "model": "FoldX",
+        "n_datasets": 121,
+        "fisher_z": 0.0502,
+        "median_rho": 0.077,
+        "positive_datasets": "69/121",
+        "top20_precision_mean": 0.4141
+      },
+      {
+        "category": "Kinetics",
+        "model": "EITLEM-Kinetics",
+        "n_datasets": 121,
+        "fisher_z": 0.585,
+        "median_rho": 0.4667,
+        "positive_datasets": "97/121",
+        "top20_precision_mean": 0.6744
+      },
+      {
+        "category": "Kinetics",
+        "model": "CataPro",
+        "n_datasets": 121,
+        "fisher_z": 0.2158,
+        "median_rho": 0.2833,
+        "positive_datasets": "81/121",
+        "top20_precision_mean": 0.5279
+      },
+      {
+        "category": "Kinetics",
+        "model": "UniKP",
+        "n_datasets": 121,
+        "fisher_z": 0.1858,
+        "median_rho": 0.1333,
+        "positive_datasets": "73/121",
+        "top20_precision_mean": 0.5504
+      },
+      {
+        "category": "Kinetics",
+        "model": "DLKcat",
+        "n_datasets": 34,
+        "fisher_z": 0.5659,
+        "median_rho": 0.6389,
+        "positive_datasets": "31/34",
+        "top20_precision_mean": 0.7031
+      },
+      {
+        "category": "Kinetics",
+        "model": "CatPred",
+        "n_datasets": 86,
+        "fisher_z": 0.0557,
+        "median_rho": 0.0376,
+        "positive_datasets": "45/86",
+        "top20_precision_mean": 0.4501
+      },
+      {
+        "category": "Binding Affinity",
+        "model": "DSDP",
+        "n_datasets": 121,
+        "fisher_z": 0.0147,
+        "median_rho": 0.0376,
+        "positive_datasets": "67/121",
+        "top20_precision_mean": 0.4673
+      },
+      {
+        "category": "Binding Affinity",
+        "model": "PSICHIC",
+        "n_datasets": 121,
+        "fisher_z": 0.0046,
+        "median_rho": -0.042,
+        "positive_datasets": "60/121",
+        "top20_precision_mean": 0.4817
+      },
+      {
+        "category": "Binding Affinity",
+        "model": "SMINA",
+        "n_datasets": 121,
+        "fisher_z": 0.0955,
+        "median_rho": 0.028,
+        "positive_datasets": "71/121",
+        "top20_precision_mean": 0.4769
+      },
+      {
+        "category": "Binding Affinity",
+        "model": "DynamicBind",
+        "n_datasets": 121,
+        "fisher_z": 0.0078,
+        "median_rho": -0.014,
+        "positive_datasets": "55/121",
+        "top20_precision_mean": 0.4853
+      },
+      {
+        "category": "Binding Affinity",
+        "model": "Boltz-2",
+        "n_datasets": 121,
+        "fisher_z": 0.0528,
+        "median_rho": 0.0424,
+        "positive_datasets": "65/121",
+        "top20_precision_mean": 0.5057
+      }
+    ],
+    "consensus_strategies": [
+      {
+        "strategy": "CatIF-RL Kinetics Consensus (UniKP+CataPro+DLKcat)",
+        "n_datasets": 121,
+        "fisher_z": 0.2579,
+        "median_rho": 0.2403,
+        "positive_datasets": "89/121",
+        "top20_precision_mean": 0.5721
+      },
+      {
+        "strategy": "Kinetics + Stability (CataPro+EITLEM+ThermoMPNN)",
+        "n_datasets": 121,
+        "fisher_z": 0.3679,
+        "median_rho": 0.3673,
+        "positive_datasets": "96/121",
+        "top20_precision_mean": 0.6385
+      },
+      {
+        "strategy": "Zero-Shot Pair (ESM1V+SaProt)",
+        "n_datasets": 121,
+        "fisher_z": 0.3099,
+        "median_rho": 0.2942,
+        "positive_datasets": "100/121",
+        "top20_precision_mean": 0.6668
+      },
+      {
+        "strategy": "Zero-Shot Triad (ESM1V+SaProt+GEMME)",
+        "n_datasets": 121,
+        "fisher_z": 0.3453,
+        "median_rho": 0.3333,
+        "positive_datasets": "99/121",
+        "top20_precision_mean": 0.6978
+      },
+      {
+        "strategy": "Zero-Shot Full-5 Consensus",
+        "n_datasets": 121,
+        "fisher_z": 0.3502,
+        "median_rho": 0.3333,
+        "positive_datasets": "97/121",
+        "top20_precision_mean": 0.6536
+      },
+      {
+        "strategy": "Proposed Reward Core (ESM1V+SaProt + Hinge ThermoMPNN)",
+        "n_datasets": 121,
+        "fisher_z": 0.3102,
+        "median_rho": 0.2942,
+        "positive_datasets": "100/121",
+        "top20_precision_mean": 0.6613
+      },
+      {
+        "strategy": "Proposed Reward Full (ESM1V+SaProt+GEMME + Hinge ThermoMPNN)",
+        "n_datasets": 121,
+        "fisher_z": 0.3455,
+        "median_rho": 0.3326,
+        "positive_datasets": "99/121",
+        "top20_precision_mean": 0.6922
+      }
+    ]
+  }
+}

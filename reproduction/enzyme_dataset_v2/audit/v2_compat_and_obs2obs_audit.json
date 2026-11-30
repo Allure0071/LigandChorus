@@ -1,0 +1,60 @@
+{
+  "v2_model_params_checked": {
+    "cb_cutoff": 6.5,
+    "cos_min": -0.1,
+    "ca_cutoff": 5.0,
+    "grad_checkpoint_len": 1200
+  },
+  "train_enzyme_v2_by_final_stratum": {
+    "organic_ligand": {
+      "n": 7083,
+      "shell_nonempty": 7083,
+      "shell_nonempty_pct": 100.0,
+      "shell_size_median": 18,
+      "pocket_recall_mean_pct": 84.04,
+      "pocket_precision_mean_pct": 74.08,
+      "len_gt_1200_grad_ckpt": 856,
+      "nonfinite_geom": 0
+    },
+    "catalytic_metal_only": {
+      "n": 1054,
+      "shell_nonempty": 1054,
+      "shell_nonempty_pct": 100.0,
+      "shell_size_median": 6.0,
+      "pocket_recall_mean_pct": 83.87,
+      "pocket_precision_mean_pct": 78.02,
+      "len_gt_1200_grad_ckpt": 98,
+      "nonfinite_geom": 0
+    },
+    "functional_inorganic": {
+      "n": 351,
+      "shell_nonempty": 351,
+      "shell_nonempty_pct": 100.0,
+      "shell_size_median": 10,
+      "pocket_recall_mean_pct": 82.15,
+      "pocket_precision_mean_pct": 70.72,
+      "len_gt_1200_grad_ckpt": 47,
+      "nonfinite_geom": 0
+    }
+  },
+  "obs_train_vs_obs_newtest_allchains": {
+    "cov_mode_0_hits": 0,
+    "cov_mode_1_hits": 2,
+    "cov_mode_1_sample": [
+      "6oe2_0\t9vak_c0\t0.308\t145\t87\t0\t26\t152\t12\t156\t1.603E-05\t37",
+      "6oe2_1\t9vak_c0\t0.308\t145\t87\t0\t26\t152\t12\t156\t1.603E-05\t37"
+    ],
+    "cov_mode_2_hits": 0
+  },
+  "obs_newtest_allchains_self": {
+    "cov_mode_0_cross_pdb_hits": 0,
+    "cov_mode_1_cross_pdb_hits": 0,
+    "cov_mode_2_cross_pdb_hits": 0
+  },
+  "obs_newtest_allchains_vs_hist": {
+    "cov_mode_0_hits": 0,
+    "cov_mode_1_hits": 0,
+    "cov_mode_2_hits": 0
+  },
+  "bad_metals_after_reclass": 0
+}

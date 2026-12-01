@@ -138,6 +138,9 @@ def main():
     parser.add_argument("--v2-rounds", type=int, default=3)
     parser.add_argument("--v2-refine-rounds", type=int, default=1)
     parser.add_argument("--v2-shell-bonus", type=float, default=-0.15)
+    parser.add_argument("--stability-floor", type=float, default=-0.12)
+    parser.add_argument("--stability-scale", type=float, default=0.06)
+    parser.add_argument("--stability-normalize", choices=("per_residue", "sum"), default="per_residue")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--smoke", action="store_true", help="Fast 4-step end-to-end smoke check on 4 structures")
     args = parser.parse_args()
@@ -171,7 +174,11 @@ def main():
     for p in ref_model.parameters():
         p.requires_grad_(False)
 
-    wt_cache = WTMarginalCache(args.wt_marginal_cache) if args.wt_marginal_cache is not None else None
+    wt_cache = (
+        WTMarginalCache(args.wt_marginal_cache, stability_normalize=args.stability_normalize)
+        if args.wt_marginal_cache is not None
+        else None
+    )
     zs_specs = [s.strip() for s in args.zero_shot_models.split(",") if s.strip()]
     zs_scorers = build_zero_shot_scorers(zs_specs, device=str(device)) if zs_specs else {}
     has_zs_signal = bool(zs_scorers) or (wt_cache is not None)
@@ -183,7 +190,9 @@ def main():
             ligand_structure=0.20 if has_zs_signal else 0.45,
             microenv_penalty=0.0,
         ),
-        stability_gate=StabilityGate(floor=-1.5, soft_scale=1.5, min_gate=0.1),
+        stability_gate=StabilityGate(
+            floor=args.stability_floor, soft_scale=args.stability_scale, min_gate=0.1
+        ),
         catalytic_reward=CatalyticSiteReward(catalytic_weight=0.7, pocket_weight=0.3),
         zero_shot_scorers=zs_scorers,
     )
@@ -321,6 +330,8 @@ def main():
             }
             if "zs_consensus" in bundle.components:
                 rec["zs_consensus_mean"] = float(bundle.components["zs_consensus"].mean())
+            if "stability_raw" in bundle.components:
+                rec["stab_raw_mean"] = float(bundle.components["stability_raw"].mean())
             logf.write(json.dumps(rec, separators=(",", ":")) + "\n")
             logf.flush()
             if step == 1 or step % 25 == 0 or step == steps:

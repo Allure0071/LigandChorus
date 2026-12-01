@@ -253,10 +253,14 @@ class WTMarginalCache:
         *,
         zero_shot_keys: Sequence[str] = ("esm1v", "saprot", "gemme"),
         stability_key: str = "thermompnn",
+        stability_normalize: str = "per_residue",
     ):
         self.cache_dir = Path(cache_dir)
         self.zero_shot_keys = tuple(zero_shot_keys)
         self.stability_key = stability_key
+        if stability_normalize not in ("per_residue", "sum"):
+            raise ValueError(f"Unsupported stability_normalize: {stability_normalize!r}")
+        self.stability_normalize = stability_normalize
 
     def score_target_candidates(
         self,
@@ -279,7 +283,11 @@ class WTMarginalCache:
             if self.stability_key and self.stability_key in data:
                 tbl = data[self.stability_key]
                 if tbl.shape == (wt.shape[0], 20):
-                    stab_scores = score_from_wt_marginal_table(tbl, wt, cand_target_tokens)
+                    raw_stab = score_from_wt_marginal_table(tbl, wt, cand_target_tokens)
+                    if self.stability_normalize == "per_residue":
+                        stab_scores = raw_stab / float(max(wt.shape[0], 1))
+                    else:
+                        stab_scores = raw_stab
         return zs_scores, stab_scores
 
 

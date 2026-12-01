@@ -70,7 +70,7 @@ def main():
     ap.add_argument("--v2-rounds", type=int, default=3)
     ap.add_argument("--v2-refine-rounds", type=int, default=1)
     ap.add_argument("--v2-shell-bonus", type=float, default=-0.15)
-    ap.add_argument("--stability-floor", type=float, default=-1.5)
+    ap.add_argument("--stability-floor", type=float, default=-0.12)
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--seed", type=int, default=1000)
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
@@ -140,8 +140,9 @@ def main():
         sc = ESMZeroShotScorer(str(args.esm1v_dir), device=str(device), dtype=dtype)
         for row in case_samples:
             tbl = sc.compute_wt_marginal_table(row["wt_seq"])
-            scorer_results[row["key"]]["base"]["esm1v"] = float(score_from_wt_marginal_table(tbl, row["wt_tok"], row["base_tok"]).mean())
-            scorer_results[row["key"]]["rl"]["esm1v"] = float(score_from_wt_marginal_table(tbl, row["wt_tok"], row["rl_tok"]).mean())
+            L = float(max(len(row["wt_tok"]), 1))
+            scorer_results[row["key"]]["base"]["esm1v_per_res"] = float(score_from_wt_marginal_table(tbl, row["wt_tok"], row["base_tok"]).mean() / L)
+            scorer_results[row["key"]]["rl"]["esm1v_per_res"] = float(score_from_wt_marginal_table(tbl, row["wt_tok"], row["rl_tok"]).mean() / L)
         del sc
         if torch.cuda.is_available():
             torch.cuda.empty_cache()
@@ -150,8 +151,9 @@ def main():
         sc = ESMZeroShotScorer(str(args.saprot_dir), device=str(device), dtype=dtype)
         for row in case_samples:
             tbl = sc.compute_wt_marginal_table(row["wt_seq"])
-            scorer_results[row["key"]]["base"]["saprot"] = float(score_from_wt_marginal_table(tbl, row["wt_tok"], row["base_tok"]).mean())
-            scorer_results[row["key"]]["rl"]["saprot"] = float(score_from_wt_marginal_table(tbl, row["wt_tok"], row["rl_tok"]).mean())
+            L = float(max(len(row["wt_tok"]), 1))
+            scorer_results[row["key"]]["base"]["saprot_per_res"] = float(score_from_wt_marginal_table(tbl, row["wt_tok"], row["base_tok"]).mean() / L)
+            scorer_results[row["key"]]["rl"]["saprot_per_res"] = float(score_from_wt_marginal_table(tbl, row["wt_tok"], row["rl_tok"]).mean() / L)
         del sc
         if torch.cuda.is_available():
             torch.cuda.empty_cache()
@@ -162,10 +164,11 @@ def main():
             case = row["case"]
             feat_tm = {**case.features, "loss_mask": case.chain_mask}
             tbl = tm.compute_stability_table(feat_tm)
-            b_vals = score_from_wt_marginal_table(tbl, row["wt_tok"], row["base_tok"])
-            r_vals = score_from_wt_marginal_table(tbl, row["wt_tok"], row["rl_tok"])
-            scorer_results[row["key"]]["base"]["thermompnn"] = float(b_vals.mean())
-            scorer_results[row["key"]]["rl"]["thermompnn"] = float(r_vals.mean())
+            L = float(max(len(row["wt_tok"]), 1))
+            b_vals = score_from_wt_marginal_table(tbl, row["wt_tok"], row["base_tok"]) / L
+            r_vals = score_from_wt_marginal_table(tbl, row["wt_tok"], row["rl_tok"]) / L
+            scorer_results[row["key"]]["base"]["thermompnn_per_res"] = float(b_vals.mean())
+            scorer_results[row["key"]]["rl"]["thermompnn_per_res"] = float(r_vals.mean())
             scorer_results[row["key"]]["base"]["stab_pass_rate"] = float((b_vals >= args.stability_floor).mean())
             scorer_results[row["key"]]["rl"]["stab_pass_rate"] = float((r_vals >= args.stability_floor).mean())
         del tm

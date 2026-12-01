@@ -136,6 +136,9 @@ def main():
     parser.add_argument("--clip-eps", type=float, default=0.2)
     parser.add_argument("--sft-anchor", type=float, default=0.1)
     parser.add_argument("--token-adv-weight", type=float, default=0.0, help="Hybrid per-residue advantage weight [0..1]")
+    parser.add_argument("--zs-token-weight", type=float, default=0.65, help="Zero-shot weight inside per-residue advantage")
+    parser.add_argument("--stab-token-weight", type=float, default=0.35, help="ThermoMPNN weight inside per-residue advantage")
+    parser.add_argument("--stab-token-cap", type=float, default=0.25, help="Upper hinge cap on per-residue ThermoMPNN -ddG")
     parser.add_argument("--inside-temp", type=float, default=0.22)
     parser.add_argument("--outside-temp", type=float, default=0.28)
     parser.add_argument("--v2-rounds", type=int, default=3)
@@ -245,6 +248,9 @@ def main():
         "clip_eps": args.clip_eps,
         "sft_anchor": args.sft_anchor,
         "token_adv_weight": args.token_adv_weight,
+        "zs_token_weight": args.zs_token_weight,
+        "stab_token_weight": args.stab_token_weight,
+        "stab_token_cap": args.stab_token_cap,
         "inside_temp": args.inside_temp,
         "outside_temp": args.outside_temp,
         "v2_rounds": args.v2_rounds,
@@ -284,7 +290,12 @@ def main():
             if wt_cache is not None:
                 pos_idx = torch.nonzero(target_mask.bool(), as_tuple=False).flatten()
                 c_zs, c_stab, tok_adv_tgt = wt_cache.score_target_candidates_with_tokens(
-                    key, native[pos_idx], candidates[:, pos_idx]
+                    key,
+                    native[pos_idx],
+                    candidates[:, pos_idx],
+                    zs_weight=args.zs_token_weight,
+                    stability_weight=args.stab_token_weight,
+                    stability_cap=args.stab_token_cap,
                 )
                 pre_zs = c_zs or None
                 pre_stab = c_stab

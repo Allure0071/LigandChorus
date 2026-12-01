@@ -21,7 +21,7 @@ PEER = REPO / "reproduction/2026-11-27"
 sys.path[:0] = [str(REPO), str(PEER / "scripts")]
 
 from calibrate import metrics as val_metrics
-from ligandchorus.records import RecordStore, targeted_training_entries
+from ligandchorus.records import RecordStore, manifest_entries, targeted_training_entries
 from ligandchorus.rl_rewards import (
     ESMZeroShotScorer,
     score_from_wt_marginal_table,
@@ -86,9 +86,11 @@ def main():
 
     entries, _ = targeted_training_entries(enzyme_combined, enzyme_targets, 5044)
     store = RecordStore(enzyme_combined, shard_root)
+    val_keys = [row["key"] for row in manifest_entries(val_panel)]
     cases = load_validation(val_panel, enzyme_combined, store, entries)
     if args.limit > 0:
         cases = cases[: args.limit]
+        val_keys = val_keys[: args.limit]
 
     base_model, base_arch, _ = load_ligandchorus_checkpoint(args.base_weights, device)
     base_model.eval()
@@ -118,7 +120,7 @@ def main():
         pos_idx = torch.nonzero(cm.bool(), as_tuple=False).flatten()
         wt_tok = f["S"][0, pos_idx].detach().cpu().numpy()
         case_samples.append({
-            "key": case.key,
+            "key": val_keys[i],
             "wt_tok": wt_tok,
             "wt_seq": tokens_to_sequence(wt_tok),
             "base_tok": tok_base[:, pos_idx].detach().cpu().numpy(),

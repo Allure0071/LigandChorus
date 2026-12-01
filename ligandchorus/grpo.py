@@ -36,6 +36,7 @@ class GRPOConfig:
     v2_remask_frac: float = 0.20
     v2_shell_bonus: float = -0.15
     eval_mask_fraction: float = 0.5
+    token_adv_weight: float = 0.7
     max_grad_norm: float = 1.0
     lock_catalytic_positions: bool = False
 
@@ -234,8 +235,14 @@ def grpo_loss_for_group(
     eval_mask: torch.Tensor | None = None,
     context_keep: torch.Tensor | None = None,
     catalytic_positions: Sequence[int] | None = None,
+    token_advantages: np.ndarray | torch.Tensor | None = None,
 ) -> tuple[torch.Tensor, dict[str, float]]:
-    """Compute clipped GRPO surrogate loss + exact k3 KL + optional SFT anchor."""
+    """Compute clipped GRPO surrogate loss + exact k3 KL + optional SFT anchor.
+
+    When ``token_advantages`` ([G, L] zero-mean per-residue advantages) is supplied and
+    ``cfg.token_adv_weight > 0``, blends sequence-level and residue-level advantages at
+    token resolution to eliminate O(sqrt(L)) credit-assignment noise on long enzymes.
+    """
     device = candidates.device
     g, length = candidates.shape
     advantages = compute_group_advantages(rewards).to(device)
@@ -256,13 +263,29 @@ def grpo_loss_for_group(
         )
         base_lp = old_logprobs.to(device) if old_logprobs is not None else pol_lp.detach()
 
-    # Per-sequence mean log-prob ratio over evaluated tokens
-    tok_counts = eval_mask.sum(dim=-1).clamp_min(1).float()
-    seq_log_ratio = ((pol_lp - base_lp) * eval_mask.float()).sum(dim=-1) / tok_counts
-    ratio = torch.exp(seq_log_ratio.clamp(-10.0, 10.0))
-    unclipped = ratio * advantages
-    clipped = ratio.clamp(1.0 - cfg.clip_eps, 1.0 + cfg.clip_eps) * advantages
-    pg_loss = -torch.minimum(unclipped, clipped).mean()
+    if token_advantages is not None and cfg.token_adv_weight > 0.0:
+        tok_adv = torch.as_tensor(token_advantages, dtype=torch.float32, device=device)
+        if tok_adv.shape != (g, length):
+            raise ValueError(f"Expected token_advantages shape {(g, length)}, got {tuple(tok_adv.shape)}")
+        alpha = float(cfg.token_adv_weight)
+        eff_adv = (1.0 - alpha) * advantages.unsqueeze(-1) + alpha * tok_adv
+        tok_ratio = torch.exp((pol_lp - base_lp).clamp(-10.0, 10.0))
+        unclipped = tok_ratio * eff_adv
+        clipped = tok_ratio.clamp(1.0 - cfg.clip_eps, 1.0 + cfg.clip_eps) * eff_adv
+        mask_f = eval_mask.float()
+        pg_loss = -(torch.minimum(unclipped, clipped) * mask_f).sum() / mask_f.sum().clamp_min(1.0)
+        ratio_mean = float((tok_ratio * mask_f).sum().item() / mask_f.sum().clamp_min(1.0).item())
+        adv_abs_mean = float((eff_adv.abs() * mask_f).sum().item() / mask_f.sum().clamp_min(1.0).item())
+    else:
+        # Pure sequence-level mean log-prob ratio over evaluated tokens
+        tok_counts = eval_mask.sum(dim=-1).clamp_min(1).float()
+        seq_log_ratio = ((pol_lp - base_lp) * eval_mask.float()).sum(dim=-1) / tok_counts
+        ratio = torch.exp(seq_log_ratio.clamp(-10.0, 10.0))
+        unclipped = ratio * advantages
+        clipped = ratio.clamp(1.0 - cfg.clip_eps, 1.0 + cfg.clip_eps) * advantages
+        pg_loss = -torch.minimum(unclipped, clipped).mean()
+        ratio_mean = float(ratio.mean().item())
+        adv_abs_mean = float(advantages.abs().mean().item())
 
     # Token-level exact k3 KL with optional higher weight on M-CSA catalytic residues
     kl_tok = k3_kl_divergence(pol_lp, ref_lp)
@@ -315,7 +338,7 @@ def grpo_loss_for_group(
         "sft_anchor": sft_val,
         "reward_mean": float(torch.as_tensor(rewards, dtype=torch.float32).mean().item()),
         "reward_std": float(torch.as_tensor(rewards, dtype=torch.float32).std(unbiased=False).item()),
-        "adv_abs_mean": float(advantages.abs().mean().item()),
-        "ratio_mean": float(ratio.mean().item()),
+        "adv_abs_mean": adv_abs_mean,
+        "ratio_mean": ratio_mean,
     }
     return total_loss, stats

@@ -129,10 +129,13 @@ def main():
     parser.add_argument("--save-every", type=int, default=500)
     parser.add_argument("--group-size", type=int, default=8)
     parser.add_argument("--grpo-epochs", type=int, default=2)
+    parser.add_argument("--grad-accum", type=int, default=1)
     parser.add_argument("--lr", type=float, default=1e-5)
+    parser.add_argument("--cosine-lr", action="store_true", help="Cosine decay lr to 10% over training steps")
     parser.add_argument("--kl-beta", type=float, default=0.04)
     parser.add_argument("--clip-eps", type=float, default=0.2)
     parser.add_argument("--sft-anchor", type=float, default=0.1)
+    parser.add_argument("--token-adv-weight", type=float, default=0.0, help="Hybrid per-residue advantage weight [0..1]")
     parser.add_argument("--inside-temp", type=float, default=0.22)
     parser.add_argument("--outside-temp", type=float, default=0.28)
     parser.add_argument("--v2-rounds", type=int, default=3)
@@ -207,9 +210,17 @@ def main():
         v2_rounds=args.v2_rounds,
         v2_refine_rounds=args.v2_refine_rounds,
         v2_shell_bonus=args.v2_shell_bonus,
+        token_adv_weight=args.token_adv_weight,
     )
     trainable = [p for p in policy.parameters() if p.requires_grad]
     optimizer = torch.optim.AdamW(trainable, lr=args.lr, weight_decay=0.01)
+    grad_accum = max(1, int(args.grad_accum))
+    total_opt_steps = max(1, (steps + grad_accum - 1) // grad_accum)
+    scheduler = (
+        torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=total_opt_steps, eta_min=args.lr * 0.1)
+        if args.cosine_lr
+        else None
+    )
 
     args.out.mkdir(parents=True, exist_ok=True)
     log_path = args.out / "grpo_train.jsonl"
@@ -227,10 +238,13 @@ def main():
         "steps": steps,
         "group_size": group_size,
         "grpo_epochs": args.grpo_epochs,
+        "grad_accum": grad_accum,
         "lr": args.lr,
+        "cosine_lr": bool(args.cosine_lr),
         "kl_beta": args.kl_beta,
         "clip_eps": args.clip_eps,
         "sft_anchor": args.sft_anchor,
+        "token_adv_weight": args.token_adv_weight,
         "inside_temp": args.inside_temp,
         "outside_temp": args.outside_temp,
         "v2_rounds": args.v2_rounds,
@@ -242,6 +256,7 @@ def main():
     (args.out / "protocol.json").write_text(json.dumps(protocol, indent=2) + "\n", encoding="utf-8")
 
     t0 = time.monotonic()
+    optimizer.zero_grad()
     with log_path.open("w", encoding="utf-8") as logf:
         for step in range(1, steps + 1):
             entry = entries[int(np_rng.randint(0, len(entries)))]
@@ -265,14 +280,23 @@ def main():
                 catalytic_positions=catalytic_pos or None,
             )
 
-            pre_zs, pre_stab = None, None
+            pre_zs, pre_stab, full_tok_adv = None, None, None
             if wt_cache is not None:
                 pos_idx = torch.nonzero(target_mask.bool(), as_tuple=False).flatten()
-                c_zs, c_stab = wt_cache.score_target_candidates(
+                c_zs, c_stab, tok_adv_tgt = wt_cache.score_target_candidates_with_tokens(
                     key, native[pos_idx], candidates[:, pos_idx]
                 )
                 pre_zs = c_zs or None
                 pre_stab = c_stab
+                if tok_adv_tgt is not None and cfg.token_adv_weight > 0.0:
+                    full_tok_adv = torch.zeros_like(candidates, dtype=torch.float32, device=device)
+                    full_tok_adv[:, pos_idx] = torch.from_numpy(tok_adv_tgt).to(device)
+                    # Add zero-mean pocket/catalytic preservation advantage at active-site positions
+                    for pos_list, bonus in ((pocket_pos, 0.5), (catalytic_pos, 1.0)):
+                        if pos_list:
+                            p_t = torch.as_tensor(pos_list, dtype=torch.long, device=device)
+                            match = (candidates[:, p_t] == native[p_t].unsqueeze(0)).float()
+                            full_tok_adv[:, p_t] += bonus * (match - match.mean(dim=0, keepdim=True))
 
             bundle = reward_fn.score_group(
                 candidates=candidates,
@@ -296,7 +320,8 @@ def main():
                 ).detach()
 
             last_stats = {}
-            for _ in range(args.grpo_epochs):
+            epochs_to_run = args.grpo_epochs if grad_accum == 1 else 1
+            for _ in range(epochs_to_run):
                 loss, last_stats = grpo_loss_for_group(
                     policy,
                     ref_model,
@@ -311,11 +336,22 @@ def main():
                     eval_mask=eval_mask,
                     context_keep=context_keep,
                     catalytic_positions=catalytic_pos or None,
+                    token_advantages=full_tok_adv,
                 )
-                optimizer.zero_grad()
-                loss.backward()
+                (loss / float(grad_accum)).backward()
+                if grad_accum == 1:
+                    torch.nn.utils.clip_grad_norm_(trainable, cfg.max_grad_norm)
+                    optimizer.step()
+                    optimizer.zero_grad()
+                    if scheduler is not None:
+                        scheduler.step()
+
+            if grad_accum > 1 and (step % grad_accum == 0 or step == steps):
                 torch.nn.utils.clip_grad_norm_(trainable, cfg.max_grad_norm)
                 optimizer.step()
+                optimizer.zero_grad()
+                if scheduler is not None:
+                    scheduler.step()
 
             rec = {
                 "step": step,

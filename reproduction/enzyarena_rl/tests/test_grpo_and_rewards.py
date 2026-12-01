@@ -368,6 +368,42 @@ class TestGRPO(unittest.TestCase):
         self.assertTrue(torch.isfinite(loss2))
         self.assertGreater(stats2["kl_k3"], 0.0)
 
+    def test_hybrid_token_sequence_grpo_v2_1(self):
+        torch.manual_seed(11)
+        device = torch.device("cpu")
+        rec = make_synthetic_enzyme(length=32, seed=23)
+        feat = structure_to_feature_dict(rec, device)
+        native = feat["S"][0]
+        target_mask = feat["mask"][0].bool()
+
+        policy = build_v2_model(device, num_decoder_layers=4, use_vcb=True, unfreeze_encoder=False, use_edge_update=True)
+        prepare_policy_for_grpo(policy)
+        ref = copy.deepcopy(policy).eval()
+        for p in ref.parameters():
+            p.requires_grad_(False)
+
+        cfg = GRPOConfig(group_size=4, kl_beta=0.05, sft_anchor_weight=0.0, token_adv_weight=0.7)
+        gen = torch.Generator(device=device).manual_seed(77)
+        cands = draw_group_candidates(policy, feat, native, target_mask, cfg, seed=17)
+        tok_adv = torch.randn((4, 32), dtype=torch.float32)
+        tok_adv = tok_adv - tok_adv.mean(dim=0, keepdim=True)
+
+        eval_mask, ctx_keep = build_grpo_eval_masks(target_mask, 4, 0.5, gen)
+        with torch.no_grad():
+            old_lp = candidate_token_logprobs(policy, feat, cands, eval_mask, ctx_keep).detach()
+
+        loss, stats = grpo_loss_for_group(
+            policy, ref, feat, native, target_mask, cands, [0.1, 0.4, 0.8, 0.2], cfg,
+            generator=gen, old_logprobs=old_lp, eval_mask=eval_mask, context_keep=ctx_keep,
+            token_advantages=tok_adv,
+        )
+        self.assertTrue(torch.isfinite(loss))
+        self.assertAlmostEqual(stats["kl_k3"], 0.0, places=5)
+        self.assertAlmostEqual(stats["ratio_mean"], 1.0, places=4)
+        loss.backward()
+        self.assertEqual(len([p.grad for p in policy.ligandmpnn.parameters() if p.grad is not None]), 0)
+        self.assertTrue(any(p.grad is not None and p.grad.abs().sum() > 0 for p in policy.decoder_layers.parameters()))
+
 
 if __name__ == "__main__":
     unittest.main()

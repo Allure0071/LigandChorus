@@ -268,27 +268,86 @@ class WTMarginalCache:
         wt_target_tokens: np.ndarray | torch.Tensor,
         cand_target_tokens: np.ndarray | torch.Tensor,
     ) -> tuple[dict[str, np.ndarray], np.ndarray | None]:
+        zs_scores, stab_scores, _ = self.score_target_candidates_with_tokens(
+            key, wt_target_tokens, cand_target_tokens
+        )
+        return zs_scores, stab_scores
+
+    def score_target_candidates_with_tokens(
+        self,
+        key: str,
+        wt_target_tokens: np.ndarray | torch.Tensor,
+        cand_target_tokens: np.ndarray | torch.Tensor,
+        *,
+        zs_weight: float = 0.65,
+        stability_weight: float = 0.35,
+        stability_cap: float = 0.25,
+    ) -> tuple[dict[str, np.ndarray], np.ndarray | None, np.ndarray | None]:
+        """Return sequence-level scores PLUS per-residue [G, L_target] quality matrix.
+
+        The per-residue quality matrix combines within-position rank-normalized zero-shot
+        deltas (ESM-1v, SaProt, GEMME) and hinge-capped ThermoMPNN -ddG deltas so GRPO can
+        assign direct residue-level credit without O(sqrt(L)) sequence credit-assignment noise.
+        """
         path = self.cache_dir / f"{key}.npz"
         if not path.is_file():
-            return {}, None
+            return {}, None, None
         wt = wt_target_tokens.detach().cpu().numpy() if torch.is_tensor(wt_target_tokens) else np.asarray(wt_target_tokens)
+        cand = cand_target_tokens.detach().cpu().numpy() if torch.is_tensor(cand_target_tokens) else np.asarray(cand_target_tokens)
+        wt = wt.astype(np.int64)
+        cand = cand.astype(np.int64)
+        g, length = cand.shape
+        safe_wt = np.clip(wt, 0, 19)
+        safe_cand = np.clip(cand, 0, 19)
+        valid_pos = (wt >= 0) & (wt < 20)
+        pos = np.arange(length)[None, :]
+
         zs_scores: dict[str, np.ndarray] = {}
         stab_scores: np.ndarray | None = None
+        zs_tok_accum = np.zeros((g, length), dtype=np.float64)
+        zs_tok_count = 0
+        stab_tok: np.ndarray | None = None
+
         with np.load(path) as data:
             for name in self.zero_shot_keys:
                 if name in data:
                     tbl = data[name]
-                    if tbl.shape == (wt.shape[0], 20):
-                        zs_scores[name] = score_from_wt_marginal_table(tbl, wt, cand_target_tokens)
+                    if tbl.shape == (length, 20):
+                        tbl64 = np.asarray(tbl, dtype=np.float64)
+                        wt_v = tbl64[np.arange(length), safe_wt][None, :]
+                        delta = np.where(valid_pos[None, :] & (cand >= 0) & (cand < 20), tbl64[pos, safe_cand] - wt_v, 0.0)
+                        zs_scores[name] = delta.sum(axis=1)
+                        # Standardize per-position across group so models share a unit scale
+                        std_j = delta.std(axis=0, keepdims=True)
+                        z_j = np.where(std_j > 1e-6, (delta - delta.mean(axis=0, keepdims=True)) / (std_j + 1e-6), 0.0)
+                        zs_tok_accum += z_j
+                        zs_tok_count += 1
             if self.stability_key and self.stability_key in data:
                 tbl = data[self.stability_key]
-                if tbl.shape == (wt.shape[0], 20):
-                    raw_stab = score_from_wt_marginal_table(tbl, wt, cand_target_tokens)
-                    if self.stability_normalize == "per_residue":
-                        stab_scores = raw_stab / float(max(wt.shape[0], 1))
-                    else:
-                        stab_scores = raw_stab
-        return zs_scores, stab_scores
+                if tbl.shape == (length, 20):
+                    tbl64 = np.asarray(tbl, dtype=np.float64)
+                    wt_v = tbl64[np.arange(length), safe_wt][None, :]
+                    delta = np.where(valid_pos[None, :] & (cand >= 0) & (cand < 20), tbl64[pos, safe_cand] - wt_v, 0.0)
+                    raw_stab = delta.sum(axis=1)
+                    stab_scores = (raw_stab / float(max(length, 1))) if self.stability_normalize == "per_residue" else raw_stab
+                    # Hinge-cap per-residue stability delta so GRPO fixes destabilizing sites without rigidity hacking
+                    capped = np.minimum(delta, float(stability_cap))
+                    std_s = capped.std(axis=0, keepdims=True)
+                    stab_tok = np.where(std_s > 1e-6, (capped - capped.mean(axis=0, keepdims=True)) / (std_s + 1e-6), 0.0)
+
+        tok_adv: np.ndarray | None = None
+        if zs_tok_count > 0 or stab_tok is not None:
+            num = np.zeros((g, length), dtype=np.float64)
+            den = 0.0
+            if zs_tok_count > 0:
+                num += zs_weight * (zs_tok_accum / float(zs_tok_count))
+                den += zs_weight
+            if stab_tok is not None:
+                num += stability_weight * stab_tok
+                den += stability_weight
+            tok_adv = (num / max(den, 1e-6)).astype(np.float32)
+
+        return zs_scores, stab_scores, tok_adv
 
 
 class ESMZeroShotScorer:

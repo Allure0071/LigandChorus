@@ -1,0 +1,36 @@
+{
+  "global_step": 40000,
+  "encoder_bitwise_unchanged": true,
+  "cumulative_draws": {
+    "general": 128000,
+    "enzyme": 32000
+  },
+  "cumulative_supervised_residues": {
+    "general": 67835689,
+    "enzyme": 11547591
+  },
+  "best": {
+    "score": 0.5,
+    "step": 35000,
+    "oracle_loo": 0.5333333611488342,
+    "oneshot": 0.5113095641136169
+  },
+  "weights": {
+    "v2_best.pt": {
+      "sha256": "758dda73049218cba655e25fef49c2430367848e2abc653b98419d58be51a4d6",
+      "bytes": 15226652
+    },
+    "v2_last.pt": {
+      "sha256": "ecc63b791d766cc4d5f2c8779e4e2c0516bb3b25312ffe0bac3726479389f60e",
+      "bytes": 15226652
+    },
+    "v2_step20000.pt": {
+      "sha256": "7bd1defd426399115115761950b6726ba00a8040a91746e9695b4fe0bc372cea",
+      "bytes": 15228102
+    },
+    "v2_step40000.pt": {
+      "sha256": "fd58c4fb92000e6094b06dffd1ae1dd7567e7a365b9e7a63a304088f4eaa6e33",
+      "bytes": 15228102
+    }
+  }
+}

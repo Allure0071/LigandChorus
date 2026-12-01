@@ -59,21 +59,32 @@ python reproduction/enzyarena_rl/benchmark_enzyarena.py \
   --output reproduction/enzyarena_rl/results/enzyarena_consensus_benchmark.json
 ```
 
-### 3. 在 Enzyme Dataset V2 上运行 GRPO 冒烟检验 / 正式微调
+### 3. Mode-A 预计算 WT-marginal 查表缓存（零显存占用）
 ```bash
-# 4 步快速冒烟检验（CPU 或单卡均可运行）
+python reproduction/enzyarena_rl/precompute_wt_marginals.py \
+  --dataset-v2 /data_raid/lyzhao/enzyme_dataset_v2_20261130/manifests/dataset_v2.json \
+  --max-release-date 2025-07-31 \
+  --models esm1v,saprot \
+  --out-dir /data_raid/lyzhao/rl_cache/wt_marginals \
+  --fp16
+```
+
+### 4. 在 Enzyme Dataset V2 上运行 GRPO 冒烟检验 / 正式微调（自动识别 V1 / V2.1 权重）
+```bash
+# 4 步快速冒烟检验（自动识别 V2.1 架构并启用 3+1 骨架优先采样）
 python reproduction/enzyarena_rl/train_grpo.py \
   --dataset-v2 /data_raid/lyzhao/enzyme_dataset_v2_20261130/manifests/dataset_v2.json \
-  --init-weights /data_raid/yxhuang/ligandchorus_mixed_20261129/formal/legacy_best.pt \
-  --out /data_raid/lyzhao/enzyarena_grpo_smoke \
+  --max-release-date 2025-07-31 \
+  --init-weights /data_raid/yxhuang/ligandchorus_v2_20261130/v2_1_pilot40k/v2_best.pt \
+  --out /data_raid/lyzhao/enzyarena_grpo_v2_smoke \
   --device cpu --smoke
 
-# 接入零样本共识打分器进行正式 GRPO 微调（示例）
+# 接入 Mode-A 预计算缓存进行正式 V2.1 GRPO 微调（单卡零显存冲突）
 python reproduction/enzyarena_rl/train_grpo.py \
   --dataset-v2 /data_raid/lyzhao/enzyme_dataset_v2_20261130/manifests/dataset_v2.json \
-  --strata organic_ligand \
-  --init-weights /data_raid/yxhuang/ligandchorus_mixed_20261129/formal/legacy_best.pt \
-  --zero-shot-models "esm1v=facebook/esm1v_t33_650M_UR90S_1,saprot=westlake-repl/SaProt_650M_AF2" \
-  --out /data_raid/lyzhao/enzyarena_grpo_run1 \
+  --max-release-date 2025-07-31 \
+  --init-weights /data_raid/yxhuang/ligandchorus_v2_20261130/v2_1_pilot40k/v2_best.pt \
+  --wt-marginal-cache /data_raid/lyzhao/rl_cache/wt_marginals \
+  --out /data_raid/lyzhao/enzyarena_grpo_v2_run1 \
   --steps 2000 --group-size 8 --kl-beta 0.04 --sft-anchor 0.1
 ```

@@ -48,6 +48,8 @@ def build_from_protocol(protocol: dict):
         use_vcb=protocol["use_vcb"],
         unfreeze_encoder=protocol["unfreeze_encoder"],
         use_edge_update=protocol["use_edge_update"],
+        clean_residual=bool(protocol.get("clean_residual", False)),
+        decoder_dropout=float(protocol.get("decoder_dropout", 0.1)),
         shell_cb_cutoff=protocol["shell_cb_cutoff"],
         shell_cos_min=protocol["shell_cos_min"],
         shell_ca_cutoff=5.0,

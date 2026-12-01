@@ -3,6 +3,7 @@
 [单阶段 80/20 混合训练与 140 结构正式结果](reproduction/mixed_stage/README.md) · [混合训练报告](reproduction/mixed_stage/REPORT.md)  
 [两阶段训练与 140 个结构的正式结果](reproduction/two_stage/README.md) · [两阶段报告 PDF](reproduction/two_stage/REPORT.pdf)  
 [酶数据集 V2：8,487 清洗训练集与 59 家族时间外推测试集](reproduction/enzyme_dataset_v2/README.md)  
+[V2-Pilot 诊断复盘与 V2.1 酶感知并行架构](reproduction/v2_enzyme/README.md) · [V2-Pilot 完整诊断报告](reproduction/v2_enzyme/PILOT_DIAGNOSIS.md)  
 [EnzyArena 实证驱动的酶活性 GRPO 强化学习（`cloud`）](reproduction/enzyarena_rl/README.md)
 
 LigandChorus is the E18 research implementation of structure-aware parallel decoding for ligand-conditioned fixed-backbone enzyme sequence design. It freezes the LigandMPNN encoder and trains a three-layer graph decoder to recover masked residues. Inference starts from an all-mask sequence, reuses the structural encoding, and applies region-specific sampling temperatures.

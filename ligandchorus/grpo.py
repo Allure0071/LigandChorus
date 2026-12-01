@@ -27,12 +27,31 @@ class GRPOConfig:
     kl_beta: float = 0.04
     catalytic_kl_mult: float = 2.0
     sft_anchor_weight: float = 0.1
+    sft_label_smoothing: float = 0.05
     sample_inside_temp: float = 0.22
     sample_outside_temp: float = 0.28
     sample_steps: int = 20
+    v2_rounds: int = 3
+    v2_refine_rounds: int = 1
+    v2_remask_frac: float = 0.20
+    v2_shell_bonus: float = -0.15
     eval_mask_fraction: float = 0.5
     max_grad_norm: float = 1.0
     lock_catalytic_positions: bool = False
+
+
+def prepare_policy_for_grpo(policy_model):
+    """Put policy into deterministic RL mode (frozen encoder, dropout disabled, decoder grads enabled).
+
+    Standard PPO/GRPO/DPO practice: V2 DecLayers use dropout=0.1, which otherwise introduces
+    stochastic mismatch between policy, old_policy, and ref_model log-probabilities.
+    Setting eval() disables Dropout while preserving requires_grad and LayerNorm behavior.
+    """
+    policy_model.eval()
+    if hasattr(policy_model, "ligandmpnn"):
+        for p in policy_model.ligandmpnn.parameters():
+            p.requires_grad_(False)
+    return policy_model
 
 
 def compute_group_advantages(rewards: Sequence[float] | np.ndarray | torch.Tensor, eps: float = 1e-6) -> torch.Tensor:
@@ -149,6 +168,10 @@ def draw_group_candidates(
                 samples=cfg.group_size,
                 inside=cfg.sample_inside_temp,
                 outside=cfg.sample_outside_temp,
+                rounds=cfg.v2_rounds,
+                refine_rounds=cfg.v2_refine_rounds,
+                remask_frac=cfg.v2_remask_frac,
+                shell_bonus=cfg.v2_shell_bonus,
                 seed=seed,
             )
         else:
@@ -252,15 +275,36 @@ def grpo_loss_for_group(
 
     total_loss = pg_loss + cfg.kl_beta * kl_mean
 
-    # Optional supervised anchor on native sequence to prevent catastrophic drift
+    # Optional supervised anchor on native sequence to prevent catastrophic drift (V1 & V2/V2.1)
     sft_val = 0.0
-    if cfg.sft_anchor_weight > 0.0 and hasattr(policy_model, "compute_loss"):
-        sft_loss = policy_model.compute_loss(
-            feature_dict,
-            native.unsqueeze(0).to(device),
-            loss_mask=target_mask.unsqueeze(0).bool().to(device),
-            generator=generator,
-        )
+    if cfg.sft_anchor_weight > 0.0:
+        if hasattr(policy_model, "compute_loss"):
+            sft_loss = policy_model.compute_loss(
+                feature_dict,
+                native.unsqueeze(0).to(device),
+                loss_mask=target_mask.unsqueeze(0).bool().to(device),
+                generator=generator,
+            )
+        else:
+            valid_1 = target_mask.bool().to(device)
+            t_keep = 0.15 + 0.70 * torch.rand((1,), device=device, generator=generator)
+            u_sft = torch.rand((1, length), device=device, generator=generator)
+            keep_sft = valid_1.unsqueeze(0) & (u_sft < t_keep.unsqueeze(-1))
+            pred_sft = valid_1.unsqueeze(0) & ~keep_sft
+            if not pred_sft.any():
+                first_v = torch.nonzero(valid_1, as_tuple=False)[0, 0]
+                pred_sft[0, first_v] = True
+                keep_sft[0, first_v] = False
+            noisy_nat = native.unsqueeze(0).to(device).clone()
+            noisy_nat[~keep_sft] = 20
+            clock_sft = keep_sft.sum(dim=-1).float() / valid_1.sum().clamp_min(1).float()
+            logits_sft = _decode_logits(policy_model, pol_enc, feature_dict["mask"].to(device), noisy_nat, clock_sft).float()
+            targets_sft = native.unsqueeze(0).to(device).clamp(0, 19)
+            sft_loss = F.cross_entropy(
+                logits_sft[pred_sft],
+                targets_sft[pred_sft],
+                label_smoothing=float(cfg.sft_label_smoothing),
+            )
         total_loss = total_loss + cfg.sft_anchor_weight * sft_loss
         sft_val = float(sft_loss.item())
 

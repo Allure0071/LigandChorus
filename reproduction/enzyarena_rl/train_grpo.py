@@ -1,18 +1,21 @@
 #!/usr/bin/env python3
-"""EnzyArena-grounded GRPO fine-tuning for LigandChorus on Enzyme Dataset V2.
+"""EnzyArena-grounded GRPO fine-tuning for LigandChorus (V1 & V2/V2.1) on Enzyme Dataset V2.
 
 Uses:
 - Enzyme Dataset V2 (8,487 verified PDBs, optional strata / pre-2025-08 filters) via
   reproduction/enzyme_dataset_v2/loader.py
+- Automatic architecture detection for V1 (StructAwareFlowModel) and V2/V2.1 (LigandChorusV2)
 - Multi-signal CompositeEnzymeReward (consensus zero-shot fitness + catalytic site
-  retention + ligand-conditioned structural log-prob + hinge stability gate)
-- Exact k3 KL-regularized GRPO (ligandchorus/grpo.py) with optional SFT anchor
+  retention + ligand-conditioned structural log-prob + hinge stability gate), supporting
+  both zero-VRAM Mode-A WT-marginal caches (--wt-marginal-cache) and live HF scorers
+- Exact k3 KL-regularized GRPO (ligandchorus/grpo.py) with universal SFT anchor
 """
 
 import argparse
 import copy
 import json
 from pathlib import Path
+import re
 import sys
 import time
 
@@ -29,6 +32,7 @@ from ligandchorus.grpo import (
     candidate_token_logprobs,
     draw_group_candidates,
     grpo_loss_for_group,
+    prepare_policy_for_grpo,
 )
 from ligandchorus.model import build_model
 from ligandchorus.rl_rewards import (
@@ -37,8 +41,10 @@ from ligandchorus.rl_rewards import (
     ESMZeroShotScorer,
     RewardWeights,
     StabilityGate,
+    WTMarginalCache,
 )
 from ligandchorus.train import save_weights, training_features
+from ligandchorus.v2_model import build_v2_model
 from reproduction.enzyme_dataset_v2.loader import load_v2_enzyme_pool
 
 
@@ -55,22 +61,83 @@ def build_zero_shot_scorers(model_specs: list[str], device: str) -> dict:
     return scorers
 
 
+def load_ligandchorus_checkpoint(
+    weights_path: Path,
+    device: torch.device,
+    *,
+    arch: str = "auto",
+) -> tuple[torch.nn.Module, str, dict]:
+    """Load a supervised V1 or V2/V2.1 LigandChorus checkpoint with frozen encoder for GRPO."""
+    raw = torch.load(weights_path, map_location="cpu", weights_only=True)
+    state = raw["model_state_dict"] if isinstance(raw, dict) and "model_state_dict" in raw else raw
+
+    has_v2_keys = any(k.startswith(("vcb_mlp.", "edge_updates.")) for k in state)
+    dec_indices = sorted(
+        {int(m.group(1)) for k in state if (m := re.match(r"decoder_layers\.(\d+)\.", k))}
+    )
+    num_dec = (max(dec_indices) + 1) if dec_indices else 3
+
+    detected = arch
+    if detected == "auto":
+        detected = "v2" if (has_v2_keys or num_dec != 3) else "v1"
+
+    meta = {"arch": detected, "num_decoder_layers": num_dec}
+    if detected == "v2":
+        proto_path = weights_path.parent / "protocol.json"
+        proto = json.loads(proto_path.read_text(encoding="utf-8")) if proto_path.is_file() else {}
+        use_vcb = any(k.startswith("vcb_mlp.") for k in state)
+        use_edge_update = any(k.startswith("edge_updates.") for k in state)
+        model = build_v2_model(
+            device,
+            num_decoder_layers=num_dec,
+            use_vcb=use_vcb,
+            unfreeze_encoder=False,
+            use_edge_update=use_edge_update,
+            shell_cb_cutoff=float(proto.get("shell_cb_cutoff", 6.5)),
+            shell_cos_min=float(proto.get("shell_cos_min", -0.1)),
+            shell_ca_cutoff=5.0,
+        )
+        meta.update({"use_vcb": use_vcb, "use_edge_update": use_edge_update})
+    else:
+        model = build_model(device)
+
+    model.load_state_dict(state, strict=True)
+    prepare_policy_for_grpo(model)
+    return model, detected, meta
+
+
+def extract_catalytic_positions(meta: dict) -> list[int]:
+    for field in ("catalytic_positions_global", "mcsa_positions_global", "catalytic_positions"):
+        vals = meta.get(field)
+        if vals:
+            return [int(x) for x in vals]
+    return []
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dataset-v2", type=Path, required=True, help="Path to dataset_v2.json")
-    parser.add_argument("--init-weights", type=Path, required=True, help="Supervised LigandChorus checkpoint (.pt)")
+    parser.add_argument("--init-weights", type=Path, required=True, help="Supervised V1 or V2/V2.1 checkpoint (.pt)")
     parser.add_argument("--out", type=Path, required=True, help="Output directory for GRPO logs & checkpoint")
-    parser.add_argument("--strata", type=str, default="", help="Optional comma-separated strata filter (e.g. organic_ligand)")
+    parser.add_argument("--arch", choices=("auto", "v1", "v2"), default="auto")
+    parser.add_argument("--strata", type=str, default="", help="Optional comma-separated strata filter")
     parser.add_argument("--max-release-date", type=str, default="", help="Optional date cap (e.g. 2025-07-31)")
-    parser.add_argument("--zero-shot-models", type=str, default="", help="Optional comma-separated alias=hf_model_id list")
+    parser.add_argument("--wt-marginal-cache", type=Path, default=None, help="Mode-A dir of {key}.npz [L,20] tables")
+    parser.add_argument("--zero-shot-models", type=str, default="", help="Optional live comma-separated alias=hf_id list")
     parser.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     parser.add_argument("--steps", type=int, default=2000)
+    parser.add_argument("--save-every", type=int, default=500)
     parser.add_argument("--group-size", type=int, default=8)
     parser.add_argument("--grpo-epochs", type=int, default=2)
     parser.add_argument("--lr", type=float, default=1e-5)
     parser.add_argument("--kl-beta", type=float, default=0.04)
     parser.add_argument("--clip-eps", type=float, default=0.2)
     parser.add_argument("--sft-anchor", type=float, default=0.1)
+    parser.add_argument("--inside-temp", type=float, default=0.22)
+    parser.add_argument("--outside-temp", type=float, default=0.28)
+    parser.add_argument("--v2-rounds", type=int, default=3)
+    parser.add_argument("--v2-refine-rounds", type=int, default=1)
+    parser.add_argument("--v2-shell-bonus", type=float, default=-0.15)
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--smoke", action="store_true", help="Fast 4-step end-to-end smoke check on 4 structures")
     args = parser.parse_args()
@@ -86,7 +153,6 @@ def main():
         verify_sha256=True,
     )
     if args.smoke:
-        # Pick 4 compact enzyme entries covering available strata for rapid verification
         entries = sorted(entries, key=lambda r: r.get("residues", 9999))[:4]
         steps = 4
         group_size = min(args.group_size, 4)
@@ -98,26 +164,23 @@ def main():
     np_rng = np.random.RandomState(args.seed)
     gen = torch.Generator(device=device).manual_seed(args.seed)
 
-    policy = build_model(device)
-    state = torch.load(args.init_weights, map_location="cpu", weights_only=True)
-    if isinstance(state, dict) and "model_state_dict" in state:
-        state = state["model_state_dict"]
-    policy.load_state_dict(state, strict=True)
-    policy.train()
-    policy.ligandmpnn.eval()
-
+    policy, detected_arch, arch_meta = load_ligandchorus_checkpoint(
+        args.init_weights, device, arch=args.arch
+    )
     ref_model = copy.deepcopy(policy).eval()
     for p in ref_model.parameters():
         p.requires_grad_(False)
 
+    wt_cache = WTMarginalCache(args.wt_marginal_cache) if args.wt_marginal_cache is not None else None
     zs_specs = [s.strip() for s in args.zero_shot_models.split(",") if s.strip()]
     zs_scorers = build_zero_shot_scorers(zs_specs, device=str(device)) if zs_specs else {}
+    has_zs_signal = bool(zs_scorers) or (wt_cache is not None)
 
     reward_fn = CompositeEnzymeReward(
         weights=RewardWeights(
-            zero_shot_consensus=0.45 if zs_scorers else 0.0,
-            catalytic_site=0.55 if not zs_scorers else 0.35,
-            ligand_structure=0.45 if not zs_scorers else 0.20,
+            zero_shot_consensus=0.45 if has_zs_signal else 0.0,
+            catalytic_site=0.35 if has_zs_signal else 0.55,
+            ligand_structure=0.20 if has_zs_signal else 0.45,
             microenv_penalty=0.0,
         ),
         stability_gate=StabilityGate(floor=-1.5, soft_scale=1.5, min_gate=0.1),
@@ -130,6 +193,11 @@ def main():
         clip_eps=args.clip_eps,
         kl_beta=args.kl_beta,
         sft_anchor_weight=args.sft_anchor,
+        sample_inside_temp=args.inside_temp,
+        sample_outside_temp=args.outside_temp,
+        v2_rounds=args.v2_rounds,
+        v2_refine_rounds=args.v2_refine_rounds,
+        v2_shell_bonus=args.v2_shell_bonus,
     )
     trainable = [p for p in policy.parameters() if p.requires_grad]
     optimizer = torch.optim.AdamW(trainable, lr=args.lr, weight_decay=0.01)
@@ -137,9 +205,12 @@ def main():
     args.out.mkdir(parents=True, exist_ok=True)
     log_path = args.out / "grpo_train.jsonl"
     protocol = {
-        "kind": "enzyarena_grpo_v1",
+        "kind": "enzyarena_grpo_v2",
+        "arch": detected_arch,
+        "arch_meta": arch_meta,
         "dataset_v2": str(args.dataset_v2),
         "init_weights": str(args.init_weights),
+        "wt_marginal_cache": str(args.wt_marginal_cache) if args.wt_marginal_cache else None,
         "pool_size": len(entries),
         "strata": strata,
         "max_release_date": max_date,
@@ -151,6 +222,11 @@ def main():
         "kl_beta": args.kl_beta,
         "clip_eps": args.clip_eps,
         "sft_anchor": args.sft_anchor,
+        "inside_temp": args.inside_temp,
+        "outside_temp": args.outside_temp,
+        "v2_rounds": args.v2_rounds,
+        "v2_refine_rounds": args.v2_refine_rounds,
+        "v2_shell_bonus": args.v2_shell_bonus,
         "seed": args.seed,
         "smoke": bool(args.smoke),
     }
@@ -167,19 +243,39 @@ def main():
             native = feat["S"][0]
             target_mask = feat["loss_mask"][0]
             pocket_pos = meta.get("pocket_positions_global") or []
+            catalytic_pos = extract_catalytic_positions(meta)
             is_metal = meta.get("stratum") == "catalytic_metal_only"
 
             candidates = draw_group_candidates(
-                policy, feat, native, target_mask, cfg, seed=args.seed + step
+                policy,
+                feat,
+                native,
+                target_mask,
+                cfg,
+                seed=args.seed + step,
+                catalytic_positions=catalytic_pos or None,
             )
+
+            pre_zs, pre_stab = None, None
+            if wt_cache is not None:
+                pos_idx = torch.nonzero(target_mask.bool(), as_tuple=False).flatten()
+                c_zs, c_stab = wt_cache.score_target_candidates(
+                    key, native[pos_idx], candidates[:, pos_idx]
+                )
+                pre_zs = c_zs or None
+                pre_stab = c_stab
+
             bundle = reward_fn.score_group(
                 candidates=candidates,
                 native=native,
                 target_mask=target_mask,
                 pocket_positions=pocket_pos,
+                catalytic_positions=catalytic_pos or None,
                 is_metal_site=is_metal,
                 ref_model=ref_model,
                 feature_dict=feat,
+                precomputed_zero_shot=pre_zs,
+                precomputed_stability=pre_stab,
             )
 
             eval_mask, context_keep = build_grpo_eval_masks(
@@ -205,6 +301,7 @@ def main():
                     old_logprobs=old_lp,
                     eval_mask=eval_mask,
                     context_keep=context_keep,
+                    catalytic_positions=catalytic_pos or None,
                 )
                 optimizer.zero_grad()
                 loss.backward()
@@ -213,21 +310,27 @@ def main():
 
             rec = {
                 "step": step,
+                "arch": detected_arch,
                 "key": key,
                 "stratum": meta.get("stratum"),
+                "cache_hit": bool(pre_zs or (pre_stab is not None)),
                 **last_stats,
                 "pocket_ret_mean": float(bundle.components["pocket_retention"].mean()),
                 "gate_mean": float(bundle.gate.mean()),
                 "elapsed_s": round(time.monotonic() - t0, 2),
             }
+            if "zs_consensus" in bundle.components:
+                rec["zs_consensus_mean"] = float(bundle.components["zs_consensus"].mean())
             logf.write(json.dumps(rec, separators=(",", ":")) + "\n")
             logf.flush()
             if step == 1 or step % 25 == 0 or step == steps:
                 print(json.dumps(rec), flush=True)
+            if not args.smoke and args.save_every > 0 and step % args.save_every == 0:
+                save_weights(policy, args.out / f"grpo_step{step}.pt", replace=True)
 
     out_ckpt = args.out / "grpo_last.pt"
     save_weights(policy, out_ckpt, replace=True)
-    print(f"Saved GRPO checkpoint to {out_ckpt}", flush=True)
+    print(f"Saved GRPO checkpoint ({detected_arch}) to {out_ckpt}", flush=True)
 
 
 if __name__ == "__main__":

@@ -13,6 +13,7 @@ Design principles (from EnzyArena, Zeng et al. 2026):
 
 from dataclasses import dataclass, field
 import math
+from pathlib import Path
 from typing import Callable, Mapping, Sequence
 
 import numpy as np
@@ -205,39 +206,179 @@ def structure_conditional_logp(
     return gathered.mean(dim=-1).detach().cpu().numpy().astype(np.float64)
 
 
-class ESMZeroShotScorer:
-    """Lazy-loaded ESM-1v / ESM-2 / SaProt masked-marginal or pseudo-LL scorer.
+def score_from_wt_marginal_table(
+    table: np.ndarray,
+    wt_tokens: Sequence[int] | np.ndarray | torch.Tensor,
+    cand_tokens: np.ndarray | torch.Tensor,
+) -> np.ndarray:
+    """Vectorized additive WT-marginal scoring from a precomputed [L, 20] table.
 
-    Optional dependency (requires ``transformers`` or ``esm`` only when instantiated).
+    Computes ``sum_{j: cand[i, j] != wt[j]} (table[j, cand[i, j]] - table[j, wt[j]])``
+    over valid residues (0 <= token < 20), so both raw log-prob tables and already
+    WT-centered delta tables yield identical mutation scores in microseconds.
+    """
+    tbl = np.asarray(table, dtype=np.float64)
+    if tbl.ndim != 2 or tbl.shape[1] != 20:
+        raise ValueError(f"Expected [L, 20] table, got shape {tbl.shape}")
+    wt = wt_tokens.detach().cpu().numpy() if torch.is_tensor(wt_tokens) else np.asarray(wt_tokens)
+    cand = cand_tokens.detach().cpu().numpy() if torch.is_tensor(cand_tokens) else np.asarray(cand_tokens)
+    wt = wt.astype(np.int64)
+    cand = cand.astype(np.int64)
+    if cand.ndim != 2 or wt.ndim != 1 or cand.shape[1] != wt.shape[0] or tbl.shape[0] != wt.shape[0]:
+        raise ValueError(f"Shape mismatch: table={tbl.shape}, wt={wt.shape}, cand={cand.shape}")
+
+    valid_wt = (wt >= 0) & (wt < 20)
+    safe_wt = np.clip(wt, 0, 19)
+    safe_cand = np.clip(cand, 0, 19)
+    pos = np.arange(wt.shape[0])[None, :]
+    wt_vals = tbl[np.arange(wt.shape[0]), safe_wt][None, :]
+    cand_vals = tbl[pos, safe_cand]
+    mutated = (cand != wt[None, :]) & valid_wt[None, :] & (cand >= 0) & (cand < 20)
+    deltas = np.where(mutated, cand_vals - wt_vals, 0.0)
+    return deltas.sum(axis=1).astype(np.float64)
+
+
+class WTMarginalCache:
+    """Zero-VRAM Mode-A lookup cache of precomputed [L_target, 20] scorer tables.
+
+    Expects one ``{key}.npz`` file per enzyme structure under ``cache_dir``.
+    Zero-shot tables (e.g. ``esm1v``, ``saprot``, ``gemme``) are routed to
+    ``precomputed_zero_shot``; stability tables (e.g. ``thermompnn``, ``rasp``)
+    are routed to ``precomputed_stability`` (higher = more stable).
     """
 
-    def __init__(self, model_name: str = "facebook/esm1v_t33_650M_UR90S_1", device: str = "cpu"):
+    def __init__(
+        self,
+        cache_dir: str | Path,
+        *,
+        zero_shot_keys: Sequence[str] = ("esm1v", "saprot", "gemme"),
+        stability_key: str = "thermompnn",
+    ):
+        self.cache_dir = Path(cache_dir)
+        self.zero_shot_keys = tuple(zero_shot_keys)
+        self.stability_key = stability_key
+
+    def score_target_candidates(
+        self,
+        key: str,
+        wt_target_tokens: np.ndarray | torch.Tensor,
+        cand_target_tokens: np.ndarray | torch.Tensor,
+    ) -> tuple[dict[str, np.ndarray], np.ndarray | None]:
+        path = self.cache_dir / f"{key}.npz"
+        if not path.is_file():
+            return {}, None
+        wt = wt_target_tokens.detach().cpu().numpy() if torch.is_tensor(wt_target_tokens) else np.asarray(wt_target_tokens)
+        zs_scores: dict[str, np.ndarray] = {}
+        stab_scores: np.ndarray | None = None
+        with np.load(path) as data:
+            for name in self.zero_shot_keys:
+                if name in data:
+                    tbl = data[name]
+                    if tbl.shape == (wt.shape[0], 20):
+                        zs_scores[name] = score_from_wt_marginal_table(tbl, wt, cand_target_tokens)
+            if self.stability_key and self.stability_key in data:
+                tbl = data[self.stability_key]
+                if tbl.shape == (wt.shape[0], 20):
+                    stab_scores = score_from_wt_marginal_table(tbl, wt, cand_target_tokens)
+        return zs_scores, stab_scores
+
+
+class ESMZeroShotScorer:
+    """Lazy-loaded ESM-1v / ESM-2 / SaProt WT-marginal scorer with long-sequence windowing.
+
+    Optional dependency (requires ``transformers`` only when instantiated).
+    Supports both standard ESM models (``facebook/esm1v_t33_650M_UR90S_1``) and
+    SaProt structure-aware models (``westlake-repl/SaProt_650M_AF2`` using either
+    Foldseek 3Di tokens or ``#`` masked structure tokens).
+    """
+
+    def __init__(
+        self,
+        model_name: str = "facebook/esm1v_t33_650M_UR90S_1",
+        device: str = "cpu",
+        *,
+        is_saprot: bool | None = None,
+        dtype: torch.dtype | None = None,
+    ):
         from transformers import AutoModelForMaskedLM, AutoTokenizer
 
         self.model_name = model_name
         self.device = torch.device(device)
+        self.is_saprot = ("saprot" in model_name.lower()) if is_saprot is None else bool(is_saprot)
         self.tokenizer = AutoTokenizer.from_pretrained(model_name)
-        self.model = AutoModelForMaskedLM.from_pretrained(model_name).to(self.device).eval()
-        self.aa_token_ids = {aa: self.tokenizer.convert_tokens_to_ids(aa) for aa in AA_ALPHABET}
+        load_kwargs = {"torch_dtype": dtype} if dtype is not None else {}
+        self.model = AutoModelForMaskedLM.from_pretrained(model_name, **load_kwargs).to(self.device).eval()
+        if self.is_saprot:
+            self.aa_token_ids = {aa: self.tokenizer.convert_tokens_to_ids(f"{aa}#") for aa in AA_ALPHABET}
+        else:
+            self.aa_token_ids = {aa: self.tokenizer.convert_tokens_to_ids(aa) for aa in AA_ALPHABET}
+        self._aa_id_list = [self.aa_token_ids[aa] for aa in AA_ALPHABET]
+
+    def _window_log_probs(self, sub_seq: str, sub_3di: str | None = None) -> np.ndarray:
+        if self.is_saprot:
+            fold_tokens = sub_3di if (sub_3di is not None and len(sub_3di) == len(sub_seq)) else ("#" * len(sub_seq))
+            text = "".join(f"{aa}{st}" for aa, st in zip(sub_seq, fold_tokens))
+            enc = self.tokenizer(text, return_tensors="pt").to(self.device)
+            logits = self.model(**enc).logits[0]  # [L+2, V]
+            log_probs = F.log_softmax(logits.float(), dim=-1)[1 : 1 + len(sub_seq)]
+            if sub_3di is not None and len(sub_3di) == len(sub_seq):
+                out = np.empty((len(sub_seq), 20), dtype=np.float32)
+                for i, st in enumerate(fold_tokens):
+                    ids = [self.tokenizer.convert_tokens_to_ids(f"{aa}{st}") for aa in AA_ALPHABET]
+                    out[i] = log_probs[i, ids].detach().cpu().numpy()
+                return out
+            return log_probs[:, self._aa_id_list].detach().cpu().numpy().astype(np.float32)
+
+        enc = self.tokenizer(sub_seq, return_tensors="pt").to(self.device)
+        logits = self.model(**enc).logits[0]  # [L+2, V]
+        log_probs = F.log_softmax(logits.float(), dim=-1)[1 : 1 + len(sub_seq)]
+        return log_probs[:, self._aa_id_list].detach().cpu().numpy().astype(np.float32)
+
+    @torch.inference_mode()
+    def compute_wt_marginal_table(
+        self,
+        wt_sequence: str,
+        *,
+        foldseek_3di: str | None = None,
+        max_window: int = 1022,
+        stride: int = 512,
+    ) -> np.ndarray:
+        """Compute full [L, 20] WT-centered log-odds table, sliding over long enzymes (>1022 aa)."""
+        length = len(wt_sequence)
+        if length == 0:
+            return np.zeros((0, 20), dtype=np.float32)
+
+        if length <= max_window:
+            raw_lp = self._window_log_probs(wt_sequence, foldseek_3di)
+        else:
+            accum = np.zeros((length, 20), dtype=np.float64)
+            counts = np.zeros((length, 1), dtype=np.float64)
+            starts = list(range(0, max(1, length - max_window + 1), stride))
+            if starts[-1] + max_window < length:
+                starts.append(length - max_window)
+            for s0 in starts:
+                s1 = min(length, s0 + max_window)
+                sub_3di = foldseek_3di[s0:s1] if foldseek_3di is not None else None
+                accum[s0:s1] += self._window_log_probs(wt_sequence[s0:s1], sub_3di)
+                counts[s0:s1] += 1.0
+            raw_lp = (accum / np.maximum(counts, 1.0)).astype(np.float32)
+
+        # Center each row at the wild-type amino acid so table[pos, mut] = log P(mut) - log P(wt)
+        for pos, aa in enumerate(wt_sequence):
+            if aa in AA_TO_IDX:
+                raw_lp[pos] -= raw_lp[pos, AA_TO_IDX[aa]]
+        return raw_lp
 
     @torch.inference_mode()
     def score_mutants_wt_marginal(self, wt_sequence: str, candidate_sequences: Sequence[str]) -> np.ndarray:
         """Fast wild-type marginal scoring: single forward pass on WT, sum log P(mut) - log P(wt)."""
-        enc = self.tokenizer(wt_sequence, return_tensors="pt").to(self.device)
-        logits = self.model(**enc).logits[0]  # [L+2, V]
-        log_probs = F.log_softmax(logits.float(), dim=-1)
-        scores = np.zeros(len(candidate_sequences), dtype=np.float64)
-        for i, seq in enumerate(candidate_sequences):
-            if len(seq) != len(wt_sequence):
-                raise ValueError(f"Sequence length mismatch: {len(seq)} != {len(wt_sequence)}")
-            s = 0.0
-            for pos, (wt_aa, mut_aa) in enumerate(zip(wt_sequence, seq)):
-                if wt_aa == mut_aa or mut_aa not in self.aa_token_ids or wt_aa not in self.aa_token_ids:
-                    continue
-                # Offset +1 for BOS token
-                s += float(log_probs[pos + 1, self.aa_token_ids[mut_aa]] - log_probs[pos + 1, self.aa_token_ids[wt_aa]])
-            scores[i] = s
-        return scores
+        table = self.compute_wt_marginal_table(wt_sequence)
+        wt_tok = np.array([AA_TO_IDX.get(aa, 20) for aa in wt_sequence], dtype=np.int64)
+        cand_tok = np.array(
+            [[AA_TO_IDX.get(aa, 20) for aa in seq] for seq in candidate_sequences],
+            dtype=np.int64,
+        )
+        return score_from_wt_marginal_table(table, wt_tok, cand_tok)
 
 
 @dataclass

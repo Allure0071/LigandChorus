@@ -3,6 +3,7 @@
 import copy
 from pathlib import Path
 import sys
+import tempfile
 import unittest
 
 import numpy as np
@@ -21,6 +22,7 @@ from ligandchorus.grpo import (
     draw_group_candidates,
     grpo_loss_for_group,
     k3_kl_divergence,
+    prepare_policy_for_grpo,
 )
 from ligandchorus.model import build_model
 from ligandchorus.rl_rewards import (
@@ -29,8 +31,11 @@ from ligandchorus.rl_rewards import (
     ConsensusRankAggregator,
     RewardWeights,
     StabilityGate,
+    WTMarginalCache,
     rank_percentiles,
+    score_from_wt_marginal_table,
 )
+from ligandchorus.v2_model import build_v2_model
 
 
 def make_synthetic_enzyme(length: int = 40, seed: int = 7):
@@ -129,6 +134,31 @@ class TestRLRewards(unittest.TestCase):
         self.assertAlmostEqual(bundle.gate[0], 1.0)
         self.assertLess(bundle.gate[2], 0.2)
 
+    def test_wt_marginal_table_and_disk_cache(self):
+        rng = np.random.RandomState(123)
+        wt = np.array([0, 5, 10, 15, 19], dtype=np.int64)
+        tbl = rng.randn(5, 20).astype(np.float32)
+        cands = np.stack([
+            wt.copy(),                        # WT must score identically 0.0
+            np.array([1, 5, 10, 15, 19]),     # 1 mutation at pos 0 -> 1
+            np.array([1, 6, 10, 15, 19]),     # 2 mutations
+        ])
+        s = score_from_wt_marginal_table(tbl, wt, cands)
+        self.assertAlmostEqual(s[0], 0.0, places=6)
+        self.assertAlmostEqual(s[1], float(tbl[0, 1] - tbl[0, 0]), places=5)
+        self.assertAlmostEqual(s[2], float((tbl[0, 1] - tbl[0, 0]) + (tbl[1, 6] - tbl[1, 5])), places=5)
+
+        with tempfile.TemporaryDirectory() as td:
+            np.savez_compressed(Path(td) / "1abc_1.npz", esm1v=tbl, thermompnn=-np.abs(tbl))
+            cache = WTMarginalCache(td)
+            zs, stab = cache.score_target_candidates("1abc_1", wt, cands)
+            self.assertIn("esm1v", zs)
+            self.assertIsNotNone(stab)
+            np.testing.assert_allclose(zs["esm1v"], s, atol=1e-5)
+            zs_miss, stab_miss = cache.score_target_candidates("missing_key", wt, cands)
+            self.assertEqual(zs_miss, {})
+            self.assertIsNone(stab_miss)
+
 
 class TestGRPO(unittest.TestCase):
     def test_advantages_and_k3_kl_invariants(self):
@@ -220,6 +250,106 @@ class TestGRPO(unittest.TestCase):
         opt.step()
 
         # Second step with updated policy must produce strictly positive KL and shifted ratio
+        loss2, stats2 = grpo_loss_for_group(
+            policy,
+            ref,
+            feat,
+            native,
+            target_mask,
+            cands,
+            bundle.total,
+            cfg,
+            generator=gen,
+            old_logprobs=old_lp,
+            eval_mask=eval_mask,
+            context_keep=ctx_keep,
+            catalytic_positions=[10, 11, 12],
+        )
+        self.assertTrue(torch.isfinite(loss2))
+        self.assertGreater(stats2["kl_k3"], 0.0)
+
+    def test_end_to_end_v2_1_grpo_step_and_sft_anchor(self):
+        torch.manual_seed(3)
+        device = torch.device("cpu")
+        rec = make_synthetic_enzyme(length=36, seed=19)
+        feat = structure_to_feature_dict(rec, device)
+        native = feat["S"][0]
+        target_mask = feat["mask"][0].bool()
+
+        policy = build_v2_model(
+            device,
+            num_decoder_layers=4,
+            use_vcb=True,
+            unfreeze_encoder=False,
+            use_edge_update=True,
+        )
+        prepare_policy_for_grpo(policy)
+        ref = copy.deepcopy(policy).eval()
+        for p in ref.parameters():
+            p.requires_grad_(False)
+
+        cfg = GRPOConfig(
+            group_size=4,
+            clip_eps=0.2,
+            kl_beta=0.04,
+            sft_anchor_weight=0.1,
+            v2_rounds=3,
+            v2_refine_rounds=1,
+            v2_shell_bonus=-0.15,
+        )
+        gen = torch.Generator(device=device).manual_seed(99)
+
+        cands = draw_group_candidates(policy, feat, native, target_mask, cfg, seed=5, catalytic_positions=[10, 11, 12])
+        self.assertEqual(tuple(cands.shape), (4, 36))
+
+        comp = CompositeEnzymeReward(
+            weights=RewardWeights(zero_shot_consensus=0.45, catalytic_site=0.35, ligand_structure=0.20, microenv_penalty=0.0),
+        )
+        bundle = comp.score_group(
+            candidates=cands,
+            native=native,
+            target_mask=target_mask,
+            pocket_positions=[10, 11, 12, 13, 14],
+            catalytic_positions=[10, 11, 12],
+            ref_model=ref,
+            feature_dict=feat,
+            precomputed_zero_shot={"esm1v": [0.3, -0.1, 0.8, -0.5], "saprot": [0.2, 0.1, 0.7, -0.4]},
+            precomputed_stability=[-0.2, -0.8, 0.1, -3.5],
+        )
+
+        eval_mask, ctx_keep = build_grpo_eval_masks(target_mask, cfg.group_size, 0.5, gen)
+        with torch.no_grad():
+            old_lp = candidate_token_logprobs(policy, feat, cands, eval_mask, ctx_keep).detach()
+
+        loss, stats = grpo_loss_for_group(
+            policy,
+            ref,
+            feat,
+            native,
+            target_mask,
+            cands,
+            bundle.total,
+            cfg,
+            generator=gen,
+            old_logprobs=old_lp,
+            eval_mask=eval_mask,
+            context_keep=ctx_keep,
+            catalytic_positions=[10, 11, 12],
+        )
+        self.assertTrue(torch.isfinite(loss))
+        self.assertGreater(stats["sft_anchor"], 0.0)
+        self.assertAlmostEqual(stats["kl_k3"], 0.0, places=5)
+
+        opt = torch.optim.AdamW([p for p in policy.parameters() if p.requires_grad], lr=1e-3)
+        opt.zero_grad()
+        loss.backward()
+
+        # Frozen LigandMPNN encoder gets 0 grads; V2.1 vcb_mlp + edge_updates + decoder get finite grads
+        self.assertEqual(len([p.grad for p in policy.ligandmpnn.parameters() if p.grad is not None]), 0)
+        self.assertTrue(any(p.grad is not None and torch.isfinite(p.grad).all() for p in policy.vcb_mlp.parameters()))
+        self.assertTrue(any(p.grad is not None and torch.isfinite(p.grad).all() for p in policy.edge_updates.parameters()))
+        opt.step()
+
         loss2, stats2 = grpo_loss_for_group(
             policy,
             ref,

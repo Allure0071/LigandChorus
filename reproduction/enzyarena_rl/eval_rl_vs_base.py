@@ -58,6 +58,7 @@ def sample_case(model, arch: str, feat: dict, *, samples: int, inside: float, ou
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--dataset-plana", type=Path, required=True, help="Plan A dataset dir with 128-enzyme validation panel")
+    ap.add_argument("--shard-root", type=Path, default=None, help="Optional override for training_shard_root on migrated hosts")
     ap.add_argument("--base-weights", type=Path, required=True)
     ap.add_argument("--rl-weights", type=Path, required=True)
     ap.add_argument("--esm1v-dir", type=Path, default=None)
@@ -90,7 +91,7 @@ def main():
     enzyme_combined = ds_dir / ds_meta["partitions"]["enzyme"]["legacy_combined_manifest"]
     enzyme_targets = ds_dir / ds_meta["partitions"]["enzyme"]["targets"]
     val_panel = ds_dir / ds_meta["partitions"]["validation"]["targets"]
-    shard_root = Path(ds_meta["shared_readonly_assets"]["training_shard_root"])
+    shard_root = args.shard_root.resolve() if args.shard_root is not None else Path(ds_meta["shared_readonly_assets"]["training_shard_root"])
 
     entries, _ = targeted_training_entries(enzyme_combined, enzyme_targets, 5044)
     store = RecordStore(enzyme_combined, shard_root)

@@ -1,59 +1,66 @@
 # EnzyArena 实证驱动的酶活性 GRPO 强化学习模块
 
-本目录在 `cloud` 分支实现了面向 **LigandChorus（兼容 V1 冻结编码器与 V2.1 虚拟 Cβ 边更新解码器）** 的多信号酶活性强化学习模块，以 **EnzyArena**（Zeng et al., bioRxiv `10.64898/2026.03.29.715152` / *JCIM* 2026）439 个同实验条件基准的实证结论为依据，替代 CatIF-RL 的纯监督动力学奖励。
-
-- **V2.1 GRPO 阶段实验报告与问题复盘（Pilot-1 / Run 1 / Run 2 + 同多样性公平对照）**：[REPORT_V2_1_GRPO.md](REPORT_V2_1_GRPO.md)
-- **128 未见验证酶四轮实测汇总 JSON**：[results/v2_1_grpo_val128_summary.json](results/v2_1_grpo_val128_summary.json)
+本目录在 `cloud` 分支实现了面向 **LigandChorus（兼容 V1 冻结编码器、V2.1 与即将合入的 V2.2 干净残差解码器）** 的多信号酶活性强化学习模块，以 **EnzyArena**（Zeng et al., bioRxiv `10.64898/2026.03.29.715152` / *JCIM* 2026）439 个同实验条件基准为依据，替代 CatIF-RL 的纯监督动力学奖励。
 
 ---
 
-## 一、为什么替换 CatIF-RL 的纯动力学奖励（439 数据集实测对照）
+## 一、目录结构与编号索引
 
-直接基于 [zishuozeng/EnzyArena](https://github.com/zishuozeng/EnzyArena) 原始评测表（25 个独立文献突变集 + 293 个 BRENDA + 121 个 SABIO-RK），运行 `benchmark_enzyarena.py` 实测各组合策略（统一按**“分越高 = 催化活性越高”**物理同向对齐；完整 JSON 见 [results/enzyarena_consensus_benchmark.json](results/enzyarena_consensus_benchmark.json)）：
+> Python 可执行脚本保留标准无数字前缀模块名，确保 `reproduction.enzyarena_rl.*` 导入链与复现命令完全稳定；流程与文档按编号统一索引。
 
-| 奖励/排序策略 | 独立 25 突变集<br>Fisher-z（正集数 / Top20% 精确率） | BRENDA 293<br>Fisher-z（Top20%） | SABIO-RK 121<br>Fisher-z（Top20%） |
-|---|---|---|---|
+```text
+reproduction/enzyarena_rl/
+├── README.md                                        # [00] 模块总入口与五步运行流程
+├── docs/                                            # [D] 编号文档目录
+│   ├── 01_V2_1_GRPO_实验报告与问题复盘.md            # [D01] V2.1-40k 四轮实测与 RL v1.2 突破
+│   └── 02_V2_2衔接与ModeB正式强化学习方案.md         # [D02] V2.2-125k 衔接清单与 Mode-B 方案
+├── benchmark_enzyarena.py                           # [Stage 01] 复现 EnzyArena 439 集共识基准
+├── precompute_wt_marginals.py                       # [Stage 02] 预计算 Mode-A [L, 20] 三评委缓存
+├── train_grpo.py                                    # [Stage 03] 混合残基+序列级 GRPO 训练入口
+├── eval_rl_vs_base.py                               # [Stage 04] 128 未见酶双口径配对评测
+├── results/                                         # [R] 结构化评测结果台账
+│   ├── README.md                                    #      编号台账 (R01-R04)
+│   ├── enzyarena_consensus_benchmark.json           # [R01] EnzyArena 439 集基准数据
+│   └── v2_1_grpo_val128_summary.json                # [R02] V2.1 四轮 128 酶评测汇总 (含 RL v1.2)
+└── tests/                                           # [T] 数学不变量与梯度流单元测试
+    └── test_grpo_and_rewards.py                     # [T01] 9 项核心单测 (本地/服务器 <4s)
+```
+
+核心库文件位于仓库主包：
+- [`ligandchorus/rl_rewards.py`](../../ligandchorus/rl_rewards.py)：`ConsensusRankAggregator`、`StabilityGate`、`CatalyticSiteReward`、`structure_conditional_logp`、`ESMZeroShotScorer`、`WTMarginalCache`、`CompositeEnzymeReward`。
+- [`ligandchorus/grpo.py`](../../ligandchorus/grpo.py)：`GRPOConfig`、`prepare_policy_for_grpo`、`draw_group_candidates`、混合残基+序列优势 `grpo_loss_for_group` 与严格非负 Schulman `k3 KL`。
+
+---
+
+## 二、核心实证结论摘要
+
+### 1. EnzyArena 439 数据集共识基准（`R01`）
+基于 [zishuozeng/EnzyArena](https://github.com/zishuozeng/EnzyArena) 原始评测表统一按**分越高 = 催化活性越高**对齐：
+
+| 奖励/排序策略 | 独立 25 突变集 Fisher-z（正集数 / Top20%） | BRENDA 293 Fisher-z（Top20%） | SABIO-RK 121 Fisher-z（Top20%） |
+|---|---:|---:|---:|
 | CatIF-RL 动力学集成 (`UniKP + CataPro + DLKcat`) | `+0.1878` (`15/25`, `0.474`) | `+0.1329` (`0.529`) | `+0.2579` (`0.572`) |
 | 零样本双核 (`ESM-1v + SaProt`) | `+0.4416` (`16/25`, `0.546`) | `+0.2876` (`0.601`) | `+0.3099` (`0.667`) |
-| 零样本全 5 共识 (`ESM-1v + VESPA + GEMME + SaProt + ProSST`) | `+0.4407` (`18/25`, **`0.630`**) | `+0.2920` (`0.626`) | `+0.3502` (`0.654`) |
 | **本方案核心 (`ESM-1v + SaProt` + 铰链 `ThermoMPNN`)** | **`+0.4465`** (`16/25`, `0.546`) | **`+0.2884`** (`0.601`) | **`+0.3102`** (`0.661`) |
-| **本方案全量 (`ESM-1v + SaProt + GEMME` + 铰链 `ThermoMPNN`)** | **`+0.4451`** (`18/25`, `0.510`) | **`+0.2961`** (**`0.638`**) | **`+0.3455`** (**`0.692`**) |
+| **本方案全量 (`ESM-1v + SaProt + GEMME` + 铰链 `ThermoMPNN`)** | **`+0.4451`** (`18/25`, `0.510`) | **`+0.2961`** (`0.638`) | **`+0.3455`** (`0.692`) |
 
-关键实证结论：
-1. CatIF-RL 的动力学三件套在独立突变集上 `Top-20%` 精确率仅 `0.474`（弱于随机 `0.50`）；
-2. **多零样本共识 + 铰链稳定性门控（Hinge `ThermoMPNN`）** 在全部三个拆分上均一致提升 Fisher-z（独立 25 集 `+0.4465` 约为 CatIF-RL 的 **2.38 倍**）；
-3. 结合 LigandChorus 的 **3D 骨架 + 底物配体条件生成能力** 与 **v2 酶集（8,487 独立 PDB，含 2,583 条 M-CSA 催化位点）**，形成“配体几何底座 + 零样本功能共识 + 催化位点留存 + 稳定性底线门控”四信号闭环。
+### 2. V2.1-40k 底座上的 RL v1.2 实测突破（`D01` / `R02`）
+在 128 个完全未见验证酶上，**RL v1.2**（`zs=0.88 / stab=0.12`, `stab_cap=0.20`, `token_adv=0.80`, `floor=-0.10`, `kl_beta=0.08`）实现固定温度与严格同多样性（`±0.24 pp`）双口径三评委全胜：
+- **同温 (`0.22 / 0.29`)**：`ESM-1v +0.0515/res`（`75.0%` 胜率）、`SaProt +0.0465/res`（`78.9%` 胜率）、`ThermoMPNN +0.0115 kcal/mol/res`（`91.4%` 胜率，通过率 `+10.8 pp` 至 `72.8%`）、整链恢复率 `51.05%`。
+- **严格同多样性 (`0.26 / 0.36`, 偏差 `±0.24 pp`)**：`ESM-1v +0.0237/res`（`64.8%`）、`SaProt +0.0182/res`（`64.1%`）、`ThermoMPNN +0.0074 kcal/mol/res`（`82.0%`，通过率 `+6.8 pp` 至 `68.8%`）。
 
----
-
-## 二、模块架构
-
-- [`ligandchorus/rl_rewards.py`](../../ligandchorus/rl_rewards.py)
-  - `ConsensusRankAggregator`：组内百分位秩共识聚合，消除不同模型尺度差异；
-  - `StabilityGate`：铰链式稳定性底线门控（达标即截断为 `1.0`，避免无界刷稳定性导致活性-稳定性权衡失衡）；
-  - `CatalyticSiteReward`：M-CSA 催化残基留存率 + 活性口袋/金属配位残基（`H/C/D/E`）保留打分；
-  - `structure_conditional_logp`：基于冻结参考 LigandChorus 模型的配体条件结构似然打分；
-  - `ESMZeroShotScorer`：惰性加载的 `ESM-1v / ESM-2 / SaProt` WT-marginal 零样本打分适配器；
-  - `CompositeEnzymeReward`：输出总奖励与逐项拆解字典（`RewardBundle`），支持训练奖励与独立验收指标解耦。
-- [`ligandchorus/grpo.py`](../../ligandchorus/grpo.py)
-  - 面向并行掩码解码器的 **GRPO（Group Relative Policy Optimization）**；
-  - 采用严格非负的 **Schulman k3 KL 估计**（$\exp(\log\pi_{\text{ref}} - \log\pi_\theta) - (\log\pi_{\text{ref}} - \log\pi_\theta) - 1 \ge 0$），修复 CatIF-RL 的 clipped MSE KL 近似缺陷；
-  - 支持对 M-CSA 催化位点施加更高 KL 保护（`catalytic_kl_mult`）、可选锁定催化基序（`lock_catalytic_positions`）与监督锚定损失（`sft_anchor_weight`）；
-  - 统一适配 V1（`StructAwareFlowModel`）与 V2（`LigandChorusV2`）编码/解码接口。
-- [`reproduction/enzyarena_rl/benchmark_enzyarena.py`](benchmark_enzyarena.py)：复现 20 模型与共识奖励组合在 EnzyArena 上的 Fisher-z / Top-20% 精确率评估。
-- [`reproduction/enzyarena_rl/train_grpo.py`](train_grpo.py)：直接对接 `reproduction/enzyme_dataset_v2/loader.py`（8,487 酶训练集）的端到端 GRPO 训练与 `--smoke` 验证入口。
-- [`reproduction/enzyarena_rl/tests/test_grpo_and_rewards.py`](tests/test_grpo_and_rewards.py)：奖励组件、k3 KL 数学不变量与真实 `LigandChorus` 前反向梯度流单元测试。
+下一步对接同学 **V2.2-125k 正式底座** 并升级 **Mode-B 非线性整序打分 + 独立三维重折叠验收**，完整实施细则见 [`docs/02_V2_2衔接与ModeB正式强化学习方案.md`](docs/02_V2_2衔接与ModeB正式强化学习方案.md)。
 
 ---
 
-## 三、运行与测试命令
+## 三、标准五步运行流程
 
-### 1. 单元测试（本地或服务器均可在数秒内完成）
+### `[Stage 00]` 单元测试（本地或服务器 <4 秒）
 ```bash
 python -m unittest discover -s reproduction/enzyarena_rl/tests -v
 ```
 
-### 2. 复现 EnzyArena 439 数据集共识基准
+### `[Stage 01]` 复现 EnzyArena 439 集共识基准
 ```bash
 python reproduction/enzyarena_rl/benchmark_enzyarena.py \
   --papers-csv /path/to/Benchmarking_multiple_models_from_papers.csv \
@@ -62,32 +69,36 @@ python reproduction/enzyarena_rl/benchmark_enzyarena.py \
   --output reproduction/enzyarena_rl/results/enzyarena_consensus_benchmark.json
 ```
 
-### 3. Mode-A 预计算 WT-marginal 查表缓存（零显存占用）
+### `[Stage 02]` 预计算 7,741 酶 Mode-A 查表缓存（GPU 1 约 22 分钟，训练期 0 显存）
 ```bash
 python reproduction/enzyarena_rl/precompute_wt_marginals.py \
   --dataset-v2 /data_raid/lyzhao/enzyme_dataset_v2_20261130/manifests/dataset_v2.json \
   --max-release-date 2025-07-31 \
-  --models esm1v,saprot \
+  --models esm1v,saprot,thermompnn \
   --out-dir /data_raid/lyzhao/rl_cache/wt_marginals \
   --fp16
 ```
 
-### 4. 在 Enzyme Dataset V2 上运行 GRPO 冒烟检验 / 正式微调（自动识别 V1 / V2.1 权重）
+### `[Stage 03]` 混合残基+序列级 GRPO 训练（RL v1.2 推荐配方）
 ```bash
-# 4 步快速冒烟检验（自动识别 V2.1 架构并启用 3+1 骨架优先采样）
 python reproduction/enzyarena_rl/train_grpo.py \
   --dataset-v2 /data_raid/lyzhao/enzyme_dataset_v2_20261130/manifests/dataset_v2.json \
   --max-release-date 2025-07-31 \
-  --init-weights /data_raid/yxhuang/ligandchorus_v2_20261130/v2_1_pilot40k/v2_best.pt \
-  --out /data_raid/lyzhao/enzyarena_grpo_v2_smoke \
-  --device cpu --smoke
-
-# 接入 Mode-A 预计算缓存进行正式 V2.1 GRPO 微调（单卡零显存冲突）
-python reproduction/enzyarena_rl/train_grpo.py \
-  --dataset-v2 /data_raid/lyzhao/enzyme_dataset_v2_20261130/manifests/dataset_v2.json \
-  --max-release-date 2025-07-31 \
-  --init-weights /data_raid/yxhuang/ligandchorus_v2_20261130/v2_1_pilot40k/v2_best.pt \
+  --init-weights /path/to/supervised_base.pt \
   --wt-marginal-cache /data_raid/lyzhao/rl_cache/wt_marginals \
-  --out /data_raid/lyzhao/enzyarena_grpo_v2_run1 \
-  --steps 2000 --group-size 8 --kl-beta 0.04 --sft-anchor 0.1
+  --out /data_raid/lyzhao/enzyarena_grpo_run \
+  --steps 1600 --group-size 12 --grad-accum 8 \
+  --token-adv-weight 0.80 --zs-token-weight 0.88 --stab-token-weight 0.12 --stab-token-cap 0.20 \
+  --stability-floor -0.10 --stability-scale 0.08 \
+  --kl-beta 0.08 --lr 1.5e-5 --cosine-lr --sft-anchor 0.0 --seed 2027
+```
+
+### `[Stage 04]` 128 未见酶双口径（同温 + 严格同多样性）配对评测
+```bash
+python reproduction/enzyarena_rl/eval_rl_vs_base.py \
+  --base-weights /path/to/supervised_base.pt \
+  --rl-weights /data_raid/lyzhao/enzyarena_grpo_run/grpo_last.pt \
+  --wt-marginal-cache /data_raid/lyzhao/rl_cache/wt_marginals \
+  --inside-temp 0.22 --outside-temp 0.29 \
+  --out /data_raid/lyzhao/enzyarena_grpo_run/val128_fixed_vs_base.json
 ```

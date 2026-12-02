@@ -3,7 +3,7 @@
 - **日期**：2026-12-02（2026-12-01 首版，2026-12-02 增补 RL v1.2 实测突破）
 - **分支与基准提交**：`Allure0071/LigandChorus` · `cloud`（已合入 `origin/main@b036e34` V2.1 40k 归档；RL v1.2 可配权重提交于 `38fbd42`，本地与服务器 `9/9` 单元测试全过）
 - **监督底座起点**：`v2_step40000.pt`（同学 GPU 0 40,000 步完训锁定权重，SHA-256 `ecc63b791d766cc4d5f2c8779e4e2c0516bb3b25312ffe0bac3726479389f60e`，锁定温度 `0.22 / 0.29`）
-- **原始汇总数据**：[results/v2_1_grpo_val128_summary.json](results/v2_1_grpo_val128_summary.json)
+- **原始汇总数据**：[results/v2_1_grpo_val128_summary.json](../results/v2_1_grpo_val128_summary.json)
 
 ---
 

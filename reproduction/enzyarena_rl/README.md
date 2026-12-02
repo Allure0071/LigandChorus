@@ -13,7 +13,8 @@ reproduction/enzyarena_rl/
 ├── README.md                                        # [00] 模块总入口与五步运行流程
 ├── docs/                                            # [D] 编号文档目录
 │   ├── 01_V2_1_GRPO_实验报告与问题复盘.md            # [D01] V2.1-40k 四轮实测与 RL v1.2 突破
-│   └── 02_V2_2衔接与ModeB正式强化学习方案.md         # [D02] V2.2-125k 衔接清单与 Mode-B 方案
+│   ├── 02_V2_2衔接与ModeB正式强化学习方案.md         # [D02] V2.2-125k 衔接清单与 Mode-B 方案
+│   └── 03_V2_2_125k_GRPO_StageA与ModeB实测报告.md   # [D03] V2.2-125k Stage-A + Stage-B Mode-B 实测
 ├── benchmark_enzyarena.py                           # [Stage 01] 复现 EnzyArena 439 集共识基准
 ├── precompute_wt_marginals.py                       # [Stage 02] 预计算 Mode-A [L, 20] 三评委缓存
 ├── train_grpo.py                                    # [Stage 03] 混合残基+序列级 GRPO 训练入口
@@ -21,9 +22,10 @@ reproduction/enzyarena_rl/
 ├── results/                                         # [R] 结构化评测结果台账
 │   ├── README.md                                    #      编号台账 (R01-R04)
 │   ├── enzyarena_consensus_benchmark.json           # [R01] EnzyArena 439 集基准数据
-│   └── v2_1_grpo_val128_summary.json                # [R02] V2.1 四轮 128 酶评测汇总 (含 RL v1.2)
+│   ├── v2_1_grpo_val128_summary.json                # [R02] V2.1 四轮 128 酶评测汇总 (含 RL v1.2)
+│   └── v2_2_125k_grpo_val128_summary.json           # [R03] V2.2-125k Stage-A & Mode-B 评测汇总
 └── tests/                                           # [T] 数学不变量与梯度流单元测试
-    └── test_grpo_and_rewards.py                     # [T01] 9 项核心单测 (本地/服务器 <4s)
+    └── test_grpo_and_rewards.py                     # [T01] 11 项核心单测 (本地/服务器 <4s)
 ```
 
 核心库文件位于仓库主包：

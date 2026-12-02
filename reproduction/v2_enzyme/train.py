@@ -152,14 +152,15 @@ def run_v2_validation(
     *,
     inside=0.18,
     outside=0.24,
-    rounds=3,
-    refine_rounds=1,
+    rounds=1,
+    refine_rounds=0,
     remask_frac=0.20,
-    shell_bonus=-0.15,
+    shell_bonus=0.0,
 ):
-    """Evaluate V2.1 multi-step, 1-shot baseline, AND Oracle LOO on 128 validation enzymes."""
+    """Evaluate primary sampler, counterpart (1-shot or 4-pass), AND Oracle LOO on 128 val enzymes."""
     model.eval()
-    per_struct, per_1shot = [], []
+    is_primary_1shot = (rounds == 1 and refine_rounds == 0)
+    per_struct, per_alt = [], []
     loo_scores = []
     for i, case in enumerate(val_cases):
         f = gpu(case.features)
@@ -173,16 +174,24 @@ def run_v2_validation(
             remask_frac=remask_frac, shell_bonus=shell_bonus,
             seed=val_seed + i,
         )
-        pred_1s = model.sample_v2(
-            enc, mask, design, samples=10,
-            inside=inside, outside=outside,
-            rounds=1, refine_rounds=0, shell_bonus=0.0,
-            seed=val_seed + i,
-        )
+        if is_primary_1shot:
+            pred_alt = model.sample_v2(
+                enc, mask, design, samples=10,
+                inside=inside, outside=outside,
+                rounds=3, refine_rounds=1, remask_frac=0.20, shell_bonus=0.0,
+                seed=val_seed + i,
+            )
+        else:
+            pred_alt = model.sample_v2(
+                enc, mask, design, samples=10,
+                inside=inside, outside=outside,
+                rounds=1, refine_rounds=0, shell_bonus=0.0,
+                seed=val_seed + i,
+            )
         chain_m = case.chain_mask[0].to(DEVICE)
         pocket_p = case.pocket_positions.to(DEVICE)
         per_struct.append(val_metrics(pred, f["S"], chain_m, pocket_p, pairs))
-        per_1shot.append(val_metrics(pred_1s, f["S"], chain_m, pocket_p, pairs))
+        per_alt.append(val_metrics(pred_alt, f["S"], chain_m, pocket_p, pairs))
 
         P = int(pocket_p.numel())
         native = f["S"]
@@ -214,11 +223,17 @@ def run_v2_validation(
     if not model.unfreeze_encoder:
         model.ligandmpnn.eval()
     metric_names = ("pocket_recovery", "chain_recovery", "pocket_diversity", "chain_diversity")
+    med_primary = {k: median(r[k] for r in per_struct) for k in metric_names}
+    mean_primary = {k: mean(r[k] for r in per_struct) for k in metric_names}
+    med_alt = {k: median(r[k] for r in per_alt) for k in metric_names}
+    mean_alt = {k: mean(r[k] for r in per_alt) for k in metric_names}
     return {
-        "median": {k: median(r[k] for r in per_struct) for k in metric_names},
-        "mean": {k: mean(r[k] for r in per_struct) for k in metric_names},
-        "oneshot_median": {k: median(r[k] for r in per_1shot) for k in metric_names},
-        "oneshot_mean": {k: mean(r[k] for r in per_1shot) for k in metric_names},
+        "median": med_primary,
+        "mean": mean_primary,
+        "oneshot_median": med_primary if is_primary_1shot else med_alt,
+        "oneshot_mean": mean_primary if is_primary_1shot else mean_alt,
+        "fourpass_median": med_alt if is_primary_1shot else med_primary,
+        "fourpass_mean": mean_alt if is_primary_1shot else mean_primary,
         "oracle_loo_pocket_median": median(loo_scores),
         "oracle_loo_pocket_mean": mean(loo_scores),
         "per_structure": per_struct,
@@ -315,6 +330,8 @@ def train(args):
         use_vcb=args.use_vcb,
         unfreeze_encoder=args.unfreeze_encoder,
         use_edge_update=args.use_edge_update,
+        clean_residual=args.clean_residual,
+        decoder_dropout=args.decoder_dropout,
         shell_cb_cutoff=args.shell_cb_cutoff,
         shell_cos_min=args.shell_cos_min,
         shell_ca_cutoff=5.0,
@@ -346,7 +363,7 @@ def train(args):
     n_enc_params = sum(p.numel() for p in model.encoder_parameters())
     n_dec_params = sum(p.numel() for p in model.decoder_parameters())
     protocol = {
-        "kind": "ligandchorus_v2_1_single_stage_80_20_mixed",
+        "kind": "ligandchorus_v2_2_clean_residual_80_20_mixed",
         "code_commit": git_commit_sha(),
         "dataset_name": ds_meta["name"],
         "general_sha256": expected["general"],
@@ -359,10 +376,12 @@ def train(args):
         "use_vcb": bool(args.use_vcb),
         "unfreeze_encoder": bool(args.unfreeze_encoder),
         "use_edge_update": bool(args.use_edge_update),
+        "clean_residual": bool(args.clean_residual),
+        "decoder_dropout": args.decoder_dropout,
         "remask_train": bool(args.remask_train),
         "remask_prob": args.remask_prob,
         "anisotropic_mask": bool(args.anisotropic_mask),
-        "anisotropic_direction": "scaffold_first",
+        "anisotropic_direction": "scaffold_first" if args.anisotropic_mask else "none",
         "pocket_weight": args.pocket_weight,
         "label_smoothing": args.label_smoothing,
         "shell_cb_cutoff": args.shell_cb_cutoff,
@@ -561,6 +580,8 @@ def train(args):
                 "mean": vres["mean"],
                 "oneshot_median": vres["oneshot_median"],
                 "oneshot_mean": vres["oneshot_mean"],
+                "fourpass_median": vres["fourpass_median"],
+                "fourpass_mean": vres["fourpass_mean"],
                 "oracle_loo_pocket_median": loo_p,
                 "oracle_loo_pocket_mean": vres["oracle_loo_pocket_mean"],
             }
@@ -648,14 +669,16 @@ def parse_args():
     p.add_argument("--use-vcb", action=argparse.BooleanOptionalAction, default=True)
     p.add_argument("--unfreeze-encoder", action=argparse.BooleanOptionalAction, default=False)
     p.add_argument("--use-edge-update", action=argparse.BooleanOptionalAction, default=True)
-    p.add_argument("--remask-train", action=argparse.BooleanOptionalAction, default=True)
-    p.add_argument("--anisotropic-mask", action=argparse.BooleanOptionalAction, default=True)
+    p.add_argument("--clean-residual", action=argparse.BooleanOptionalAction, default=True)
+    p.add_argument("--decoder-dropout", type=float, default=0.0)
+    p.add_argument("--remask-train", action=argparse.BooleanOptionalAction, default=False)
+    p.add_argument("--anisotropic-mask", action=argparse.BooleanOptionalAction, default=False)
     p.add_argument("--remask-prob", type=float, default=0.30)
     p.add_argument("--pocket-weight", type=float, default=1.5)
-    p.add_argument("--label-smoothing", type=float, default=0.05)
+    p.add_argument("--label-smoothing", type=float, default=0.0)
     p.add_argument("--shell-cb-cutoff", type=float, default=6.5)
     p.add_argument("--shell-cos-min", type=float, default=-0.1)
-    p.add_argument("--decoder-lr", type=float, default=1e-4)
+    p.add_argument("--decoder-lr", type=float, default=1.5e-4)
     p.add_argument("--encoder-lr", type=float, default=2e-5)
     p.add_argument("--warmup-steps", type=int, default=500)
     p.add_argument("--val-inside", type=float, default=0.18)
@@ -663,7 +686,7 @@ def parse_args():
     p.add_argument("--val-rounds", type=int, default=3)
     p.add_argument("--val-refine-rounds", type=int, default=1)
     p.add_argument("--val-remask-frac", type=float, default=0.20)
-    p.add_argument("--val-shell-bonus", type=float, default=-0.15)
+    p.add_argument("--val-shell-bonus", type=float, default=0.0)
     p.add_argument("--grad-checkpoint-len", type=int, default=1200)
     p.add_argument("--cache-gb", type=float, default=32.0)
     p.add_argument("--seed", type=int, default=0)

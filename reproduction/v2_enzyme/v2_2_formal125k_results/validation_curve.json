@@ -1,0 +1,1052 @@
+[
+  {
+    "step": 5000,
+    "pocket_recovery": 0.48777778446674347,
+    "median": {
+      "pocket_recovery": 0.48777778446674347,
+      "chain_recovery": 0.4873657673597336,
+      "pocket_diversity": 0.15851852297782898,
+      "chain_diversity": 0.1649290844798088
+    },
+    "mean": {
+      "pocket_recovery": 0.4725617478834465,
+      "chain_recovery": 0.4851581593975425,
+      "pocket_diversity": 0.15736238391400548,
+      "chain_diversity": 0.1690441786777228
+    },
+    "oneshot_median": {
+      "pocket_recovery": 0.4786764681339264,
+      "chain_recovery": 0.48885679244995117,
+      "pocket_diversity": 0.17131445556879044,
+      "chain_diversity": 0.21481499075889587
+    },
+    "oneshot_mean": {
+      "pocket_recovery": 0.4747110246680677,
+      "chain_recovery": 0.48538234271109104,
+      "pocket_diversity": 0.1774466416463838,
+      "chain_diversity": 0.22027598682325333
+    },
+    "fourpass_median": {
+      "pocket_recovery": 0.48777778446674347,
+      "chain_recovery": 0.4873657673597336,
+      "pocket_diversity": 0.15851852297782898,
+      "chain_diversity": 0.1649290844798088
+    },
+    "fourpass_mean": {
+      "pocket_recovery": 0.4725617478834465,
+      "chain_recovery": 0.4851581593975425,
+      "pocket_diversity": 0.15736238391400548,
+      "chain_diversity": 0.1690441786777228
+    },
+    "oracle_loo_pocket_median": 0.5,
+    "oracle_loo_pocket_mean": 0.48257928929524496
+  },
+  {
+    "step": 10000,
+    "pocket_recovery": 0.483771950006485,
+    "median": {
+      "pocket_recovery": 0.483771950006485,
+      "chain_recovery": 0.5004608333110809,
+      "pocket_diversity": 0.14444444328546524,
+      "chain_diversity": 0.1554393172264099
+    },
+    "mean": {
+      "pocket_recovery": 0.48142352188006043,
+      "chain_recovery": 0.4986857892945409,
+      "pocket_diversity": 0.14525611258432036,
+      "chain_diversity": 0.16051199700450525
+    },
+    "oneshot_median": {
+      "pocket_recovery": 0.4908730238676071,
+      "chain_recovery": 0.4988898038864136,
+      "pocket_diversity": 0.17003367096185684,
+      "chain_diversity": 0.20853372663259506
+    },
+    "oneshot_mean": {
+      "pocket_recovery": 0.49163581407628953,
+      "chain_recovery": 0.4963593671564013,
+      "pocket_diversity": 0.1760478230426088,
+      "chain_diversity": 0.21300366090144962
+    },
+    "fourpass_median": {
+      "pocket_recovery": 0.483771950006485,
+      "chain_recovery": 0.5004608333110809,
+      "pocket_diversity": 0.14444444328546524,
+      "chain_diversity": 0.1554393172264099
+    },
+    "fourpass_mean": {
+      "pocket_recovery": 0.48142352188006043,
+      "chain_recovery": 0.4986857892945409,
+      "pocket_diversity": 0.14525611258432036,
+      "chain_diversity": 0.16051199700450525
+    },
+    "oracle_loo_pocket_median": 0.5,
+    "oracle_loo_pocket_mean": 0.4960457405541092
+  },
+  {
+    "step": 15000,
+    "pocket_recovery": 0.5150000154972076,
+    "median": {
+      "pocket_recovery": 0.5150000154972076,
+      "chain_recovery": 0.5101616680622101,
+      "pocket_diversity": 0.1297258362174034,
+      "chain_diversity": 0.14896892756223679
+    },
+    "mean": {
+      "pocket_recovery": 0.5034456306602806,
+      "chain_recovery": 0.5069789558183402,
+      "pocket_diversity": 0.13582927760580787,
+      "chain_diversity": 0.15440710441907868
+    },
+    "oneshot_median": {
+      "pocket_recovery": 0.5094017386436462,
+      "chain_recovery": 0.5050033032894135,
+      "pocket_diversity": 0.15936508029699326,
+      "chain_diversity": 0.20019327104091644
+    },
+    "oneshot_mean": {
+      "pocket_recovery": 0.5002976797986776,
+      "chain_recovery": 0.5023675633128732,
+      "pocket_diversity": 0.16467873461078852,
+      "chain_diversity": 0.20913285901769996
+    },
+    "fourpass_median": {
+      "pocket_recovery": 0.5150000154972076,
+      "chain_recovery": 0.5101616680622101,
+      "pocket_diversity": 0.1297258362174034,
+      "chain_diversity": 0.14896892756223679
+    },
+    "fourpass_mean": {
+      "pocket_recovery": 0.5034456306602806,
+      "chain_recovery": 0.5069789558183402,
+      "pocket_diversity": 0.13582927760580787,
+      "chain_diversity": 0.15440710441907868
+    },
+    "oracle_loo_pocket_median": 0.5313725769519806,
+    "oracle_loo_pocket_mean": 0.520034824963659
+  },
+  {
+    "step": 20000,
+    "pocket_recovery": 0.5095714330673218,
+    "median": {
+      "pocket_recovery": 0.5095714330673218,
+      "chain_recovery": 0.5107967853546143,
+      "pocket_diversity": 0.12529762461781502,
+      "chain_diversity": 0.14816879481077194
+    },
+    "mean": {
+      "pocket_recovery": 0.5133622188586742,
+      "chain_recovery": 0.5119276975747198,
+      "pocket_diversity": 0.13507010156172328,
+      "chain_diversity": 0.1540967575274408
+    },
+    "oneshot_median": {
+      "pocket_recovery": 0.5211111307144165,
+      "chain_recovery": 0.5129373669624329,
+      "pocket_diversity": 0.14338383823633194,
+      "chain_diversity": 0.20014429837465286
+    },
+    "oneshot_mean": {
+      "pocket_recovery": 0.5108832829864696,
+      "chain_recovery": 0.5067203862126917,
+      "pocket_diversity": 0.1587195306274225,
+      "chain_diversity": 0.20818823936861008
+    },
+    "fourpass_median": {
+      "pocket_recovery": 0.5095714330673218,
+      "chain_recovery": 0.5107967853546143,
+      "pocket_diversity": 0.12529762461781502,
+      "chain_diversity": 0.14816879481077194
+    },
+    "fourpass_mean": {
+      "pocket_recovery": 0.5133622188586742,
+      "chain_recovery": 0.5119276975747198,
+      "pocket_diversity": 0.13507010156172328,
+      "chain_diversity": 0.1540967575274408
+    },
+    "oracle_loo_pocket_median": 0.5333333611488342,
+    "oracle_loo_pocket_mean": 0.5262546919402666
+  },
+  {
+    "step": 25000,
+    "pocket_recovery": 0.508545458316803,
+    "median": {
+      "pocket_recovery": 0.508545458316803,
+      "chain_recovery": 0.5216367244720459,
+      "pocket_diversity": 0.1140550822019577,
+      "chain_diversity": 0.1314707025885582
+    },
+    "mean": {
+      "pocket_recovery": 0.5166603421675973,
+      "chain_recovery": 0.5175756600219756,
+      "pocket_diversity": 0.12382725857605692,
+      "chain_diversity": 0.13792670611292124
+    },
+    "oneshot_median": {
+      "pocket_recovery": 0.5310096144676208,
+      "chain_recovery": 0.5122275948524475,
+      "pocket_diversity": 0.15137255191802979,
+      "chain_diversity": 0.19673415273427963
+    },
+    "oneshot_mean": {
+      "pocket_recovery": 0.5215277847601101,
+      "chain_recovery": 0.51138671557419,
+      "pocket_diversity": 0.15992155148705933,
+      "chain_diversity": 0.2041825009509921
+    },
+    "fourpass_median": {
+      "pocket_recovery": 0.508545458316803,
+      "chain_recovery": 0.5216367244720459,
+      "pocket_diversity": 0.1140550822019577,
+      "chain_diversity": 0.1314707025885582
+    },
+    "fourpass_mean": {
+      "pocket_recovery": 0.5166603421675973,
+      "chain_recovery": 0.5175756600219756,
+      "pocket_diversity": 0.12382725857605692,
+      "chain_diversity": 0.13792670611292124
+    },
+    "oracle_loo_pocket_median": 0.5,
+    "oracle_loo_pocket_mean": 0.533084200695157
+  },
+  {
+    "step": 30000,
+    "pocket_recovery": 0.5118823647499084,
+    "median": {
+      "pocket_recovery": 0.5118823647499084,
+      "chain_recovery": 0.5190732181072235,
+      "pocket_diversity": 0.1308913379907608,
+      "chain_diversity": 0.14445766806602478
+    },
+    "mean": {
+      "pocket_recovery": 0.5185316953575239,
+      "chain_recovery": 0.5209738621488214,
+      "pocket_diversity": 0.1290029051961028,
+      "chain_diversity": 0.15043203008826822
+    },
+    "oneshot_median": {
+      "pocket_recovery": 0.5266667008399963,
+      "chain_recovery": 0.516843169927597,
+      "pocket_diversity": 0.15145502984523773,
+      "chain_diversity": 0.19450712203979492
+    },
+    "oneshot_mean": {
+      "pocket_recovery": 0.5238386599812657,
+      "chain_recovery": 0.5153658350463957,
+      "pocket_diversity": 0.15864185824466404,
+      "chain_diversity": 0.20368039642926306
+    },
+    "fourpass_median": {
+      "pocket_recovery": 0.5118823647499084,
+      "chain_recovery": 0.5190732181072235,
+      "pocket_diversity": 0.1308913379907608,
+      "chain_diversity": 0.14445766806602478
+    },
+    "fourpass_mean": {
+      "pocket_recovery": 0.5185316953575239,
+      "chain_recovery": 0.5209738621488214,
+      "pocket_diversity": 0.1290029051961028,
+      "chain_diversity": 0.15043203008826822
+    },
+    "oracle_loo_pocket_median": 0.5454545617103577,
+    "oracle_loo_pocket_mean": 0.5394567621406168
+  },
+  {
+    "step": 35000,
+    "pocket_recovery": 0.534375011920929,
+    "median": {
+      "pocket_recovery": 0.534375011920929,
+      "chain_recovery": 0.5243878662586212,
+      "pocket_diversity": 0.12456139922142029,
+      "chain_diversity": 0.14341441541910172
+    },
+    "mean": {
+      "pocket_recovery": 0.5259867811400909,
+      "chain_recovery": 0.5256897725630552,
+      "pocket_diversity": 0.1272404175324482,
+      "chain_diversity": 0.1482756495825015
+    },
+    "oneshot_median": {
+      "pocket_recovery": 0.5512727499008179,
+      "chain_recovery": 0.5213624238967896,
+      "pocket_diversity": 0.14614899456501007,
+      "chain_diversity": 0.19610553979873657
+    },
+    "oneshot_mean": {
+      "pocket_recovery": 0.5333138618152589,
+      "chain_recovery": 0.518653905717656,
+      "pocket_diversity": 0.15916908379585948,
+      "chain_diversity": 0.2059696187498048
+    },
+    "fourpass_median": {
+      "pocket_recovery": 0.534375011920929,
+      "chain_recovery": 0.5243878662586212,
+      "pocket_diversity": 0.12456139922142029,
+      "chain_diversity": 0.14341441541910172
+    },
+    "fourpass_mean": {
+      "pocket_recovery": 0.5259867811400909,
+      "chain_recovery": 0.5256897725630552,
+      "pocket_diversity": 0.1272404175324482,
+      "chain_diversity": 0.1482756495825015
+    },
+    "oracle_loo_pocket_median": 0.5625,
+    "oracle_loo_pocket_mean": 0.553256320708897
+  },
+  {
+    "step": 40000,
+    "pocket_recovery": 0.5379807949066162,
+    "median": {
+      "pocket_recovery": 0.5379807949066162,
+      "chain_recovery": 0.5254103243350983,
+      "pocket_diversity": 0.12252151221036911,
+      "chain_diversity": 0.13010705262422562
+    },
+    "mean": {
+      "pocket_recovery": 0.5277520339004695,
+      "chain_recovery": 0.5225090668536723,
+      "pocket_diversity": 0.11882634726498509,
+      "chain_diversity": 0.136440028087236
+    },
+    "oneshot_median": {
+      "pocket_recovery": 0.5381817817687988,
+      "chain_recovery": 0.5207220911979675,
+      "pocket_diversity": 0.1586538478732109,
+      "chain_diversity": 0.18865703791379929
+    },
+    "oneshot_mean": {
+      "pocket_recovery": 0.5316136061446741,
+      "chain_recovery": 0.5190191850997508,
+      "pocket_diversity": 0.15744025699677877,
+      "chain_diversity": 0.19408491253852844
+    },
+    "fourpass_median": {
+      "pocket_recovery": 0.5379807949066162,
+      "chain_recovery": 0.5254103243350983,
+      "pocket_diversity": 0.12252151221036911,
+      "chain_diversity": 0.13010705262422562
+    },
+    "fourpass_mean": {
+      "pocket_recovery": 0.5277520339004695,
+      "chain_recovery": 0.5225090668536723,
+      "pocket_diversity": 0.11882634726498509,
+      "chain_diversity": 0.136440028087236
+    },
+    "oracle_loo_pocket_median": 0.563858687877655,
+    "oracle_loo_pocket_mean": 0.5567617301130667
+  },
+  {
+    "step": 45000,
+    "pocket_recovery": 0.5447272658348083,
+    "median": {
+      "pocket_recovery": 0.5447272658348083,
+      "chain_recovery": 0.5307263433933258,
+      "pocket_diversity": 0.10692007839679718,
+      "chain_diversity": 0.1324562132358551
+    },
+    "mean": {
+      "pocket_recovery": 0.5275885708397254,
+      "chain_recovery": 0.528749669669196,
+      "pocket_diversity": 0.11718360942177242,
+      "chain_diversity": 0.13817400456173345
+    },
+    "oneshot_median": {
+      "pocket_recovery": 0.5358974635601044,
+      "chain_recovery": 0.5249701142311096,
+      "pocket_diversity": 0.13609781861305237,
+      "chain_diversity": 0.19122319668531418
+    },
+    "oneshot_mean": {
+      "pocket_recovery": 0.5372993160272017,
+      "chain_recovery": 0.5250937039963901,
+      "pocket_diversity": 0.15030941074655857,
+      "chain_diversity": 0.20105135871563107
+    },
+    "fourpass_median": {
+      "pocket_recovery": 0.5447272658348083,
+      "chain_recovery": 0.5307263433933258,
+      "pocket_diversity": 0.10692007839679718,
+      "chain_diversity": 0.1324562132358551
+    },
+    "fourpass_mean": {
+      "pocket_recovery": 0.5275885708397254,
+      "chain_recovery": 0.528749669669196,
+      "pocket_diversity": 0.11718360942177242,
+      "chain_diversity": 0.13817400456173345
+    },
+    "oracle_loo_pocket_median": 0.5555555820465088,
+    "oracle_loo_pocket_mean": 0.5606633351417258
+  },
+  {
+    "step": 50000,
+    "pocket_recovery": 0.5555555820465088,
+    "median": {
+      "pocket_recovery": 0.5555555820465088,
+      "chain_recovery": 0.5314674079418182,
+      "pocket_diversity": 0.101304542273283,
+      "chain_diversity": 0.12984683364629745
+    },
+    "mean": {
+      "pocket_recovery": 0.5351859689690173,
+      "chain_recovery": 0.5327175736892968,
+      "pocket_diversity": 0.11350295494048623,
+      "chain_diversity": 0.1368886121781543
+    },
+    "oneshot_median": {
+      "pocket_recovery": 0.5345238149166107,
+      "chain_recovery": 0.5295286178588867,
+      "pocket_diversity": 0.14316239207983017,
+      "chain_diversity": 0.18492432683706284
+    },
+    "oneshot_mean": {
+      "pocket_recovery": 0.5351367557886988,
+      "chain_recovery": 0.5267694804351777,
+      "pocket_diversity": 0.1459225939179305,
+      "chain_diversity": 0.19027150666806847
+    },
+    "fourpass_median": {
+      "pocket_recovery": 0.5555555820465088,
+      "chain_recovery": 0.5314674079418182,
+      "pocket_diversity": 0.101304542273283,
+      "chain_diversity": 0.12984683364629745
+    },
+    "fourpass_mean": {
+      "pocket_recovery": 0.5351859689690173,
+      "chain_recovery": 0.5327175736892968,
+      "pocket_diversity": 0.11350295494048623,
+      "chain_diversity": 0.1368886121781543
+    },
+    "oracle_loo_pocket_median": 0.5555555820465088,
+    "oracle_loo_pocket_mean": 0.5583523965906352
+  },
+  {
+    "step": 55000,
+    "pocket_recovery": 0.5444444417953491,
+    "median": {
+      "pocket_recovery": 0.5444444417953491,
+      "chain_recovery": 0.5334218442440033,
+      "pocket_diversity": 0.10764163732528687,
+      "chain_diversity": 0.13269460946321487
+    },
+    "mean": {
+      "pocket_recovery": 0.5447338595986366,
+      "chain_recovery": 0.5323970280587673,
+      "pocket_diversity": 0.11530979760573246,
+      "chain_diversity": 0.13788752956315875
+    },
+    "oneshot_median": {
+      "pocket_recovery": 0.5414215922355652,
+      "chain_recovery": 0.5322751402854919,
+      "pocket_diversity": 0.13589372485876083,
+      "chain_diversity": 0.18861041218042374
+    },
+    "oneshot_mean": {
+      "pocket_recovery": 0.539390196907334,
+      "chain_recovery": 0.5283424574881792,
+      "pocket_diversity": 0.14995662949513644,
+      "chain_diversity": 0.19688198366202414
+    },
+    "fourpass_median": {
+      "pocket_recovery": 0.5444444417953491,
+      "chain_recovery": 0.5334218442440033,
+      "pocket_diversity": 0.10764163732528687,
+      "chain_diversity": 0.13269460946321487
+    },
+    "fourpass_mean": {
+      "pocket_recovery": 0.5447338595986366,
+      "chain_recovery": 0.5323970280587673,
+      "pocket_diversity": 0.11530979760573246,
+      "chain_diversity": 0.13788752956315875
+    },
+    "oracle_loo_pocket_median": 0.5555555820465088,
+    "oracle_loo_pocket_mean": 0.5556567190214992
+  },
+  {
+    "step": 60000,
+    "pocket_recovery": 0.5477272570133209,
+    "median": {
+      "pocket_recovery": 0.5477272570133209,
+      "chain_recovery": 0.5336233377456665,
+      "pocket_diversity": 0.10148809850215912,
+      "chain_diversity": 0.13097473978996277
+    },
+    "mean": {
+      "pocket_recovery": 0.5404742903774604,
+      "chain_recovery": 0.5339101797435433,
+      "pocket_diversity": 0.10622134849836584,
+      "chain_diversity": 0.1369007455650717
+    },
+    "oneshot_median": {
+      "pocket_recovery": 0.5352941155433655,
+      "chain_recovery": 0.530665248632431,
+      "pocket_diversity": 0.13765712082386017,
+      "chain_diversity": 0.1845826357603073
+    },
+    "oneshot_mean": {
+      "pocket_recovery": 0.539240256883204,
+      "chain_recovery": 0.5316623118706048,
+      "pocket_diversity": 0.13870592026069062,
+      "chain_diversity": 0.19287224719300866
+    },
+    "fourpass_median": {
+      "pocket_recovery": 0.5477272570133209,
+      "chain_recovery": 0.5336233377456665,
+      "pocket_diversity": 0.10148809850215912,
+      "chain_diversity": 0.13097473978996277
+    },
+    "fourpass_mean": {
+      "pocket_recovery": 0.5404742903774604,
+      "chain_recovery": 0.5339101797435433,
+      "pocket_diversity": 0.10622134849836584,
+      "chain_diversity": 0.1369007455650717
+    },
+    "oracle_loo_pocket_median": 0.5625,
+    "oracle_loo_pocket_mean": 0.5607829907676205
+  },
+  {
+    "step": 65000,
+    "pocket_recovery": 0.5483333468437195,
+    "median": {
+      "pocket_recovery": 0.5483333468437195,
+      "chain_recovery": 0.5422288477420807,
+      "pocket_diversity": 0.11645299196243286,
+      "chain_diversity": 0.12848765403032303
+    },
+    "mean": {
+      "pocket_recovery": 0.5428536948747933,
+      "chain_recovery": 0.5356255997903645,
+      "pocket_diversity": 0.11799569214781513,
+      "chain_diversity": 0.1329158465960063
+    },
+    "oneshot_median": {
+      "pocket_recovery": 0.5418003499507904,
+      "chain_recovery": 0.5334426462650299,
+      "pocket_diversity": 0.1428571417927742,
+      "chain_diversity": 0.18623024970293045
+    },
+    "oneshot_mean": {
+      "pocket_recovery": 0.5437836414203048,
+      "chain_recovery": 0.5310469144023955,
+      "pocket_diversity": 0.1470024208902032,
+      "chain_diversity": 0.19537435902748257
+    },
+    "fourpass_median": {
+      "pocket_recovery": 0.5483333468437195,
+      "chain_recovery": 0.5422288477420807,
+      "pocket_diversity": 0.11645299196243286,
+      "chain_diversity": 0.12848765403032303
+    },
+    "fourpass_mean": {
+      "pocket_recovery": 0.5428536948747933,
+      "chain_recovery": 0.5356255997903645,
+      "pocket_diversity": 0.11799569214781513,
+      "chain_diversity": 0.1329158465960063
+    },
+    "oracle_loo_pocket_median": 0.550000011920929,
+    "oracle_loo_pocket_mean": 0.5647923138458282
+  },
+  {
+    "step": 70000,
+    "pocket_recovery": 0.562252938747406,
+    "median": {
+      "pocket_recovery": 0.562252938747406,
+      "chain_recovery": 0.5387983322143555,
+      "pocket_diversity": 0.11555555462837219,
+      "chain_diversity": 0.1355164796113968
+    },
+    "mean": {
+      "pocket_recovery": 0.5447804214782082,
+      "chain_recovery": 0.5359712336212397,
+      "pocket_diversity": 0.12105983379296958,
+      "chain_diversity": 0.14132942870492116
+    },
+    "oneshot_median": {
+      "pocket_recovery": 0.547222226858139,
+      "chain_recovery": 0.5382000505924225,
+      "pocket_diversity": 0.14563492685556412,
+      "chain_diversity": 0.19016033411026
+    },
+    "oneshot_mean": {
+      "pocket_recovery": 0.5438974865246564,
+      "chain_recovery": 0.5341191967017949,
+      "pocket_diversity": 0.15072812960715964,
+      "chain_diversity": 0.19896785716991872
+    },
+    "fourpass_median": {
+      "pocket_recovery": 0.562252938747406,
+      "chain_recovery": 0.5387983322143555,
+      "pocket_diversity": 0.11555555462837219,
+      "chain_diversity": 0.1355164796113968
+    },
+    "fourpass_mean": {
+      "pocket_recovery": 0.5447804214782082,
+      "chain_recovery": 0.5359712336212397,
+      "pocket_diversity": 0.12105983379296958,
+      "chain_diversity": 0.14132942870492116
+    },
+    "oracle_loo_pocket_median": 0.5714285969734192,
+    "oracle_loo_pocket_mean": 0.5673693139688112
+  },
+  {
+    "step": 75000,
+    "pocket_recovery": 0.5577777922153473,
+    "median": {
+      "pocket_recovery": 0.5577777922153473,
+      "chain_recovery": 0.5431853532791138,
+      "pocket_diversity": 0.10180556029081345,
+      "chain_diversity": 0.12802182137966156
+    },
+    "mean": {
+      "pocket_recovery": 0.545214913552627,
+      "chain_recovery": 0.5375985214486718,
+      "pocket_diversity": 0.10758916956547182,
+      "chain_diversity": 0.13503120496170595
+    },
+    "oneshot_median": {
+      "pocket_recovery": 0.5514706075191498,
+      "chain_recovery": 0.539180338382721,
+      "pocket_diversity": 0.1399267464876175,
+      "chain_diversity": 0.18245530128479004
+    },
+    "oneshot_mean": {
+      "pocket_recovery": 0.5471866040606983,
+      "chain_recovery": 0.5352716841734946,
+      "pocket_diversity": 0.14310778473736718,
+      "chain_diversity": 0.1905090636573732
+    },
+    "fourpass_median": {
+      "pocket_recovery": 0.5577777922153473,
+      "chain_recovery": 0.5431853532791138,
+      "pocket_diversity": 0.10180556029081345,
+      "chain_diversity": 0.12802182137966156
+    },
+    "fourpass_mean": {
+      "pocket_recovery": 0.545214913552627,
+      "chain_recovery": 0.5375985214486718,
+      "pocket_diversity": 0.10758916956547182,
+      "chain_diversity": 0.13503120496170595
+    },
+    "oracle_loo_pocket_median": 0.5751879811286926,
+    "oracle_loo_pocket_mean": 0.5712732204119675
+  },
+  {
+    "step": 80000,
+    "pocket_recovery": 0.5527777969837189,
+    "median": {
+      "pocket_recovery": 0.5527777969837189,
+      "chain_recovery": 0.5433964133262634,
+      "pocket_diversity": 0.10476190596818924,
+      "chain_diversity": 0.1263255849480629
+    },
+    "mean": {
+      "pocket_recovery": 0.5423575092572719,
+      "chain_recovery": 0.5392048070207238,
+      "pocket_diversity": 0.11156324143667007,
+      "chain_diversity": 0.13123949151486158
+    },
+    "oneshot_median": {
+      "pocket_recovery": 0.5489130318164825,
+      "chain_recovery": 0.5397980213165283,
+      "pocket_diversity": 0.14714285731315613,
+      "chain_diversity": 0.17842857539653778
+    },
+    "oneshot_mean": {
+      "pocket_recovery": 0.5384999172529206,
+      "chain_recovery": 0.5359544653911144,
+      "pocket_diversity": 0.14930065724183805,
+      "chain_diversity": 0.18810573074733838
+    },
+    "fourpass_median": {
+      "pocket_recovery": 0.5527777969837189,
+      "chain_recovery": 0.5433964133262634,
+      "pocket_diversity": 0.10476190596818924,
+      "chain_diversity": 0.1263255849480629
+    },
+    "fourpass_mean": {
+      "pocket_recovery": 0.5423575092572719,
+      "chain_recovery": 0.5392048070207238,
+      "pocket_diversity": 0.11156324143667007,
+      "chain_diversity": 0.13123949151486158
+    },
+    "oracle_loo_pocket_median": 0.6000000238418579,
+    "oracle_loo_pocket_mean": 0.5713674944709055
+  },
+  {
+    "step": 85000,
+    "pocket_recovery": 0.5620192289352417,
+    "median": {
+      "pocket_recovery": 0.5620192289352417,
+      "chain_recovery": 0.5436153411865234,
+      "pocket_diversity": 0.0959850624203682,
+      "chain_diversity": 0.12400608137249947
+    },
+    "mean": {
+      "pocket_recovery": 0.5496916496194899,
+      "chain_recovery": 0.5426906158681959,
+      "pocket_diversity": 0.10567276247456903,
+      "chain_diversity": 0.13009106583194807
+    },
+    "oneshot_median": {
+      "pocket_recovery": 0.5483333468437195,
+      "chain_recovery": 0.5396001040935516,
+      "pocket_diversity": 0.13968254625797272,
+      "chain_diversity": 0.1775251030921936
+    },
+    "oneshot_mean": {
+      "pocket_recovery": 0.5447412304347381,
+      "chain_recovery": 0.5384874176234007,
+      "pocket_diversity": 0.14805415172304492,
+      "chain_diversity": 0.1876639254624024
+    },
+    "fourpass_median": {
+      "pocket_recovery": 0.5620192289352417,
+      "chain_recovery": 0.5436153411865234,
+      "pocket_diversity": 0.0959850624203682,
+      "chain_diversity": 0.12400608137249947
+    },
+    "fourpass_mean": {
+      "pocket_recovery": 0.5496916496194899,
+      "chain_recovery": 0.5426906158681959,
+      "pocket_diversity": 0.10567276247456903,
+      "chain_diversity": 0.13009106583194807
+    },
+    "oracle_loo_pocket_median": 0.5735931098461151,
+    "oracle_loo_pocket_mean": 0.5802953002275899
+  },
+  {
+    "step": 90000,
+    "pocket_recovery": 0.555042028427124,
+    "median": {
+      "pocket_recovery": 0.555042028427124,
+      "chain_recovery": 0.5438448190689087,
+      "pocket_diversity": 0.10415695607662201,
+      "chain_diversity": 0.12443520873785019
+    },
+    "mean": {
+      "pocket_recovery": 0.5505773049662821,
+      "chain_recovery": 0.5385500048287213,
+      "pocket_diversity": 0.11291466264083283,
+      "chain_diversity": 0.12977582478197291
+    },
+    "oneshot_median": {
+      "pocket_recovery": 0.5438750088214874,
+      "chain_recovery": 0.5428448617458344,
+      "pocket_diversity": 0.13950618356466293,
+      "chain_diversity": 0.18117699027061462
+    },
+    "oneshot_mean": {
+      "pocket_recovery": 0.5460354398237541,
+      "chain_recovery": 0.537446556147188,
+      "pocket_diversity": 0.14336987886053976,
+      "chain_diversity": 0.19081838184501976
+    },
+    "fourpass_median": {
+      "pocket_recovery": 0.555042028427124,
+      "chain_recovery": 0.5438448190689087,
+      "pocket_diversity": 0.10415695607662201,
+      "chain_diversity": 0.12443520873785019
+    },
+    "fourpass_mean": {
+      "pocket_recovery": 0.5505773049662821,
+      "chain_recovery": 0.5385500048287213,
+      "pocket_diversity": 0.11291466264083283,
+      "chain_diversity": 0.12977582478197291
+    },
+    "oracle_loo_pocket_median": 0.5773524940013885,
+    "oracle_loo_pocket_mean": 0.5757972950232215
+  },
+  {
+    "step": 95000,
+    "pocket_recovery": 0.5585470199584961,
+    "median": {
+      "pocket_recovery": 0.5585470199584961,
+      "chain_recovery": 0.5442247986793518,
+      "pocket_diversity": 0.10000000149011612,
+      "chain_diversity": 0.12656446546316147
+    },
+    "mean": {
+      "pocket_recovery": 0.5509761663270183,
+      "chain_recovery": 0.5442968145944178,
+      "pocket_diversity": 0.1075713073805673,
+      "chain_diversity": 0.13361278327647597
+    },
+    "oneshot_median": {
+      "pocket_recovery": 0.5558441579341888,
+      "chain_recovery": 0.5391800403594971,
+      "pocket_diversity": 0.1451910436153412,
+      "chain_diversity": 0.17829955369234085
+    },
+    "oneshot_mean": {
+      "pocket_recovery": 0.5446930321049877,
+      "chain_recovery": 0.5400973367504776,
+      "pocket_diversity": 0.14691813645913498,
+      "chain_diversity": 0.18684647302143276
+    },
+    "fourpass_median": {
+      "pocket_recovery": 0.5585470199584961,
+      "chain_recovery": 0.5442247986793518,
+      "pocket_diversity": 0.10000000149011612,
+      "chain_diversity": 0.12656446546316147
+    },
+    "fourpass_mean": {
+      "pocket_recovery": 0.5509761663270183,
+      "chain_recovery": 0.5442968145944178,
+      "pocket_diversity": 0.1075713073805673,
+      "chain_diversity": 0.13361278327647597
+    },
+    "oracle_loo_pocket_median": 0.5625,
+    "oracle_loo_pocket_mean": 0.5738707758137025
+  },
+  {
+    "step": 100000,
+    "pocket_recovery": 0.5639610290527344,
+    "median": {
+      "pocket_recovery": 0.5639610290527344,
+      "chain_recovery": 0.5479417741298676,
+      "pocket_diversity": 0.10363408550620079,
+      "chain_diversity": 0.12720227986574173
+    },
+    "mean": {
+      "pocket_recovery": 0.5523012625635602,
+      "chain_recovery": 0.5443476149812341,
+      "pocket_diversity": 0.10725545601599151,
+      "chain_diversity": 0.13462560652988032
+    },
+    "oneshot_median": {
+      "pocket_recovery": 0.5590909123420715,
+      "chain_recovery": 0.5408561825752258,
+      "pocket_diversity": 0.13333334028720856,
+      "chain_diversity": 0.17980333417654037
+    },
+    "oneshot_mean": {
+      "pocket_recovery": 0.5492102825664915,
+      "chain_recovery": 0.5393643740098923,
+      "pocket_diversity": 0.1395141612010775,
+      "chain_diversity": 0.18807602621382102
+    },
+    "fourpass_median": {
+      "pocket_recovery": 0.5639610290527344,
+      "chain_recovery": 0.5479417741298676,
+      "pocket_diversity": 0.10363408550620079,
+      "chain_diversity": 0.12720227986574173
+    },
+    "fourpass_mean": {
+      "pocket_recovery": 0.5523012625635602,
+      "chain_recovery": 0.5443476149812341,
+      "pocket_diversity": 0.10725545601599151,
+      "chain_diversity": 0.13462560652988032
+    },
+    "oracle_loo_pocket_median": 0.5811403691768646,
+    "oracle_loo_pocket_mean": 0.5797648863517679
+  },
+  {
+    "step": 105000,
+    "pocket_recovery": 0.5657467544078827,
+    "median": {
+      "pocket_recovery": 0.5657467544078827,
+      "chain_recovery": 0.5447703003883362,
+      "pocket_diversity": 0.09898250177502632,
+      "chain_diversity": 0.1221536248922348
+    },
+    "mean": {
+      "pocket_recovery": 0.5491620845277794,
+      "chain_recovery": 0.5424323116894811,
+      "pocket_diversity": 0.10458523229317507,
+      "chain_diversity": 0.13043521909276024
+    },
+    "oneshot_median": {
+      "pocket_recovery": 0.5420168340206146,
+      "chain_recovery": 0.5417699217796326,
+      "pocket_diversity": 0.14095860719680786,
+      "chain_diversity": 0.17683778703212738
+    },
+    "oneshot_mean": {
+      "pocket_recovery": 0.5415976278018206,
+      "chain_recovery": 0.5397131866775453,
+      "pocket_diversity": 0.1440105545843835,
+      "chain_diversity": 0.18692116311285645
+    },
+    "fourpass_median": {
+      "pocket_recovery": 0.5657467544078827,
+      "chain_recovery": 0.5447703003883362,
+      "pocket_diversity": 0.09898250177502632,
+      "chain_diversity": 0.1221536248922348
+    },
+    "fourpass_mean": {
+      "pocket_recovery": 0.5491620845277794,
+      "chain_recovery": 0.5424323116894811,
+      "pocket_diversity": 0.10458523229317507,
+      "chain_diversity": 0.13043521909276024
+    },
+    "oracle_loo_pocket_median": 0.5714285969734192,
+    "oracle_loo_pocket_mean": 0.5713470609043725
+  },
+  {
+    "step": 110000,
+    "pocket_recovery": 0.5599358975887299,
+    "median": {
+      "pocket_recovery": 0.5599358975887299,
+      "chain_recovery": 0.5479995906352997,
+      "pocket_diversity": 0.09792429953813553,
+      "chain_diversity": 0.12257561460137367
+    },
+    "mean": {
+      "pocket_recovery": 0.5521291326731443,
+      "chain_recovery": 0.5447114619892091,
+      "pocket_diversity": 0.10505554401606787,
+      "chain_diversity": 0.13133971573552117
+    },
+    "oneshot_median": {
+      "pocket_recovery": 0.550000011920929,
+      "chain_recovery": 0.5405451655387878,
+      "pocket_diversity": 0.1447712481021881,
+      "chain_diversity": 0.17700142413377762
+    },
+    "oneshot_mean": {
+      "pocket_recovery": 0.5456210119882599,
+      "chain_recovery": 0.5409896995406598,
+      "pocket_diversity": 0.1453885670634918,
+      "chain_diversity": 0.186441809986718
+    },
+    "fourpass_median": {
+      "pocket_recovery": 0.5599358975887299,
+      "chain_recovery": 0.5479995906352997,
+      "pocket_diversity": 0.09792429953813553,
+      "chain_diversity": 0.12257561460137367
+    },
+    "fourpass_mean": {
+      "pocket_recovery": 0.5521291326731443,
+      "chain_recovery": 0.5447114619892091,
+      "pocket_diversity": 0.10505554401606787,
+      "chain_diversity": 0.13133971573552117
+    },
+    "oracle_loo_pocket_median": 0.6000000238418579,
+    "oracle_loo_pocket_mean": 0.5743310462567024
+  },
+  {
+    "step": 115000,
+    "pocket_recovery": 0.561324805021286,
+    "median": {
+      "pocket_recovery": 0.561324805021286,
+      "chain_recovery": 0.5452864468097687,
+      "pocket_diversity": 0.10108605027198792,
+      "chain_diversity": 0.12502790614962578
+    },
+    "mean": {
+      "pocket_recovery": 0.5498363880906254,
+      "chain_recovery": 0.5439082735683769,
+      "pocket_diversity": 0.10774054315697867,
+      "chain_diversity": 0.13134846632601693
+    },
+    "oneshot_median": {
+      "pocket_recovery": 0.5514706075191498,
+      "chain_recovery": 0.5403028130531311,
+      "pocket_diversity": 0.13882353156805038,
+      "chain_diversity": 0.17679234594106674
+    },
+    "oneshot_mean": {
+      "pocket_recovery": 0.5452750259428285,
+      "chain_recovery": 0.5403351776767522,
+      "pocket_diversity": 0.14423817658098415,
+      "chain_diversity": 0.18815430538961664
+    },
+    "fourpass_median": {
+      "pocket_recovery": 0.561324805021286,
+      "chain_recovery": 0.5452864468097687,
+      "pocket_diversity": 0.10108605027198792,
+      "chain_diversity": 0.12502790614962578
+    },
+    "fourpass_mean": {
+      "pocket_recovery": 0.5498363880906254,
+      "chain_recovery": 0.5439082735683769,
+      "pocket_diversity": 0.10774054315697867,
+      "chain_diversity": 0.13134846632601693
+    },
+    "oracle_loo_pocket_median": 0.5895722210407257,
+    "oracle_loo_pocket_mean": 0.5758436490432359
+  },
+  {
+    "step": 120000,
+    "pocket_recovery": 0.5761363506317139,
+    "median": {
+      "pocket_recovery": 0.5761363506317139,
+      "chain_recovery": 0.5476224422454834,
+      "pocket_diversity": 0.10451770573854446,
+      "chain_diversity": 0.12682665884494781
+    },
+    "mean": {
+      "pocket_recovery": 0.5533445685869083,
+      "chain_recovery": 0.5462415951769799,
+      "pocket_diversity": 0.1093718511328916,
+      "chain_diversity": 0.13323617057176307
+    },
+    "oneshot_median": {
+      "pocket_recovery": 0.5480769276618958,
+      "chain_recovery": 0.5441894233226776,
+      "pocket_diversity": 0.13593073934316635,
+      "chain_diversity": 0.17608724534511566
+    },
+    "oneshot_mean": {
+      "pocket_recovery": 0.547035928349942,
+      "chain_recovery": 0.5419626110233366,
+      "pocket_diversity": 0.13978457637131214,
+      "chain_diversity": 0.18548645277041942
+    },
+    "fourpass_median": {
+      "pocket_recovery": 0.5761363506317139,
+      "chain_recovery": 0.5476224422454834,
+      "pocket_diversity": 0.10451770573854446,
+      "chain_diversity": 0.12682665884494781
+    },
+    "fourpass_mean": {
+      "pocket_recovery": 0.5533445685869083,
+      "chain_recovery": 0.5462415951769799,
+      "pocket_diversity": 0.1093718511328916,
+      "chain_diversity": 0.13323617057176307
+    },
+    "oracle_loo_pocket_median": 0.5895722210407257,
+    "oracle_loo_pocket_mean": 0.5766554854926653
+  },
+  {
+    "step": 125000,
+    "pocket_recovery": 0.5669683516025543,
+    "median": {
+      "pocket_recovery": 0.5669683516025543,
+      "chain_recovery": 0.5456704497337341,
+      "pocket_diversity": 0.10476190596818924,
+      "chain_diversity": 0.1252598538994789
+    },
+    "mean": {
+      "pocket_recovery": 0.5520727937109768,
+      "chain_recovery": 0.5435808470938355,
+      "pocket_diversity": 0.10517366009298712,
+      "chain_diversity": 0.1320376539370045
+    },
+    "oneshot_median": {
+      "pocket_recovery": 0.5493927299976349,
+      "chain_recovery": 0.5438273549079895,
+      "pocket_diversity": 0.13757576048374176,
+      "chain_diversity": 0.17896749824285507
+    },
+    "oneshot_mean": {
+      "pocket_recovery": 0.5448822448961437,
+      "chain_recovery": 0.5412554549984634,
+      "pocket_diversity": 0.14364845668023918,
+      "chain_diversity": 0.18981923715909943
+    },
+    "fourpass_median": {
+      "pocket_recovery": 0.5669683516025543,
+      "chain_recovery": 0.5456704497337341,
+      "pocket_diversity": 0.10476190596818924,
+      "chain_diversity": 0.1252598538994789
+    },
+    "fourpass_mean": {
+      "pocket_recovery": 0.5520727937109768,
+      "chain_recovery": 0.5435808470938355,
+      "pocket_diversity": 0.10517366009298712,
+      "chain_diversity": 0.1320376539370045
+    },
+    "oracle_loo_pocket_median": 0.6000000238418579,
+    "oracle_loo_pocket_mean": 0.5735184308723547
+  }
+]

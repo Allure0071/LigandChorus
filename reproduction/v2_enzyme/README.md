@@ -1,10 +1,12 @@
-# LigandChorus V2 / V2.1 Enzyme-Aware Architecture
+# LigandChorus V2 / V2.1 / V2.2 Enzyme-Aware Architecture
 
-本目录包含 **LigandChorus V2 / V2.1** 的训练脚本、校准与评测工具、冒烟测试以及 V2-Pilot 完整诊断报告。
+本目录包含 **LigandChorus V2 / V2.1 / V2.2** 的训练脚本、校准与评测工具、冒烟测试以及各轮完整实验诊断报告。
 
 - 核心模型实现：[ligandchorus/v2_model.py](../../ligandchorus/v2_model.py)
 - **V2-Pilot (40k) 结果复盘与 V2.1 改造详解**：[PILOT_DIAGNOSIS.md](PILOT_DIAGNOSIS.md) · [pilot_40k_results/](pilot_40k_results/)
 - **V2.1-Pilot (40k, Enzyme Dataset V2) 实测结果、深度诊断与 V2.2 修复方案**：[V2_1_PILOT_DIAGNOSIS.md](V2_1_PILOT_DIAGNOSIS.md) · [v2_1_pilot40k_results/](v2_1_pilot40k_results/)
+- **V2.2-Pilot (40k, 干净残差底座) 实测突破与 125k 立项报告**：[V2_2_PILOT_DIAGNOSIS.md](V2_2_PILOT_DIAGNOSIS.md) · [v2_2_pilot40k_results/](v2_2_pilot40k_results/)
+- **V2.2-Formal (125k, 正式锁定基座) 完整训练、精细校准与 140 基准报告**：[V2_2_FORMAL_125K_REPORT.md](V2_2_FORMAL_125K_REPORT.md) · [v2_2_formal125k_results/](v2_2_formal125k_results/)
 
 ## 快速运行命令（服务器 GPU 0）
 

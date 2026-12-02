@@ -1,4 +1,4 @@
-"""LigandChorus V2.1: Virtual-Cβ geometry-biased, edge-updated, scaffold-first 4-pass parallel decoder."""
+"""LigandChorus V2.2: Clean-residual virtual-Cβ + zero-init gated edge-update parallel decoder."""
 
 import torch
 import torch.nn as nn
@@ -67,31 +67,36 @@ def virtual_cb_geometry(feature_dict, *, cb_cutoff=6.5, cos_min=-0.1, ca_cutoff=
 class EdgeUpdateLayer(nn.Module):
     """Lightweight residual edge update for polar/charged sidechain coupling."""
 
-    def __init__(self, hidden_dim: int, bottleneck: int = 128):
+    def __init__(self, hidden_dim: int, bottleneck: int = 128, zero_init: bool = False):
         super().__init__()
+        self.zero_init = zero_init
         self.mlp = nn.Sequential(
             nn.Linear(hidden_dim * 3, bottleneck),
             nn.SiLU(),
             nn.Linear(bottleneck, hidden_dim),
         )
         self.norm = nn.LayerNorm(hidden_dim)
+        self.gate = nn.Parameter(torch.zeros(1, 1, 1, hidden_dim)) if zero_init else None
 
     def forward(self, h_V, h_E, E_idx, mask):
         h_V_j = gather_nodes(h_V, E_idx)
         h_V_i = h_V.unsqueeze(2).expand_as(h_V_j)
         dh = self.mlp(torch.cat([h_V_i, h_V_j, h_E], dim=-1))
+        if self.zero_init:
+            return (h_E + self.gate * self.norm(dh)) * mask[:, :, None, None]
         return self.norm(h_E + dh) * mask[:, :, None, None]
 
 
 class LigandChorusV2(nn.Module):
-    """V2/V2.1 enzyme-aware parallel sequence designer with modular ablation switches.
+    """V2/V2.1/V2.2 enzyme-aware parallel sequence designer with modular ablation switches.
 
-    Key V2.1 defaults informed by V2-Pilot (40k) root-cause diagnosis:
-      - unfreeze_encoder=False: keep pretrained LigandMPNN encoder frozen to preserve
-        its 66.67%+ Oracle LOO ligand-context representation (Step-1 unfreezing degraded
-        Oracle LOO to 62.20% and 1elb|1 to 32.46% at 20k).
-      - sample_v2 defaults to 3-pass scaffold-first unmasking (shell_bonus=-0.15) +
-        1 zero-overhead logits-reusing remask polish (4 total forward passes vs 12 in Pilot).
+    Key V2.2 clean-residual defaults informed by V2.1-Pilot (40k) root-cause diagnosis:
+      - unfreeze_encoder=False: preserve frozen official LigandMPNN encoder (66.67%+ LOO).
+      - clean_residual=True: drop self_seq_norm and self h_S injection (prevents diluting
+        frozen h_V on nonenzymes/scaffold and removes remask identity shortcut); inject
+        virtual-Cβ geometry through a zero-initialized channel gate masked to shell residues
+        only, and zero-init gate EdgeUpdateLayer residuals.
+      - decoder_dropout=0.0: match V1 clean capacity on 57.7k structures.
     """
 
     def __init__(
@@ -103,6 +108,8 @@ class LigandChorusV2(nn.Module):
         use_vcb: bool = True,
         unfreeze_encoder: bool = False,
         use_edge_update: bool = True,
+        clean_residual: bool = True,
+        decoder_dropout: float = 0.0,
         shell_cb_cutoff: float = 6.5,
         shell_cos_min: float = -0.1,
         shell_ca_cutoff: float = 5.0,
@@ -116,6 +123,8 @@ class LigandChorusV2(nn.Module):
         self.use_vcb = use_vcb
         self.unfreeze_encoder = unfreeze_encoder
         self.use_edge_update = use_edge_update
+        self.clean_residual = clean_residual
+        self.decoder_dropout = decoder_dropout
         self.shell_cb_cutoff = shell_cb_cutoff
         self.shell_cos_min = shell_cos_min
         self.shell_ca_cutoff = shell_ca_cutoff
@@ -144,22 +153,24 @@ class LigandChorusV2(nn.Module):
             nn.Linear(1, hidden_dim), nn.SiLU(), nn.Linear(hidden_dim, hidden_dim)
         )
         self.seq_embedding = nn.Embedding(21, hidden_dim)
-        self.self_seq_norm = nn.LayerNorm(hidden_dim)
+        self.self_seq_norm = None if clean_residual else nn.LayerNorm(hidden_dim)
 
         if use_vcb:
             self.vcb_mlp = nn.Sequential(
                 nn.Linear(36, hidden_dim), nn.SiLU(), nn.Linear(hidden_dim, hidden_dim)
             )
             self.vcb_norm = nn.LayerNorm(hidden_dim)
+            self.vcb_gate = nn.Parameter(torch.zeros(1, 1, hidden_dim)) if clean_residual else None
         else:
             self.vcb_mlp = None
             self.vcb_norm = None
+            self.vcb_gate = None
 
         self.decoder_layers = nn.ModuleList(
-            [DecLayer(hidden_dim, hidden_dim * 3, dropout=0.1) for _ in range(num_decoder_layers)]
+            [DecLayer(hidden_dim, hidden_dim * 3, dropout=decoder_dropout) for _ in range(num_decoder_layers)]
         )
         self.edge_updates = (
-            nn.ModuleList([EdgeUpdateLayer(hidden_dim) for _ in range(num_decoder_layers - 1)])
+            nn.ModuleList([EdgeUpdateLayer(hidden_dim, zero_init=clean_residual) for _ in range(num_decoder_layers - 1)])
             if use_edge_update
             else None
         )
@@ -261,11 +272,16 @@ class LigandChorusV2(nn.Module):
         return self.apply_vcb(self.encode_static(feature_dict))
 
     def decode(self, encoded, mask, noisy_sequence, t):
-        h_V, h_E, E_idx, vcb_emb, _ = encoded
+        h_V, h_E, E_idx, vcb_emb, shell = encoded
         B, L = noisy_sequence.shape
         t_emb = self.time_embedding(t.unsqueeze(-1)).unsqueeze(1).expand(B, L, -1)
         h_S = self.seq_embedding(noisy_sequence)
-        h_V = self.self_seq_norm(h_V + t_emb + h_S + (vcb_emb if vcb_emb is not None else 0.0))
+        if self.clean_residual:
+            h_V = h_V + t_emb
+            if vcb_emb is not None:
+                h_V = h_V + self.vcb_gate * (vcb_emb * shell.unsqueeze(-1).to(vcb_emb.dtype))
+        else:
+            h_V = self.self_seq_norm(h_V + t_emb + h_S + (vcb_emb if vcb_emb is not None else 0.0))
 
         use_ckpt = self.training and L > self.grad_checkpoint_len
         for idx_l, layer in enumerate(self.decoder_layers):
@@ -299,10 +315,10 @@ class LigandChorusV2(nn.Module):
         samples: int = 10,
         inside: float = 0.18,
         outside: float = 0.24,
-        rounds: int = 3,
-        refine_rounds: int = 1,
+        rounds: int = 1,
+        refine_rounds: int = 0,
         remask_frac: float = 0.20,
-        shell_bonus: float = -0.15,
+        shell_bonus: float = 0.0,
         seed: int = 0,
         ca_fallback_shell=None,
     ):

@@ -1,0 +1,44 @@
+{
+  "global_step": 125000,
+  "encoder_bitwise_unchanged": true,
+  "cumulative_draws": {
+    "general": 400000,
+    "enzyme": 100000
+  },
+  "cumulative_supervised_residues": {
+    "general": 211641096,
+    "enzyme": 36084449
+  },
+  "best": {
+    "score": 0.5761363506317139,
+    "step": 120000,
+    "oracle_loo": 0.5895722210407257,
+    "oneshot": 0.5480769276618958
+  },
+  "weights": {
+    "v2_best.pt": {
+      "sha256": "56f7791de71de70b562d7be0c1f3a61305321aa013cc139ef43856a6137337f4",
+      "bytes": 15228318
+    },
+    "v2_last.pt": {
+      "sha256": "3635f943c18bc85ab24084bae4784fee27fe68ef122efb89bb90ec75e3a1281a",
+      "bytes": 15228318
+    },
+    "v2_step100000.pt": {
+      "sha256": "618bf9074cdfa5087e470eda55876408937cc41857099ef6e002950594df3507",
+      "bytes": 15230070
+    },
+    "v2_step125000.pt": {
+      "sha256": "d4db976e18de8e2667cf86e660b10054af99ac3d4e544e5438abb23a80045859",
+      "bytes": 15230070
+    },
+    "v2_step40000.pt": {
+      "sha256": "32431e7f3a165c2042992dbff1d9761ea7c756643ac7658bd51f48614bf3fc16",
+      "bytes": 15229778
+    },
+    "v2_step75000.pt": {
+      "sha256": "35c9be5a485ed1f902f8ca57a85a9645e866dc85dc0d40279803ce6b909af413",
+      "bytes": 15229778
+    }
+  }
+}

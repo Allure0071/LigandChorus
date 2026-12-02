@@ -48,6 +48,8 @@ def build_from_protocol(protocol: dict):
         use_vcb=protocol["use_vcb"],
         unfreeze_encoder=protocol["unfreeze_encoder"],
         use_edge_update=protocol["use_edge_update"],
+        clean_residual=bool(protocol.get("clean_residual", False)),
+        decoder_dropout=float(protocol.get("decoder_dropout", 0.1)),
         shell_cb_cutoff=protocol["shell_cb_cutoff"],
         shell_cos_min=protocol["shell_cos_min"],
         shell_ca_cutoff=5.0,
@@ -164,6 +166,40 @@ def pick_best(rows):
     return ordered[0], []
 
 
+def _interp_1d(points, target):
+    pts = sorted(points, key=lambda x: x[0])
+    for (t0, v0), (t1, v1) in zip(pts, pts[1:]):
+        if (v0 <= target <= v1) or (v1 <= target <= v0):
+            if abs(v1 - v0) < 1e-9:
+                return 0.5 * (t0 + t1)
+            return t0 + (target - v0) / (v1 - v0) * (t1 - t0)
+    return min(pts, key=lambda x: abs(x[1] - target))[0]
+
+
+def suggest_fine_grid(cand_rows, ar_ref, seen_names):
+    """Deterministically interpolate (inside*, outside*) from coarse validation grid and build a 4x3 local fine grid."""
+    by_out = defaultdict(list)
+    for r in cand_rows:
+        by_out[r["outside"]].append(r)
+    out_pts = [
+        (b, min(rs, key=lambda r: abs(r["pocket_diversity"] - ar_ref["pocket_diversity"]))["chain_diversity"])
+        for b, rs in by_out.items()
+    ]
+    b_star = _interp_1d(out_pts, ar_ref["chain_diversity"])
+    near_b = min(by_out.keys(), key=lambda b: abs(b - b_star))
+    in_pts = [(r["inside"], r["pocket_diversity"]) for r in by_out[near_b]]
+    a_star = _interp_1d(in_pts, ar_ref["pocket_diversity"])
+
+    a_cands = sorted({round(max(0.05, a_star + d), 2) for d in (-0.02, -0.01, 0.0, 0.01)})
+    b_cands = sorted({round(max(0.05, b_star + d), 2) for d in (-0.01, 0.0, 0.01)})
+    return {
+        f"{a:.2f}_{b:.2f}": (a, b)
+        for a in a_cands
+        for b in b_cands
+        if f"{a:.2f}_{b:.2f}" not in seen_names
+    }
+
+
 def run_calibrate(args):
     t0 = time.monotonic()
     out = args.out.resolve()
@@ -207,11 +243,24 @@ def run_calibrate(args):
     )
 
     cands = discover_v2_candidates(out, args.candidates)
+    existing_map = {}
+    if args.reuse_existing and (out / "calibration_v2.json").is_file():
+        prev = read(out / "calibration_v2.json")
+        if prev.get("decode_params") == dparams:
+            for r in prev.get("all_candidates", []):
+                existing_map[(r["weight_sha256"], r["name"])] = r
+            print(json.dumps({"event": "calibrate_reuse", "reused_rows": len(existing_map)}), flush=True)
+
     print(json.dumps({"event": "calibrate_start", "candidates": [c["path"].name for c in cands], "dparams": dparams}), flush=True)
     base_rows = []
     for c in cands:
-        sc = eval_grid(model, c, cases, base_cfgs, base_seed, pairs, dparams=dparams, label="base_6x6")
-        base_rows.extend(summarize_rows(sc, ar_ref, c, base_cfgs, "base_6x6"))
+        missing = {k: v for k, v in base_cfgs.items() if (c["sha256"], k) not in existing_map}
+        for k in base_cfgs:
+            if (c["sha256"], k) in existing_map:
+                base_rows.append(existing_map[(c["sha256"], k)])
+        if missing:
+            sc = eval_grid(model, c, cases, missing, base_seed, pairs, dparams=dparams, label="base_6x6")
+            base_rows.extend(summarize_rows(sc, ar_ref, c, missing, "base_6x6"))
 
     base_sel, _ = pick_best(base_rows)
     hit_edge = base_sel["inside"] in (min(BASE_GRID), max(BASE_GRID)) or base_sel["outside"] in (min(BASE_GRID), max(BASE_GRID))
@@ -220,10 +269,32 @@ def run_calibrate(args):
     exp_rows = []
     if need_exp:
         for c in cands:
-            sc = eval_grid(model, c, cases, extra_cfgs, base_seed, pairs, dparams=dparams, label="expanded_tier")
-            exp_rows.extend(summarize_rows(sc, ar_ref, c, extra_cfgs, "expanded_tier"))
+            missing = {k: v for k, v in extra_cfgs.items() if (c["sha256"], k) not in existing_map}
+            for k in extra_cfgs:
+                if (c["sha256"], k) in existing_map:
+                    exp_rows.append(existing_map[(c["sha256"], k)])
+            if missing:
+                sc = eval_grid(model, c, cases, missing, base_seed, pairs, dparams=dparams, label="expanded_tier")
+                exp_rows.extend(summarize_rows(sc, ar_ref, c, missing, "expanded_tier"))
 
-    all_rows = base_rows + exp_rows
+    coarse_rows = base_rows + exp_rows
+    coarse_sel, _ = pick_best(coarse_rows)
+    need_fine = (not args.smoke) and (not args.no_expand) and (not coarse_sel["within_one_pp"])
+    fine_rows = []
+    if need_fine:
+        for c in cands:
+            c_rows = [r for r in coarse_rows if r["weight_sha256"] == c["sha256"]]
+            seen = {r["name"] for r in c_rows}
+            fine_cfgs = suggest_fine_grid(c_rows, ar_ref, seen)
+            missing = {k: v for k, v in fine_cfgs.items() if (c["sha256"], k) not in existing_map}
+            for k in fine_cfgs:
+                if (c["sha256"], k) in existing_map:
+                    fine_rows.append(existing_map[(c["sha256"], k)])
+            if missing:
+                sc = eval_grid(model, c, cases, missing, base_seed, pairs, dparams=dparams, label="fine_tier")
+                fine_rows.extend(summarize_rows(sc, ar_ref, c, missing, "fine_tier"))
+
+    all_rows = coarse_rows + fine_rows
     final_sel, all_feas = pick_best(all_rows)
 
     close = (
@@ -266,6 +337,7 @@ def run_calibrate(args):
         "official_ligandmpnn_reference": ar_ref,
         "base_6x6_selected": base_sel,
         "expanded_triggered": need_exp,
+        "fine_triggered": need_fine,
         "final_selected": final_sel,
         "three_seed_stability_check": seed_checks,
         "all_candidates": all_rows,
@@ -478,6 +550,7 @@ def main():
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--candidates", type=str, default="auto")
     p.add_argument("--no-expand", action="store_true")
+    p.add_argument("--reuse-existing", action="store_true")
     p.add_argument("--smoke", action="store_true")
     args = p.parse_args()
     if args.phase == "calibrate":

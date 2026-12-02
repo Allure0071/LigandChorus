@@ -447,6 +447,103 @@ class ESMZeroShotScorer:
         )
         return score_from_wt_marginal_table(table, wt_tok, cand_tok)
 
+    def _encode_sequence_ids(self, sequence: str) -> list[int]:
+        unk = int(self.tokenizer.unk_token_id)
+        return [int(self.aa_token_ids.get(aa, unk)) for aa in sequence]
+
+    @torch.inference_mode()
+    def score_mutants_masked_pll(
+        self,
+        wt_sequence: str,
+        candidate_sequences: Sequence[str],
+        *,
+        pocket_positions: Sequence[int] | None = None,
+        num_blocks: int = 4,
+        mask_frac: float = 0.15,
+        batch_size: int = 16,
+        max_window: int = 1022,
+        seed: int = 0,
+    ) -> np.ndarray:
+        """Mode-B nonlinear full-sequence stochastic block-masked PLL (per masked residue).
+
+        Uses shared disjoint mask blocks across all candidates in the group (common random
+        numbers) with pocket-position priority, avoiding both unmasked self-copy bias and
+        O(G * L) single-site forward passes.
+        """
+        n_cand = len(candidate_sequences)
+        length = len(wt_sequence)
+        if n_cand == 0:
+            return np.zeros(0, dtype=np.float64)
+        if length == 0:
+            return np.zeros(n_cand, dtype=np.float64)
+
+        valid_pos = [i for i, aa in enumerate(wt_sequence) if aa in AA_TO_IDX]
+        if not valid_pos:
+            return np.zeros(n_cand, dtype=np.float64)
+
+        rng = np.random.RandomState(int(seed))
+        m_blk = max(1, int(num_blocks))
+        blk_size = max(1, min(len(valid_pos), int(round(len(valid_pos) * float(mask_frac)))))
+        total_pick = min(len(valid_pos), m_blk * blk_size)
+
+        pocket_set = {int(p) for p in (pocket_positions or []) if 0 <= int(p) < length and wt_sequence[int(p)] in AA_TO_IDX}
+        non_pocket = [p for p in valid_pos if p not in pocket_set]
+        chosen = list(sorted(pocket_set))
+        if len(chosen) > total_pick:
+            chosen = rng.choice(chosen, size=total_pick, replace=False).tolist()
+        elif len(chosen) < total_pick and non_pocket:
+            need = min(len(non_pocket), total_pick - len(chosen))
+            chosen.extend(rng.choice(non_pocket, size=need, replace=False).tolist())
+        rng.shuffle(chosen)
+
+        blocks = [np.sort(b).astype(np.int64) for b in np.array_split(chosen, m_blk) if b.size > 0]
+        if not blocks:
+            return np.zeros(n_cand, dtype=np.float64)
+
+        cls_id = int(self.tokenizer.cls_token_id)
+        eos_id = int(self.tokenizer.eos_token_id)
+        mask_id = int(self.tokenizer.mask_token_id)
+        cand_ids = [np.asarray(self._encode_sequence_ids(seq), dtype=np.int64) for seq in candidate_sequences]
+
+        # Split long enzymes (>max_window) into non-overlapping chunks so every masked position fits cleanly
+        chunk_ranges = [(s0, min(length, s0 + max_window)) for s0 in range(0, length, max_window)]
+        scores = np.zeros(n_cand, dtype=np.float64)
+        counts = np.zeros(n_cand, dtype=np.float64)
+
+        for s0, s1 in chunk_ranges:
+            c_len = s1 - s0
+            chunk_blocks = [b[(b >= s0) & (b < s1)] - s0 for b in blocks]
+            chunk_blocks = [b for b in chunk_blocks if b.size > 0]
+            if not chunk_blocks:
+                continue
+
+            # Build (cand_idx, block_idx, input_ids) tasks of uniform chunk length c_len + 2
+            tasks = []
+            for ci in range(n_cand):
+                base_seq = cand_ids[ci][s0:s1]
+                for blk in chunk_blocks:
+                    row = np.empty(c_len + 2, dtype=np.int64)
+                    row[0] = cls_id
+                    row[1 : 1 + c_len] = base_seq
+                    row[1 + c_len] = eos_id
+                    row[1 + blk] = mask_id
+                    tasks.append((ci, blk, base_seq[blk], row))
+
+            bs = max(1, int(batch_size))
+            for b0 in range(0, len(tasks), bs):
+                batch_tasks = tasks[b0 : b0 + bs]
+                inp = torch.as_tensor(np.stack([t[3] for t in batch_tasks], axis=0), dtype=torch.long, device=self.device)
+                logits = self.model(input_ids=inp).logits  # [B, c_len+2, V]
+                for bi, (ci, blk, tgt_ids, _) in enumerate(batch_tasks):
+                    pos_t = torch.as_tensor(blk + 1, dtype=torch.long, device=self.device)
+                    tgt_t = torch.as_tensor(tgt_ids, dtype=torch.long, device=self.device)
+                    sub_lp = F.log_softmax(logits[bi, pos_t].float(), dim=-1)
+                    gathered = sub_lp.gather(-1, tgt_t.unsqueeze(-1)).squeeze(-1)
+                    scores[ci] += float(gathered.sum().item())
+                    counts[ci] += float(blk.size)
+
+        return scores / np.maximum(counts, 1.0)
+
 
 @dataclass
 class RewardWeights:

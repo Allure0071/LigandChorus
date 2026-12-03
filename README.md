@@ -4,9 +4,29 @@
 [两阶段训练与 140 个结构的正式结果](reproduction/two_stage/README.md) · [两阶段报告 PDF](reproduction/two_stage/REPORT.pdf)  
 [酶数据集 V2：8,487 清洗训练集与 59 家族时间外推测试集](reproduction/enzyme_dataset_v2/README.md) · [**酶数据集 V3：31,634 全模态全息训练集 + 294 验证集 + 146 家族测试集**](reproduction/enzyme_v3/README.md)  
 [V2/V2.1/V2.2 酶感知并行架构](reproduction/v2_enzyme/README.md) · [V2-Pilot 诊断](reproduction/v2_enzyme/PILOT_DIAGNOSIS.md) · [V2.1 诊断](reproduction/v2_enzyme/V2_1_PILOT_DIAGNOSIS.md) · [V2.2 (40k) 诊断](reproduction/v2_enzyme/V2_2_PILOT_DIAGNOSIS.md) · [**V2.2-Formal (125k) 正式结果报告**](reproduction/v2_enzyme/V2_2_FORMAL_125K_REPORT.md)  
-[EnzyArena 实证驱动的酶活性 GRPO 强化学习](reproduction/enzyarena_rl/README.md) · [V2.2-125k GRPO 实测](reproduction/enzyarena_rl/docs/03_V2_2_125k_GRPO_StageA与ModeB实测报告.md) · [ESMFold 独立回折验证](reproduction/enzyarena_rl/docs/04_V2_2_125k_ESMFold独立三维回折验证报告.md) · [**全程 Mode-B 强化学习与基底协同方案 (D05)**](reproduction/enzyarena_rl/docs/05_全程ModeB强化学习与基底协同训练方案.md)
+[EnzyArena 实证驱动的酶活性 GRPO 强化学习](reproduction/enzyarena_rl/README.md) · [V2.2-125k GRPO 实测](reproduction/enzyarena_rl/docs/03_V2_2_125k_GRPO_StageA与ModeB实测报告.md) · [ESMFold 独立回折验证](reproduction/enzyarena_rl/docs/04_V2_2_125k_ESMFold独立三维回折验证报告.md) · [全程 Mode-B 强化学习与基底协同方案 (D05)](reproduction/enzyarena_rl/docs/05_全程ModeB强化学习与基底协同训练方案.md)  
+[**V2.2→QM-DPO 全流程实验与审计总报告 (Q0–Q3 / R0–R4 / 109 酶 ESMFold)**](https://github.com/Allure0071/LigandChorus/blob/v2.2-audit-report/reports/round_v22_to_qmdpo_20261203/V2_2%E8%87%B3%E5%BD%93%E5%89%8D%E5%85%A8%E6%B5%81%E7%A8%8B%E5%AE%9E%E9%AA%8C%E4%B8%8E%E5%AE%A1%E8%AE%A1%E6%80%BB%E6%8A%A5%E5%91%8A.md) · [**LigandChorus V3 演进与评测方案（待定）**](https://github.com/Allure0071/LigandChorus/blob/v2.2-audit-report/LigandChorus_V3_%E5%AE%8C%E6%95%B4%E6%BC%94%E8%BF%9B%E4%B8%8E%E8%AF%84%E6%B5%8B%E6%96%B9%E6%A1%88_%E5%BE%85%E5%AE%9A.md) · [原始 JSON 审计快照 (`v2.2-audit-report`)](https://github.com/Allure0071/LigandChorus/tree/v2.2-audit-report/reports/round_v22_to_qmdpo_20261203/raw_json)
 
-**LigandChorus** 是面向配体条件固定骨架酶序列设计的结构感知并行解码研究实现（源自 E18 架构，并持续演进至 V2.2 干净残差并行解码器与 GRPO 后训练体系）。模型冻结官方 LigandMPNN 编码器，训练轻量级图解码器以并行恢复被掩码的残基序列；推理从全掩码序列出发，复用一次编码得到的结构表征，并按空间区域（活性口袋 / 非口袋骨架）应用差异化采样温度。
+**LigandChorus** 是面向配体条件固定骨架酶序列设计的结构感知并行解码研究实现（源自 E18 架构，并持续演进至 V2.2 干净残差并行解码器、GRPO 强化学习与量子物理偏好对齐 `QM-DPO` 体系）。模型冻结官方 LigandMPNN 编码器，训练轻量级图解码器以并行恢复被掩码的残基序列；推理从全掩码序列出发，复用一次编码得到的结构表征，并按空间区域（活性口袋 / 非口袋骨架）应用差异化采样温度。
+
+## 最新阶段进展摘要（2026-12-03 · `V2.2-125k` 审计与后训练验收）
+
+完整审计报告与 17 份原始 JSON 归档于 [`v2.2-audit-report`](https://github.com/Allure0071/LigandChorus/tree/v2.2-audit-report) 分支（代码升级见 [`feat/r1-r2-grpo-audit`](https://github.com/Allure0071/LigandChorus/tree/feat/r1-r2-grpo-audit) 与 [`feat/general-mmap-store`](https://github.com/Allure0071/LigandChorus/tree/feat/general-mmap-store)）：
+
+- **量子物理评测底座验收（`Q0` / `Q1`）**：建立**固定天然口袋残基 + 截断端中性化 + 3 种子中位**的 `GFN2-xTB // GFN-FF (ALPB)` 物理打分协议，216 构象 **`100%` 数值收敛与洁净质控通过**，重复打包中位噪声压至 **`0.362 kcal/mol`**，大边际对排序一致性 `87.0%`。
+- **GRPO 深度审计与 D05 `2×2` 消融排雷（`R0–R4`）**：
+  - `R1` 补齐 SaProt 显式三维 `3Di` 路径，实证现有 `Stage-B` 在 `explicit_3di (aa_given_3di)` 下仍以 **`19/24 (79.2%)`** 胜过 Base，但与旧 `aa+#` 的酶内排序 Spearman 仅 `0.393`；`R2` 补齐 `16/16` 专项单测并量化低温 `k3` 偏差（`3.28×`）。
+  - `R3/R4` 修复通用蛋白回放 `KeyError: 'loss_mask'` Bug，实测抓获 D05 未中心化 `--mode-b-token-adv`（`Arm C/D`）的严重 **Masked-PLL 奖励投机**（ESMFold 严苛折叠通过率从 `63.30%` 崩至 `15.14%`），并锁定 **`Arm B`（原有混合优势 + 通用蛋白 SFT 回放）** 为最稳健 GRPO 配方。
+- **`Q3 QM-DPO` 独立三维回折全面突破（`Q2` / `Q3` / `109` 酶 ESMFold）**：仅用 `70` 酶 / `332` 对量子偏好 / `168` 次更新，`Q3 QM-DPO` 在独立 `109` 酶 ESMFold 三维回折 **`10/10` 项指标全面超越 Base 与最优 GRPO**，且同步提升 80-酶口袋恢复率与 60-非酶泛化：
+
+| 模型（均从 `V2.2-125k` 同起点微调） | 80-酶 口袋中位 | 60-非酶 整链均值 | 24-酶 量子中位 $\Delta E$ | 109-酶 ESMFold `pLDDT` | **109-酶 `口袋 RMSD ≤ 2Å`** | **109-酶 严苛全通过率** |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`v2_2_base`** | `65.75%` | `49.01%` | `-54.37` | `88.32` | `79.36%` | `63.30%` |
+| **`Arm B`（最优 GRPO, 150 upd）** | `66.62%` | `49.31% (+0.30)` | — | `88.20` | `80.28% (+0.92)` | `62.39%` |
+| **`Arm D`（D05 失败对照, 150 upd）** | `56.25%` *(崩)* | `36.65%` *(崩)* | — | `79.66` *(崩)* | `47.25%` *(崩)* | `15.14% (-48.2 pp)` |
+| **`Q3 QM-DPO`（量子微调, 168 upd）** | **`68.04% (+2.29)`** | **`49.81% (+0.80)`** | **`-64.11`** | **`88.80 (+0.48)`** | **`83.03% (+3.67 pp)`** | **`64.68% (+1.38 pp)`** |
+
+- **下一阶段衔接**：基于 `1.59 GiB mmap` 通用仓 + **`Enzyme Dataset V3`（`31,634` 全息酶）** 升级下一代底座；主盲测集 `test_v3_struct`（`146` 独立家族，含原 `59` 密封集）全程 **100% 封存未触碰**。
 
 [2026-11-27 复现归档包](reproduction/2026-11-27/README.md) 记录了早期酶训练 E18 检查点、验证集校准推理配置，以及在 80 个酶结构与 60 个非酶结构上完成的四模型对比结果，包含复现命令、服务器资产路径与校验和，以及汇总与逐结构评测报告。
 

@@ -1,0 +1,144 @@
+{
+  "cluster_pool_summary": {
+    "total_clusters": 550,
+    "converged_clusters": 547,
+    "failed_clusters": 3,
+    "failure_reasons": {
+      "xtb_non_converged": 3
+    },
+    "relax_methods": {
+      "gfnff": 522,
+      "gfn2_tier2": 25
+    },
+    "n_converged_with_clamped_zero_E_strain": 0,
+    "note_on_E_strain_clamping": "Legacy script used max(0.0, E_sp - E_opt), masking potential GFN2 energy increases after GFN-FF opt; Q1 fixes this by recording signed dE_relax = E_after - E_before."
+  },
+  "linear_434_pairs": {
+    "name": "linear_434",
+    "path": "/data_raid2/yxhuang/qm_proto/stage2_dpo_100/qm_dpo_train.jsonl",
+    "sha256": "c32d06482c8f2039bb3f6826b68eb6e4348f6f19404deed68c66366b47235996",
+    "n_pairs": 434,
+    "n_effective_enzymes": 82,
+    "n_unique_target_sequences_in_pairs": 427,
+    "n_duplicate_pairs": 0,
+    "n_reversed_pairs": 0,
+    "n_identical_seq_pairs": 0,
+    "n_pairs_winner_dE_ge_loser_dE": 76,
+    "pct_winner_stronger_dE": 82.49,
+    "pairs_per_enzyme_stats": {
+      "min": 1,
+      "median": 6.0,
+      "mean": 5.29,
+      "max": 6
+    },
+    "mean_winner_dE": -71.75,
+    "mean_loser_dE": -28.12,
+    "mean_margin": 141.35,
+    "top_10_enzymes_by_pairs": [
+      [
+        "1eyq_1",
+        6
+      ],
+      [
+        "1jep_1",
+        6
+      ],
+      [
+        "1lww_1",
+        6
+      ],
+      [
+        "1up3_1",
+        6
+      ],
+      [
+        "1wnz_1",
+        6
+      ],
+      [
+        "1yqs_1",
+        6
+      ],
+      [
+        "2pb1_1",
+        6
+      ],
+      [
+        "3baa_1",
+        6
+      ],
+      [
+        "3hy3_1",
+        6
+      ],
+      [
+        "3kpx_1",
+        6
+      ]
+    ]
+  },
+  "hinge_337_pairs": {
+    "name": "hinge_337",
+    "path": "/data_raid2/yxhuang/qm_proto/stage2_hinge_val/hinge_dpo_pairs.jsonl",
+    "sha256": "062711334d833be14a37605939887971e679af7911b523e19f83661c8f61bab6",
+    "n_pairs": 337,
+    "n_effective_enzymes": 72,
+    "n_unique_target_sequences_in_pairs": 356,
+    "n_duplicate_pairs": 0,
+    "n_reversed_pairs": 0,
+    "n_identical_seq_pairs": 0,
+    "n_pairs_winner_dE_ge_loser_dE": 0,
+    "pct_winner_stronger_dE": 100.0,
+    "pairs_per_enzyme_stats": {
+      "min": 1,
+      "median": 6.0,
+      "mean": 4.68,
+      "max": 6
+    },
+    "mean_winner_dE": -85.74,
+    "mean_loser_dE": -23.25,
+    "mean_margin": 84.41,
+    "top_10_enzymes_by_pairs": [
+      [
+        "1up3_1",
+        6
+      ],
+      [
+        "1wk9_1",
+        6
+      ],
+      [
+        "1wnz_1",
+        6
+      ],
+      [
+        "3baa_1",
+        6
+      ],
+      [
+        "3hy3_1",
+        6
+      ],
+      [
+        "3o7j_1",
+        6
+      ],
+      [
+        "3tm4_1",
+        6
+      ],
+      [
+        "3uv3_1",
+        6
+      ],
+      [
+        "3uv7_1",
+        6
+      ],
+      [
+        "3zbq_1",
+        6
+      ]
+    ]
+  }
+}

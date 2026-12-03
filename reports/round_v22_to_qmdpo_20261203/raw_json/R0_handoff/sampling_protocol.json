@@ -1,0 +1,118 @@
+{
+  "run_id": "R0_handoff_20261203",
+  "created_utc": "2026-12-03T08:54:56.142361+00:00",
+  "code_reference": "origin/main @ fe0ded4",
+  "weights_sha256": {
+    "v2_2_base": "3635f943c18bc85ab24084bae4784fee27fe68ef122efb89bb90ec75e3a1281a",
+    "stageB_step800": "ddcde3934e4417b0f43bb0bfb9929ef5c7cb46db5e17b56fbc3581dfce7ccd25",
+    "stageA_step1600": "c766739563db41c5d04eec069f3e5251a657d2f5035bb794b5b90abf11e7ecce",
+    "official_ligandmpnn_encoder": "161cd264061fda9680cbb940255522ae42f2966c552d045d87913d9452a80970"
+  },
+  "architecture": {
+    "decoder_layers": 4,
+    "use_vcb": true,
+    "clean_residual": true,
+    "use_edge_update": true,
+    "shell_cb_cutoff": 6.5,
+    "shell_cos_min": -0.1,
+    "decoder_dropout": 0.0
+  },
+  "stageB_training_protocol": {
+    "kind": "enzyarena_grpo_v2",
+    "arch": "v2",
+    "arch_meta": {
+      "arch": "v2",
+      "num_decoder_layers": 4,
+      "use_vcb": true,
+      "use_edge_update": true,
+      "clean_residual": true,
+      "decoder_dropout": 0.0
+    },
+    "dataset_v2": "/data_raid/lyzhao/enzyme_dataset_v2_20261130/manifests/dataset_v2.json",
+    "init_weights": "/data_raid/lyzhao/enzyarena_grpo_v22_stageA/grpo_last.pt",
+    "ref_weights": "/data_raid/lyzhao/enzyarena_grpo_v22_stageA/init_snapshot/v2_last.pt",
+    "wt_marginal_cache": "/data_raid/lyzhao/rl_cache/wt_marginals",
+    "pool_size": 5665,
+    "strata": null,
+    "max_release_date": "2025-07-31",
+    "max_residues": 768,
+    "zero_shot_models": [],
+    "mode_b_models": [
+      "esm1v=/data_raid/lyzhao/rl_scorers/esm1v_t33_650M_UR90S_1",
+      "saprot=/data_raid/lyzhao/rl_scorers/SaProt_650M_AF2"
+    ],
+    "mode_b_blocks": 4,
+    "mode_b_mask_frac": 0.15,
+    "steps": 800,
+    "group_size": 8,
+    "grpo_epochs": 2,
+    "grad_accum": 8,
+    "lr": 8e-06,
+    "cosine_lr": true,
+    "kl_beta": 0.1,
+    "clip_eps": 0.2,
+    "sft_anchor": 0.0,
+    "token_adv_weight": 0.55,
+    "zs_token_weight": 0.88,
+    "stab_token_weight": 0.12,
+    "stab_token_cap": 0.2,
+    "inside_temp": 0.27,
+    "outside_temp": 0.41,
+    "v2_rounds": 3,
+    "v2_refine_rounds": 1,
+    "v2_shell_bonus": 0.0,
+    "seed": 2029,
+    "smoke": false
+  },
+  "sampling_protocols": [
+    {
+      "model_tag": "v2_2_base",
+      "weight_path": "/data_raid2/yxhuang/data_mirror/v2_2_formal125k/v2_last.pt",
+      "weight_sha256": "3635f943c18bc85ab24084bae4784fee27fe68ef122efb89bb90ec75e3a1281a",
+      "decode_protocol_id": "v2_2_4pass_3p1_T0.27_0.41",
+      "inside": 0.27,
+      "outside": 0.41,
+      "rounds": 3,
+      "refine_rounds": 1,
+      "remask_frac": 0.2,
+      "shell_bonus": 0.0,
+      "schedule": "linear"
+    },
+    {
+      "model_tag": "stageB_step800",
+      "weight_path": "/data_raid2/lyzhao/enzyarena_grpo_v22_stageB_modeb/grpo_last.pt",
+      "weight_sha256": "ddcde3934e4417b0f43bb0bfb9929ef5c7cb46db5e17b56fbc3581dfce7ccd25",
+      "decode_protocol_id": "stageB_divmatched_4pass_3p1_T0.31_0.54",
+      "inside": 0.31,
+      "outside": 0.54,
+      "rounds": 3,
+      "refine_rounds": 1,
+      "remask_frac": 0.2,
+      "shell_bonus": 0.0,
+      "schedule": "linear"
+    }
+  ],
+  "val24_subset_metrics": {
+    "v2_2_base": {
+      "n_enzymes": 24,
+      "n_total_candidates": 144,
+      "n_unique_candidates": 144,
+      "pocket_recovery_mean": 58.08,
+      "pocket_recovery_median": 58.83,
+      "chain_recovery_mean": 55.39,
+      "pocket_diversity_mean": 13.85,
+      "chain_diversity_mean": 18.62
+    },
+    "stageB_step800": {
+      "n_enzymes": 24,
+      "n_total_candidates": 144,
+      "n_unique_candidates": 144,
+      "pocket_recovery_mean": 57.36,
+      "pocket_recovery_median": 62.3,
+      "chain_recovery_mean": 55.54,
+      "pocket_diversity_mean": 14.17,
+      "chain_diversity_mean": 18.61
+    }
+  },
+  "elapsed_sec": 10.47
+}

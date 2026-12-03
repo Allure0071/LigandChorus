@@ -1,0 +1,213 @@
+{
+  "audit_stage": "Q0",
+  "created_utc": "2026-12-03T08:18:43.870606+00:00",
+  "readonly_source_root": "/data_raid2/yxhuang/qm_proto",
+  "isolation_audit": {
+    "n_train_enzymes_evaluated": 100,
+    "n_distinct_pdbs": 100,
+    "max_release_date": "2025-07-23",
+    "strictly_pre_2025_08_temporal_cutoff": true,
+    "exact_pdb_overlap_with_128_val": [],
+    "exact_pdb_overlap_with_140_dev": [],
+    "upstream_homology_audit_file": {
+      "label": "enzyme_dataset_v2_homology_audit",
+      "path": "/data_raid2/yxhuang/data_10666/enzyme_dataset_v2/manifests/homology_audit.json",
+      "exists": true,
+      "bytes": 1078,
+      "mtime_utc": "2026-12-02T14:10:01.656804+00:00",
+      "sha256": "dedaeacc5dc1d066d2a2672e36eb2a35eb4486a5d6fe4fa7c7f5b411e124f4f5"
+    },
+    "note": "Exact PDB disjointness verified; family-level 30%-identity isolation inherited from enzyme_dataset_v2 homology_audit.json."
+  },
+  "protocol_audit": {
+    "linear_model_protocol": {
+      "contains_base_supervised_protocol": true,
+      "contains_dpo_specific_fields": false,
+      "status": "needs_separate_dpo_protocol_in_Q3"
+    },
+    "hinge_model_protocol": {
+      "contains_base_supervised_protocol": true,
+      "contains_dpo_specific_fields": false,
+      "status": "needs_separate_dpo_protocol_in_Q3"
+    }
+  },
+  "assets": [
+    {
+      "label": "base_v2_2_125k_weights",
+      "path": "/data_raid2/yxhuang/data_mirror/v2_2_formal125k/v2_last.pt",
+      "exists": true,
+      "bytes": 15228318,
+      "mtime_utc": "2026-12-02T02:43:02.323390+00:00",
+      "sha256": "3635f943c18bc85ab24084bae4784fee27fe68ef122efb89bb90ec75e3a1281a"
+    },
+    {
+      "label": "base_v2_2_125k_protocol",
+      "path": "/data_raid2/yxhuang/data_mirror/v2_2_formal125k/protocol.json",
+      "exists": true,
+      "bytes": 1462,
+      "mtime_utc": "2026-12-01T16:48:02.105363+00:00",
+      "sha256": "aa244ffaee71269c19acd0e6431debc3cc6d94ea4efbe2c35ccb60d69ef19918"
+    },
+    {
+      "label": "official_ligandmpnn_encoder",
+      "path": "/data_raid2/yxhuang/data_mirror/ligandmpnn_weights/ligandmpnn_v_32_010_25.pt",
+      "exists": true,
+      "bytes": 10541943,
+      "mtime_utc": "2026-11-03T10:36:49.975840+00:00",
+      "sha256": "161cd264061fda9680cbb940255522ae42f2966c552d045d87913d9452a80970"
+    },
+    {
+      "label": "official_ligandmpnn_packer",
+      "path": "/data_raid2/yxhuang/data_mirror/ligandmpnn_weights/ligandmpnn_sc_v_32_002_16.pt",
+      "exists": true,
+      "bytes": 14359379,
+      "mtime_utc": "2026-11-03T10:36:49.952840+00:00",
+      "sha256": "799a9de6c1c72bb0c7ceb37998391a6fd0e3e21cb42928ee31a28313a3b1b46a"
+    },
+    {
+      "label": "stage2_qm_summary",
+      "path": "/data_raid2/yxhuang/qm_proto/stage2_dpo_100/stage2_qm_summary.json",
+      "exists": true,
+      "bytes": 446,
+      "mtime_utc": "2026-12-02T17:19:31.411758+00:00",
+      "sha256": "3f881df8091f05758d43c56e8cac37e1a70a553a9bb867293b2b0101c9fd4232"
+    },
+    {
+      "label": "stage2_all_clusters",
+      "path": "/data_raid2/yxhuang/qm_proto/stage2_dpo_100/stage2_all_clusters.jsonl",
+      "exists": true,
+      "bytes": 384956,
+      "mtime_utc": "2026-12-02T17:19:31.419758+00:00",
+      "sha256": "63b738719e61498e34dbaf2614fa3f9342ff21562a300f53b6b8b23d684072bf"
+    },
+    {
+      "label": "stage2_linear_pairs",
+      "path": "/data_raid2/yxhuang/qm_proto/stage2_dpo_100/qm_dpo_train.jsonl",
+      "exists": true,
+      "bytes": 484803,
+      "mtime_utc": "2026-12-02T17:19:31.423758+00:00",
+      "sha256": "c32d06482c8f2039bb3f6826b68eb6e4348f6f19404deed68c66366b47235996"
+    },
+    {
+      "label": "stage2_linear_ep2_weights",
+      "path": "/data_raid2/yxhuang/qm_proto/stage2_qmdpo_model/v2_qmdpo_ep2.pt",
+      "exists": true,
+      "bytes": 15229309,
+      "mtime_utc": "2026-12-03T04:47:27.784842+00:00",
+      "sha256": "bec337f1658fe9e06125f8decf7b3f347610c5090aed9c01cb1fcab16d3ed835"
+    },
+    {
+      "label": "stage2_linear_ep6_weights",
+      "path": "/data_raid2/yxhuang/qm_proto/stage2_qmdpo_model/v2_qmdpo_last.pt",
+      "exists": true,
+      "bytes": 15229603,
+      "mtime_utc": "2026-12-03T04:49:21.200541+00:00",
+      "sha256": "ef878d252a8001ff5c4d608e4208ec3c8e367a653548776495b2d68a48ae1dfc"
+    },
+    {
+      "label": "stage2_linear_history",
+      "path": "/data_raid2/yxhuang/qm_proto/stage2_qmdpo_model/dpo_history.json",
+      "exists": true,
+      "bytes": 2727,
+      "mtime_utc": "2026-12-03T04:49:21.204541+00:00",
+      "sha256": "34e521977e57bf75b770074caa370c20911a5c668f5e7821079419167bae6a07"
+    },
+    {
+      "label": "stage2_linear_protocol",
+      "path": "/data_raid2/yxhuang/qm_proto/stage2_qmdpo_model/protocol.json",
+      "exists": true,
+      "bytes": 1462,
+      "mtime_utc": "2026-12-03T04:49:21.204541+00:00",
+      "sha256": "aa244ffaee71269c19acd0e6431debc3cc6d94ea4efbe2c35ccb60d69ef19918"
+    },
+    {
+      "label": "stage2_linear_ab_summary",
+      "path": "/data_raid2/yxhuang/qm_proto/stage2_ab_eval/stage2_ab_summary.json",
+      "exists": true,
+      "bytes": 94182,
+      "mtime_utc": "2026-12-03T05:06:47.819086+00:00",
+      "sha256": "f618f36330fccc4e48af2da7fee4e8236b2d2126ad44f776ff36ac975cdeb694"
+    },
+    {
+      "label": "stage2_hinge_pairs",
+      "path": "/data_raid2/yxhuang/qm_proto/stage2_hinge_val/hinge_dpo_pairs.jsonl",
+      "exists": true,
+      "bytes": 382250,
+      "mtime_utc": "2026-12-03T05:15:50.042681+00:00",
+      "sha256": "062711334d833be14a37605939887971e679af7911b523e19f83661c8f61bab6"
+    },
+    {
+      "label": "stage2_hinge_ep2_weights",
+      "path": "/data_raid2/yxhuang/qm_proto/stage2_hinge_val/model/v2_qmdpo_ep2.pt",
+      "exists": true,
+      "bytes": 15229309,
+      "mtime_utc": "2026-12-03T05:17:19.022576+00:00",
+      "sha256": "2e137750c70bf7eba9974b427d1fc94f086160cf010801c0ff88bb47fef4a384"
+    },
+    {
+      "label": "stage2_hinge_ep4_weights",
+      "path": "/data_raid2/yxhuang/qm_proto/stage2_hinge_val/model/v2_qmdpo_last.pt",
+      "exists": true,
+      "bytes": 15229603,
+      "mtime_utc": "2026-12-03T05:18:08.298516+00:00",
+      "sha256": "b736cd5d2e7854c7d4029a7f50ef4eada77e19e2a71db043d954db511481be3b"
+    },
+    {
+      "label": "stage2_hinge_history",
+      "path": "/data_raid2/yxhuang/qm_proto/stage2_hinge_val/model/dpo_history.json",
+      "exists": true,
+      "bytes": 1929,
+      "mtime_utc": "2026-12-03T05:18:08.298516+00:00",
+      "sha256": "bff3cbf6163a61f98cf1cd49fa141f2b4df6d6f52a4dce9d14c410541448a242"
+    },
+    {
+      "label": "stage2_hinge_protocol",
+      "path": "/data_raid2/yxhuang/qm_proto/stage2_hinge_val/model/protocol.json",
+      "exists": true,
+      "bytes": 1462,
+      "mtime_utc": "2026-12-03T05:18:08.298516+00:00",
+      "sha256": "aa244ffaee71269c19acd0e6431debc3cc6d94ea4efbe2c35ccb60d69ef19918"
+    },
+    {
+      "label": "stage2_hinge_ab_summary",
+      "path": "/data_raid2/yxhuang/qm_proto/stage2_hinge_val/hinge_ab_summary.json",
+      "exists": true,
+      "bytes": 7930,
+      "mtime_utc": "2026-12-03T05:26:08.401850+00:00",
+      "sha256": "c1693fcd8d6300cdf468b94e8dbb5de2804bc1cb3de34c5d4bf53bb4afa63371"
+    },
+    {
+      "label": "script_stage2_qm_dataset",
+      "path": "/data_raid2/yxhuang/qm_proto/run_stage2_qm_dataset.py",
+      "exists": true,
+      "bytes": 27124,
+      "mtime_utc": "2026-12-02T16:34:43.361201+00:00",
+      "sha256": "ebeeb80bdd4a5e38ab048a4efbd59b9606fea3837721ad79778860919a3c6c8b"
+    },
+    {
+      "label": "script_train_qm_dpo",
+      "path": "/data_raid2/yxhuang/qm_proto/train_stage2_qm_dpo.py",
+      "exists": true,
+      "bytes": 14002,
+      "mtime_utc": "2026-12-03T04:44:29.741340+00:00",
+      "sha256": "d2dc743ba640d3172743e43369daefb1c565d54846c0992743176bb95f5e961b"
+    },
+    {
+      "label": "script_hinge_val",
+      "path": "/data_raid2/yxhuang/qm_proto/run_hinge_recipe_validation.py",
+      "exists": true,
+      "bytes": 16144,
+      "mtime_utc": "2026-12-03T05:14:48.050750+00:00",
+      "sha256": "37979cd8c98634c8843466d8e3847f7d8be03c58fd3b2a7c2c77c4f20f54e0d6"
+    },
+    {
+      "label": "script_ab_eval",
+      "path": "/data_raid2/yxhuang/qm_proto/eval_stage2_qmdpo_ab.py",
+      "exists": true,
+      "bytes": 13518,
+      "mtime_utc": "2026-12-03T04:57:04.943401+00:00",
+      "sha256": "65c4b6fa6e220414a1a60e9bcae2d022c8f005e9e02d099287c9c88e82b2e5d6"
+    }
+  ],
+  "caveat": "All legacy Stage-2 prototype numbers are recorded verbatim as pre-Q1 prototype values (dynamic 4.5A cluster cutoff, single unseeded packing, clamped E_strain); formal Q1/Q2 evaluation freezes fixed pocket residue sets, signed dE_relax, and 3x packing replicates."
+}

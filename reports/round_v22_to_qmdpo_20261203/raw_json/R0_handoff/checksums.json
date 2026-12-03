@@ -1,0 +1,18 @@
+{
+  "predictions.jsonl": {
+    "sha256": "69ceb708d02986e61554e11bd46683e70cfbaa4f1f56e5a79dba5701b62328b0",
+    "bytes": 974880
+  },
+  "residue_mapping.jsonl": {
+    "sha256": "6462f2d776d9804fb56b10c1edcb9c4987ef528ff440f43e08629268a0654f05",
+    "bytes": 114966
+  },
+  "references_24.jsonl": {
+    "sha256": "f39aeed30517367e1fa9f99803e7b4c660273f56f1eb3f2ce04d0b953fc071d2",
+    "bytes": 77449
+  },
+  "sampling_protocol.json": {
+    "sha256": "4f25214497c03465c276e2622df5e72f446317bac54d45649a57b580937f28a4",
+    "bytes": 3767
+  }
+}

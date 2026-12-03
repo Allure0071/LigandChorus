@@ -1,0 +1,71 @@
+{
+  "protocol_kind": "q3_controlled_post_training_protocol",
+  "arm_name": "winner_sft",
+  "objective_mode": "winner_sft",
+  "surrogate_scope": "single-step masked conditional denoising surrogate (agreed positions unmasked at t~U(0,0.85), all differing positions masked)",
+  "command": "/data_raid2/yxhuang/qm_audit_20261203/scripts/run_q3_controlled_ablation.py",
+  "ref_weights_path": "/data_raid2/yxhuang/data_mirror/v2_2_formal125k/v2_last.pt",
+  "ref_weights_sha256": "3635f943c18bc85ab24084bae4784fee27fe68ef122efb89bb90ec75e3a1281a",
+  "output_weights_path": "/data_raid2/yxhuang/qm_audit_20261203/Q3/winner_sft/winner_sft_last.pt",
+  "output_weights_sha256": "b5b16262e900b1099b0d338faeb114d0f2a84ded4d6a7ae6fa30e4bbb65953f4",
+  "encoder_frozen": true,
+  "trainable_param_count": 1165844,
+  "trainable_param_groups_sample": [
+    "vcb_gate",
+    "time_embedding.0.weight",
+    "time_embedding.0.bias",
+    "time_embedding.2.weight",
+    "time_embedding.2.bias",
+    "seq_embedding.weight",
+    "vcb_mlp.0.weight",
+    "vcb_mlp.0.bias",
+    "vcb_mlp.2.weight",
+    "vcb_mlp.2.bias"
+  ],
+  "shell_definition": {
+    "shell_cb_cutoff": 6.5,
+    "shell_cos_min": -0.1,
+    "shell_ca_cutoff": 5.0
+  },
+  "hyperparams": {
+    "epochs": 4,
+    "lr": 1.5e-05,
+    "beta": null,
+    "kl_weight": 0.35,
+    "grad_accum": 8,
+    "seed": 2026,
+    "actual_optimizer_updates": 168,
+    "n_pairs": 332
+  },
+  "elapsed_s": 34.9,
+  "history": [
+    {
+      "epoch": 1,
+      "optimizer_updates": 42,
+      "main_loss_mean": 1.48471,
+      "kl_loss_mean": 0.00507,
+      "gpu2_temp_c": 47
+    },
+    {
+      "epoch": 2,
+      "optimizer_updates": 84,
+      "main_loss_mean": 1.34014,
+      "kl_loss_mean": 0.01917,
+      "gpu2_temp_c": 47
+    },
+    {
+      "epoch": 3,
+      "optimizer_updates": 126,
+      "main_loss_mean": 1.28859,
+      "kl_loss_mean": 0.02891,
+      "gpu2_temp_c": 47
+    },
+    {
+      "epoch": 4,
+      "optimizer_updates": 168,
+      "main_loss_mean": 1.24261,
+      "kl_loss_mean": 0.03178,
+      "gpu2_temp_c": 50
+    }
+  ]
+}

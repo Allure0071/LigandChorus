@@ -1,0 +1,293 @@
+{
+  "v2_2_base": [
+    {
+      "name": "v2_2_base | 3+1 (0.27/0.41)",
+      "elapsed_s": 6.5,
+      "ms_per_struct": 46.8,
+      "enzyme": {
+        "pkt_med": 65.75,
+        "pkt_macro": 63.34,
+        "chn_med": 53.03,
+        "pkt_div_med": 13.14,
+        "chn_div_med": 22.05
+      },
+      "nonenzyme": {
+        "pkt_med": 59.35,
+        "pkt_macro": 54.96,
+        "chn_med": 48.35,
+        "pkt_div_med": 13.63,
+        "chn_div_med": 24.67
+      }
+    },
+    {
+      "name": "v2_2_base | Scaf16+PktAR (0.14/0.20)",
+      "elapsed_s": 37.8,
+      "ms_per_struct": 270.1,
+      "enzyme": {
+        "pkt_med": 64.17,
+        "pkt_macro": 64.04,
+        "chn_med": 53.04,
+        "pkt_div_med": 9.27,
+        "chn_div_med": 14.04
+      },
+      "nonenzyme": {
+        "pkt_med": 59.52,
+        "pkt_macro": 51.6,
+        "chn_med": 48.63,
+        "pkt_div_med": 11.86,
+        "chn_div_med": 16.04
+      }
+    },
+    {
+      "name": "v2_2_base | Scaf16+PktAR (0.18/0.26)",
+      "elapsed_s": 38.1,
+      "ms_per_struct": 272.3,
+      "enzyme": {
+        "pkt_med": 65.0,
+        "pkt_macro": 63.81,
+        "chn_med": 52.73,
+        "pkt_div_med": 12.22,
+        "chn_div_med": 17.98
+      },
+      "nonenzyme": {
+        "pkt_med": 60.8,
+        "pkt_macro": 52.13,
+        "chn_med": 48.26,
+        "pkt_div_med": 13.9,
+        "chn_div_med": 21.0
+      }
+    },
+    {
+      "name": "v2_2_base | Scaf16+PktAR+G1 (0.15/0.22)",
+      "elapsed_s": 57.0,
+      "ms_per_struct": 407.3,
+      "enzyme": {
+        "pkt_med": 64.5,
+        "pkt_macro": 64.32,
+        "chn_med": 52.89,
+        "pkt_div_med": 10.63,
+        "chn_div_med": 15.32
+      },
+      "nonenzyme": {
+        "pkt_med": 58.57,
+        "pkt_macro": 53.41,
+        "chn_med": 48.39,
+        "pkt_div_med": 12.56,
+        "chn_div_med": 17.87
+      }
+    },
+    {
+      "name": "v2_2_base | Scaf16+PktAR+G1 (0.20/0.26)",
+      "elapsed_s": 57.1,
+      "ms_per_struct": 407.9,
+      "enzyme": {
+        "pkt_med": 64.95,
+        "pkt_macro": 64.03,
+        "chn_med": 52.59,
+        "pkt_div_med": 13.09,
+        "chn_div_med": 18.21
+      },
+      "nonenzyme": {
+        "pkt_med": 58.3,
+        "pkt_macro": 53.65,
+        "chn_med": 48.2,
+        "pkt_div_med": 14.45,
+        "chn_div_med": 20.96
+      }
+    }
+  ],
+  "stageB_step800": [
+    {
+      "name": "stageB_step800 | 3+1 (0.27/0.41)",
+      "elapsed_s": 5.8,
+      "ms_per_struct": 41.6,
+      "enzyme": {
+        "pkt_med": 66.77,
+        "pkt_macro": 63.86,
+        "chn_med": 54.1,
+        "pkt_div_med": 11.62,
+        "chn_div_med": 16.26
+      },
+      "nonenzyme": {
+        "pkt_med": 58.33,
+        "pkt_macro": 54.03,
+        "chn_med": 47.52,
+        "pkt_div_med": 10.08,
+        "chn_div_med": 18.76
+      }
+    },
+    {
+      "name": "stageB_step800 | Scaf16+PktAR (0.14/0.20)",
+      "elapsed_s": 38.3,
+      "ms_per_struct": 273.7,
+      "enzyme": {
+        "pkt_med": 66.33,
+        "pkt_macro": 62.45,
+        "chn_med": 54.12,
+        "pkt_div_med": 8.7,
+        "chn_div_med": 10.42
+      },
+      "nonenzyme": {
+        "pkt_med": 56.33,
+        "pkt_macro": 50.92,
+        "chn_med": 47.47,
+        "pkt_div_med": 9.56,
+        "chn_div_med": 12.19
+      }
+    },
+    {
+      "name": "stageB_step800 | Scaf16+PktAR (0.18/0.26)",
+      "elapsed_s": 38.3,
+      "ms_per_struct": 273.9,
+      "enzyme": {
+        "pkt_med": 65.56,
+        "pkt_macro": 62.9,
+        "chn_med": 53.85,
+        "pkt_div_med": 10.57,
+        "chn_div_med": 13.92
+      },
+      "nonenzyme": {
+        "pkt_med": 57.3,
+        "pkt_macro": 50.68,
+        "chn_med": 46.91,
+        "pkt_div_med": 12.38,
+        "chn_div_med": 15.68
+      }
+    },
+    {
+      "name": "stageB_step800 | Scaf16+PktAR+G1 (0.15/0.22)",
+      "elapsed_s": 57.2,
+      "ms_per_struct": 408.5,
+      "enzyme": {
+        "pkt_med": 66.24,
+        "pkt_macro": 62.34,
+        "chn_med": 53.96,
+        "pkt_div_med": 9.28,
+        "chn_div_med": 11.55
+      },
+      "nonenzyme": {
+        "pkt_med": 57.3,
+        "pkt_macro": 53.43,
+        "chn_med": 47.35,
+        "pkt_div_med": 10.34,
+        "chn_div_med": 13.4
+      }
+    },
+    {
+      "name": "stageB_step800 | Scaf16+PktAR+G1 (0.20/0.26)",
+      "elapsed_s": 57.2,
+      "ms_per_struct": 408.2,
+      "enzyme": {
+        "pkt_med": 66.2,
+        "pkt_macro": 62.25,
+        "chn_med": 53.8,
+        "pkt_div_med": 12.57,
+        "chn_div_med": 14.16
+      },
+      "nonenzyme": {
+        "pkt_med": 57.49,
+        "pkt_macro": 53.02,
+        "chn_med": 46.92,
+        "pkt_div_med": 12.67,
+        "chn_div_med": 16.07
+      }
+    }
+  ],
+  "q3_qm_dpo": [
+    {
+      "name": "q3_qm_dpo | 3+1 (0.27/0.41)",
+      "elapsed_s": 5.8,
+      "ms_per_struct": 41.6,
+      "enzyme": {
+        "pkt_med": 68.04,
+        "pkt_macro": 62.97,
+        "chn_med": 53.55,
+        "pkt_div_med": 11.26,
+        "chn_div_med": 19.5
+      },
+      "nonenzyme": {
+        "pkt_med": 59.07,
+        "pkt_macro": 53.92,
+        "chn_med": 49.27,
+        "pkt_div_med": 11.17,
+        "chn_div_med": 22.35
+      }
+    },
+    {
+      "name": "q3_qm_dpo | Scaf16+PktAR (0.14/0.20)",
+      "elapsed_s": 38.4,
+      "ms_per_struct": 274.0,
+      "enzyme": {
+        "pkt_med": 66.82,
+        "pkt_macro": 63.76,
+        "chn_med": 53.97,
+        "pkt_div_med": 8.61,
+        "chn_div_med": 12.17
+      },
+      "nonenzyme": {
+        "pkt_med": 60.87,
+        "pkt_macro": 53.53,
+        "chn_med": 48.74,
+        "pkt_div_med": 10.17,
+        "chn_div_med": 14.66
+      }
+    },
+    {
+      "name": "q3_qm_dpo | Scaf16+PktAR (0.18/0.26)",
+      "elapsed_s": 38.4,
+      "ms_per_struct": 273.9,
+      "enzyme": {
+        "pkt_med": 66.67,
+        "pkt_macro": 63.26,
+        "chn_med": 53.65,
+        "pkt_div_med": 11.18,
+        "chn_div_med": 16.07
+      },
+      "nonenzyme": {
+        "pkt_med": 59.78,
+        "pkt_macro": 53.28,
+        "chn_med": 48.52,
+        "pkt_div_med": 12.39,
+        "chn_div_med": 19.42
+      }
+    },
+    {
+      "name": "q3_qm_dpo | Scaf16+PktAR+G1 (0.15/0.22)",
+      "elapsed_s": 57.2,
+      "ms_per_struct": 408.6,
+      "enzyme": {
+        "pkt_med": 66.83,
+        "pkt_macro": 64.41,
+        "chn_med": 54.0,
+        "pkt_div_med": 9.82,
+        "chn_div_med": 13.56
+      },
+      "nonenzyme": {
+        "pkt_med": 59.69,
+        "pkt_macro": 54.18,
+        "chn_med": 48.83,
+        "pkt_div_med": 10.97,
+        "chn_div_med": 16.1
+      }
+    },
+    {
+      "name": "q3_qm_dpo | Scaf16+PktAR+G1 (0.20/0.26)",
+      "elapsed_s": 57.2,
+      "ms_per_struct": 408.6,
+      "enzyme": {
+        "pkt_med": 66.94,
+        "pkt_macro": 63.88,
+        "chn_med": 53.65,
+        "pkt_div_med": 11.85,
+        "chn_div_med": 16.27
+      },
+      "nonenzyme": {
+        "pkt_med": 59.5,
+        "pkt_macro": 53.76,
+        "chn_med": 48.44,
+        "pkt_div_med": 13.34,
+        "chn_div_med": 19.46
+      }
+    }
+  ]
+}

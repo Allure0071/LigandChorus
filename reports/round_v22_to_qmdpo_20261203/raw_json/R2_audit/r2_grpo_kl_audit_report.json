@@ -1,0 +1,36 @@
+{
+  "timestamp_utc": "2026-12-03T10:31:36.805155+00:00",
+  "unit_tests": {
+    "tests_run": 16,
+    "failures": 0,
+    "errors": 0,
+    "was_successful": true
+  },
+  "scope_statement": "Adopted Route 1 (R2): GRPO policy ratio and k3 KL are evaluated on a single-step masked conditional denoising surrogate (T=1.0 raw logits over random unmasking context), NOT the exact multi-round sampling trajectory density. Both kl_k3 and exact 20-class categorical KL D_KL(pi_theta || pi_ref) are now logged side-by-side.",
+  "empirical_8_enzyme_stageB_vs_base": {
+    "T=1.0": {
+      "n_enzymes": 8,
+      "same_weight_max_ratio_err": 0.0,
+      "same_weight_max_k3_err": 0.0,
+      "mean_kl_k3_stageB_vs_base": 0.016629,
+      "mean_kl_categorical_stageB_vs_base": 0.02708,
+      "ratio_k3_over_categorical": 0.6141
+    },
+    "T=0.27": {
+      "n_enzymes": 8,
+      "same_weight_max_ratio_err": 0.0,
+      "same_weight_max_k3_err": 0.0,
+      "mean_kl_k3_stageB_vs_base": 0.222335,
+      "mean_kl_categorical_stageB_vs_base": 0.067758,
+      "ratio_k3_over_categorical": 3.2813
+    },
+    "T=0.41": {
+      "n_enzymes": 8,
+      "same_weight_max_ratio_err": 0.0,
+      "same_weight_max_k3_err": 0.0,
+      "mean_kl_k3_stageB_vs_base": 0.066596,
+      "mean_kl_categorical_stageB_vs_base": 0.049378,
+      "ratio_k3_over_categorical": 1.3487
+    }
+  }
+}

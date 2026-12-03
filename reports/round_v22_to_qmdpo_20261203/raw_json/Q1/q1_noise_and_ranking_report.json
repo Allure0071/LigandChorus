@@ -1,0 +1,468 @@
+{
+  "run_id": "Q1_20261203",
+  "created_utc": "2026-12-03T08:46:33.957791+00:00",
+  "protocol": {
+    "fixed_pocket_rule": "Native pocket_positions_global (1-based) strictly frozen per enzyme across all candidates and packing seeds",
+    "cut_terminus_capping": "OpenBabel pH 7.4 + neutral removal of artificial backbone-cut -NH3+ proton",
+    "qm_protocol": "GFN-FF(ALPB water, $fix backbone+ligand, maxcycle=80) -> GFN2-xTB 6.8.0 (ALPB water) 4 SP energies",
+    "signed_dE_relax": "E_cpx_after - E_cpx_before (unclamped)",
+    "packing_seeds": [
+      101,
+      202,
+      303
+    ],
+    "cpu_budget": "12 workers x 4 OMP threads = 48/192 cores (nice -n 10)"
+  },
+  "timing": {
+    "gpu_packing_sec": 37.8,
+    "qm_parallel_sec": 689.4,
+    "throughput_confs_per_min": 18.8,
+    "total_elapsed_sec": 728.0
+  },
+  "qc_summary": {
+    "total_conformations": 216,
+    "numeric_converged": 216,
+    "numeric_converged_pct": 100.0,
+    "qc_pass_clean": 216,
+    "qc_pass_pct": 100.0,
+    "flag_gfn2_energy_increased": 0,
+    "flag_bond_anomaly": 0,
+    "flag_severe_clash_gt_50kcal": 22,
+    "status_counts": {
+      "ok": 216
+    }
+  },
+  "replicate_noise_kcal": {
+    "n_replicate_diffs": 216,
+    "median_abs_diff": 0.362,
+    "p75_abs_diff": 1.51,
+    "p90_abs_diff": 5.158,
+    "tau_noise_p95": 30.525,
+    "max_abs_diff": 156.57,
+    "mean_within_cand_sd": 3.725
+  },
+  "ranking_stability": {
+    "all_pairs_3seed_consistent": "147/180 (81.7%)",
+    "above_5kcal_3seed_consistent": "47/54 (87.0%)",
+    "above_tau95_3seed_consistent": "18/22 (81.8%)",
+    "pass_rate_above_tau95_pct": 10.0
+  },
+  "per_enzyme": [
+    {
+      "target_id": "2w39_1",
+      "n_complete_cands": 6,
+      "rep_abs_diff_median": 1.06,
+      "rep_abs_diff_p95": 2.06,
+      "pairs_all3_consistent": "10/15",
+      "pairs_above_tau95_consistent": "0/0"
+    },
+    {
+      "target_id": "4dpu_1",
+      "n_complete_cands": 6,
+      "rep_abs_diff_median": 0.79,
+      "rep_abs_diff_p95": 5.99,
+      "pairs_all3_consistent": "13/15",
+      "pairs_above_tau95_consistent": "0/0"
+    },
+    {
+      "target_id": "4k39_1",
+      "n_complete_cands": 6,
+      "rep_abs_diff_median": 0.08,
+      "rep_abs_diff_p95": 11.13,
+      "pairs_all3_consistent": "13/15",
+      "pairs_above_tau95_consistent": "8/8"
+    },
+    {
+      "target_id": "4pie_1",
+      "n_complete_cands": 6,
+      "rep_abs_diff_median": 3.51,
+      "rep_abs_diff_p95": 5.89,
+      "pairs_all3_consistent": "10/15",
+      "pairs_above_tau95_consistent": "0/0"
+    },
+    {
+      "target_id": "5lt7_1",
+      "n_complete_cands": 6,
+      "rep_abs_diff_median": 30.65,
+      "rep_abs_diff_p95": 117.51,
+      "pairs_all3_consistent": "9/15",
+      "pairs_above_tau95_consistent": "7/9"
+    },
+    {
+      "target_id": "5lx6_1",
+      "n_complete_cands": 6,
+      "rep_abs_diff_median": 0.01,
+      "rep_abs_diff_p95": 0.06,
+      "pairs_all3_consistent": "15/15",
+      "pairs_above_tau95_consistent": "0/0"
+    },
+    {
+      "target_id": "6atr_1",
+      "n_complete_cands": 6,
+      "rep_abs_diff_median": 0.03,
+      "rep_abs_diff_p95": 1.38,
+      "pairs_all3_consistent": "14/15",
+      "pairs_above_tau95_consistent": "0/0"
+    },
+    {
+      "target_id": "7oli_1",
+      "n_complete_cands": 6,
+      "rep_abs_diff_median": 0.3,
+      "rep_abs_diff_p95": 1.77,
+      "pairs_all3_consistent": "14/15",
+      "pairs_above_tau95_consistent": "0/0"
+    },
+    {
+      "target_id": "7snw_1",
+      "n_complete_cands": 6,
+      "rep_abs_diff_median": 0.06,
+      "rep_abs_diff_p95": 1.08,
+      "pairs_all3_consistent": "14/15",
+      "pairs_above_tau95_consistent": "0/0"
+    },
+    {
+      "target_id": "7yv4_1",
+      "n_complete_cands": 6,
+      "rep_abs_diff_median": 0.07,
+      "rep_abs_diff_p95": 0.16,
+      "pairs_all3_consistent": "13/15",
+      "pairs_above_tau95_consistent": "0/0"
+    },
+    {
+      "target_id": "8bgb_1",
+      "n_complete_cands": 6,
+      "rep_abs_diff_median": 0.88,
+      "rep_abs_diff_p95": 101.13,
+      "pairs_all3_consistent": "10/15",
+      "pairs_above_tau95_consistent": "3/5"
+    },
+    {
+      "target_id": "9fd9_1",
+      "n_complete_cands": 6,
+      "rep_abs_diff_median": 0.4,
+      "rep_abs_diff_p95": 2.15,
+      "pairs_all3_consistent": "12/15",
+      "pairs_above_tau95_consistent": "0/0"
+    }
+  ],
+  "enzymes": [
+    {
+      "target_id": "6atr_1",
+      "pdb_id": "6atr",
+      "release_date": "2018-09-12",
+      "ec1": "1",
+      "size_bin": "small",
+      "n_fixed_pocket_res": 10,
+      "fixed_pocket_res_1based": [
+        8,
+        14,
+        40,
+        44,
+        53,
+        54,
+        55,
+        66,
+        67,
+        219
+      ],
+      "n_candidates": 6
+    },
+    {
+      "target_id": "5lx6_1",
+      "pdb_id": "5lx6",
+      "release_date": "2017-01-11",
+      "ec1": "2",
+      "size_bin": "small",
+      "n_fixed_pocket_res": 10,
+      "fixed_pocket_res_1based": [
+        71,
+        91,
+        95,
+        96,
+        103,
+        105,
+        110,
+        111,
+        116,
+        171
+      ],
+      "n_candidates": 6
+    },
+    {
+      "target_id": "2w39_1",
+      "pdb_id": "2w39",
+      "release_date": "2009-07-21",
+      "ec1": "3",
+      "size_bin": "small",
+      "n_fixed_pocket_res": 12,
+      "fixed_pocket_res_1based": [
+        27,
+        73,
+        99,
+        101,
+        103,
+        110,
+        115,
+        117,
+        120,
+        133,
+        162,
+        250
+      ],
+      "n_candidates": 6
+    },
+    {
+      "target_id": "9fd9_1",
+      "pdb_id": "9fd9",
+      "release_date": "2025-03-12",
+      "ec1": "4",
+      "size_bin": "small",
+      "n_fixed_pocket_res": 13,
+      "fixed_pocket_res_1based": [
+        16,
+        17,
+        40,
+        41,
+        42,
+        66,
+        69,
+        95,
+        132,
+        160,
+        165,
+        194,
+        196
+      ],
+      "n_candidates": 6
+    },
+    {
+      "target_id": "4k39_1",
+      "pdb_id": "4k39",
+      "release_date": "2013-05-08",
+      "ec1": "1",
+      "size_bin": "med",
+      "n_fixed_pocket_res": 17,
+      "fixed_pocket_res_1based": [
+        14,
+        20,
+        21,
+        22,
+        23,
+        55,
+        58,
+        59,
+        89,
+        91,
+        113,
+        125,
+        154,
+        156,
+        183,
+        185,
+        186
+      ],
+      "n_candidates": 6
+    },
+    {
+      "target_id": "8bgb_1",
+      "pdb_id": "8bgb",
+      "release_date": "2023-11-08",
+      "ec1": "2",
+      "size_bin": "med",
+      "n_fixed_pocket_res": 14,
+      "fixed_pocket_res_1based": [
+        52,
+        54,
+        62,
+        65,
+        70,
+        75,
+        76,
+        79,
+        80,
+        96,
+        97,
+        102,
+        104,
+        119
+      ],
+      "n_candidates": 6
+    },
+    {
+      "target_id": "4pie_1",
+      "pdb_id": "4pie",
+      "release_date": "2014-09-10",
+      "ec1": "3",
+      "size_bin": "med",
+      "n_fixed_pocket_res": 14,
+      "fixed_pocket_res_1based": [
+        2,
+        3,
+        4,
+        5,
+        25,
+        43,
+        45,
+        47,
+        53,
+        54,
+        72,
+        114,
+        119,
+        121
+      ],
+      "n_candidates": 6
+    },
+    {
+      "target_id": "7oli_1",
+      "pdb_id": "7oli",
+      "release_date": "2022-06-01",
+      "ec1": "4",
+      "size_bin": "med",
+      "n_fixed_pocket_res": 16,
+      "fixed_pocket_res_1based": [
+        25,
+        27,
+        54,
+        55,
+        57,
+        64,
+        65,
+        145,
+        146,
+        149,
+        152,
+        175,
+        177,
+        180,
+        211,
+        215
+      ],
+      "n_candidates": 6
+    },
+    {
+      "target_id": "7snw_1",
+      "pdb_id": "7snw",
+      "release_date": "2022-11-16",
+      "ec1": "1",
+      "size_bin": "large",
+      "n_fixed_pocket_res": 21,
+      "fixed_pocket_res_1based": [
+        33,
+        36,
+        40,
+        42,
+        44,
+        58,
+        60,
+        62,
+        79,
+        92,
+        94,
+        96,
+        109,
+        111,
+        112,
+        116,
+        139,
+        141,
+        153,
+        155,
+        164
+      ],
+      "n_candidates": 6
+    },
+    {
+      "target_id": "5lt7_1",
+      "pdb_id": "5lt7",
+      "release_date": "2016-10-05",
+      "ec1": "2",
+      "size_bin": "large",
+      "n_fixed_pocket_res": 21,
+      "fixed_pocket_res_1based": [
+        104,
+        106,
+        123,
+        147,
+        148,
+        149,
+        151,
+        169,
+        170,
+        171,
+        172,
+        173,
+        194,
+        208,
+        210,
+        213,
+        220,
+        222,
+        223,
+        224,
+        233
+      ],
+      "n_candidates": 6
+    },
+    {
+      "target_id": "7yv4_1",
+      "pdb_id": "7yv4",
+      "release_date": "2023-04-19",
+      "ec1": "3",
+      "size_bin": "large",
+      "n_fixed_pocket_res": 19,
+      "fixed_pocket_res_1based": [
+        49,
+        51,
+        52,
+        54,
+        56,
+        57,
+        60,
+        61,
+        64,
+        145,
+        156,
+        158,
+        161,
+        186,
+        187,
+        189,
+        190,
+        192,
+        194
+      ],
+      "n_candidates": 6
+    },
+    {
+      "target_id": "4dpu_1",
+      "pdb_id": "4dpu",
+      "release_date": "2012-07-11",
+      "ec1": "4",
+      "size_bin": "large",
+      "n_fixed_pocket_res": 19,
+      "fixed_pocket_res_1based": [
+        46,
+        48,
+        61,
+        63,
+        72,
+        75,
+        76,
+        97,
+        99,
+        108,
+        109,
+        110,
+        111,
+        113,
+        114,
+        142,
+        144,
+        194,
+        195
+      ],
+      "n_candidates": 6
+    }
+  ]
+}

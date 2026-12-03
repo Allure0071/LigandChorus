@@ -25,10 +25,10 @@ def structure_to_feature_dict(structure, device, num_ligand_atoms=25):
     Y_t = torch.zeros(L, num_ligand_atoms, dtype=torch.long, device=device)
     Y_m = torch.zeros(L, num_ligand_atoms, device=device)
 
-    for i in range(L):
-        Y[i, :num_atoms] = Y_global[nearest_indices[i]]
-        Y_t[i, :num_atoms] = Y_t_global[nearest_indices[i]]
-        Y_m[i, :num_atoms] = 1.0
+    if num_atoms > 0:
+        Y[:, :num_atoms] = Y_global[nearest_indices]
+        Y_t[:, :num_atoms] = Y_t_global[nearest_indices]
+        Y_m[:, :num_atoms] = 1.0
 
     X = X.unsqueeze(0)
     S = S.unsqueeze(0)

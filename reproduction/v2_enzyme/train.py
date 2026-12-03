@@ -22,6 +22,7 @@ from reproduction.mixed_stage.mixer import QuotaCycleMixer
 from reproduction.mixed_stage.train import append_jsonl, load_pool, select_smoke_subset
 from reproduction.enzyme_dataset_v2.loader import load_v2_enzyme_pool
 from ligandchorus.records import RecordStore, manifest_entries, targeted_training_entries
+from ligandchorus.train import training_features
 from ligandchorus.validation import load_validation
 from ligandchorus.v2_model import build_v2_model
 from calibrate import digest, metrics as val_metrics
@@ -240,6 +241,52 @@ def run_v2_validation(
     }
 
 
+class MmapGeneralPool:
+    """Zero-pickle, zero-OOM single-file memory-mapped loader for the 50k general pool."""
+
+    def __init__(self, mmap_dir: Path, expected_sha256: str):
+        import numpy as np
+        self.np = np
+        meta = read(mmap_dir / "general_50k_meta.json")
+        if meta["manifest_sha256"] != expected_sha256:
+            raise ValueError(
+                f"Mmap manifest SHA-256 mismatch: {meta['manifest_sha256']} != {expected_sha256}"
+            )
+        self.keys = meta["keys"]
+        idx = np.load(mmap_dir / "general_50k_meta.npz")
+        self.offsets = idx["offsets"]
+        self.Ls = idx["L"]
+        self.As = idx["A"]
+        self.mm = np.memmap(mmap_dir / "general_50k.bin", dtype=np.uint8, mode="r")
+
+    def __len__(self):
+        return len(self.keys)
+
+    def __getitem__(self, idx: int):
+        np = self.np
+        pos = int(self.offsets[idx])
+        L, A = int(self.Ls[idx]), int(self.As[idx])
+        X = np.frombuffer(self.mm[pos : pos + L * 12 * 4], dtype="<f4").reshape(L, 4, 3).copy(); pos += L * 12 * 4
+        S = np.frombuffer(self.mm[pos : pos + L * 4], dtype="<i4").astype(np.int64); pos += L * 4
+        Y = np.frombuffer(self.mm[pos : pos + A * 3 * 4], dtype="<f4").reshape(A, 3).copy(); pos += A * 3 * 4
+        Y_t = np.frombuffer(self.mm[pos : pos + A * 4], dtype="<i4").astype(np.int64); pos += A * 4
+        rm = np.frombuffer(self.mm[pos : pos + L * 4], dtype="<f4").copy(); pos += L * 4
+        cl = np.frombuffer(self.mm[pos : pos + L * 4], dtype="<i4").astype(np.int64); pos += L * 4
+        rec = {"X": X, "S": S, "Y": Y, "Y_t": Y_t, "residue_mask": rm, "chain_labels": cl}
+
+        class _Shim:
+            def __init__(self, r):
+                self._rec = r
+
+            def read(self, _entry):
+                return self._rec
+
+        f = training_features(_Shim(rec), {"key": self.keys[idx]}, None)
+        f["loss_mask"] = f["mask"].bool() & f["S"].ge(0) & f["S"].lt(20)
+        f["key"] = self.keys[idx]
+        return f
+
+
 def save_v2_weights(model, path: Path):
     tmp = path.with_suffix(".pt.tmp")
     torch.save({k: v.cpu() for k, v in model.state_dict().items()}, tmp)
@@ -431,8 +478,22 @@ def train(args):
     dump(out / "protocol.json", protocol)
 
     gen_store = RecordStore(general_manifest, shard_root)
-    gen_pool = load_pool(gen_store, general_entries, is_general=True, label_name="general")
-    del gen_store
+    if args.general_mmap is not None and not args.smoke:
+        gen_pool = MmapGeneralPool(args.general_mmap.resolve(), expected["general"])
+        del gen_store
+        print(
+            json.dumps(
+                {
+                    "event": "mmap_general_pool",
+                    "structures": len(gen_pool),
+                    "mmap_dir": str(args.general_mmap.resolve()),
+                }
+            ),
+            flush=True,
+        )
+    else:
+        gen_pool = load_pool(gen_store, general_entries, is_general=True, label_name="general")
+        del gen_store
 
     enz_pool = load_pool(enz_store, enzyme_entries, labels=labels, is_general=False, label_name="enzyme")
     del enz_store
@@ -689,6 +750,7 @@ def parse_args():
     p.add_argument("--val-shell-bonus", type=float, default=0.0)
     p.add_argument("--grad-checkpoint-len", type=int, default=1200)
     p.add_argument("--cache-gb", type=float, default=32.0)
+    p.add_argument("--general-mmap", type=Path, default=None, help="Optional single-file mmap directory for 50k general pool (zero-pickle, zero-OOM)")
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--smoke", action="store_true")
     p.add_argument("--smoke-steps", type=int, default=5)

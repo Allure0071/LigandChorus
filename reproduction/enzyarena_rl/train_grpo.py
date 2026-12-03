@@ -35,6 +35,7 @@ from ligandchorus.grpo import (
     prepare_policy_for_grpo,
 )
 from ligandchorus.model import build_model
+from ligandchorus.records import RecordStore, training_entries
 from ligandchorus.rl_rewards import (
     CatalyticSiteReward,
     CompositeEnzymeReward,
@@ -42,13 +43,16 @@ from ligandchorus.rl_rewards import (
     RewardWeights,
     StabilityGate,
     WTMarginalCache,
+    combine_mode_b_token_advantages,
+    tokens_to_sequence,
 )
 from ligandchorus.train import save_weights, training_features
 from ligandchorus.v2_model import build_v2_model
 from reproduction.enzyme_dataset_v2.loader import load_v2_enzyme_pool
 
 
-def build_zero_shot_scorers(model_specs: list[str], device: str) -> dict:
+def build_zero_shot_scorers(model_specs: list[str], device: str, *, fp16: bool = False) -> dict:
+    dtype = torch.float16 if (fp16 and str(device).startswith("cuda")) else None
     scorers = {}
     for spec in model_specs:
         if "=" in spec:
@@ -56,8 +60,8 @@ def build_zero_shot_scorers(model_specs: list[str], device: str) -> dict:
         else:
             alias = spec.split("/")[-1]
             model_id = spec
-        scorer = ESMZeroShotScorer(model_id, device=device)
-        scorers[alias] = scorer.score_mutants_wt_marginal
+        scorer = ESMZeroShotScorer(model_id, device=device, dtype=dtype)
+        scorers[alias] = scorer
     return scorers
 
 
@@ -67,7 +71,7 @@ def load_ligandchorus_checkpoint(
     *,
     arch: str = "auto",
 ) -> tuple[torch.nn.Module, str, dict]:
-    """Load a supervised V1 or V2/V2.1 LigandChorus checkpoint with frozen encoder for GRPO."""
+    """Load a supervised V1 or V2/V2.1/V2.2 LigandChorus checkpoint with frozen encoder for GRPO."""
     raw = torch.load(weights_path, map_location="cpu", weights_only=True)
     state = raw["model_state_dict"] if isinstance(raw, dict) and "model_state_dict" in raw else raw
 
@@ -87,17 +91,32 @@ def load_ligandchorus_checkpoint(
         proto = json.loads(proto_path.read_text(encoding="utf-8")) if proto_path.is_file() else {}
         use_vcb = any(k.startswith("vcb_mlp.") for k in state)
         use_edge_update = any(k.startswith("edge_updates.") for k in state)
+        clean_residual = (
+            "vcb_gate" in state
+            or any(k.startswith("edge_updates.") and k.endswith(".gate") for k in state)
+            or ("self_seq_norm.weight" not in state)
+        )
+        decoder_dropout = float(proto.get("decoder_dropout", 0.0 if clean_residual else 0.1))
         model = build_v2_model(
             device,
             num_decoder_layers=num_dec,
             use_vcb=use_vcb,
             unfreeze_encoder=False,
             use_edge_update=use_edge_update,
+            clean_residual=clean_residual,
+            decoder_dropout=decoder_dropout,
             shell_cb_cutoff=float(proto.get("shell_cb_cutoff", 6.5)),
             shell_cos_min=float(proto.get("shell_cos_min", -0.1)),
             shell_ca_cutoff=5.0,
         )
-        meta.update({"use_vcb": use_vcb, "use_edge_update": use_edge_update})
+        meta.update(
+            {
+                "use_vcb": use_vcb,
+                "use_edge_update": use_edge_update,
+                "clean_residual": clean_residual,
+                "decoder_dropout": decoder_dropout,
+            }
+        )
     else:
         model = build_model(device)
 
@@ -117,13 +136,26 @@ def extract_catalytic_positions(meta: dict) -> list[int]:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dataset-v2", type=Path, required=True, help="Path to dataset_v2.json")
-    parser.add_argument("--init-weights", type=Path, required=True, help="Supervised V1 or V2/V2.1 checkpoint (.pt)")
+    parser.add_argument("--init-weights", type=Path, required=True, help="Policy init checkpoint (.pt)")
+    parser.add_argument("--ref-weights", type=Path, default=None, help="Optional frozen KL/structure ref weights (defaults to --init-weights)")
     parser.add_argument("--out", type=Path, required=True, help="Output directory for GRPO logs & checkpoint")
     parser.add_argument("--arch", choices=("auto", "v1", "v2"), default="auto")
     parser.add_argument("--strata", type=str, default="", help="Optional comma-separated strata filter")
     parser.add_argument("--max-release-date", type=str, default="", help="Optional date cap (e.g. 2025-07-31)")
+    parser.add_argument("--max-residues", type=int, default=0, help="Optional target length cap (0 = no limit)")
     parser.add_argument("--wt-marginal-cache", type=Path, default=None, help="Mode-A dir of {key}.npz [L,20] tables")
-    parser.add_argument("--zero-shot-models", type=str, default="", help="Optional live comma-separated alias=hf_id list")
+    parser.add_argument("--zero-shot-models", type=str, default="", help="Optional live comma-separated alias=hf_id list (Mode-A WT-marginal)")
+    parser.add_argument("--mode-b-models", type=str, default="", help="Optional online Mode-B nonlinear block-masked PLL scorers (alias=path)")
+    parser.add_argument("--mode-b-blocks", type=int, default=4, help="Disjoint random mask blocks for Mode-B PLL")
+    parser.add_argument("--mode-b-mask-frac", type=float, default=0.25, help="Fraction of residues masked per Mode-B block (4*0.25 = 100%% coverage)")
+    parser.add_argument("--mode-b-batch-size", type=int, default=16, help="Forward micro-batch size for Mode-B PLL")
+    parser.add_argument("--mode-b-fp16", action="store_true", help="Load Mode-B scorers in float16 on CUDA")
+    parser.add_argument("--mode-b-token-adv", action="store_true", help="Use native Mode-B [G,L] nonlinear per-residue advantages (zero Mode-A cache needed)")
+    parser.add_argument("--thermompnn-dir", type=Path, default=None, help="Optional local ThermoMPNN repo dir for online zero-cache stability gating")
+    parser.add_argument("--general-manifest", type=Path, default=None, help="Optional general-protein manifest (Plan A) for Scheme-2 SFT anchor replay")
+    parser.add_argument("--general-shard-root", type=Path, default=None, help="Optional shard root for --general-manifest")
+    parser.add_argument("--general-sft-ratio", type=float, default=0.5, help="General-pool SFT replay ratio inside --sft-anchor [0..1]")
+    parser.add_argument("--auto-base-protocol", action="store_true", help="Auto-inherit sampling temps/rounds from temperature_lock.json beside --init-weights")
     parser.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     parser.add_argument("--steps", type=int, default=2000)
     parser.add_argument("--save-every", type=int, default=500)
@@ -131,22 +163,42 @@ def main():
     parser.add_argument("--grpo-epochs", type=int, default=2)
     parser.add_argument("--grad-accum", type=int, default=1)
     parser.add_argument("--lr", type=float, default=1e-5)
-    parser.add_argument("--cosine-lr", action="store_true", help="Cosine decay lr to 10% over training steps")
+    parser.add_argument("--cosine-lr", action="store_true", help="Cosine decay lr to 10%% over training steps")
     parser.add_argument("--kl-beta", type=float, default=0.04)
     parser.add_argument("--clip-eps", type=float, default=0.2)
     parser.add_argument("--sft-anchor", type=float, default=0.1)
     parser.add_argument("--token-adv-weight", type=float, default=0.0, help="Hybrid per-residue advantage weight [0..1]")
-    parser.add_argument("--inside-temp", type=float, default=0.22)
-    parser.add_argument("--outside-temp", type=float, default=0.28)
+    parser.add_argument("--zs-token-weight", type=float, default=0.65, help="Zero-shot weight inside per-residue advantage")
+    parser.add_argument("--stab-token-weight", type=float, default=0.35, help="ThermoMPNN weight inside per-residue advantage")
+    parser.add_argument("--stab-token-cap", type=float, default=0.25, help="Upper hinge cap on per-residue ThermoMPNN -ddG")
+    parser.add_argument("--inside-temp", type=float, default=0.27)
+    parser.add_argument("--outside-temp", type=float, default=0.41)
     parser.add_argument("--v2-rounds", type=int, default=3)
     parser.add_argument("--v2-refine-rounds", type=int, default=1)
-    parser.add_argument("--v2-shell-bonus", type=float, default=-0.15)
+    parser.add_argument("--v2-shell-bonus", type=float, default=0.0)
     parser.add_argument("--stability-floor", type=float, default=-0.12)
     parser.add_argument("--stability-scale", type=float, default=0.06)
     parser.add_argument("--stability-normalize", choices=("per_residue", "sum"), default="per_residue")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--smoke", action="store_true", help="Fast 4-step end-to-end smoke check on 4 structures")
     args = parser.parse_args()
+
+    temp_lock_loaded = None
+    if args.auto_base_protocol:
+        lock_path = args.init_weights.parent / "temperature_lock.json"
+        if lock_path.is_file():
+            lock = json.loads(lock_path.read_text(encoding="utf-8"))
+            temp_lock_loaded = str(lock_path)
+            if "inside_temp" in lock or "inside_temperature" in lock:
+                args.inside_temp = float(lock.get("inside_temp", lock.get("inside_temperature")))
+            if "outside_temp" in lock or "outside_temperature" in lock:
+                args.outside_temp = float(lock.get("outside_temp", lock.get("outside_temperature")))
+            if "v2_rounds" in lock or "rounds" in lock:
+                args.v2_rounds = int(lock.get("v2_rounds", lock.get("rounds")))
+            if "v2_refine_rounds" in lock or "refine_rounds" in lock:
+                args.v2_refine_rounds = int(lock.get("v2_refine_rounds", lock.get("refine_rounds")))
+            if "v2_shell_bonus" in lock or "shell_bonus" in lock:
+                args.v2_shell_bonus = float(lock.get("v2_shell_bonus", lock.get("shell_bonus")))
 
     device = torch.device(args.device)
     strata = [s.strip() for s in args.strata.split(",") if s.strip()] or None
@@ -158,8 +210,22 @@ def main():
         max_release_date=max_date,
         verify_sha256=True,
     )
+    if args.max_residues > 0:
+        entries = [e for e in entries if int(e.get("residues", 0)) <= args.max_residues]
+
+    gen_store, gen_entries = None, []
+    if args.general_manifest is not None:
+        gen_store = RecordStore(args.general_manifest, args.general_shard_root)
+        gen_entries = training_entries(args.general_manifest, None)
+        if args.max_residues > 0:
+            gen_entries = [e for e in gen_entries if int(e.get("residues", 0)) <= args.max_residues]
+        if not gen_entries:
+            raise ValueError(f"No general-pool training entries found in {args.general_manifest}")
+
     if args.smoke:
         entries = sorted(entries, key=lambda r: r.get("residues", 9999))[:4]
+        if gen_entries:
+            gen_entries = sorted(gen_entries, key=lambda r: r.get("residues", 9999))[:4]
         steps = 4
         group_size = min(args.group_size, 4)
     else:
@@ -173,7 +239,11 @@ def main():
     policy, detected_arch, arch_meta = load_ligandchorus_checkpoint(
         args.init_weights, device, arch=args.arch
     )
-    ref_model = copy.deepcopy(policy).eval()
+    if args.ref_weights is not None:
+        ref_model, _, _ = load_ligandchorus_checkpoint(args.ref_weights, device, arch=args.arch)
+        ref_model.eval()
+    else:
+        ref_model = copy.deepcopy(policy).eval()
     for p in ref_model.parameters():
         p.requires_grad_(False)
 
@@ -182,9 +252,21 @@ def main():
         if args.wt_marginal_cache is not None
         else None
     )
+    online_thermo = None
+    if args.thermompnn_dir is not None:
+        from reproduction.enzyarena_rl.precompute_wt_marginals import ThermoMPNNScorer
+
+        online_thermo = ThermoMPNNScorer(args.thermompnn_dir, device=str(device))
     zs_specs = [s.strip() for s in args.zero_shot_models.split(",") if s.strip()]
-    zs_scorers = build_zero_shot_scorers(zs_specs, device=str(device)) if zs_specs else {}
-    has_zs_signal = bool(zs_scorers) or (wt_cache is not None)
+    zs_scorer_objs = build_zero_shot_scorers(zs_specs, device=str(device)) if zs_specs else {}
+    zs_scorers = {k: v.score_mutants_wt_marginal for k, v in zs_scorer_objs.items()}
+    mode_b_specs = [s.strip() for s in args.mode_b_models.split(",") if s.strip()]
+    mode_b_scorers = (
+        build_zero_shot_scorers(mode_b_specs, device=str(device), fp16=args.mode_b_fp16)
+        if mode_b_specs
+        else {}
+    )
+    has_zs_signal = bool(zs_scorers) or bool(mode_b_scorers) or (wt_cache is not None)
 
     reward_fn = CompositeEnzymeReward(
         weights=RewardWeights(
@@ -230,11 +312,22 @@ def main():
         "arch_meta": arch_meta,
         "dataset_v2": str(args.dataset_v2),
         "init_weights": str(args.init_weights),
+        "ref_weights": str(args.ref_weights) if args.ref_weights else str(args.init_weights),
         "wt_marginal_cache": str(args.wt_marginal_cache) if args.wt_marginal_cache else None,
         "pool_size": len(entries),
         "strata": strata,
         "max_release_date": max_date,
+        "max_residues": args.max_residues,
         "zero_shot_models": zs_specs,
+        "mode_b_models": mode_b_specs,
+        "mode_b_blocks": args.mode_b_blocks,
+        "mode_b_mask_frac": args.mode_b_mask_frac,
+        "mode_b_token_adv": bool(args.mode_b_token_adv),
+        "thermompnn_dir": str(args.thermompnn_dir) if args.thermompnn_dir else None,
+        "general_manifest": str(args.general_manifest) if args.general_manifest else None,
+        "general_pool_size": len(gen_entries),
+        "general_sft_ratio": args.general_sft_ratio if gen_entries else 0.0,
+        "temp_lock_loaded": temp_lock_loaded,
         "steps": steps,
         "group_size": group_size,
         "grpo_epochs": args.grpo_epochs,
@@ -245,6 +338,9 @@ def main():
         "clip_eps": args.clip_eps,
         "sft_anchor": args.sft_anchor,
         "token_adv_weight": args.token_adv_weight,
+        "zs_token_weight": args.zs_token_weight,
+        "stab_token_weight": args.stab_token_weight,
+        "stab_token_cap": args.stab_token_cap,
         "inside_temp": args.inside_temp,
         "outside_temp": args.outside_temp,
         "v2_rounds": args.v2_rounds,
@@ -281,22 +377,116 @@ def main():
             )
 
             pre_zs, pre_stab, full_tok_adv = None, None, None
+            stab_delta_tgt = None
+            pos_idx = torch.nonzero(target_mask.bool(), as_tuple=False).flatten()
             if wt_cache is not None:
-                pos_idx = torch.nonzero(target_mask.bool(), as_tuple=False).flatten()
                 c_zs, c_stab, tok_adv_tgt = wt_cache.score_target_candidates_with_tokens(
-                    key, native[pos_idx], candidates[:, pos_idx]
+                    key,
+                    native[pos_idx],
+                    candidates[:, pos_idx],
+                    zs_weight=args.zs_token_weight,
+                    stability_weight=args.stab_token_weight,
+                    stability_cap=args.stab_token_cap,
                 )
                 pre_zs = c_zs or None
                 pre_stab = c_stab
-                if tok_adv_tgt is not None and cfg.token_adv_weight > 0.0:
+                if tok_adv_tgt is not None and cfg.token_adv_weight > 0.0 and not args.mode_b_token_adv:
                     full_tok_adv = torch.zeros_like(candidates, dtype=torch.float32, device=device)
                     full_tok_adv[:, pos_idx] = torch.from_numpy(tok_adv_tgt).to(device)
-                    # Add zero-mean pocket/catalytic preservation advantage at active-site positions
-                    for pos_list, bonus in ((pocket_pos, 0.5), (catalytic_pos, 1.0)):
-                        if pos_list:
-                            p_t = torch.as_tensor(pos_list, dtype=torch.long, device=device)
-                            match = (candidates[:, p_t] == native[p_t].unsqueeze(0)).float()
-                            full_tok_adv[:, p_t] += bonus * (match - match.mean(dim=0, keepdim=True))
+
+            if online_thermo is not None and pre_stab is None:
+                stab_tbl = online_thermo.compute_stability_table(feat).astype(np.float64)
+                wt_t = native[pos_idx].detach().cpu().numpy().astype(np.int64)
+                cand_t = candidates[:, pos_idx].detach().cpu().numpy().astype(np.int64)
+                valid_wt = (wt_t >= 0) & (wt_t < 20)
+                p_arr = np.arange(len(wt_t))[None, :]
+                wt_v = stab_tbl[np.arange(len(wt_t)), np.clip(wt_t, 0, 19)][None, :]
+                stab_delta_tgt = np.where(
+                    valid_wt[None, :] & (cand_t >= 0) & (cand_t < 20),
+                    stab_tbl[p_arr, np.clip(cand_t, 0, 19)] - wt_v,
+                    0.0,
+                )
+                raw_stab = stab_delta_tgt.sum(axis=1)
+                pre_stab = (
+                    raw_stab / float(max(len(wt_t), 1))
+                    if args.stability_normalize == "per_residue"
+                    else raw_stab
+                )
+            elif args.mode_b_token_adv and wt_cache is not None:
+                cache_file = wt_cache.cache_dir / f"{key}.npz"
+                if cache_file.is_file():
+                    with np.load(cache_file) as data:
+                        if wt_cache.stability_key in data and data[wt_cache.stability_key].shape == (len(pos_idx), 20):
+                            stab_tbl = np.asarray(data[wt_cache.stability_key], dtype=np.float64)
+                            wt_t = native[pos_idx].detach().cpu().numpy().astype(np.int64)
+                            cand_t = candidates[:, pos_idx].detach().cpu().numpy().astype(np.int64)
+                            valid_wt = (wt_t >= 0) & (wt_t < 20)
+                            p_arr = np.arange(len(wt_t))[None, :]
+                            wt_v = stab_tbl[np.arange(len(wt_t)), np.clip(wt_t, 0, 19)][None, :]
+                            stab_delta_tgt = np.where(
+                                valid_wt[None, :] & (cand_t >= 0) & (cand_t < 20),
+                                stab_tbl[p_arr, np.clip(cand_t, 0, 19)] - wt_v,
+                                0.0,
+                            )
+
+            mode_b_means = {}
+            if mode_b_scorers:
+                pos_list_cpu = pos_idx.detach().cpu().tolist()
+                global_to_local = {gp: li for li, gp in enumerate(pos_list_cpu)}
+                local_pocket = [global_to_local[p] for p in pocket_pos if p in global_to_local]
+                wt_seq_tgt = tokens_to_sequence(native[pos_idx])
+                cand_seqs_tgt = [tokens_to_sequence(candidates[gi, pos_idx]) for gi in range(group_size)]
+                mode_b_zs = {}
+                mode_b_tok_scores = {}
+                mode_b_tok_masks = {}
+                want_mode_b_tok = bool(args.mode_b_token_adv and cfg.token_adv_weight > 0.0)
+                for m_name, m_scorer in mode_b_scorers.items():
+                    out = m_scorer.score_mutants_masked_pll(
+                        wt_seq_tgt,
+                        cand_seqs_tgt,
+                        pocket_positions=local_pocket or None,
+                        num_blocks=args.mode_b_blocks,
+                        mask_frac=args.mode_b_mask_frac,
+                        batch_size=args.mode_b_batch_size,
+                        seed=args.seed + step * 31,
+                        return_per_token=want_mode_b_tok,
+                    )
+                    if want_mode_b_tok:
+                        vals, tok_lp, tok_m = out
+                        mode_b_tok_scores[m_name] = tok_lp
+                        mode_b_tok_masks[m_name] = tok_m
+                    else:
+                        vals = out
+                    mode_b_zs[m_name] = vals
+                    mode_b_means[f"modeb_{m_name}_mean"] = round(float(vals.mean()), 5)
+                pre_zs = mode_b_zs
+                if want_mode_b_tok:
+                    tok_adv_mb = combine_mode_b_token_advantages(
+                        mode_b_tok_scores,
+                        mode_b_tok_masks,
+                        stab_delta=stab_delta_tgt,
+                        zs_weight=args.zs_token_weight,
+                        stability_weight=args.stab_token_weight,
+                        stability_cap=args.stab_token_cap,
+                    )
+                    if tok_adv_mb is not None:
+                        full_tok_adv = torch.zeros_like(candidates, dtype=torch.float32, device=device)
+                        full_tok_adv[:, pos_idx] = torch.from_numpy(tok_adv_mb).to(device)
+
+            if full_tok_adv is not None:
+                # Add zero-mean pocket/catalytic preservation advantage at active-site positions
+                for pos_list, bonus in ((pocket_pos, 0.5), (catalytic_pos, 1.0)):
+                    if pos_list:
+                        p_t = torch.as_tensor(pos_list, dtype=torch.long, device=device)
+                        match = (candidates[:, p_t] == native[p_t].unsqueeze(0)).float()
+                        full_tok_adv[:, p_t] += bonus * (match - match.mean(dim=0, keepdim=True))
+
+            sft_replay_batch = None
+            if gen_entries and cfg.sft_anchor_weight > 0.0 and args.general_sft_ratio > 0.0:
+                gen_entry = gen_entries[int(np_rng.randint(0, len(gen_entries)))]
+                gen_feat_cpu = training_features(gen_store, gen_entry)
+                gen_feat = {k: v.to(device) if torch.is_tensor(v) else v for k, v in gen_feat_cpu.items()}
+                sft_replay_batch = (gen_feat, gen_feat["S"][0], gen_feat["loss_mask"][0])
 
             bundle = reward_fn.score_group(
                 candidates=candidates,
@@ -337,6 +527,8 @@ def main():
                     context_keep=context_keep,
                     catalytic_positions=catalytic_pos or None,
                     token_advantages=full_tok_adv,
+                    sft_replay_batch=sft_replay_batch,
+                    sft_replay_ratio=args.general_sft_ratio,
                 )
                 (loss / float(grad_accum)).backward()
                 if grad_accum == 1:
@@ -368,6 +560,8 @@ def main():
                 rec["zs_consensus_mean"] = float(bundle.components["zs_consensus"].mean())
             if "stability_raw" in bundle.components:
                 rec["stab_raw_mean"] = float(bundle.components["stability_raw"].mean())
+            if mode_b_means:
+                rec.update(mode_b_means)
             logf.write(json.dumps(rec, separators=(",", ":")) + "\n")
             logf.flush()
             if step == 1 or step % 25 == 0 or step == steps:

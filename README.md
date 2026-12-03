@@ -4,7 +4,7 @@
 [两阶段训练与 140 个结构的正式结果](reproduction/two_stage/README.md) · [两阶段报告 PDF](reproduction/two_stage/REPORT.pdf)  
 [酶数据集 V2：8,487 清洗训练集与 59 家族时间外推测试集](reproduction/enzyme_dataset_v2/README.md)  
 [V2/V2.1/V2.2 酶感知并行架构](reproduction/v2_enzyme/README.md) · [V2-Pilot 诊断](reproduction/v2_enzyme/PILOT_DIAGNOSIS.md) · [V2.1 诊断](reproduction/v2_enzyme/V2_1_PILOT_DIAGNOSIS.md) · [V2.2 (40k) 诊断](reproduction/v2_enzyme/V2_2_PILOT_DIAGNOSIS.md) · [**V2.2-Formal (125k) 正式结果报告**](reproduction/v2_enzyme/V2_2_FORMAL_125K_REPORT.md)  
-[EnzyArena 实证驱动的酶活性 GRPO 强化学习](reproduction/enzyarena_rl/README.md) · [V2.1 GRPO 阶段实验报告](reproduction/enzyarena_rl/REPORT_V2_1_GRPO.md)
+[EnzyArena 实证驱动的酶活性 GRPO 强化学习](reproduction/enzyarena_rl/README.md) · [V2.1 GRPO 实验报告](reproduction/enzyarena_rl/docs/01_V2_1_GRPO_实验报告与问题复盘.md) · [V2.2 衔接与 Mode-B 方案](reproduction/enzyarena_rl/docs/02_V2_2衔接与ModeB正式强化学习方案.md)
 
 **LigandChorus** 是面向配体条件固定骨架酶序列设计的结构感知并行解码研究实现（源自 E18 架构，并持续演进至 V2.2 干净残差并行解码器与 GRPO 后训练体系）。模型冻结官方 LigandMPNN 编码器，训练轻量级图解码器以并行恢复被掩码的残基序列；推理从全掩码序列出发，复用一次编码得到的结构表征，并按空间区域（活性口袋 / 非口袋骨架）应用差异化采样温度。
 

@@ -404,6 +404,238 @@ class TestGRPO(unittest.TestCase):
         self.assertEqual(len([p.grad for p in policy.ligandmpnn.parameters() if p.grad is not None]), 0)
         self.assertTrue(any(p.grad is not None and p.grad.abs().sum() > 0 for p in policy.decoder_layers.parameters()))
 
+    def test_v2_2_clean_residual_checkpoint_and_grpo_grad_flow(self):
+        from reproduction.enzyarena_rl.train_grpo import load_ligandchorus_checkpoint
+
+        torch.manual_seed(31)
+        device = torch.device("cpu")
+        rec = make_synthetic_enzyme(length=32, seed=41)
+        feat = structure_to_feature_dict(rec, device)
+        native = feat["S"][0]
+        target_mask = feat["mask"][0].bool()
+
+        orig = build_v2_model(
+            device,
+            num_decoder_layers=4,
+            use_vcb=True,
+            unfreeze_encoder=False,
+            use_edge_update=True,
+            clean_residual=True,
+            decoder_dropout=0.0,
+        )
+        with tempfile.TemporaryDirectory() as td:
+            ckpt = Path(td) / "v2_2_last.pt"
+            torch.save(orig.state_dict(), ckpt)
+            policy, arch, meta = load_ligandchorus_checkpoint(ckpt, device)
+            self.assertEqual(arch, "v2")
+            self.assertTrue(meta["clean_residual"])
+            self.assertEqual(meta["decoder_dropout"], 0.0)
+            self.assertIsNone(policy.self_seq_norm)
+            self.assertIsNotNone(policy.vcb_gate)
+
+        ref = copy.deepcopy(policy).eval()
+        for p in ref.parameters():
+            p.requires_grad_(False)
+
+        cfg = GRPOConfig(group_size=4, kl_beta=0.08, sft_anchor_weight=0.0, token_adv_weight=0.8, v2_shell_bonus=0.0)
+        gen = torch.Generator(device=device).manual_seed(53)
+        cands = draw_group_candidates(policy, feat, native, target_mask, cfg, seed=19)
+        tok_adv = torch.randn((4, 32), dtype=torch.float32)
+        tok_adv = tok_adv - tok_adv.mean(dim=0, keepdim=True)
+        eval_mask, ctx_keep = build_grpo_eval_masks(target_mask, 4, 0.5, gen)
+        with torch.no_grad():
+            old_lp = candidate_token_logprobs(policy, feat, cands, eval_mask, ctx_keep).detach()
+
+        loss, stats = grpo_loss_for_group(
+            policy, ref, feat, native, target_mask, cands, [0.1, 0.5, 0.9, 0.2], cfg,
+            generator=gen, old_logprobs=old_lp, eval_mask=eval_mask, context_keep=ctx_keep,
+            token_advantages=tok_adv,
+        )
+        self.assertTrue(torch.isfinite(loss))
+        self.assertAlmostEqual(stats["kl_k3"], 0.0, places=5)
+        loss.backward()
+        self.assertEqual(len([p.grad for p in policy.ligandmpnn.parameters() if p.grad is not None]), 0)
+        self.assertIsNotNone(policy.vcb_gate.grad)
+        self.assertTrue(torch.isfinite(policy.vcb_gate.grad).all())
+        self.assertTrue(policy.edge_updates[0].gate.grad is not None and policy.edge_updates[0].gate.grad.abs().sum() > 0)
+
+    def test_mode_b_block_masked_pll_common_random_numbers(self):
+        from types import SimpleNamespace
+        from ligandchorus.rl_rewards import AA_ALPHABET, ESMZeroShotScorer
+
+        class DummyTok:
+            cls_token_id = 0
+            eos_token_id = 2
+            unk_token_id = 3
+            mask_token_id = 24
+
+        class DummyMLM(torch.nn.Module):
+            def __init__(self):
+                super().__init__()
+                self.emb = torch.nn.Embedding(30, 16)
+                self.proj = torch.nn.Linear(16, 30)
+
+            def forward(self, input_ids):
+                # Context-dependent (pairwise neighbor interaction) logits to mimic epistasis
+                h = self.emb(input_ids)
+                ctx = 0.5 * h + 0.25 * torch.roll(h, 1, dims=1) + 0.25 * torch.roll(h, -1, dims=1)
+                return SimpleNamespace(logits=self.proj(ctx))
+
+        torch.manual_seed(7)
+        sc = ESMZeroShotScorer.__new__(ESMZeroShotScorer)
+        sc.model_name = "dummy-esm"
+        sc.device = torch.device("cpu")
+        sc.is_saprot = False
+        sc.tokenizer = DummyTok()
+        sc.model = DummyMLM().eval()
+        sc.aa_token_ids = {aa: 4 + i for i, aa in enumerate(AA_ALPHABET)}
+        sc._aa_id_list = [sc.aa_token_ids[aa] for aa in AA_ALPHABET]
+
+        wt = "ACDEFGHIKLMNPQRSTVWYACDEFGHIKL"
+        cands = [wt, "WCDEFGHIKLMNPQRSTVWYACDEFGHIKL", wt]
+        s1 = sc.score_mutants_masked_pll(wt, cands, pocket_positions=[0, 1, 2], num_blocks=4, mask_frac=0.2, seed=123)
+        s2 = sc.score_mutants_masked_pll(wt, cands, pocket_positions=[0, 1, 2], num_blocks=4, mask_frac=0.2, seed=123)
+        self.assertEqual(s1.shape, (3,))
+        self.assertTrue(np.isfinite(s1).all())
+        np.testing.assert_allclose(s1, s2, atol=1e-6)
+        # Identical candidates evaluated on identical shared blocks produce identical scores
+        self.assertAlmostEqual(float(s1[0]), float(s1[2]), places=6)
+        self.assertNotAlmostEqual(float(s1[0]), float(s1[1]), places=5)
+
+    def test_mode_b_native_per_token_advantages_full_coverage(self):
+        from types import SimpleNamespace
+        from ligandchorus.rl_rewards import AA_ALPHABET, ESMZeroShotScorer, combine_mode_b_token_advantages
+
+        class DummyTok:
+            cls_token_id = 0
+            eos_token_id = 2
+            unk_token_id = 3
+            mask_token_id = 24
+
+        class DummyMLM(torch.nn.Module):
+            def __init__(self):
+                super().__init__()
+                self.emb = torch.nn.Embedding(30, 16)
+                self.proj = torch.nn.Linear(16, 30)
+
+            def forward(self, input_ids):
+                h = self.emb(input_ids)
+                ctx = 0.5 * h + 0.25 * torch.roll(h, 1, dims=1) + 0.25 * torch.roll(h, -1, dims=1)
+                return SimpleNamespace(logits=self.proj(ctx))
+
+        torch.manual_seed(19)
+        sc = ESMZeroShotScorer.__new__(ESMZeroShotScorer)
+        sc.model_name = "dummy-esm"
+        sc.device = torch.device("cpu")
+        sc.is_saprot = False
+        sc.tokenizer = DummyTok()
+        sc.model = DummyMLM().eval()
+        sc.aa_token_ids = {aa: 4 + i for i, aa in enumerate(AA_ALPHABET)}
+        sc._aa_id_list = [sc.aa_token_ids[aa] for aa in AA_ALPHABET]
+
+        # Length 31 (not divisible by 4) verifies 4 * 0.25 still achieves 100% exact coverage
+        wt = "ACDEFGHIKLMNPQRSTVWYACDEFGHIKLM"
+        cands = [
+            wt,
+            "WCDEFGHIKLMNPQRSTVWYACDEFGHIKLM",
+            "ACDEFGHIKLMNPQRSTVWYACDEFGHIKLW",
+            "AYDEFGHIKLMNPQRSTVWYACDEFGHIKLM",
+        ]
+        seq_s, tok_lp, tok_mask = sc.score_mutants_masked_pll(
+            wt,
+            cands,
+            pocket_positions=[0, 1, 2],
+            num_blocks=4,
+            mask_frac=0.25,
+            seed=99,
+            return_per_token=True,
+        )
+        self.assertEqual(seq_s.shape, (4,))
+        self.assertEqual(tok_lp.shape, (4, len(wt)))
+        self.assertEqual(tok_mask.shape, (4, len(wt)))
+        self.assertTrue(bool(tok_mask.all()))
+        self.assertTrue(np.isfinite(tok_lp).all())
+        np.testing.assert_allclose(tok_lp.mean(axis=1), seq_s, atol=1e-6)
+
+        stab_delta = np.zeros((4, len(wt)), dtype=np.float64)
+        stab_delta[1, 0] = -0.8
+        stab_delta[2, -1] = 0.6  # capped at stability_cap=0.20
+        adv = combine_mode_b_token_advantages(
+            {"esm1v": tok_lp},
+            {"esm1v": tok_mask},
+            stab_delta=stab_delta,
+            zs_weight=0.88,
+            stability_weight=0.12,
+            stability_cap=0.20,
+        )
+        self.assertEqual(adv.shape, (4, len(wt)))
+        self.assertTrue(np.isfinite(adv).all())
+        # Group standardization guarantees zero mean per residue column
+        np.testing.assert_allclose(adv.mean(axis=0), 0.0, atol=1e-5)
+
+    def test_full_mode_b_scheme2_cotraining_grpo_step(self):
+        torch.manual_seed(43)
+        device = torch.device("cpu")
+        enz_rec = make_synthetic_enzyme(length=30, seed=51)
+        gen_rec = make_synthetic_enzyme(length=26, seed=52)
+        enz_feat = structure_to_feature_dict(enz_rec, device)
+        gen_feat = structure_to_feature_dict(gen_rec, device)
+        native = enz_feat["S"][0]
+        target_mask = enz_feat["mask"][0].bool()
+
+        policy = build_v2_model(
+            device,
+            num_decoder_layers=4,
+            use_vcb=True,
+            unfreeze_encoder=False,
+            use_edge_update=True,
+            clean_residual=True,
+            decoder_dropout=0.0,
+        )
+        prepare_policy_for_grpo(policy)
+        ref = copy.deepcopy(policy).eval()
+        for p in ref.parameters():
+            p.requires_grad_(False)
+
+        cfg = GRPOConfig(group_size=4, kl_beta=0.06, sft_anchor_weight=0.12, token_adv_weight=0.75)
+        gen = torch.Generator(device=device).manual_seed(61)
+        cands = draw_group_candidates(policy, enz_feat, native, target_mask, cfg, seed=29)
+
+        # Native Mode-B per-token advantage (zero WT cache!) + Scheme-2 general-pool SFT replay
+        tok_adv = torch.randn((4, 30), dtype=torch.float32)
+        tok_adv = tok_adv - tok_adv.mean(dim=0, keepdim=True)
+        eval_mask, ctx_keep = build_grpo_eval_masks(target_mask, 4, 0.5, gen)
+        with torch.no_grad():
+            old_lp = candidate_token_logprobs(policy, enz_feat, cands, eval_mask, ctx_keep).detach()
+
+        loss, stats = grpo_loss_for_group(
+            policy,
+            ref,
+            enz_feat,
+            native,
+            target_mask,
+            cands,
+            [0.2, 0.8, 0.5, 0.1],
+            cfg,
+            generator=gen,
+            old_logprobs=old_lp,
+            eval_mask=eval_mask,
+            context_keep=ctx_keep,
+            token_advantages=tok_adv,
+            sft_replay_batch=(gen_feat, gen_feat["S"][0], gen_feat["mask"][0].bool()),
+            sft_replay_ratio=0.5,
+        )
+        self.assertTrue(torch.isfinite(loss))
+        self.assertAlmostEqual(stats["kl_k3"], 0.0, places=5)
+        self.assertGreater(stats["sft_anchor"], 0.0)
+        self.assertIn("sft_general_replay", stats)
+        self.assertGreater(stats["sft_general_replay"], 0.0)
+        loss.backward()
+        self.assertEqual(len([p.grad for p in policy.ligandmpnn.parameters() if p.grad is not None]), 0)
+        self.assertIsNotNone(policy.vcb_gate.grad)
+        self.assertTrue(torch.isfinite(policy.vcb_gate.grad).all())
+        self.assertTrue(any(p.grad is not None and p.grad.abs().sum() > 0 for p in policy.decoder_layers.parameters()))
+
 
 if __name__ == "__main__":
     unittest.main()

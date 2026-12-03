@@ -676,9 +676,9 @@ class TestGRPO(unittest.TestCase):
         # Same weights -> identical logprobs & zero categorical KL
         self.assertTrue(torch.allclose(lp_t1, lp_ref, atol=1e-5))
         self.assertAlmostEqual(float(categorical_kl_divergence(logits_t1, logits_t1).max()), 0.0, places=6)
-        # Non-unit temperature strictly sharpens log-probabilities
+        # Non-unit temperature strictly sharpens log-probabilities and scales returned logits by 1/T
         self.assertFalse(torch.allclose(lp_t1[eval_mask], lp_t027[eval_mask], atol=1e-3))
-        self.assertTrue(torch.allclose(logits_t1, logits_t027, atol=1e-5))
+        self.assertTrue(torch.allclose(logits_t1 / 0.27, logits_t027, atol=1e-4))
 
         loss, stats = grpo_loss_for_group(
             policy, ref, feat, native, target_mask, cands, [0.1, 0.4, 0.9, 0.2], cfg,

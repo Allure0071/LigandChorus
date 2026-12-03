@@ -546,7 +546,8 @@ def main():
                 gen_entry = gen_entries[int(np_rng.randint(0, len(gen_entries)))]
                 gen_feat_cpu = training_features(gen_store, gen_entry)
                 gen_feat = {k: v.to(device) if torch.is_tensor(v) else v for k, v in gen_feat_cpu.items()}
-                sft_replay_batch = (gen_feat, gen_feat["S"][0], gen_feat["loss_mask"][0])
+                gen_mask = gen_feat["loss_mask"][0] if "loss_mask" in gen_feat else gen_feat["mask"][0]
+                sft_replay_batch = (gen_feat, gen_feat["S"][0], gen_mask)
 
             bundle = reward_fn.score_group(
                 candidates=candidates,

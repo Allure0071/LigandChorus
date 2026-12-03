@@ -1,0 +1,151 @@
+{
+  "dataset_name": "Enzyme Dataset V3",
+  "built_date": "2026-12-03",
+  "weights": {
+    "tier1": 1.0,
+    "tier2": 0.8
+  },
+  "train_enzyme_v3": {
+    "total": 31634,
+    "tier1": 12423,
+    "tier2": 19211,
+    "tier1_reused_v2": 5047,
+    "tier2_by_src": {
+      "alphafill_sp": 17054,
+      "enzymefill40": 2157
+    },
+    "c30_families": 9092,
+    "c95_subclusters": 28094,
+    "paralog_families": 4708,
+    "paralog_families_pct": 51.78,
+    "dual_ligand_95_subclusters": 3540,
+    "dual_ligand_95_pct": 12.6,
+    "entries_per_c30_quantiles": {
+      "n": 9092,
+      "min": 1.0,
+      "q1": 1.0,
+      "med": 2.0,
+      "q3": 5.0,
+      "p90": 10.0,
+      "mean": 3.479,
+      "max": 10.0
+    },
+    "distinct_c95_per_c30_quantiles": {
+      "n": 9092,
+      "min": 1.0,
+      "q1": 1.0,
+      "med": 2.0,
+      "q3": 4.0,
+      "p90": 8.0,
+      "mean": 3.092,
+      "max": 10.0
+    },
+    "entries_per_c95_quantiles": {
+      "n": 28094,
+      "min": 1.0,
+      "q1": 1.0,
+      "med": 1.0,
+      "q3": 1.0,
+      "p90": 2.0,
+      "mean": 1.126,
+      "max": 2.0
+    },
+    "ec1_distribution": {
+      "1": 5685,
+      "2": 11284,
+      "3": 9451,
+      "4": 2355,
+      "5": 1297,
+      "6": 1347,
+      "7": 215
+    },
+    "modality_distribution": {
+      "catalytic_metal": 3325,
+      "covalent": 1450,
+      "multi_ligand": 1567,
+      "organic_small_mol": 25048,
+      "short_peptide": 244
+    },
+    "tier2_pocket_plddt_quantiles": {
+      "n": 19211,
+      "min": 85.0,
+      "q1": 93.15,
+      "med": 95.65,
+      "q3": 97.36,
+      "p90": 98.21,
+      "mean": 94.867,
+      "max": 98.92
+    },
+    "tier2_local_rmsd_quantiles": {
+      "n": 19211,
+      "min": 0.0097,
+      "q1": 0.33,
+      "med": 0.49,
+      "q3": 0.67,
+      "p90": 0.84,
+      "mean": 0.507,
+      "max": 0.9999
+    }
+  },
+  "val_v3": {
+    "total": 294,
+    "in_family": 200,
+    "novel_fam": 94,
+    "ec1_distribution": {
+      "1": 44,
+      "2": 58,
+      "3": 56,
+      "4": 41,
+      "5": 35,
+      "6": 37,
+      "7": 23
+    },
+    "modality_distribution": {
+      "catalytic_metal": 59,
+      "covalent": 38,
+      "multi_ligand": 62,
+      "organic_small_mol": 100,
+      "short_peptide": 35
+    },
+    "legacy_val128_preserved": 128
+  },
+  "test_v3_struct": {
+    "total": 146,
+    "anchor59_sealed": 59,
+    "modal_post202508": 6,
+    "holdout_v3": 81,
+    "temporal_blind_total": 65,
+    "modal_post202508_modality": {
+      "catalytic_metal": 1,
+      "covalent": 3,
+      "organic_small_mol": 1,
+      "short_peptide": 1
+    },
+    "holdout_v3_modality": {
+      "catalytic_metal": 16,
+      "covalent": 13,
+      "multi_ligand": 17,
+      "organic_small_mol": 20,
+      "short_peptide": 15
+    },
+    "holdout_v3_ec1": {
+      "1": 12,
+      "2": 12,
+      "3": 11,
+      "4": 10,
+      "5": 11,
+      "6": 10,
+      "7": 15
+    },
+    "legacy_test140_enzymes_preserved": 80
+  },
+  "posthoc_zero_leakage_audit": {
+    "donor_pdb_purged": 0,
+    "observed_c30_strict_purged": 1473,
+    "observed_c95_val_infam_purged": 113,
+    "missing_npz_purged": 0,
+    "remaining_test_leaks": 0,
+    "remaining_donor_leaks": 0
+  },
+  "elapsed_sec": 40.4
+}

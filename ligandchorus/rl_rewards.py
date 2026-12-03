@@ -447,9 +447,51 @@ class ESMZeroShotScorer:
         )
         return score_from_wt_marginal_table(table, wt_tok, cand_tok)
 
-    def _encode_sequence_ids(self, sequence: str) -> list[int]:
+    def _encode_sequence_ids(
+        self,
+        sequence: str,
+        *,
+        foldseek_3di: str | None = None,
+        structure_mode: str = "masked_hash",
+    ) -> list[int]:
         unk = int(self.tokenizer.unk_token_id)
-        return [int(self.aa_token_ids.get(aa, unk)) for aa in sequence]
+        if not self.is_saprot or structure_mode == "masked_hash":
+            return [int(self.aa_token_ids.get(aa, unk)) for aa in sequence]
+        if foldseek_3di is None or len(foldseek_3di) != len(sequence):
+            raise ValueError(
+                f"explicit_3di mode requires foldseek_3di matching sequence length "
+                f"({len(sequence)}), got {None if foldseek_3di is None else len(foldseek_3di)}"
+            )
+        ids: list[int] = []
+        for aa, st in zip(sequence, foldseek_3di):
+            st_c = st.lower() if (st and st != "#") else "#"
+            tid = self.tokenizer.convert_tokens_to_ids(f"{aa}{st_c}")
+            if tid is None or int(tid) == unk:
+                tid = self.aa_token_ids.get(aa, unk)
+            ids.append(int(tid))
+        return ids
+
+    def _saprot_mask_token_id_for_3di(self, st: str, default_mask_id: int) -> tuple[int, bool]:
+        """Return official SaProt structure-preserving mask token ID ``#{3di}`` if in vocab."""
+        unk = int(self.tokenizer.unk_token_id)
+        st_c = st.lower() if (st and st != "#") else "#"
+        if st_c != "#":
+            tid = self.tokenizer.convert_tokens_to_ids(f"#{st_c}")
+            if tid is not None and int(tid) != unk:
+                return int(tid), True
+        return int(default_mask_id), False
+
+    def _saprot_aa_ids_for_3di(self, st: str) -> list[int]:
+        """Return the 20 token IDs ``{aa}{3di}`` for a given structure letter ``st``."""
+        unk = int(self.tokenizer.unk_token_id)
+        st_c = st.lower() if (st and st != "#") else "#"
+        out = []
+        for aa in AA_ALPHABET:
+            tid = self.tokenizer.convert_tokens_to_ids(f"{aa}{st_c}")
+            if tid is None or int(tid) == unk:
+                tid = self.aa_token_ids.get(aa, unk)
+            out.append(int(tid))
+        return out
 
     @torch.inference_mode()
     def score_mutants_masked_pll(
@@ -458,6 +500,11 @@ class ESMZeroShotScorer:
         candidate_sequences: Sequence[str],
         *,
         pocket_positions: Sequence[int] | None = None,
+        foldseek_3di: str | None = None,
+        structure_mode: str = "masked_hash",
+        token_score_definition: str | None = None,
+        three_di_source: str = "none",
+        residue_map_hash: str = "",
         num_blocks: int = 4,
         mask_frac: float = 0.25,
         batch_size: int = 16,
@@ -472,11 +519,66 @@ class ESMZeroShotScorer:
         O(G * L) single-site forward passes. When ``num_blocks * mask_frac >= 1.0`` (default
         ``4 * 0.25``), partitions 100% of valid residues across disjoint blocks.
 
-        When ``return_per_token=True``, returns ``(seq_scores [G], tok_lp [G, L], tok_mask [G, L])``
-        from the same forward pass so GRPO can compute native nonlinear per-residue advantages.
+        For SaProt models, ``structure_mode`` explicitly distinguishes:
+          - ``"masked_hash"`` (legacy): encodes ``{aa}#`` with standard ``<mask>`` token.
+          - ``"explicit_3di"``: encodes ``{aa}{3di}`` aligned strictly to ``wt_sequence``
+            (raising ``ValueError`` on length mismatch), masks with ``#{3di}`` when in vocab
+            (falling back to ``<mask>``), and scores either conditional ``aa_given_3di``
+            (log-softmax over the 20 ``{aa}{3di}`` tokens at each masked site) or
+            ``joint_vocab`` (log-softmax over the full SaProt vocabulary).
+
+        Provenance metadata from the latest call is stored in ``self.last_score_metadata``.
         """
+        import hashlib
+
+        if structure_mode not in ("masked_hash", "explicit_3di"):
+            raise ValueError(f"Unsupported structure_mode: {structure_mode!r}")
+        if token_score_definition is None:
+            score_def = "aa_given_3di" if (self.is_saprot and structure_mode == "explicit_3di") else "joint_vocab"
+        else:
+            if token_score_definition not in ("aa_given_3di", "joint_vocab"):
+                raise ValueError(f"Unsupported token_score_definition: {token_score_definition!r}")
+            score_def = token_score_definition
+
         n_cand = len(candidate_sequences)
         length = len(wt_sequence)
+        if self.is_saprot and structure_mode == "explicit_3di":
+            if foldseek_3di is None or len(foldseek_3di) != length:
+                raise ValueError(
+                    f"explicit_3di mode requires foldseek_3di of exact length {length}, "
+                    f"got {None if foldseek_3di is None else len(foldseek_3di)}"
+                )
+            for ci, seq in enumerate(candidate_sequences):
+                if len(seq) != length:
+                    raise ValueError(
+                        f"Candidate {ci} length {len(seq)} != wt_sequence length {length}"
+                    )
+
+        valid_3di_frac = (
+            float(sum(1 for c in foldseek_3di if c and c != "#") / max(length, 1))
+            if (self.is_saprot and structure_mode == "explicit_3di" and foldseek_3di is not None)
+            else 0.0
+        )
+        three_di_hash = (
+            hashlib.sha256(foldseek_3di.encode("utf-8")).hexdigest()[:16]
+            if (self.is_saprot and structure_mode == "explicit_3di" and foldseek_3di is not None)
+            else ""
+        )
+        self.last_score_metadata = {
+            "model_name": self.model_name,
+            "is_saprot": self.is_saprot,
+            "structure_mode": structure_mode if self.is_saprot else "sequence_only",
+            "token_score_definition": score_def,
+            "three_di_source": three_di_source if (self.is_saprot and structure_mode == "explicit_3di") else "none",
+            "three_di_hash": three_di_hash,
+            "residue_map_hash": residue_map_hash,
+            "valid_3di_fraction": round(valid_3di_frac, 6),
+            "mask_blocks": int(num_blocks),
+            "mask_frac": float(mask_frac),
+            "seed": int(seed),
+            "mask_token_strategy": "mask_id",
+        }
+
         if n_cand == 0 or length == 0:
             seq_zero = np.zeros(n_cand, dtype=np.float64)
             if return_per_token:
@@ -518,7 +620,37 @@ class ESMZeroShotScorer:
         cls_id = int(self.tokenizer.cls_token_id)
         eos_id = int(self.tokenizer.eos_token_id)
         mask_id = int(self.tokenizer.mask_token_id)
-        cand_ids = [np.asarray(self._encode_sequence_ids(seq), dtype=np.int64) for seq in candidate_sequences]
+        use_explicit_3di = bool(self.is_saprot and structure_mode == "explicit_3di")
+        cand_ids = [
+            np.asarray(
+                self._encode_sequence_ids(seq, foldseek_3di=foldseek_3di, structure_mode=structure_mode),
+                dtype=np.int64,
+            )
+            for seq in candidate_sequences
+        ]
+        cand_aa_idx = [
+            np.asarray([AA_TO_IDX.get(aa, 0) for aa in seq], dtype=np.int64)
+            for seq in candidate_sequences
+        ]
+
+        if use_explicit_3di:
+            pos_mask_ids = np.empty(length, dtype=np.int64)
+            struct_mask_hits = 0
+            pos_aa20_ids = np.empty((length, 20), dtype=np.int64)
+            for i, st in enumerate(foldseek_3di):
+                mid, hit = self._saprot_mask_token_id_for_3di(st, mask_id)
+                pos_mask_ids[i] = mid
+                struct_mask_hits += int(hit)
+                pos_aa20_ids[i] = self._saprot_aa_ids_for_3di(st)
+            self.last_score_metadata["mask_token_strategy"] = (
+                "hash_plus_3di" if struct_mask_hits > 0 else "mask_id_fallback"
+            )
+            self.last_score_metadata["struct_mask_token_fraction"] = round(
+                struct_mask_hits / max(length, 1), 6
+            )
+        else:
+            pos_mask_ids = np.full(length, mask_id, dtype=np.int64)
+            pos_aa20_ids = np.tile(np.asarray(self._aa_id_list, dtype=np.int64)[None, :], (length, 1))
 
         # Split long enzymes (>max_window) into non-overlapping chunks so every masked position fits cleanly
         chunk_ranges = [(s0, min(length, s0 + max_window)) for s0 in range(0, length, max_window)]
@@ -534,33 +666,42 @@ class ESMZeroShotScorer:
             if not chunk_blocks:
                 continue
 
-            # Build (cand_idx, block_idx, input_ids) tasks of uniform chunk length c_len + 2
+            # Build (cand_idx, block_idx, tgt_ids, tgt_aa_idx, global_blk, row) tasks
             tasks = []
+            chunk_mask_ids = pos_mask_ids[s0:s1]
             for ci in range(n_cand):
                 base_seq = cand_ids[ci][s0:s1]
+                base_aa = cand_aa_idx[ci][s0:s1]
                 for blk in chunk_blocks:
                     row = np.empty(c_len + 2, dtype=np.int64)
                     row[0] = cls_id
                     row[1 : 1 + c_len] = base_seq
                     row[1 + c_len] = eos_id
-                    row[1 + blk] = mask_id
-                    tasks.append((ci, blk, base_seq[blk], row))
+                    row[1 + blk] = chunk_mask_ids[blk]
+                    tasks.append((ci, blk, base_seq[blk], base_aa[blk], s0 + blk, row))
 
             bs = max(1, int(batch_size))
             for b0 in range(0, len(tasks), bs):
                 batch_tasks = tasks[b0 : b0 + bs]
-                inp = torch.as_tensor(np.stack([t[3] for t in batch_tasks], axis=0), dtype=torch.long, device=self.device)
+                inp = torch.as_tensor(np.stack([t[5] for t in batch_tasks], axis=0), dtype=torch.long, device=self.device)
                 logits = self.model(input_ids=inp).logits  # [B, c_len+2, V]
-                for bi, (ci, blk, tgt_ids, _) in enumerate(batch_tasks):
+                for bi, (ci, blk, tgt_ids, tgt_aa, global_blk, _) in enumerate(batch_tasks):
                     pos_t = torch.as_tensor(blk + 1, dtype=torch.long, device=self.device)
-                    tgt_t = torch.as_tensor(tgt_ids, dtype=torch.long, device=self.device)
-                    sub_lp = F.log_softmax(logits[bi, pos_t].float(), dim=-1)
-                    gathered = sub_lp.gather(-1, tgt_t.unsqueeze(-1)).squeeze(-1)
+                    if score_def == "aa_given_3di":
+                        aa20_t = torch.as_tensor(pos_aa20_ids[global_blk], dtype=torch.long, device=self.device)
+                        sub_logits = logits[bi, pos_t].float().gather(-1, aa20_t)  # [K, 20]
+                        sub_lp = F.log_softmax(sub_logits, dim=-1)
+                        aa_t = torch.as_tensor(tgt_aa, dtype=torch.long, device=self.device)
+                        gathered = sub_lp.gather(-1, aa_t.unsqueeze(-1)).squeeze(-1)
+                    else:
+                        tgt_t = torch.as_tensor(tgt_ids, dtype=torch.long, device=self.device)
+                        sub_lp = F.log_softmax(logits[bi, pos_t].float(), dim=-1)
+                        gathered = sub_lp.gather(-1, tgt_t.unsqueeze(-1)).squeeze(-1)
                     scores[ci] += float(gathered.sum().item())
                     counts[ci] += float(blk.size)
                     if return_per_token:
-                        tok_lp[ci, s0 + blk] = gathered.detach().cpu().numpy()
-                        tok_mask[ci, s0 + blk] = True
+                        tok_lp[ci, global_blk] = gathered.detach().cpu().numpy()
+                        tok_mask[ci, global_blk] = True
 
         seq_scores = scores / np.maximum(counts, 1.0)
         if return_per_token:

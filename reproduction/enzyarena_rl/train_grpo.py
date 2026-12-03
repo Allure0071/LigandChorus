@@ -125,6 +125,42 @@ def load_ligandchorus_checkpoint(
     return model, detected, meta
 
 
+def _wait_for_gpu_cool(max_temp: int, resume_temp: int) -> None:
+    """Pause training cleanly if visible CUDA GPU temperature >= max_temp until <= resume_temp."""
+    if max_temp <= 0 or not torch.cuda.is_available():
+        return
+    import os
+    import subprocess
+
+    vis = os.environ.get("CUDA_VISIBLE_DEVICES", "0").split(",")[0].strip() or "0"
+    try:
+        out = subprocess.check_output(
+            ["nvidia-smi", "--query-gpu=temperature.gpu", "--format=csv,noheader", "-i", vis],
+            stderr=subprocess.DEVNULL,
+            text=True,
+            timeout=5,
+        ).strip()
+        temp = int(out.splitlines()[0].strip())
+    except Exception:
+        return
+    if temp < max_temp:
+        return
+    print(f"[ThermalGuard] GPU {vis} at {temp}C >= {max_temp}C; pausing until <= {resume_temp}C", flush=True)
+    while temp > resume_temp:
+        time.sleep(15)
+        try:
+            out = subprocess.check_output(
+                ["nvidia-smi", "--query-gpu=temperature.gpu", "--format=csv,noheader", "-i", vis],
+                stderr=subprocess.DEVNULL,
+                text=True,
+                timeout=5,
+            ).strip()
+            temp = int(out.splitlines()[0].strip())
+        except Exception:
+            break
+    print(f"[ThermalGuard] GPU {vis} cooled to {temp}C; resuming", flush=True)
+
+
 def extract_catalytic_positions(meta: dict) -> list[int]:
     for field in ("catalytic_positions_global", "mcsa_positions_global", "catalytic_positions"):
         vals = meta.get(field)
@@ -180,6 +216,9 @@ def main():
     parser.add_argument("--stability-scale", type=float, default=0.06)
     parser.add_argument("--stability-normalize", choices=("per_residue", "sum"), default="per_residue")
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--saprot-structure-mode", choices=("masked_hash", "explicit_3di"), default="masked_hash")
+    parser.add_argument("--max-gpu-temp", type=int, default=78, help="Thermal guard pause threshold (C); 0 disables")
+    parser.add_argument("--resume-gpu-temp", type=int, default=68, help="Thermal guard resume threshold (C)")
     parser.add_argument("--smoke", action="store_true", help="Fast 4-step end-to-end smoke check on 4 structures")
     args = parser.parse_args()
 
@@ -359,14 +398,23 @@ def main():
         "v2_refine_rounds": args.v2_refine_rounds,
         "v2_shell_bonus": args.v2_shell_bonus,
         "seed": args.seed,
+        "saprot_structure_mode": args.saprot_structure_mode,
+        "max_gpu_temp": args.max_gpu_temp,
+        "resume_gpu_temp": args.resume_gpu_temp,
+        "planned_optimizer_updates": total_opt_steps if grad_accum > 1 else steps * args.grpo_epochs,
         "smoke": bool(args.smoke),
     }
     (args.out / "protocol.json").write_text(json.dumps(protocol, indent=2) + "\n", encoding="utf-8")
 
     t0 = time.monotonic()
     optimizer.zero_grad()
+    optimizer_updates = 0
+    candidate_groups_seen = 0
+    candidate_sequences_seen = 0
     with log_path.open("w", encoding="utf-8") as logf:
         for step in range(1, steps + 1):
+            if args.max_gpu_temp > 0 and (step == 1 or step % 5 == 0):
+                _wait_for_gpu_cool(args.max_gpu_temp, args.resume_gpu_temp)
             entry = entries[int(np_rng.randint(0, len(entries)))]
             key = entry["key"]
             meta = meta_by_key[key]
@@ -547,6 +595,7 @@ def main():
                     torch.nn.utils.clip_grad_norm_(trainable, cfg.max_grad_norm)
                     optimizer.step()
                     optimizer.zero_grad()
+                    optimizer_updates += 1
                     if scheduler is not None:
                         scheduler.step()
 
@@ -554,11 +603,17 @@ def main():
                 torch.nn.utils.clip_grad_norm_(trainable, cfg.max_grad_norm)
                 optimizer.step()
                 optimizer.zero_grad()
+                optimizer_updates += 1
                 if scheduler is not None:
                     scheduler.step()
 
+            candidate_groups_seen += 1
+            candidate_sequences_seen += group_size
             rec = {
                 "step": step,
+                "optimizer_updates": optimizer_updates,
+                "candidate_groups": candidate_groups_seen,
+                "candidate_sequences": candidate_sequences_seen,
                 "arch": detected_arch,
                 "key": key,
                 "stratum": meta.get("stratum"),

@@ -67,9 +67,22 @@ def compute_group_advantages(rewards: Sequence[float] | np.ndarray | torch.Tenso
 
 
 def k3_kl_divergence(log_pi: torch.Tensor, log_ref: torch.Tensor) -> torch.Tensor:
-    """Exact non-negative Schulman k3 KL estimator per token: exp(log_r) - log_r - 1 >= 0."""
+    """Non-negative Schulman k3 KL point estimator per token: exp(log_r) - log_r - 1 >= 0.
+
+    Note (R2 audit): unbiased for D_KL(pi || ref) only when tokens are drawn on-policy from pi
+    at the exact same conditional state and temperature; under off-policy or multi-round
+    trajectory sampling, report alongside analytical ``categorical_kl_divergence``.
+    """
     log_ratio = (log_ref - log_pi).clamp(-20.0, 20.0)
     return torch.exp(log_ratio) - log_ratio - 1.0
+
+
+def categorical_kl_divergence(logits_pi: torch.Tensor, logits_ref: torch.Tensor) -> torch.Tensor:
+    """Exact analytical 20-class categorical KL D_KL(pi || ref) >= 0 on a fixed masked state."""
+    lp_pi = F.log_softmax(logits_pi.float(), dim=-1)
+    lp_ref = F.log_softmax(logits_ref.float(), dim=-1)
+    p_pi = lp_pi.exp()
+    return (p_pi * (lp_pi - lp_ref)).sum(dim=-1).clamp_min(0.0)
 
 
 def _encode_structure(model, feature_dict: Mapping[str, torch.Tensor]):
@@ -93,19 +106,13 @@ def candidate_token_logprobs(
     context_keep_mask: torch.Tensor,
     *,
     encoded=None,
-) -> torch.Tensor:
-    """Compute per-token log P_model(candidate_i | context_keep) on eval_mask positions.
+    temperature: float = 1.0,
+    return_logits: bool = False,
+):
+    """Compute per-token conditional denoising log P_model(candidate_i | context_keep) on eval_mask.
 
-    Args:
-        model: LigandChorus V1 or V2 module.
-        feature_dict: Single-structure feature dict ([1, L, ...]).
-        candidates: [G, L] integer token sequences in 0..19.
-        eval_mask: [G, L] bool mask of positions whose log-probs are evaluated.
-        context_keep_mask: [G, L] bool mask of unmasked context positions visible to decoder.
-        encoded: Optional cached encoder output for the single structure.
-
-    Returns:
-        [G, L] float32 log-probabilities (0.0 outside eval_mask).
+    Note (R2 audit): evaluates single-step masked conditional logits at ``temperature`` (default 1.0),
+    acting as a conditional denoising surrogate rather than an exact multi-round trajectory log-prob.
     """
     device = candidates.device
     g, length = candidates.shape
@@ -135,11 +142,15 @@ def candidate_token_logprobs(
     valid_total = (eval_mask | context_keep_mask).sum(dim=-1).clamp_min(1).float()
     clock = context_keep_mask.sum(dim=-1).float() / valid_total
 
-    logits = _decode_logits(model, enc_g, mask, noisy, clock).float()  # [G, L, 20]
-    log_probs = F.log_softmax(logits, dim=-1)
+    raw_logits = _decode_logits(model, enc_g, mask, noisy, clock).float()  # [G, L, 20]
+    scaled_logits = raw_logits / float(temperature) if float(temperature) != 1.0 else raw_logits
+    log_probs = F.log_softmax(scaled_logits, dim=-1)
     safe_tok = candidates.clamp(0, 19)
     tok_lp = log_probs.gather(-1, safe_tok.unsqueeze(-1)).squeeze(-1)
-    return torch.where(eval_mask, tok_lp, torch.zeros_like(tok_lp))
+    masked_lp = torch.where(eval_mask, tok_lp, torch.zeros_like(tok_lp))
+    if return_logits:
+        return masked_lp, scaled_logits
+    return masked_lp
 
 
 @torch.inference_mode()
@@ -255,13 +266,13 @@ def grpo_loss_for_group(
         )
 
     pol_enc = _encode_structure(policy_model, feature_dict)
-    pol_lp = candidate_token_logprobs(
-        policy_model, feature_dict, candidates, eval_mask, context_keep, encoded=pol_enc
+    pol_lp, pol_logits = candidate_token_logprobs(
+        policy_model, feature_dict, candidates, eval_mask, context_keep, encoded=pol_enc, return_logits=True
     )
 
     with torch.no_grad():
-        ref_lp = candidate_token_logprobs(
-            ref_model, feature_dict, candidates, eval_mask, context_keep
+        ref_lp, ref_logits = candidate_token_logprobs(
+            ref_model, feature_dict, candidates, eval_mask, context_keep, return_logits=True
         )
         base_lp = old_logprobs.to(device) if old_logprobs is not None else pol_lp.detach()
 
@@ -289,14 +300,17 @@ def grpo_loss_for_group(
         ratio_mean = float(ratio.mean().item())
         adv_abs_mean = float(advantages.abs().mean().item())
 
-    # Token-level exact k3 KL with optional higher weight on M-CSA catalytic residues
+    # Token-level k3 KL + analytical 20-class categorical KL audit (R2)
     kl_tok = k3_kl_divergence(pol_lp, ref_lp)
+    with torch.no_grad():
+        kl_cat_tok = categorical_kl_divergence(pol_logits.detach(), ref_logits)
     kl_w = eval_mask.float()
     if catalytic_positions and cfg.catalytic_kl_mult != 1.0:
         c_idx = torch.as_tensor(catalytic_positions, dtype=torch.long, device=device)
         kl_w = kl_w.clone()
         kl_w[:, c_idx] = kl_w[:, c_idx] * float(cfg.catalytic_kl_mult)
     kl_mean = (kl_tok * kl_w).sum() / kl_w.sum().clamp_min(1.0)
+    kl_cat_mean = float((kl_cat_tok * kl_w).sum().item() / kl_w.sum().clamp_min(1.0).item())
 
     total_loss = pg_loss + cfg.kl_beta * kl_mean
 
@@ -349,6 +363,7 @@ def grpo_loss_for_group(
         "total_loss": float(total_loss.item()),
         "pg_loss": float(pg_loss.item()),
         "kl_k3": float(kl_mean.item()),
+        "kl_categorical": kl_cat_mean,
         "sft_anchor": sft_val,
         "reward_mean": float(torch.as_tensor(rewards, dtype=torch.float32).mean().item()),
         "reward_std": float(torch.as_tensor(rewards, dtype=torch.float32).std(unbiased=False).item()),

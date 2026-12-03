@@ -18,6 +18,7 @@ from ligandchorus.grpo import (
     GRPOConfig,
     build_grpo_eval_masks,
     candidate_token_logprobs,
+    categorical_kl_divergence,
     compute_group_advantages,
     draw_group_candidates,
     grpo_loss_for_group,
@@ -635,6 +636,169 @@ class TestGRPO(unittest.TestCase):
         self.assertIsNotNone(policy.vcb_gate.grad)
         self.assertTrue(torch.isfinite(policy.vcb_gate.grad).all())
         self.assertTrue(any(p.grad is not None and p.grad.abs().sum() > 0 for p in policy.decoder_layers.parameters()))
+
+    def test_r2_same_weight_invariance_and_temperature_scaling(self):
+        """R2 check: same-weight ratio==1, kl_k3==0, kl_categorical==0 across unit & non-unit temperatures."""
+        torch.manual_seed(101)
+        device = torch.device("cpu")
+        rec = make_synthetic_enzyme(length=28, seed=77)
+        feat = structure_to_feature_dict(rec, device)
+        native = feat["S"][0]
+        target_mask = feat["mask"][0].bool()
+
+        policy = build_v2_model(
+            device,
+            num_decoder_layers=4,
+            use_vcb=True,
+            unfreeze_encoder=False,
+            use_edge_update=True,
+            clean_residual=True,
+            decoder_dropout=0.0,
+        )
+        prepare_policy_for_grpo(policy)
+        ref = copy.deepcopy(policy).eval()
+        for p in ref.parameters():
+            p.requires_grad_(False)
+
+        cfg = GRPOConfig(group_size=4, kl_beta=0.04, sft_anchor_weight=0.0)
+        gen = torch.Generator(device=device).manual_seed(13)
+        cands = draw_group_candidates(policy, feat, native, target_mask, cfg, seed=17)
+        eval_mask, ctx_keep = build_grpo_eval_masks(target_mask, 4, 0.5, gen)
+
+        with torch.no_grad():
+            lp_t1, logits_t1 = candidate_token_logprobs(
+                policy, feat, cands, eval_mask, ctx_keep, temperature=1.0, return_logits=True
+            )
+            lp_t027, logits_t027 = candidate_token_logprobs(
+                policy, feat, cands, eval_mask, ctx_keep, temperature=0.27, return_logits=True
+            )
+            lp_ref = candidate_token_logprobs(ref, feat, cands, eval_mask, ctx_keep, temperature=1.0)
+        # Same weights -> identical logprobs & zero categorical KL
+        self.assertTrue(torch.allclose(lp_t1, lp_ref, atol=1e-5))
+        self.assertAlmostEqual(float(categorical_kl_divergence(logits_t1, logits_t1).max()), 0.0, places=6)
+        # Non-unit temperature strictly sharpens log-probabilities
+        self.assertFalse(torch.allclose(lp_t1[eval_mask], lp_t027[eval_mask], atol=1e-3))
+        self.assertTrue(torch.allclose(logits_t1, logits_t027, atol=1e-5))
+
+        loss, stats = grpo_loss_for_group(
+            policy, ref, feat, native, target_mask, cands, [0.1, 0.4, 0.9, 0.2], cfg,
+            generator=gen, old_logprobs=lp_t1, eval_mask=eval_mask, context_keep=ctx_keep,
+        )
+        self.assertTrue(torch.isfinite(loss))
+        self.assertAlmostEqual(stats["ratio_mean"], 1.0, places=5)
+        self.assertAlmostEqual(stats["kl_k3"], 0.0, places=6)
+        self.assertAlmostEqual(stats["kl_categorical"], 0.0, places=6)
+
+    def test_r2_enumerable_toy_policy_k3_vs_categorical_kl(self):
+        """R2 check: on-policy E_{y~pi}[k3] == exact categorical D_KL, whereas off-policy/temp shift diverges."""
+        rng = torch.Generator().manual_seed(2026)
+        pi_logits = torch.randn((5, 20), generator=rng) * 1.2
+        ref_logits = torch.randn((5, 20), generator=rng) * 1.2
+        pi_lp = torch.log_softmax(pi_logits, dim=-1)
+        ref_lp = torch.log_softmax(ref_logits, dim=-1)
+        pi_p = pi_lp.exp()
+
+        # Exact categorical KL D_KL(pi || ref)
+        exact_kl = categorical_kl_divergence(pi_logits, ref_logits)
+        # Enumerating all 20 actions weighted by on-policy pi_p reproduces exact_kl identically
+        k3_all = k3_kl_divergence(pi_lp, ref_lp)  # [5, 20]
+        on_policy_expected_k3 = (pi_p * k3_all).sum(dim=-1)
+        self.assertTrue(torch.allclose(on_policy_expected_k3, exact_kl, atol=1e-5))
+
+        # Off-policy sampling at sharpened temperature T=0.35 biases E_q[k3] away from D_KL(pi || ref)
+        q_p = torch.softmax(pi_logits / 0.35, dim=-1)
+        off_policy_expected_k3 = (q_p * k3_all).sum(dim=-1)
+        self.assertGreater(float((off_policy_expected_k3 - exact_kl).abs().max()), 1e-2)
+
+    def test_r1_saprot_explicit_3di_vs_masked_hash_and_provenance(self):
+        """R1 check: SaProt explicit_3di (aa_given_3di & joint_vocab), #{3di} masking, length guard & metadata."""
+        from ligandchorus.rl_rewards import AA_ALPHABET, ESMZeroShotScorer
+
+        struct_letters = ("a", "c", "d", "v", "#")
+        vocab = {"<cls>": 0, "<eos>": 1, "<mask>": 2, "<unk>": 3}
+        idx = 4
+        for st in struct_letters:
+            vocab[f"#{st}"] = idx
+            idx += 1
+            for aa in AA_ALPHABET:
+                vocab[f"{aa}{st}"] = idx
+                idx += 1
+
+        class _FakeSaProtTok:
+            cls_token_id = 0
+            eos_token_id = 1
+            mask_token_id = 2
+            unk_token_id = 3
+
+            def convert_tokens_to_ids(self, tok: str) -> int:
+                return vocab.get(tok, 3)
+
+        class _FakeSaProtModel:
+            def __call__(self, input_ids):
+                # Deterministic logits that depend on input_ids so #{3di} vs <mask> and {aa}{3di} vs {aa}# differ
+                b, l = input_ids.shape
+                v = len(vocab)
+                pos = torch.arange(v, dtype=torch.float32).view(1, 1, v)
+                sig = (input_ids.float().unsqueeze(-1) * 0.13 + pos * 0.07).sin()
+                return type("Out", (), {"logits": sig})()
+
+        sc = ESMZeroShotScorer.__new__(ESMZeroShotScorer)
+        sc.model_name = "mock/SaProt_650M_AF2"
+        sc.device = torch.device("cpu")
+        sc.is_saprot = True
+        sc.tokenizer = _FakeSaProtTok()
+        sc.model = _FakeSaProtModel()
+        sc.aa_token_ids = {aa: vocab[f"{aa}#"] for aa in AA_ALPHABET}
+        sc._aa_id_list = [sc.aa_token_ids[aa] for aa in AA_ALPHABET]
+
+        wt = "ACDEFGHIKLMNPQRS"
+        cands = [wt, "WCDEFGHIKLMNPQRS", "ACDEFGHIKLMNPQRW"]
+        three_di = "acdvacdvacdvacdv"
+
+        # Length mismatch in explicit_3di MUST raise ValueError (no silent truncation)
+        with self.assertRaises(ValueError):
+            sc.score_mutants_masked_pll(wt, cands, foldseek_3di=three_di[:-1], structure_mode="explicit_3di")
+
+        s_hash = sc.score_mutants_masked_pll(wt, cands, structure_mode="masked_hash", seed=7)
+        meta_hash = dict(sc.last_score_metadata)
+        self.assertEqual(meta_hash["structure_mode"], "masked_hash")
+        self.assertEqual(meta_hash["token_score_definition"], "joint_vocab")
+
+        s_3di_cond, tok_lp, tok_m = sc.score_mutants_masked_pll(
+            wt,
+            cands,
+            foldseek_3di=three_di,
+            structure_mode="explicit_3di",
+            token_score_definition="aa_given_3di",
+            three_di_source="unit_test",
+            residue_map_hash="deadbeef",
+            seed=7,
+            return_per_token=True,
+        )
+        meta_cond = dict(sc.last_score_metadata)
+        self.assertEqual(meta_cond["structure_mode"], "explicit_3di")
+        self.assertEqual(meta_cond["token_score_definition"], "aa_given_3di")
+        self.assertEqual(meta_cond["mask_token_strategy"], "hash_plus_3di")
+        self.assertAlmostEqual(meta_cond["valid_3di_fraction"], 1.0)
+        self.assertTrue(bool(tok_m.all()))
+        np.testing.assert_allclose(tok_lp.mean(axis=1), s_3di_cond, atol=1e-6)
+
+        s_3di_joint = sc.score_mutants_masked_pll(
+            wt,
+            cands,
+            foldseek_3di=three_di,
+            structure_mode="explicit_3di",
+            token_score_definition="joint_vocab",
+            seed=7,
+        )
+        # Conditional over 20 aa tokens has strictly higher log-prob than full joint vocab
+        self.assertTrue(bool((s_3di_cond > s_3di_joint).all()))
+        self.assertFalse(np.allclose(s_hash, s_3di_joint))
+        # Exact reproducibility under same seed
+        s_3di_cond_2 = sc.score_mutants_masked_pll(
+            wt, cands, foldseek_3di=three_di, structure_mode="explicit_3di", token_score_definition="aa_given_3di", seed=7
+        )
+        np.testing.assert_allclose(s_3di_cond, s_3di_cond_2, atol=1e-7)
 
 
 if __name__ == "__main__":

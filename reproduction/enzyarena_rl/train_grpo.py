@@ -189,16 +189,28 @@ def main():
         if lock_path.is_file():
             lock = json.loads(lock_path.read_text(encoding="utf-8"))
             temp_lock_loaded = str(lock_path)
-            if "inside_temp" in lock or "inside_temperature" in lock:
-                args.inside_temp = float(lock.get("inside_temp", lock.get("inside_temperature")))
-            if "outside_temp" in lock or "outside_temperature" in lock:
-                args.outside_temp = float(lock.get("outside_temp", lock.get("outside_temperature")))
-            if "v2_rounds" in lock or "rounds" in lock:
-                args.v2_rounds = int(lock.get("v2_rounds", lock.get("rounds")))
-            if "v2_refine_rounds" in lock or "refine_rounds" in lock:
-                args.v2_refine_rounds = int(lock.get("v2_refine_rounds", lock.get("refine_rounds")))
-            if "v2_shell_bonus" in lock or "shell_bonus" in lock:
-                args.v2_shell_bonus = float(lock.get("v2_shell_bonus", lock.get("shell_bonus")))
+            cal = lock.get("calibrated") if isinstance(lock.get("calibrated"), dict) else lock
+            dec = lock.get("decode_params") if isinstance(lock.get("decode_params"), dict) else lock
+            for key in ("inside", "inside_temp", "inside_temperature"):
+                if key in cal:
+                    args.inside_temp = float(cal[key])
+                    break
+            for key in ("outside", "outside_temp", "outside_temperature"):
+                if key in cal:
+                    args.outside_temp = float(cal[key])
+                    break
+            for key in ("rounds", "v2_rounds"):
+                if key in dec:
+                    args.v2_rounds = int(dec[key])
+                    break
+            for key in ("refine_rounds", "v2_refine_rounds"):
+                if key in dec:
+                    args.v2_refine_rounds = int(dec[key])
+                    break
+            for key in ("shell_bonus", "v2_shell_bonus"):
+                if key in dec:
+                    args.v2_shell_bonus = float(dec[key])
+                    break
 
     device = torch.device(args.device)
     strata = [s.strip() for s in args.strata.split(",") if s.strip()] or None

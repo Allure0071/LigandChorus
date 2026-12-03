@@ -236,6 +236,8 @@ def grpo_loss_for_group(
     context_keep: torch.Tensor | None = None,
     catalytic_positions: Sequence[int] | None = None,
     token_advantages: np.ndarray | torch.Tensor | None = None,
+    sft_replay_batch: tuple[Mapping[str, torch.Tensor], torch.Tensor, torch.Tensor] | None = None,
+    sft_replay_ratio: float = 0.5,
 ) -> tuple[torch.Tensor, dict[str, float]]:
     """Compute clipped GRPO surrogate loss + exact k3 KL + optional SFT anchor.
 
@@ -298,36 +300,48 @@ def grpo_loss_for_group(
 
     total_loss = pg_loss + cfg.kl_beta * kl_mean
 
-    # Optional supervised anchor on native sequence to prevent catastrophic drift (V1 & V2/V2.1)
+    # Optional supervised anchor on native sequence (+ Scheme-2 general-pool SFT replay)
     sft_val = 0.0
+    sft_gen_val = None
     if cfg.sft_anchor_weight > 0.0:
-        if hasattr(policy_model, "compute_loss"):
-            sft_loss = policy_model.compute_loss(
-                feature_dict,
-                native.unsqueeze(0).to(device),
-                loss_mask=target_mask.unsqueeze(0).bool().to(device),
-                generator=generator,
-            )
-        else:
-            valid_1 = target_mask.bool().to(device)
+        def _sft_ce(f_dict, nat, t_mask, enc=None):
+            if hasattr(policy_model, "compute_loss"):
+                return policy_model.compute_loss(
+                    f_dict,
+                    nat.unsqueeze(0).to(device),
+                    loss_mask=t_mask.unsqueeze(0).bool().to(device),
+                    generator=generator,
+                )
+            valid_1 = t_mask.bool().to(device)
             t_keep = 0.15 + 0.70 * torch.rand((1,), device=device, generator=generator)
-            u_sft = torch.rand((1, length), device=device, generator=generator)
+            u_sft = torch.rand((1, nat.shape[0]), device=device, generator=generator)
             keep_sft = valid_1.unsqueeze(0) & (u_sft < t_keep.unsqueeze(-1))
             pred_sft = valid_1.unsqueeze(0) & ~keep_sft
             if not pred_sft.any():
                 first_v = torch.nonzero(valid_1, as_tuple=False)[0, 0]
                 pred_sft[0, first_v] = True
                 keep_sft[0, first_v] = False
-            noisy_nat = native.unsqueeze(0).to(device).clone()
+            noisy_nat = nat.unsqueeze(0).to(device).clone()
             noisy_nat[~keep_sft] = 20
             clock_sft = keep_sft.sum(dim=-1).float() / valid_1.sum().clamp_min(1).float()
-            logits_sft = _decode_logits(policy_model, pol_enc, feature_dict["mask"].to(device), noisy_nat, clock_sft).float()
-            targets_sft = native.unsqueeze(0).to(device).clamp(0, 19)
-            sft_loss = F.cross_entropy(
+            enc_use = enc if enc is not None else _encode_structure(policy_model, f_dict)
+            logits_sft = _decode_logits(policy_model, enc_use, f_dict["mask"].to(device), noisy_nat, clock_sft).float()
+            targets_sft = nat.unsqueeze(0).to(device).clamp(0, 19)
+            return F.cross_entropy(
                 logits_sft[pred_sft],
                 targets_sft[pred_sft],
                 label_smoothing=float(cfg.sft_label_smoothing),
             )
+
+        enz_sft = _sft_ce(feature_dict, native, target_mask, enc=pol_enc)
+        if sft_replay_batch is not None and sft_replay_ratio > 0.0:
+            gen_feat, gen_nat, gen_mask = sft_replay_batch
+            gen_sft = _sft_ce(gen_feat, gen_nat, gen_mask)
+            r = min(max(float(sft_replay_ratio), 0.0), 1.0)
+            sft_loss = (1.0 - r) * enz_sft + r * gen_sft
+            sft_gen_val = float(gen_sft.item())
+        else:
+            sft_loss = enz_sft
         total_loss = total_loss + cfg.sft_anchor_weight * sft_loss
         sft_val = float(sft_loss.item())
 
@@ -341,4 +355,6 @@ def grpo_loss_for_group(
         "adv_abs_mean": adv_abs_mean,
         "ratio_mean": ratio_mean,
     }
+    if sft_gen_val is not None:
+        stats["sft_general_replay"] = sft_gen_val
     return total_loss, stats

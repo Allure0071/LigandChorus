@@ -10,27 +10,31 @@
 
 ```text
 reproduction/enzyarena_rl/
-├── README.md                                        # [00] 模块总入口与五步运行流程
+├── README.md                                        # [00] 模块总入口与运行流程
 ├── docs/                                            # [D] 编号文档目录
 │   ├── 01_V2_1_GRPO_实验报告与问题复盘.md            # [D01] V2.1-40k 四轮实测与 RL v1.2 突破
 │   ├── 02_V2_2衔接与ModeB正式强化学习方案.md         # [D02] V2.2-125k 衔接清单与 Mode-B 方案
-│   └── 03_V2_2_125k_GRPO_StageA与ModeB实测报告.md   # [D03] V2.2-125k Stage-A + Stage-B Mode-B 实测
+│   ├── 03_V2_2_125k_GRPO_StageA与ModeB实测报告.md   # [D03] V2.2-125k Stage-A + Stage-B Mode-B 实测
+│   ├── 04_V2_2_125k_ESMFold独立三维回折验证报告.md   # [D04] V2.2-125k ESMFold 122 酶三维回折验证
+│   └── 05_全程ModeB强化学习与基底协同训练方案.md     # [D05] 全程 Mode-B 原生逐残基 + 方案 2 主协同方案
 ├── benchmark_enzyarena.py                           # [Stage 01] 复现 EnzyArena 439 集共识基准
-├── precompute_wt_marginals.py                       # [Stage 02] 预计算 Mode-A [L, 20] 三评委缓存
-├── train_grpo.py                                    # [Stage 03] 混合残基+序列级 GRPO 训练入口
+├── precompute_wt_marginals.py                       # [Stage 02] 可选：预计算 Mode-A [L, 20] 三评委缓存
+├── train_grpo.py                                    # [Stage 03] 全程 Mode-B / 混合 GRPO + 方案 2 SFT Replay
 ├── eval_rl_vs_base.py                               # [Stage 04] 128 未见酶双口径配对评测
+├── eval_esmfold_refold.py                           # [Stage 05] ESMFold 独立第三方三维回折验收
 ├── results/                                         # [R] 结构化评测结果台账
-│   ├── README.md                                    #      编号台账 (R01-R04)
+│   ├── README.md                                    #      编号台账 (R01-R05)
 │   ├── enzyarena_consensus_benchmark.json           # [R01] EnzyArena 439 集基准数据
 │   ├── v2_1_grpo_val128_summary.json                # [R02] V2.1 四轮 128 酶评测汇总 (含 RL v1.2)
-│   └── v2_2_125k_grpo_val128_summary.json           # [R03] V2.2-125k Stage-A & Mode-B 评测汇总
+│   ├── v2_2_125k_grpo_val128_summary.json           # [R03] V2.2-125k Stage-A & Mode-B 评测汇总
+│   └── v2_2_125k_esmfold_val128_summary.json        # [R04] V2.2-125k ESMFold 122 酶回折汇总
 └── tests/                                           # [T] 数学不变量与梯度流单元测试
-    └── test_grpo_and_rewards.py                     # [T01] 11 项核心单测 (本地/服务器 <4s)
+    └── test_grpo_and_rewards.py                     # [T01] 13 项核心单测 (本地/服务器 <6s)
 ```
 
 核心库文件位于仓库主包：
-- [`ligandchorus/rl_rewards.py`](../../ligandchorus/rl_rewards.py)：`ConsensusRankAggregator`、`StabilityGate`、`CatalyticSiteReward`、`structure_conditional_logp`、`ESMZeroShotScorer`、`WTMarginalCache`、`CompositeEnzymeReward`。
-- [`ligandchorus/grpo.py`](../../ligandchorus/grpo.py)：`GRPOConfig`、`prepare_policy_for_grpo`、`draw_group_candidates`、混合残基+序列优势 `grpo_loss_for_group` 与严格非负 Schulman `k3 KL`。
+- [`ligandchorus/rl_rewards.py`](../../ligandchorus/rl_rewards.py)：`ConsensusRankAggregator`、`StabilityGate`、`CatalyticSiteReward`、`structure_conditional_logp`、`ESMZeroShotScorer`（含 `4×25%` 满覆盖 Mode-B 逐残基返回）、`combine_mode_b_token_advantages`、`WTMarginalCache`、`CompositeEnzymeReward`。
+- [`ligandchorus/grpo.py`](../../ligandchorus/grpo.py)：`GRPOConfig`、`prepare_policy_for_grpo`、`draw_group_candidates`、混合残基+序列优势 `grpo_loss_for_group`（含方案 2 通用蛋白池 SFT Replay）与严格非负 Schulman `k3 KL`。
 
 ---
 
@@ -51,7 +55,7 @@ reproduction/enzyarena_rl/
 - **同温 (`0.22 / 0.29`)**：`ESM-1v +0.0515/res`（`75.0%` 胜率）、`SaProt +0.0465/res`（`78.9%` 胜率）、`ThermoMPNN +0.0115 kcal/mol/res`（`91.4%` 胜率，通过率 `+10.8 pp` 至 `72.8%`）、整链恢复率 `51.05%`。
 - **严格同多样性 (`0.26 / 0.36`, 偏差 `±0.24 pp`)**：`ESM-1v +0.0237/res`（`64.8%`）、`SaProt +0.0182/res`（`64.1%`）、`ThermoMPNN +0.0074 kcal/mol/res`（`82.0%`，通过率 `+6.8 pp` 至 `68.8%`）。
 
-下一步对接同学 **V2.2-125k 正式底座** 并升级 **Mode-B 非线性整序打分 + 独立三维重折叠验收**，完整实施细则见 [`docs/02_V2_2衔接与ModeB正式强化学习方案.md`](docs/02_V2_2衔接与ModeB正式强化学习方案.md)。
+最新 **V2.2-125k 底座实测与 ESMFold 独立三维回折验证**见 [`D03`](docs/03_V2_2_125k_GRPO_StageA与ModeB实测报告.md) 与 [`D04`](docs/04_V2_2_125k_ESMFold独立三维回折验证报告.md)；**全程 Mode-B 原生逐残基 GRPO 与方案 2 基底协同训练规范**见 [`D05`](docs/05_全程ModeB强化学习与基底协同训练方案.md)。
 
 ---
 
@@ -81,19 +85,23 @@ python reproduction/enzyarena_rl/precompute_wt_marginals.py \
   --fp16
 ```
 
-### `[Stage 03]` 混合残基+序列级 GRPO 训练（RL v1.2 推荐配方）
+### `[Stage 03]` 全程 Mode-B 原生逐残基 GRPO + 方案 2 通用池 SFT Replay（主推荐配方）
 ```bash
 python reproduction/enzyarena_rl/train_grpo.py \
   --dataset-v2 /data_raid/lyzhao/enzyme_dataset_v2_20261130/manifests/dataset_v2.json \
-  --max-release-date 2025-07-31 \
-  --init-weights /path/to/supervised_base.pt \
-  --wt-marginal-cache /data_raid/lyzhao/rl_cache/wt_marginals \
-  --out /data_raid/lyzhao/enzyarena_grpo_run \
-  --steps 1600 --group-size 12 --grad-accum 8 \
+  --max-release-date 2025-07-31 --max-residues 512 \
+  --init-weights /path/to/supervised_base.pt --auto-base-protocol \
+  --mode-b-models esm1v=/path/to/esm1v,saprot=/path/to/saprot \
+  --mode-b-blocks 4 --mode-b-mask-frac 0.25 --mode-b-batch-size 16 --mode-b-fp16 \
+  --mode-b-token-adv --thermompnn-dir /path/to/ThermoMPNN \
+  --general-manifest /path/to/plan_a/manifest.jsonl --general-sft-ratio 0.50 \
+  --out /data_raid/lyzhao/enzyarena_grpo_full_modeb \
+  --steps 1200 --group-size 8 --grad-accum 8 \
   --token-adv-weight 0.80 --zs-token-weight 0.88 --stab-token-weight 0.12 --stab-token-cap 0.20 \
   --stability-floor -0.10 --stability-scale 0.08 \
-  --kl-beta 0.08 --lr 1.5e-5 --cosine-lr --sft-anchor 0.0 --seed 2027
+  --kl-beta 0.08 --sft-anchor 0.10 --lr 1.0e-5 --cosine-lr --seed 2028
 ```
+> 若需快速冷启动，仍兼容 Mode-A 查表模式（传 `--wt-marginal-cache` 替代在线 `--mode-b-models`）。
 
 ### `[Stage 04]` 128 未见酶双口径（同温 + 严格同多样性）配对评测
 ```bash

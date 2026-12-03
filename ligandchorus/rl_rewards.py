@@ -459,32 +459,44 @@ class ESMZeroShotScorer:
         *,
         pocket_positions: Sequence[int] | None = None,
         num_blocks: int = 4,
-        mask_frac: float = 0.15,
+        mask_frac: float = 0.25,
         batch_size: int = 16,
         max_window: int = 1022,
         seed: int = 0,
-    ) -> np.ndarray:
+        return_per_token: bool = False,
+    ) -> np.ndarray | tuple[np.ndarray, np.ndarray, np.ndarray]:
         """Mode-B nonlinear full-sequence stochastic block-masked PLL (per masked residue).
 
         Uses shared disjoint mask blocks across all candidates in the group (common random
         numbers) with pocket-position priority, avoiding both unmasked self-copy bias and
-        O(G * L) single-site forward passes.
+        O(G * L) single-site forward passes. When ``num_blocks * mask_frac >= 1.0`` (default
+        ``4 * 0.25``), partitions 100% of valid residues across disjoint blocks.
+
+        When ``return_per_token=True``, returns ``(seq_scores [G], tok_lp [G, L], tok_mask [G, L])``
+        from the same forward pass so GRPO can compute native nonlinear per-residue advantages.
         """
         n_cand = len(candidate_sequences)
         length = len(wt_sequence)
-        if n_cand == 0:
-            return np.zeros(0, dtype=np.float64)
-        if length == 0:
-            return np.zeros(n_cand, dtype=np.float64)
+        if n_cand == 0 or length == 0:
+            seq_zero = np.zeros(n_cand, dtype=np.float64)
+            if return_per_token:
+                return seq_zero, np.zeros((n_cand, length), dtype=np.float64), np.zeros((n_cand, length), dtype=bool)
+            return seq_zero
 
         valid_pos = [i for i, aa in enumerate(wt_sequence) if aa in AA_TO_IDX]
         if not valid_pos:
-            return np.zeros(n_cand, dtype=np.float64)
+            seq_zero = np.zeros(n_cand, dtype=np.float64)
+            if return_per_token:
+                return seq_zero, np.zeros((n_cand, length), dtype=np.float64), np.zeros((n_cand, length), dtype=bool)
+            return seq_zero
 
         rng = np.random.RandomState(int(seed))
         m_blk = max(1, int(num_blocks))
-        blk_size = max(1, min(len(valid_pos), int(round(len(valid_pos) * float(mask_frac)))))
-        total_pick = min(len(valid_pos), m_blk * blk_size)
+        if m_blk * float(mask_frac) >= 0.999:
+            total_pick = len(valid_pos)
+        else:
+            blk_size = max(1, min(len(valid_pos), int(round(len(valid_pos) * float(mask_frac)))))
+            total_pick = min(len(valid_pos), m_blk * blk_size)
 
         pocket_set = {int(p) for p in (pocket_positions or []) if 0 <= int(p) < length and wt_sequence[int(p)] in AA_TO_IDX}
         non_pocket = [p for p in valid_pos if p not in pocket_set]
@@ -498,7 +510,10 @@ class ESMZeroShotScorer:
 
         blocks = [np.sort(b).astype(np.int64) for b in np.array_split(chosen, m_blk) if b.size > 0]
         if not blocks:
-            return np.zeros(n_cand, dtype=np.float64)
+            seq_zero = np.zeros(n_cand, dtype=np.float64)
+            if return_per_token:
+                return seq_zero, np.zeros((n_cand, length), dtype=np.float64), np.zeros((n_cand, length), dtype=bool)
+            return seq_zero
 
         cls_id = int(self.tokenizer.cls_token_id)
         eos_id = int(self.tokenizer.eos_token_id)
@@ -509,6 +524,8 @@ class ESMZeroShotScorer:
         chunk_ranges = [(s0, min(length, s0 + max_window)) for s0 in range(0, length, max_window)]
         scores = np.zeros(n_cand, dtype=np.float64)
         counts = np.zeros(n_cand, dtype=np.float64)
+        tok_lp = np.zeros((n_cand, length), dtype=np.float64) if return_per_token else None
+        tok_mask = np.zeros((n_cand, length), dtype=bool) if return_per_token else None
 
         for s0, s1 in chunk_ranges:
             c_len = s1 - s0
@@ -541,8 +558,65 @@ class ESMZeroShotScorer:
                     gathered = sub_lp.gather(-1, tgt_t.unsqueeze(-1)).squeeze(-1)
                     scores[ci] += float(gathered.sum().item())
                     counts[ci] += float(blk.size)
+                    if return_per_token:
+                        tok_lp[ci, s0 + blk] = gathered.detach().cpu().numpy()
+                        tok_mask[ci, s0 + blk] = True
 
-        return scores / np.maximum(counts, 1.0)
+        seq_scores = scores / np.maximum(counts, 1.0)
+        if return_per_token:
+            return seq_scores, tok_lp, tok_mask
+        return seq_scores
+
+
+def combine_mode_b_token_advantages(
+    mode_b_tok_scores: Mapping[str, np.ndarray],
+    mode_b_tok_masks: Mapping[str, np.ndarray] | None = None,
+    *,
+    stab_delta: np.ndarray | None = None,
+    zs_weight: float = 0.88,
+    stability_weight: float = 0.12,
+    stability_cap: float = 0.20,
+) -> np.ndarray | None:
+    """Combine native Mode-B [G, L] nonlinear PLL matrices and optional hinge stability deltas.
+
+    Standardizes each model per position across the candidate group so common-random-number
+    mask difficulty cancels out and multiple PLM scorers share a unit scale.
+    """
+    zs_tok_accum: np.ndarray | None = None
+    zs_tok_count = 0
+    for name, raw in mode_b_tok_scores.items():
+        arr = np.asarray(raw, dtype=np.float64)
+        if arr.ndim != 2 or arr.shape[0] == 0 or arr.shape[1] == 0:
+            continue
+        if zs_tok_accum is None:
+            zs_tok_accum = np.zeros_like(arr, dtype=np.float64)
+        std_j = arr.std(axis=0, keepdims=True)
+        z_j = np.where(std_j > 1e-6, (arr - arr.mean(axis=0, keepdims=True)) / (std_j + 1e-6), 0.0)
+        if mode_b_tok_masks is not None and name in mode_b_tok_masks:
+            z_j = np.where(np.asarray(mode_b_tok_masks[name], dtype=bool), z_j, 0.0)
+        zs_tok_accum += z_j
+        zs_tok_count += 1
+
+    stab_tok: np.ndarray | None = None
+    if stab_delta is not None:
+        sd = np.asarray(stab_delta, dtype=np.float64)
+        if sd.ndim == 2 and sd.shape[0] > 0 and sd.shape[1] > 0:
+            capped = np.minimum(sd, float(stability_cap))
+            std_s = capped.std(axis=0, keepdims=True)
+            stab_tok = np.where(std_s > 1e-6, (capped - capped.mean(axis=0, keepdims=True)) / (std_s + 1e-6), 0.0)
+
+    if zs_tok_count == 0 and stab_tok is None:
+        return None
+    shape = zs_tok_accum.shape if zs_tok_accum is not None else stab_tok.shape
+    num = np.zeros(shape, dtype=np.float64)
+    den = 0.0
+    if zs_tok_count > 0:
+        num += float(zs_weight) * (zs_tok_accum / float(zs_tok_count))
+        den += float(zs_weight)
+    if stab_tok is not None:
+        num += float(stability_weight) * stab_tok
+        den += float(stability_weight)
+    return (num / max(den, 1e-8)).astype(np.float32)
 
 
 @dataclass

@@ -1,0 +1,62 @@
+{
+  "kind": "ligandchorus_v2_3_clean_residual_60_40_mmap",
+  "code_commit": "a516888a2db5c4f33e301fa67345e3d118704414",
+  "architecture_unchanged_from_v2_2": true,
+  "decoder_init": "scratch",
+  "general_pool": {
+    "mmap_dir": "/data_raid2/lyzhao/v23_mmap_datasets/planA_general_clean_48485",
+    "count": 48485,
+    "header_sha256": "bfa7f46c776ed17cb876a38d0a22a276d8f0145f1cfb68a70590d7d4713c96aa"
+  },
+  "enzyme_pool": {
+    "mmap_dir": "/data_raid2/lyzhao/v23_mmap_datasets/train_enzyme_v3_31634",
+    "count": 31634,
+    "tier1_count": 12423,
+    "tier2_count": 19211,
+    "max_release_date": null,
+    "header_sha256": "8069786eddedd65986160d87f78f16dcf8ecb647a0667a7a8c16dcbc8c8cda82"
+  },
+  "encoder_weights": "/data_raid2/yxhuang/data_mirror/ligandmpnn_weights/ligandmpnn_v_32_010_25.pt",
+  "encoder_sha256": "161cd264061fda9680cbb940255522ae42f2966c552d045d87913d9452a80970",
+  "total_steps": 200000,
+  "batch_size": 4,
+  "cycle_slots": {
+    "general": 12,
+    "enzyme": 8
+  },
+  "decoder_layers": 4,
+  "use_vcb": true,
+  "unfreeze_encoder": false,
+  "use_edge_update": true,
+  "clean_residual": true,
+  "decoder_dropout": 0.0,
+  "remask_train": false,
+  "anisotropic_mask": false,
+  "pocket_weight": 1.5,
+  "sample_weights": {
+    "general": 1.0,
+    "tier1": 1.0,
+    "tier2": 0.8
+  },
+  "tier2_ligand_jitter_A": 0.15,
+  "label_smoothing": 0.0,
+  "shell_cb_cutoff": 6.5,
+  "shell_cos_min": -0.1,
+  "decoder_lr": 0.00015,
+  "warmup_steps": 1000,
+  "min_lr_ratio": 0.1,
+  "val_inside": 0.18,
+  "val_outside": 0.24,
+  "val_rounds": 3,
+  "val_refine_rounds": 1,
+  "val_remask_frac": 0.2,
+  "val_shell_bonus": 0.0,
+  "primary_eval_test_panel": "test140 (80 enzymes / 8 families + 60 non-enzymes / 7 families)",
+  "trainable_params": {
+    "encoder": 0,
+    "decoder": 1165844
+  },
+  "cache_gb": 6.0,
+  "seed": 0,
+  "smoke": false
+}

@@ -7,6 +7,7 @@
 - **V2.1-Pilot (40k, Enzyme Dataset V2) 实测结果、深度诊断与 V2.2 修复方案**：[V2_1_PILOT_DIAGNOSIS.md](V2_1_PILOT_DIAGNOSIS.md) · [v2_1_pilot40k_results/](v2_1_pilot40k_results/)
 - **V2.2-Pilot (40k, 干净残差底座) 实测突破与 125k 立项报告**：[V2_2_PILOT_DIAGNOSIS.md](V2_2_PILOT_DIAGNOSIS.md) · [v2_2_pilot40k_results/](v2_2_pilot40k_results/)
 - **V2.2-Formal (125k, 正式锁定基座) 完整训练、精细校准与 140 基准报告**：[V2_2_FORMAL_125K_REPORT.md](V2_2_FORMAL_125K_REPORT.md) · [v2_2_formal125k_results/](v2_2_formal125k_results/)
+- **V2.3-Formal (200k, 60:40, Enzyme Dataset V3 + Clean Plan A mmap) 完整训练、校准与 140 基准报告**：[V2_3_FORMAL_200K_REPORT.md](V2_3_FORMAL_200K_REPORT.md) · [V2_3_TRAINING_PROTOCOL.md](V2_3_TRAINING_PROTOCOL.md) · [v2_3_formal200k_results/](v2_3_formal200k_results/) · [train_v23.py](train_v23.py) · [eval_v23.py](eval_v23.py)
 
 ## 快速运行命令（服务器 GPU 0）
 

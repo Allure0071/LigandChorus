@@ -3,13 +3,14 @@
 [单阶段 80/20 混合训练与 140 结构正式结果](reproduction/mixed_stage/README.md) · [混合训练报告](reproduction/mixed_stage/REPORT.md)  
 [两阶段训练与 140 个结构的正式结果](reproduction/two_stage/README.md) · [两阶段报告 PDF](reproduction/two_stage/REPORT.pdf)  
 [酶数据集 V2：8,487 清洗训练集与 59 家族时间外推测试集](reproduction/enzyme_dataset_v2/README.md) · [**酶数据集 V3：31,634 全模态全息训练集 + 294 验证集 + 146 家族测试集**](reproduction/enzyme_v3/README.md)  
-[V2/V2.1/V2.2 酶感知并行架构](reproduction/v2_enzyme/README.md) · [V2-Pilot 诊断](reproduction/v2_enzyme/PILOT_DIAGNOSIS.md) · [V2.1 诊断](reproduction/v2_enzyme/V2_1_PILOT_DIAGNOSIS.md) · [V2.2 (40k) 诊断](reproduction/v2_enzyme/V2_2_PILOT_DIAGNOSIS.md) · [**V2.2-Formal (125k) 正式结果报告**](reproduction/v2_enzyme/V2_2_FORMAL_125K_REPORT.md)  
+[V2/V2.1/V2.2/V2.3 酶感知并行架构](reproduction/v2_enzyme/README.md) · [V2.2-Formal (125k) 报告](reproduction/v2_enzyme/V2_2_FORMAL_125K_REPORT.md) · [**V2.3-Formal (200k · Enzyme V3) 正式结果报告**](reproduction/v2_enzyme/V2_3_FORMAL_200K_REPORT.md)  
 [EnzyArena 实证驱动的酶活性 GRPO 强化学习](reproduction/enzyarena_rl/README.md) · [V2.2-125k GRPO 实测](reproduction/enzyarena_rl/docs/03_V2_2_125k_GRPO_StageA与ModeB实测报告.md) · [ESMFold 独立回折验证](reproduction/enzyarena_rl/docs/04_V2_2_125k_ESMFold独立三维回折验证报告.md) · [**全程 Mode-B 强化学习与基底协同方案 (D05)**](reproduction/enzyarena_rl/docs/05_全程ModeB强化学习与基底协同训练方案.md)
 
 **LigandChorus** 是面向配体条件固定骨架酶序列设计的结构感知并行解码研究实现（源自 E18 架构，并持续演进至 V2.2 干净残差并行解码器与 GRPO 后训练体系）。模型冻结官方 LigandMPNN 编码器，训练轻量级图解码器以并行恢复被掩码的残基序列；推理从全掩码序列出发，复用一次编码得到的结构表征，并按空间区域（活性口袋 / 非口袋骨架）应用差异化采样温度。
 
 ## 主分支当前最新进展
 
+- **底座架构（`V2.3-Formal 200k`）**：在零架构改动前提下，使用清洗版 Plan A（`48,485`）+ `Enzyme Dataset V3` 全量（`31,634`）扁平二进制 `mmap` 与 `60:40` 均匀混采（Tier-1 `1.0` / Tier-2 `0.8` + `0.15 Å` 轻抖动）完成 `200k` 步训练与精细温度校准（`v2_step200000.pt @ 0.28/0.43`）；`val128` 均值达 `56.23%`（`+1.47 pp` vs V2.2），`test140` 80 酶口袋中位达 `66.67%`（`+2.50 pp` vs V2.2）、60 非酶中位 `63.15%` / 宏均值 `58.02%` 双双正面超越官方自回归 LigandMPNN，RTX 5090 单结构耗时 `43.2 ms`（`~17–20×` 加速），详见 [V2.3-Formal (200k) 正式结果报告](reproduction/v2_enzyme/V2_3_FORMAL_200K_REPORT.md)。
 - **底座架构（`V2.2-Formal 125k`）**：完成 4 层 Clean-Residual + 虚拟 Cβ + 边更新并行解码器在 Plan A 80/20 混合池（`50,000` 通用 + `5,044` 酶）上的 `125k` 步正式训练与双区温度标定，详见 [V2.2-Formal (125k) 正式结果报告](reproduction/v2_enzyme/V2_2_FORMAL_125K_REPORT.md)。
 - **后训练强化学习（`EnzyArena GRPO` & `ESMFold`）**：在冻结编码器的 `V2.2-125k` 上完成 Stage-A（1600 步）与 Stage-B Mode-B（800 步）实测及 `122` 酶 ESMFold 独立三维回折验证，并实现全程 Mode-B 逐残基优势与通用蛋白 SFT 回放代码（D05），详见 [Stage-A/Mode-B 实测报告](reproduction/enzyarena_rl/docs/03_V2_2_125k_GRPO_StageA与ModeB实测报告.md) 与 [ESMFold 回折报告](reproduction/enzyarena_rl/docs/04_V2_2_125k_ESMFold独立三维回折验证报告.md)。
 - **全模态全息酶数据库（`Enzyme Dataset V3`）**：已定稿交付 **`31,634` 条全息训练酶**（Tier-1 实验晶体 `12,423` + Tier-2 严档本地 AlphaFill `19,211`，覆盖 `9,092` 个 30% 家族、全 EC 1–7 与五大配体模态）、**`294` 条全模态验证集 `val_v3`** 以及 **`146` 独立家族主测试集 `test_v3_struct`**（含 `65` 家族绝对时间盲测与 `81` 家族分层留出），全链观测序列三模式复审实现 **`0` 测试泄漏、`0` Donor 泄漏**，详见 [Enzyme Dataset V3 总览](reproduction/enzyme_v3/README.md)。

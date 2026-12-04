@@ -1,0 +1,41 @@
+{
+  "name": "EnzBench-Dev (test_dev_v3)",
+  "built_date": "2026-12-04",
+  "purpose": "Intermediate cross-model & cross-route development benchmark between val_v3/val128 and the sealed 65-family post-2025-08 temporal blind test (test_blind_v3).",
+  "rules": [
+    "Never use EnzBench-Dev for checkpoint selection, early stopping, or temperature grid search (those belong exclusively to val_v3 / val128).",
+    "Score only locked model checkpoints with pre-calibrated diversity-matched temperatures.",
+    "External baselines (LigandMPNN / LASErMPNN / ADFLIP) have pre-2022-12-16 training exposure on 57/81 enzyme families; treat external baselines on all-81 as a strict upper reference and also inspect the 12-family post-LMPNN (>2022-12-16) slice.",
+    "Keep the 65-family post-2025-08 test_blind_v3 (T1-Anchor 59 + T1-Modal 6) strictly sealed until final model lock."
+  ],
+  "counts": {
+    "total": 141,
+    "enzyme_dev": 81,
+    "enzyme_dev_distinct_30pct_families": 81,
+    "enzyme_dev_post_lmpnn_gt_2022_12_16": 12,
+    "nonenzyme_60": 60,
+    "nonenzyme_60_families": 7
+  },
+  "enzyme_dev_ec1": {
+    "1": 12,
+    "2": 12,
+    "3": 11,
+    "4": 10,
+    "5": 11,
+    "6": 10,
+    "7": 15
+  },
+  "enzyme_dev_modality": {
+    "catalytic_metal": 16,
+    "covalent": 13,
+    "multi_ligand": 17,
+    "organic_small_mol": 20,
+    "short_peptide": 15
+  },
+  "files": {
+    "panel": "/data_raid2/lyzhao/enzbench_dev_v3/enzbench_dev_v3_panel.jsonl",
+    "panel_sha256": "4e74e8e2ceed2c894b4b3ca929bd9316cebeee39aaa6b6ef00dc1bf978d7d0b9",
+    "references": "/data_raid2/lyzhao/enzbench_dev_v3/enzbench_dev_v3_references.jsonl",
+    "references_sha256": "33e673bd12ef488f24b9fca3343466c83aadb054d0aa46d4d85216cc3998f035"
+  }
+}

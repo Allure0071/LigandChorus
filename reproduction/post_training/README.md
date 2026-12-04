@@ -1,0 +1,17 @@
+# LigandChorus 后训练评测归档
+
+本页汇总截至 2026-12-04 已公开的 GRPO 和 QM-DPO 对照。各组数字按各自的基底、评测集和指标解读。
+
+| 后训练 | 基底与评测集 | 已公开的记录 |
+| --- | --- | --- |
+| GRPO | V2.2-125k，`val128` | Stage-A 和 Stage-B 的匹配多样性对照，以及独立结构回折结果。R1/R2 审计和 D05 回放修复在专题分支。[实验结果索引](../enzyarena_rl/results/README.md) · [审计与修复分支](https://github.com/Allure0071/LigandChorus/tree/51ab0df44c4f6543b89629) |
+| QM-DPO | V2.2-125k，Q3 的 `test140` 对照 | V2.2 基底、GRPO Stage-B、Winner-SFT、QM-DPO 的对照，连同 Q0–Q3 审计和 R3/R4 回折汇总。[V2.2 审计归档](https://github.com/Allure0071/LigandChorus/tree/dad09d84b5199b03840cddfca6d0fca18777508c/reports/round_v22_to_qmdpo_20261203) |
+| QM-DPO | V2.3-200k，`EnzBench-Dev` | V2.3 基底、Winner-SFT 和 QM-DPO 的序列恢复率。[12 月 4 日评测](../2026-12-04/README.md#v23-后训练对照) · [汇总 JSON](../2026-12-04/results.json) |
+
+## 主要结果
+
+- **V2.2 GRPO** 在匹配序列多样性的 `val128` 对照里，Stage-A 和 Stage-B 的计算稳定性通过率分别比基底高约 8.0 和 5.0 个百分点。[实测报告](../enzyarena_rl/docs/03_V2_2_125k_GRPO_StageA与ModeB实测报告.md)
+- **V2.2 QM-DPO** 在 Q3 的 80 酶子集上，口袋恢复率中位数从 65.75% 升到 68.04%，家族宏均值从 63.34% 降到 62.97%。[Q3 对照结果](https://github.com/Allure0071/LigandChorus/blob/dad09d84b5199b03840cddfca6d0fca18777508c/reports/round_v22_to_qmdpo_20261203/raw_json/Q3/q3_4arm_controlled_report.json)
+- **V2.3 QM-DPO** 在 `EnzBench-Dev` 的 81 个酶家族上，相对 V2.3 基底，全链恢复率均值从 52.59% 升到 52.69%，口袋恢复率均值从 53.23% 降到 53.18%。较晚发布的 12 个酶家族的口袋恢复率均值从 54.15% 降到 50.04%。[阶段评测](../2026-12-04/README.md#v23-后训练对照)
+
+以上是计算评测。酶活性需要实验验证，`EnzBench-Blind` 的 65 个时间留出家族在这次归档中仍处于封存状态。

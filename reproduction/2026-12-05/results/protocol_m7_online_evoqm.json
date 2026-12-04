@@ -1,0 +1,15 @@
+{
+  "method": "M7_Online_PhysicsInTheLoop_EvoOrbQM_GRPO",
+  "total_steps": 160,
+  "group_size": 4,
+  "total_live_rollouts": 640,
+  "updates": 20,
+  "kl_beta": 0.05,
+  "sft_weight": 0.25,
+  "qm_live_qc_pass_rate": 0.9234,
+  "qm_step_active_rate": 0.9437,
+  "gate_active_frac": 0.1516,
+  "encoder_bitwise_unchanged": true,
+  "sha256": "bf257787d27d8698513c5106a784e8fd5fecfa065ebe7a7a20b7737073f779e6",
+  "elapsed_s": 866.9
+}

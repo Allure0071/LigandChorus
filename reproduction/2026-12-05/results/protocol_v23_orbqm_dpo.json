@@ -1,0 +1,51 @@
+{
+  "name": "V2.3-OrbQM-DPO (5-modality OrbMol+ALPB + Clean Plan A SFT replay)",
+  "base_weights": "/data_raid2/lyzhao/ligandchorus_v2_3_formal200k/v2_step200000.pt",
+  "output_weights": "/data_raid2/lyzhao/v23_orbqm_5mod_20261205/dpo_model/v23_orbqm_dpo_last.pt",
+  "output_sha256": "3a7929ee735e5b02f158582ed4d6a4c8f0175bc228b7514614ea32650082bb7c",
+  "encoder_bitwise_unchanged": true,
+  "encoder_tensor_count": 197,
+  "num_ligand_atoms": 25,
+  "n_pairs": 850,
+  "n_unique_enzymes": 189,
+  "updates": 428,
+  "hyperparams": {
+    "epochs": 4,
+    "lr": 1.5e-05,
+    "beta": 2.0,
+    "kl_weight": 0.35,
+    "sft_replay_weight": 0.35,
+    "grad_accum": 8
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "updates": 107,
+      "dpo_loss": 0.65314,
+      "kl_loss": 0.00522,
+      "sft_loss": 1.56612
+    },
+    {
+      "epoch": 2,
+      "updates": 214,
+      "dpo_loss": 0.60558,
+      "kl_loss": 0.01086,
+      "sft_loss": 1.54969
+    },
+    {
+      "epoch": 3,
+      "updates": 321,
+      "dpo_loss": 0.57569,
+      "kl_loss": 0.01436,
+      "sft_loss": 1.57167
+    },
+    {
+      "epoch": 4,
+      "updates": 428,
+      "dpo_loss": 0.56028,
+      "kl_loss": 0.01687,
+      "sft_loss": 1.56437
+    }
+  ],
+  "elapsed_s": 151.1
+}

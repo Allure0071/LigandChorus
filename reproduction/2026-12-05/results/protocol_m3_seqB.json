@@ -1,0 +1,19 @@
+{
+  "init_ckpt": "/data_raid2/lyzhao/v23_orbqm_5mod_20261205/dpo_model/v23_orbqm_dpo_last.pt",
+  "ref_ckpt": "/data_raid2/lyzhao/v23_orbqm_5mod_20261205/dpo_model/v23_orbqm_dpo_last.pt",
+  "last_ckpt": "/data_raid2/lyzhao/v23_evoqm_fusion_20261205/m3_seqB_qm2evo/last.pt",
+  "total_steps": 600,
+  "updates": 75,
+  "kl_beta": 0.08,
+  "sft_weight": 0.25,
+  "hinge": {
+    "mode": "sum_nddg_rel_median",
+    "floor": -2.0,
+    "scale": 3.0,
+    "min_gate": 0.25
+  },
+  "gate_active_frac": 0.1852,
+  "encoder_bitwise_unchanged": true,
+  "sha256": "75dd2f71c86e2a0141b15706a6031bb4e694b49f6959e5f1e5c0e18a95932bce",
+  "elapsed_s": 343.4
+}

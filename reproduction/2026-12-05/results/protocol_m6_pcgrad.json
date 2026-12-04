@@ -1,0 +1,18 @@
+{
+  "method": "m6_cotrain_pcgrad",
+  "pairs_file": "/data_raid2/lyzhao/v23_evoqm_fusion_20261205/orbqm_5mod_pairs_pareto.jsonl",
+  "n_pairs": 796,
+  "pocket_only_qm": true,
+  "use_pcgrad": true,
+  "lambda_qm": 0.8,
+  "total_steps": 800,
+  "updates": 100,
+  "kl_beta": 0.05,
+  "sft_weight": 0.25,
+  "gate_active_frac": 0.1906,
+  "pcgrad_mean_cos": -0.0035,
+  "pcgrad_conflict_rate": 0.55,
+  "encoder_bitwise_unchanged": true,
+  "sha256": "5dd2045fb3979d6aa0321e2460a1ed53eeef18065c731c93cc1fe97ac9a87243",
+  "elapsed_s": 468.6
+}

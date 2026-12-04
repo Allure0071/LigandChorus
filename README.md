@@ -12,6 +12,8 @@
 
 ## 主分支当前最新进展
 
+- **12 月 5 日 V2.3 双路升级与 7 种进化-量子融合基准（`cloud` 分支）**：基于 `V2.3-200k (26ea835)` 完成新一代 4 裁判在线 Mode-B 进化 RL（`VespaG v2 + ProSST-2048 3D + ESM3-open 1.4B 3D` × `ThermoMPNN-2025`）与全五模态 `OrbMol + ALPB` 量子 DPO（`93.2%` QC 通过率、`850` 条偏好对），并系统评测 7 种融合架构（Rewarded Soup/TIES、双向序贯、交替联合、Pareto 空间解耦、PCGrad 梯度手术与在线 Physics-in-the-Loop 联合 GRPO）。`M5 (Pareto-Spatial Co-Train)` 在独立 True-Holo `Boltz-2` 体检拿下 `Strict 3D = 46.4%`、`pktLoc = 2.51 Å`、`ipTM = 0.807`、`Holo Pass = 53.6%`（`+21.5 pp`）与 `ProSST-2048 3D` 胜率 `72.0%` 五项第一。详见 [12 月 5 日完整报告与代码归档](reproduction/2026-12-05/README.md)。
+
 - **12 月 4 日补充评测**：归档 RTX 5090 同卡测速（V2.3 平均 40.85 ms，较官方基线快 16.24×）、val128 的 109 酶回折与 EnzBench-Dev 后训练对照。见 [结果汇总](reproduction/2026-12-04/README.md)。
 
 - **底座架构（`V2.3-Formal 200k`）**：在零架构改动前提下，使用清洗版 Plan A（`48,485`）+ `Enzyme Dataset V3` 全量（`31,634`）扁平二进制 `mmap` 与 `60:40` 均匀混采（Tier-1 `1.0` / Tier-2 `0.8` + `0.15 Å` 轻抖动）完成 `200k` 步训练与精细温度校准（`v2_step200000.pt @ 0.28/0.43`）；`val128` 均值达 `56.23%`（`+1.47 pp` vs V2.2），`test140` 80 酶口袋中位达 `66.67%`（`+2.50 pp` vs V2.2）、60 非酶中位 `63.15%` / 宏均值 `58.02%` 双双正面超越官方自回归 LigandMPNN，RTX 5090 单结构耗时 `43.2 ms`（`~17–20×` 加速），详见 [V2.3-Formal (200k) 正式结果报告](reproduction/v2_enzyme/V2_3_FORMAL_200K_REPORT.md)。

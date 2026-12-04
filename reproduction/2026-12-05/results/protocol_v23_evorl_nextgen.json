@@ -1,0 +1,27 @@
+{
+  "name": "V2.3-EvoRL-NextGen (4-Judge 2024-2025 Online Mode-B GRPO)",
+  "base_weights": "/data_raid2/lyzhao/ligandchorus_v2_3_formal200k/v2_step200000.pt",
+  "output_weights": "/data_raid2/lyzhao/v23_evorl_nextgen_20261205/grpo_online_modeb_1200/grpo_last.pt",
+  "output_sha256": "a0590891489b81405dfabacf2af576eaf789223cbd8ca65f9e68c5fb5640970e",
+  "encoder_bitwise_unchanged": true,
+  "encoder_tensor_count": 197,
+  "num_ligand_atoms": 25,
+  "weights": {
+    "vespag_v2": 0.35,
+    "prosst_2048_online3d": 0.5,
+    "esm3_open_online3d": 0.15
+  },
+  "hinge_gate": {
+    "model": "ThermoMPNN-2025-ens3",
+    "floor": -1.5,
+    "scale": 1.5,
+    "min_gate": 0.1
+  },
+  "steps": 1200,
+  "updates": 150,
+  "group_size": 8,
+  "k_masks": 4,
+  "kl_beta": 0.05,
+  "sft_replay_weight": 0.5,
+  "elapsed_s": 699.9
+}

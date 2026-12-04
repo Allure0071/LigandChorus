@@ -1,0 +1,20 @@
+{
+  "n_input_pairs": 850,
+  "n_pareto_kept": 796,
+  "keep_rate_pct": 93.65,
+  "by_modality_before": {
+    "catalytic_metal": 230,
+    "organic_small_mol": 390,
+    "short_peptide": 74,
+    "covalent": 126,
+    "multi_ligand": 30
+  },
+  "by_modality_after": {
+    "catalytic_metal": 217,
+    "organic_small_mol": 360,
+    "short_peptide": 70,
+    "covalent": 123,
+    "multi_ligand": 26
+  },
+  "elapsed_s": 72.0
+}

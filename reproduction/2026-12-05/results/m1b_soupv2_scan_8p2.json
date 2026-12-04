@@ -1,0 +1,78 @@
+{
+  "best": "soupv2_a035",
+  "candidates": {
+    "soupv2_a020": {
+      "enz81_pkt_med": 55.38,
+      "enz81_pkt_mean": 53.78,
+      "enz81_full_mean": 52.57,
+      "enz81_pkt_div": 17.02,
+      "late12_pkt_med": 55.19,
+      "late12_pkt_mean": 53.52,
+      "nonenz60_7fam_macro": 55.57,
+      "by_modality_pkt_mean": {
+        "catalytic_metal": 70.04,
+        "covalent": 52.51,
+        "multi_ligand": 46.82,
+        "organic_small_mol": 49.99,
+        "short_peptide": 50.5
+      },
+      "mean_ms": 239.81,
+      "composite_sel": 97.211
+    },
+    "soupv2_a035": {
+      "enz81_pkt_med": 53.93,
+      "enz81_pkt_mean": 53.91,
+      "enz81_full_mean": 52.7,
+      "enz81_pkt_div": 17.47,
+      "late12_pkt_med": 52.76,
+      "late12_pkt_mean": 53.37,
+      "nonenz60_7fam_macro": 55.66,
+      "by_modality_pkt_mean": {
+        "catalytic_metal": 70.2,
+        "covalent": 51.63,
+        "multi_ligand": 46.89,
+        "organic_small_mol": 50.04,
+        "short_peptide": 51.61
+      },
+      "mean_ms": 239.42,
+      "composite_sel": 97.293
+    },
+    "soupv2_a050": {
+      "enz81_pkt_med": 53.57,
+      "enz81_pkt_mean": 53.45,
+      "enz81_full_mean": 52.57,
+      "enz81_pkt_div": 18.3,
+      "late12_pkt_med": 51.54,
+      "late12_pkt_mean": 53.23,
+      "nonenz60_7fam_macro": 55.37,
+      "by_modality_pkt_mean": {
+        "catalytic_metal": 67.72,
+        "covalent": 51.94,
+        "multi_ligand": 47.21,
+        "organic_small_mol": 49.75,
+        "short_peptide": 51.52
+      },
+      "mean_ms": 237.98,
+      "composite_sel": 96.676
+    },
+    "tiesv2_65_35": {
+      "enz81_pkt_med": 53.85,
+      "enz81_pkt_mean": 53.69,
+      "enz81_full_mean": 52.4,
+      "enz81_pkt_div": 16.74,
+      "late12_pkt_med": 55.26,
+      "late12_pkt_mean": 52.81,
+      "nonenz60_7fam_macro": 54.45,
+      "by_modality_pkt_mean": {
+        "catalytic_metal": 70.58,
+        "covalent": 52.56,
+        "multi_ligand": 46.45,
+        "organic_small_mol": 49.85,
+        "short_peptide": 50.01
+      },
+      "mean_ms": 238.28,
+      "composite_sel": 96.43
+    }
+  },
+  "elapsed_s": 150.5
+}

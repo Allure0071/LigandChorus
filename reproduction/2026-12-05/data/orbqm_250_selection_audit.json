@@ -1,0 +1,22 @@
+{
+  "n_enzymes": 250,
+  "n_jobs": 1162,
+  "per_modality": {
+    "short_peptide": 17,
+    "multi_ligand": 11,
+    "covalent": 60,
+    "catalytic_metal": 60,
+    "organic_small_mol": 102
+  },
+  "overlap_pdbs": 0,
+  "overlap_c30": 0,
+  "schedule": {
+    "rounds": 8,
+    "refine": 2,
+    "sb": -0.15,
+    "T_in": 0.35,
+    "T_out": 0.46,
+    "ctx": 25
+  },
+  "elapsed_s": 269.9
+}

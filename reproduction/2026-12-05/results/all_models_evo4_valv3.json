@@ -1,0 +1,148 @@
+{
+  "n_enzymes": 25,
+  "models": {
+    "v23_base": {
+      "vespag_w": -1.6707,
+      "prosst_3d": -2.1098,
+      "esm3_3d": -1.3059,
+      "thermo_sum_nddg": -20.43,
+      "pkt_rec_pct": 62.173,
+      "vespag_w_win_pct": 0.0,
+      "prosst_3d_win_pct": 0.0,
+      "esm3_3d_win_pct": 0.0,
+      "thermo_sum_nddg_win_pct": 0.0
+    },
+    "v23_orbqm_dpo": {
+      "vespag_w": -1.6724,
+      "prosst_3d": -2.1408,
+      "esm3_3d": -1.3294,
+      "thermo_sum_nddg": -19.2071,
+      "pkt_rec_pct": 62.7976,
+      "vespag_w_win_pct": 44.0,
+      "prosst_3d_win_pct": 24.0,
+      "esm3_3d_win_pct": 40.0,
+      "thermo_sum_nddg_win_pct": 84.0
+    },
+    "v23_evorl_nextgen": {
+      "vespag_w": -1.6753,
+      "prosst_3d": -2.0843,
+      "esm3_3d": -1.2985,
+      "thermo_sum_nddg": -21.3317,
+      "pkt_rec_pct": 61.9632,
+      "vespag_w_win_pct": 32.0,
+      "prosst_3d_win_pct": 68.0,
+      "esm3_3d_win_pct": 60.0,
+      "thermo_sum_nddg_win_pct": 20.0
+    },
+    "evorl_v2_fixed": {
+      "vespag_w": -1.6732,
+      "prosst_3d": -2.0852,
+      "esm3_3d": -1.2885,
+      "thermo_sum_nddg": -20.8592,
+      "pkt_rec_pct": 62.53,
+      "vespag_w_win_pct": 40.0,
+      "prosst_3d_win_pct": 68.0,
+      "esm3_3d_win_pct": 56.0,
+      "thermo_sum_nddg_win_pct": 40.0
+    },
+    "m1_soup_a035": {
+      "vespag_w": -1.6755,
+      "prosst_3d": -2.1183,
+      "esm3_3d": -1.3062,
+      "thermo_sum_nddg": -20.2153,
+      "pkt_rec_pct": 61.3145,
+      "vespag_w_win_pct": 28.0,
+      "prosst_3d_win_pct": 32.0,
+      "esm3_3d_win_pct": 52.0,
+      "thermo_sum_nddg_win_pct": 60.0
+    },
+    "m1_soup_a050": {
+      "vespag_w": -1.6724,
+      "prosst_3d": -2.1087,
+      "esm3_3d": -1.3042,
+      "thermo_sum_nddg": -20.3586,
+      "pkt_rec_pct": 61.8232,
+      "vespag_w_win_pct": 52.0,
+      "prosst_3d_win_pct": 40.0,
+      "esm3_3d_win_pct": 56.0,
+      "thermo_sum_nddg_win_pct": 40.0
+    },
+    "m1b_soupv2_best": {
+      "vespag_w": -1.6737,
+      "prosst_3d": -2.1177,
+      "esm3_3d": -1.3039,
+      "thermo_sum_nddg": -20.1075,
+      "pkt_rec_pct": 62.0919,
+      "vespag_w_win_pct": 36.0,
+      "prosst_3d_win_pct": 44.0,
+      "esm3_3d_win_pct": 44.0,
+      "thermo_sum_nddg_win_pct": 52.0
+    },
+    "m2_seqA_evo2qm": {
+      "vespag_w": -1.6754,
+      "prosst_3d": -2.1151,
+      "esm3_3d": -1.306,
+      "thermo_sum_nddg": -20.2827,
+      "pkt_rec_pct": 61.5995,
+      "vespag_w_win_pct": 32.0,
+      "prosst_3d_win_pct": 44.0,
+      "esm3_3d_win_pct": 40.0,
+      "thermo_sum_nddg_win_pct": 52.0
+    },
+    "m3_seqB_qm2evo": {
+      "vespag_w": -1.6746,
+      "prosst_3d": -2.1053,
+      "esm3_3d": -1.2979,
+      "thermo_sum_nddg": -20.9945,
+      "pkt_rec_pct": 62.5538,
+      "vespag_w_win_pct": 48.0,
+      "prosst_3d_win_pct": 48.0,
+      "esm3_3d_win_pct": 52.0,
+      "thermo_sum_nddg_win_pct": 40.0
+    },
+    "m4_cotrain_alt": {
+      "vespag_w": -1.6692,
+      "prosst_3d": -2.1021,
+      "esm3_3d": -1.2888,
+      "thermo_sum_nddg": -20.5878,
+      "pkt_rec_pct": 62.9262,
+      "vespag_w_win_pct": 64.0,
+      "prosst_3d_win_pct": 56.0,
+      "esm3_3d_win_pct": 76.0,
+      "thermo_sum_nddg_win_pct": 56.0
+    },
+    "m5_pareto_spatial": {
+      "vespag_w": -1.6722,
+      "prosst_3d": -2.0898,
+      "esm3_3d": -1.2935,
+      "thermo_sum_nddg": -20.6154,
+      "pkt_rec_pct": 61.9507,
+      "vespag_w_win_pct": 44.0,
+      "prosst_3d_win_pct": 72.0,
+      "esm3_3d_win_pct": 52.0,
+      "thermo_sum_nddg_win_pct": 48.0
+    },
+    "m6_pcgrad_deep": {
+      "vespag_w": -1.6751,
+      "prosst_3d": -2.0922,
+      "esm3_3d": -1.2961,
+      "thermo_sum_nddg": -21.0078,
+      "pkt_rec_pct": 62.803,
+      "vespag_w_win_pct": 48.0,
+      "prosst_3d_win_pct": 64.0,
+      "esm3_3d_win_pct": 60.0,
+      "thermo_sum_nddg_win_pct": 28.0
+    },
+    "m7_online_evoqm": {
+      "vespag_w": -1.6717,
+      "prosst_3d": -2.1018,
+      "esm3_3d": -1.2961,
+      "thermo_sum_nddg": -20.6248,
+      "pkt_rec_pct": 62.2938,
+      "vespag_w_win_pct": 52.0,
+      "prosst_3d_win_pct": 60.0,
+      "esm3_3d_win_pct": 56.0,
+      "thermo_sum_nddg_win_pct": 44.0
+    }
+  }
+}

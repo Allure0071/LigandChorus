@@ -1,0 +1,14 @@
+{
+  "n_structures": 28,
+  "scTM_mean": 0.7743,
+  "scRMSD_mean": 5.133,
+  "pkt_local_RMSD_mean": 3.315,
+  "pLDDT_mean": 0.7505,
+  "pTM_mean": 0.7848,
+  "ipTM_mean": 0.7364,
+  "scTM_ge_080": 60.71,
+  "scRMSD_le_2A": 32.14,
+  "pkt_le_2A": 42.86,
+  "strict_pass": 32.14,
+  "holo_pass_iptm07": 35.71
+}

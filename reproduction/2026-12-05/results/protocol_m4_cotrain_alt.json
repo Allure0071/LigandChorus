@@ -1,0 +1,18 @@
+{
+  "method": "m4_cotrain_alt",
+  "pairs_file": "/data_raid2/lyzhao/v23_orbqm_5mod_20261205/orbqm_5mod_pairs.jsonl",
+  "n_pairs": 850,
+  "pocket_only_qm": false,
+  "use_pcgrad": false,
+  "lambda_qm": 0.6,
+  "total_steps": 800,
+  "updates": 100,
+  "kl_beta": 0.05,
+  "sft_weight": 0.25,
+  "gate_active_frac": 0.1928,
+  "pcgrad_mean_cos": null,
+  "pcgrad_conflict_rate": null,
+  "encoder_bitwise_unchanged": true,
+  "sha256": "f654ecaf863bb693f17abc6a74ad1ba88598f55d5fc94588dea203a1e781faa7",
+  "elapsed_s": 465.5
+}

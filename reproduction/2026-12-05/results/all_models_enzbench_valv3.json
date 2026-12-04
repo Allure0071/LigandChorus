@@ -1,0 +1,746 @@
+{
+  "models": {
+    "v23_base": {
+      "ckpt": "/data_raid2/lyzhao/ligandchorus_v2_3_formal200k/v2_step200000.pt",
+      "enzbench_dev": {
+        "3p1_fast": {
+          "enz81_pkt_med": 54.55,
+          "enz81_pkt_mean": 53.23,
+          "enz81_full_mean": 52.59,
+          "enz81_pkt_div": 16.42,
+          "late12_pkt_med": 51.37,
+          "late12_pkt_mean": 54.15,
+          "nonenz60_7fam_macro": 57.68,
+          "by_modality_pkt_mean": {
+            "catalytic_metal": 67.33,
+            "covalent": 52.61,
+            "multi_ligand": 47.08,
+            "organic_small_mol": 49.92,
+            "short_peptide": 50.12
+          },
+          "mean_ms": 117.13
+        },
+        "8p2_prec": {
+          "enz81_pkt_med": 53.57,
+          "enz81_pkt_mean": 53.3,
+          "enz81_full_mean": 52.61,
+          "enz81_pkt_div": 17.54,
+          "late12_pkt_med": 50.0,
+          "late12_pkt_mean": 53.73,
+          "nonenz60_7fam_macro": 56.07,
+          "by_modality_pkt_mean": {
+            "catalytic_metal": 68.56,
+            "covalent": 49.75,
+            "multi_ligand": 46.63,
+            "organic_small_mol": 50.62,
+            "short_peptide": 51.25
+          },
+          "mean_ms": 238.33
+        }
+      },
+      "val_v3": {
+        "8p2_prec": {
+          "n": 294,
+          "pkt_mean": 58.9,
+          "full_mean": 56.48,
+          "by_subset_pkt": {
+            "val_v3_in_family": 59.82,
+            "val_v3_novel_fam": 56.95
+          },
+          "by_modality_pkt": {
+            "catalytic_metal": 70.41,
+            "covalent": 60.31,
+            "multi_ligand": 55.44,
+            "organic_small_mol": 58.67,
+            "short_peptide": 44.78
+          }
+        }
+      }
+    },
+    "v23_orbqm_dpo": {
+      "ckpt": "/data_raid2/lyzhao/v23_orbqm_5mod_20261205/dpo_model/v23_orbqm_dpo_last.pt",
+      "enzbench_dev": {
+        "3p1_fast": {
+          "enz81_pkt_med": 54.0,
+          "enz81_pkt_mean": 53.5,
+          "enz81_full_mean": 52.65,
+          "enz81_pkt_div": 15.67,
+          "late12_pkt_med": 53.21,
+          "late12_pkt_mean": 52.17,
+          "nonenz60_7fam_macro": 57.74,
+          "by_modality_pkt_mean": {
+            "catalytic_metal": 69.26,
+            "covalent": 53.6,
+            "multi_ligand": 47.37,
+            "organic_small_mol": 48.82,
+            "short_peptide": 49.82
+          },
+          "mean_ms": 107.87
+        },
+        "8p2_prec": {
+          "enz81_pkt_med": 55.0,
+          "enz81_pkt_mean": 53.38,
+          "enz81_full_mean": 52.53,
+          "enz81_pkt_div": 16.63,
+          "late12_pkt_med": 54.1,
+          "late12_pkt_mean": 53.09,
+          "nonenz60_7fam_macro": 54.83,
+          "by_modality_pkt_mean": {
+            "catalytic_metal": 70.1,
+            "covalent": 53.4,
+            "multi_ligand": 46.01,
+            "organic_small_mol": 49.1,
+            "short_peptide": 49.57
+          },
+          "mean_ms": 243.92
+        }
+      },
+      "val_v3": {
+        "8p2_prec": {
+          "n": 294,
+          "pkt_mean": 58.76,
+          "full_mean": 56.4,
+          "by_subset_pkt": {
+            "val_v3_in_family": 59.79,
+            "val_v3_novel_fam": 56.58
+          },
+          "by_modality_pkt": {
+            "catalytic_metal": 70.23,
+            "covalent": 60.25,
+            "multi_ligand": 55.18,
+            "organic_small_mol": 58.61,
+            "short_peptide": 44.61
+          }
+        }
+      }
+    },
+    "v23_evorl_nextgen": {
+      "ckpt": "/data_raid2/lyzhao/v23_evorl_nextgen_20261205/grpo_online_modeb_1200/grpo_last.pt",
+      "enzbench_dev": {
+        "3p1_fast": {
+          "enz81_pkt_med": 51.88,
+          "enz81_pkt_mean": 52.1,
+          "enz81_full_mean": 52.17,
+          "enz81_pkt_div": 18.26,
+          "late12_pkt_med": 50.0,
+          "late12_pkt_mean": 52.42,
+          "nonenz60_7fam_macro": 57.02,
+          "by_modality_pkt_mean": {
+            "catalytic_metal": 64.89,
+            "covalent": 52.59,
+            "multi_ligand": 45.23,
+            "organic_small_mol": 49.88,
+            "short_peptide": 48.76
+          },
+          "mean_ms": 109.63
+        },
+        "8p2_prec": {
+          "enz81_pkt_med": 52.86,
+          "enz81_pkt_mean": 52.0,
+          "enz81_full_mean": 52.11,
+          "enz81_pkt_div": 19.93,
+          "late12_pkt_med": 50.0,
+          "late12_pkt_mean": 53.74,
+          "nonenz60_7fam_macro": 54.86,
+          "by_modality_pkt_mean": {
+            "catalytic_metal": 66.12,
+            "covalent": 49.73,
+            "multi_ligand": 45.26,
+            "organic_small_mol": 49.48,
+            "short_peptide": 49.89
+          },
+          "mean_ms": 240.73
+        }
+      },
+      "val_v3": {
+        "8p2_prec": {
+          "n": 294,
+          "pkt_mean": 58.7,
+          "full_mean": 56.0,
+          "by_subset_pkt": {
+            "val_v3_in_family": 59.64,
+            "val_v3_novel_fam": 56.69
+          },
+          "by_modality_pkt": {
+            "catalytic_metal": 70.08,
+            "covalent": 59.59,
+            "multi_ligand": 55.26,
+            "organic_small_mol": 58.79,
+            "short_peptide": 44.36
+          }
+        }
+      }
+    },
+    "evorl_v2_fixed": {
+      "ckpt": "/data_raid2/lyzhao/v23_evoqm_fusion_20261205/evorl_v2_800/last.pt",
+      "enzbench_dev": {
+        "3p1_fast": {
+          "enz81_pkt_med": 53.33,
+          "enz81_pkt_mean": 52.86,
+          "enz81_full_mean": 52.29,
+          "enz81_pkt_div": 17.47,
+          "late12_pkt_med": 52.54,
+          "late12_pkt_mean": 54.04,
+          "nonenz60_7fam_macro": 56.5,
+          "by_modality_pkt_mean": {
+            "catalytic_metal": 67.31,
+            "covalent": 51.57,
+            "multi_ligand": 46.89,
+            "organic_small_mol": 50.06,
+            "short_peptide": 49.04
+          },
+          "mean_ms": 113.92
+        },
+        "8p2_prec": {
+          "enz81_pkt_med": 55.0,
+          "enz81_pkt_mean": 53.37,
+          "enz81_full_mean": 52.16,
+          "enz81_pkt_div": 19.21,
+          "late12_pkt_med": 50.77,
+          "late12_pkt_mean": 53.98,
+          "nonenz60_7fam_macro": 56.45,
+          "by_modality_pkt_mean": {
+            "catalytic_metal": 68.68,
+            "covalent": 50.88,
+            "multi_ligand": 46.3,
+            "organic_small_mol": 50.88,
+            "short_peptide": 50.53
+          },
+          "mean_ms": 241.94
+        }
+      },
+      "val_v3": {
+        "8p2_prec": {
+          "n": 294,
+          "pkt_mean": 58.46,
+          "full_mean": 56.01,
+          "by_subset_pkt": {
+            "val_v3_in_family": 59.37,
+            "val_v3_novel_fam": 56.52
+          },
+          "by_modality_pkt": {
+            "catalytic_metal": 70.19,
+            "covalent": 59.53,
+            "multi_ligand": 55.07,
+            "organic_small_mol": 58.15,
+            "short_peptide": 44.36
+          }
+        }
+      }
+    },
+    "m1_soup_a035": {
+      "ckpt": "/data_raid2/lyzhao/v23_evoqm_fusion_20261205/m1_soup/soup_a035.pt",
+      "enzbench_dev": {
+        "3p1_fast": {
+          "enz81_pkt_med": 52.08,
+          "enz81_pkt_mean": 52.77,
+          "enz81_full_mean": 52.44,
+          "enz81_pkt_div": 16.7,
+          "late12_pkt_med": 50.83,
+          "late12_pkt_mean": 52.11,
+          "nonenz60_7fam_macro": 57.11,
+          "by_modality_pkt_mean": {
+            "catalytic_metal": 68.49,
+            "covalent": 52.18,
+            "multi_ligand": 47.16,
+            "organic_small_mol": 48.47,
+            "short_peptide": 48.6
+          },
+          "mean_ms": 104.86
+        },
+        "8p2_prec": {
+          "enz81_pkt_med": 55.0,
+          "enz81_pkt_mean": 53.79,
+          "enz81_full_mean": 52.53,
+          "enz81_pkt_div": 17.4,
+          "late12_pkt_med": 51.54,
+          "late12_pkt_mean": 52.65,
+          "nonenz60_7fam_macro": 55.79,
+          "by_modality_pkt_mean": {
+            "catalytic_metal": 70.34,
+            "covalent": 53.15,
+            "multi_ligand": 47.25,
+            "organic_small_mol": 49.47,
+            "short_peptide": 49.85
+          },
+          "mean_ms": 240.34
+        }
+      },
+      "val_v3": {
+        "8p2_prec": {
+          "n": 294,
+          "pkt_mean": 59.0,
+          "full_mean": 56.45,
+          "by_subset_pkt": {
+            "val_v3_in_family": 60.13,
+            "val_v3_novel_fam": 56.59
+          },
+          "by_modality_pkt": {
+            "catalytic_metal": 70.22,
+            "covalent": 60.57,
+            "multi_ligand": 55.3,
+            "organic_small_mol": 59.01,
+            "short_peptide": 44.9
+          }
+        }
+      }
+    },
+    "m1_soup_a050": {
+      "ckpt": "/data_raid2/lyzhao/v23_evoqm_fusion_20261205/m1_soup/m1_soup_best.pt",
+      "enzbench_dev": {
+        "3p1_fast": {
+          "enz81_pkt_med": 54.29,
+          "enz81_pkt_mean": 53.22,
+          "enz81_full_mean": 52.45,
+          "enz81_pkt_div": 17.25,
+          "late12_pkt_med": 51.05,
+          "late12_pkt_mean": 51.66,
+          "nonenz60_7fam_macro": 56.87,
+          "by_modality_pkt_mean": {
+            "catalytic_metal": 67.78,
+            "covalent": 52.7,
+            "multi_ligand": 47.41,
+            "organic_small_mol": 49.31,
+            "short_peptide": 49.91
+          },
+          "mean_ms": 105.67
+        },
+        "8p2_prec": {
+          "enz81_pkt_med": 53.57,
+          "enz81_pkt_mean": 53.52,
+          "enz81_full_mean": 52.43,
+          "enz81_pkt_div": 17.63,
+          "late12_pkt_med": 52.37,
+          "late12_pkt_mean": 53.5,
+          "nonenz60_7fam_macro": 55.83,
+          "by_modality_pkt_mean": {
+            "catalytic_metal": 68.15,
+            "covalent": 51.54,
+            "multi_ligand": 46.66,
+            "organic_small_mol": 50.57,
+            "short_peptide": 51.36
+          },
+          "mean_ms": 240.19
+        }
+      },
+      "val_v3": {
+        "8p2_prec": {
+          "n": 294,
+          "pkt_mean": 58.92,
+          "full_mean": 56.41,
+          "by_subset_pkt": {
+            "val_v3_in_family": 59.92,
+            "val_v3_novel_fam": 56.82
+          },
+          "by_modality_pkt": {
+            "catalytic_metal": 70.26,
+            "covalent": 60.18,
+            "multi_ligand": 55.43,
+            "organic_small_mol": 58.91,
+            "short_peptide": 44.69
+          }
+        }
+      }
+    },
+    "m1b_soupv2_best": {
+      "ckpt": "/data_raid2/lyzhao/v23_evoqm_fusion_20261205/m1b_soup_v2/m1b_soup_best.pt",
+      "enzbench_dev": {
+        "3p1_fast": {
+          "enz81_pkt_med": 52.86,
+          "enz81_pkt_mean": 52.75,
+          "enz81_full_mean": 52.51,
+          "enz81_pkt_div": 17.11,
+          "late12_pkt_med": 52.82,
+          "late12_pkt_mean": 52.11,
+          "nonenz60_7fam_macro": 57.6,
+          "by_modality_pkt_mean": {
+            "catalytic_metal": 68.0,
+            "covalent": 50.85,
+            "multi_ligand": 46.77,
+            "organic_small_mol": 49.71,
+            "short_peptide": 48.97
+          },
+          "mean_ms": 105.16
+        },
+        "8p2_prec": {
+          "enz81_pkt_med": 53.93,
+          "enz81_pkt_mean": 53.91,
+          "enz81_full_mean": 52.7,
+          "enz81_pkt_div": 17.47,
+          "late12_pkt_med": 52.76,
+          "late12_pkt_mean": 53.37,
+          "nonenz60_7fam_macro": 55.66,
+          "by_modality_pkt_mean": {
+            "catalytic_metal": 70.2,
+            "covalent": 51.63,
+            "multi_ligand": 46.89,
+            "organic_small_mol": 50.04,
+            "short_peptide": 51.61
+          },
+          "mean_ms": 242.82
+        }
+      },
+      "val_v3": {
+        "8p2_prec": {
+          "n": 294,
+          "pkt_mean": 58.98,
+          "full_mean": 56.42,
+          "by_subset_pkt": {
+            "val_v3_in_family": 59.92,
+            "val_v3_novel_fam": 56.98
+          },
+          "by_modality_pkt": {
+            "catalytic_metal": 70.62,
+            "covalent": 60.42,
+            "multi_ligand": 55.35,
+            "organic_small_mol": 58.99,
+            "short_peptide": 44.22
+          }
+        }
+      }
+    },
+    "m2_seqA_evo2qm": {
+      "ckpt": "/data_raid2/lyzhao/v23_evoqm_fusion_20261205/m2_seqA_evo2qm/last.pt",
+      "enzbench_dev": {
+        "3p1_fast": {
+          "enz81_pkt_med": 54.67,
+          "enz81_pkt_mean": 53.28,
+          "enz81_full_mean": 52.22,
+          "enz81_pkt_div": 17.78,
+          "late12_pkt_med": 51.99,
+          "late12_pkt_mean": 53.85,
+          "nonenz60_7fam_macro": 56.88,
+          "by_modality_pkt_mean": {
+            "catalytic_metal": 67.64,
+            "covalent": 53.53,
+            "multi_ligand": 47.12,
+            "organic_small_mol": 49.86,
+            "short_peptide": 49.29
+          },
+          "mean_ms": 106.3
+        },
+        "8p2_prec": {
+          "enz81_pkt_med": 53.75,
+          "enz81_pkt_mean": 53.53,
+          "enz81_full_mean": 52.24,
+          "enz81_pkt_div": 18.52,
+          "late12_pkt_med": 54.35,
+          "late12_pkt_mean": 54.68,
+          "nonenz60_7fam_macro": 55.78,
+          "by_modality_pkt_mean": {
+            "catalytic_metal": 68.93,
+            "covalent": 53.02,
+            "multi_ligand": 46.17,
+            "organic_small_mol": 49.45,
+            "short_peptide": 51.33
+          },
+          "mean_ms": 238.93
+        }
+      },
+      "val_v3": {
+        "8p2_prec": {
+          "n": 294,
+          "pkt_mean": 59.09,
+          "full_mean": 56.11,
+          "by_subset_pkt": {
+            "val_v3_in_family": 60.1,
+            "val_v3_novel_fam": 56.96
+          },
+          "by_modality_pkt": {
+            "catalytic_metal": 70.32,
+            "covalent": 60.57,
+            "multi_ligand": 55.48,
+            "organic_small_mol": 59.17,
+            "short_peptide": 44.77
+          }
+        }
+      }
+    },
+    "m3_seqB_qm2evo": {
+      "ckpt": "/data_raid2/lyzhao/v23_evoqm_fusion_20261205/m3_seqB_qm2evo/last.pt",
+      "enzbench_dev": {
+        "3p1_fast": {
+          "enz81_pkt_med": 53.64,
+          "enz81_pkt_mean": 52.85,
+          "enz81_full_mean": 52.37,
+          "enz81_pkt_div": 17.0,
+          "late12_pkt_med": 52.76,
+          "late12_pkt_mean": 53.23,
+          "nonenz60_7fam_macro": 56.71,
+          "by_modality_pkt_mean": {
+            "catalytic_metal": 67.8,
+            "covalent": 52.79,
+            "multi_ligand": 46.41,
+            "organic_small_mol": 49.19,
+            "short_peptide": 49.11
+          },
+          "mean_ms": 106.14
+        },
+        "8p2_prec": {
+          "enz81_pkt_med": 53.57,
+          "enz81_pkt_mean": 53.16,
+          "enz81_full_mean": 52.29,
+          "enz81_pkt_div": 18.16,
+          "late12_pkt_med": 53.59,
+          "late12_pkt_mean": 53.39,
+          "nonenz60_7fam_macro": 55.4,
+          "by_modality_pkt_mean": {
+            "catalytic_metal": 68.68,
+            "covalent": 52.24,
+            "multi_ligand": 47.91,
+            "organic_small_mol": 48.35,
+            "short_peptide": 49.75
+          },
+          "mean_ms": 238.26
+        }
+      },
+      "val_v3": {
+        "8p2_prec": {
+          "n": 294,
+          "pkt_mean": 58.94,
+          "full_mean": 56.14,
+          "by_subset_pkt": {
+            "val_v3_in_family": 59.86,
+            "val_v3_novel_fam": 56.98
+          },
+          "by_modality_pkt": {
+            "catalytic_metal": 70.91,
+            "covalent": 59.72,
+            "multi_ligand": 55.71,
+            "organic_small_mol": 59.02,
+            "short_peptide": 43.39
+          }
+        }
+      }
+    },
+    "m4_cotrain_alt": {
+      "ckpt": "/data_raid2/lyzhao/v23_evoqm_fusion_20261205/m4_cotrain_alt/last.pt",
+      "enzbench_dev": {
+        "3p1_fast": {
+          "enz81_pkt_med": 54.29,
+          "enz81_pkt_mean": 53.33,
+          "enz81_full_mean": 52.53,
+          "enz81_pkt_div": 16.36,
+          "late12_pkt_med": 51.09,
+          "late12_pkt_mean": 53.7,
+          "nonenz60_7fam_macro": 56.58,
+          "by_modality_pkt_mean": {
+            "catalytic_metal": 68.43,
+            "covalent": 53.0,
+            "multi_ligand": 46.52,
+            "organic_small_mol": 49.97,
+            "short_peptide": 49.72
+          },
+          "mean_ms": 106.65
+        },
+        "8p2_prec": {
+          "enz81_pkt_med": 54.17,
+          "enz81_pkt_mean": 53.53,
+          "enz81_full_mean": 52.63,
+          "enz81_pkt_div": 17.64,
+          "late12_pkt_med": 53.91,
+          "late12_pkt_mean": 54.7,
+          "nonenz60_7fam_macro": 56.15,
+          "by_modality_pkt_mean": {
+            "catalytic_metal": 68.76,
+            "covalent": 50.6,
+            "multi_ligand": 46.42,
+            "organic_small_mol": 51.1,
+            "short_peptide": 51.12
+          },
+          "mean_ms": 239.47
+        }
+      },
+      "val_v3": {
+        "8p2_prec": {
+          "n": 294,
+          "pkt_mean": 59.01,
+          "full_mean": 56.41,
+          "by_subset_pkt": {
+            "val_v3_in_family": 59.93,
+            "val_v3_novel_fam": 57.04
+          },
+          "by_modality_pkt": {
+            "catalytic_metal": 70.34,
+            "covalent": 60.51,
+            "multi_ligand": 55.21,
+            "organic_small_mol": 59.08,
+            "short_peptide": 44.79
+          }
+        }
+      }
+    },
+    "m5_pareto_spatial": {
+      "ckpt": "/data_raid2/lyzhao/v23_evoqm_fusion_20261205/m5_cotrain_pareto_spatial/last.pt",
+      "enzbench_dev": {
+        "3p1_fast": {
+          "enz81_pkt_med": 54.37,
+          "enz81_pkt_mean": 52.99,
+          "enz81_full_mean": 52.42,
+          "enz81_pkt_div": 15.48,
+          "late12_pkt_med": 50.38,
+          "late12_pkt_mean": 53.33,
+          "nonenz60_7fam_macro": 57.57,
+          "by_modality_pkt_mean": {
+            "catalytic_metal": 68.24,
+            "covalent": 52.4,
+            "multi_ligand": 47.03,
+            "organic_small_mol": 49.11,
+            "short_peptide": 49.17
+          },
+          "mean_ms": 105.64
+        },
+        "8p2_prec": {
+          "enz81_pkt_med": 53.12,
+          "enz81_pkt_mean": 53.15,
+          "enz81_full_mean": 52.28,
+          "enz81_pkt_div": 17.93,
+          "late12_pkt_med": 51.22,
+          "late12_pkt_mean": 53.92,
+          "nonenz60_7fam_macro": 55.9,
+          "by_modality_pkt_mean": {
+            "catalytic_metal": 69.44,
+            "covalent": 49.58,
+            "multi_ligand": 46.04,
+            "organic_small_mol": 50.33,
+            "short_peptide": 50.67
+          },
+          "mean_ms": 232.24
+        }
+      },
+      "val_v3": {
+        "8p2_prec": {
+          "n": 294,
+          "pkt_mean": 59.04,
+          "full_mean": 56.26,
+          "by_subset_pkt": {
+            "val_v3_in_family": 60.05,
+            "val_v3_novel_fam": 56.87
+          },
+          "by_modality_pkt": {
+            "catalytic_metal": 70.59,
+            "covalent": 60.06,
+            "multi_ligand": 56.0,
+            "organic_small_mol": 58.97,
+            "short_peptide": 44.01
+          }
+        }
+      }
+    },
+    "m6_pcgrad_deep": {
+      "ckpt": "/data_raid2/lyzhao/v23_evoqm_fusion_20261205/m6_cotrain_pcgrad/last.pt",
+      "enzbench_dev": {
+        "3p1_fast": {
+          "enz81_pkt_med": 52.31,
+          "enz81_pkt_mean": 53.42,
+          "enz81_full_mean": 52.33,
+          "enz81_pkt_div": 15.75,
+          "late12_pkt_med": 51.99,
+          "late12_pkt_mean": 54.44,
+          "nonenz60_7fam_macro": 58.0,
+          "by_modality_pkt_mean": {
+            "catalytic_metal": 68.21,
+            "covalent": 51.38,
+            "multi_ligand": 47.09,
+            "organic_small_mol": 50.63,
+            "short_peptide": 50.28
+          },
+          "mean_ms": 114.76
+        },
+        "8p2_prec": {
+          "enz81_pkt_med": 53.93,
+          "enz81_pkt_mean": 53.55,
+          "enz81_full_mean": 52.46,
+          "enz81_pkt_div": 17.76,
+          "late12_pkt_med": 50.38,
+          "late12_pkt_mean": 53.72,
+          "nonenz60_7fam_macro": 55.24,
+          "by_modality_pkt_mean": {
+            "catalytic_metal": 70.58,
+            "covalent": 48.77,
+            "multi_ligand": 46.84,
+            "organic_small_mol": 50.92,
+            "short_peptide": 50.64
+          },
+          "mean_ms": 240.26
+        }
+      },
+      "val_v3": {
+        "8p2_prec": {
+          "n": 294,
+          "pkt_mean": 58.97,
+          "full_mean": 56.28,
+          "by_subset_pkt": {
+            "val_v3_in_family": 59.76,
+            "val_v3_novel_fam": 57.28
+          },
+          "by_modality_pkt": {
+            "catalytic_metal": 70.74,
+            "covalent": 59.96,
+            "multi_ligand": 55.42,
+            "organic_small_mol": 58.65,
+            "short_peptide": 45.23
+          }
+        }
+      }
+    },
+    "m7_online_evoqm": {
+      "ckpt": "/data_raid2/lyzhao/v23_evoqm_fusion_20261205/m7_online_evoqm_grpo/last.pt",
+      "enzbench_dev": {
+        "3p1_fast": {
+          "enz81_pkt_med": 53.12,
+          "enz81_pkt_mean": 52.96,
+          "enz81_full_mean": 52.52,
+          "enz81_pkt_div": 16.7,
+          "late12_pkt_med": 51.15,
+          "late12_pkt_mean": 53.88,
+          "nonenz60_7fam_macro": 57.55,
+          "by_modality_pkt_mean": {
+            "catalytic_metal": 67.92,
+            "covalent": 51.59,
+            "multi_ligand": 46.64,
+            "organic_small_mol": 49.95,
+            "short_peptide": 49.4
+          },
+          "mean_ms": 66.85
+        },
+        "8p2_prec": {
+          "enz81_pkt_med": 52.86,
+          "enz81_pkt_mean": 53.39,
+          "enz81_full_mean": 52.49,
+          "enz81_pkt_div": 17.79,
+          "late12_pkt_med": 50.06,
+          "late12_pkt_mean": 53.44,
+          "nonenz60_7fam_macro": 55.54,
+          "by_modality_pkt_mean": {
+            "catalytic_metal": 69.11,
+            "covalent": 49.28,
+            "multi_ligand": 46.94,
+            "organic_small_mol": 51.17,
+            "short_peptide": 50.43
+          },
+          "mean_ms": 130.32
+        }
+      },
+      "val_v3": {
+        "8p2_prec": {
+          "n": 294,
+          "pkt_mean": 58.85,
+          "full_mean": 56.43,
+          "by_subset_pkt": {
+            "val_v3_in_family": 59.84,
+            "val_v3_novel_fam": 56.74
+          },
+          "by_modality_pkt": {
+            "catalytic_metal": 70.23,
+            "covalent": 60.23,
+            "multi_ligand": 55.2,
+            "organic_small_mol": 58.75,
+            "short_peptide": 44.91
+          }
+        }
+      }
+    }
+  },
+  "elapsed_s": 343.0
+}

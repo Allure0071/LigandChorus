@@ -1,0 +1,79 @@
+{
+  "base": "/data_raid2/lyzhao/ligandchorus_v2_3_formal200k/v2_step200000.pt",
+  "models": {
+    "evorl_v2_fixed": {
+      "ckpt_path": "/data_raid2/lyzhao/v23_evoqm_fusion_20261205/evorl_v2_800/last.pt",
+      "sha256": "c087878a84f5eb09a3afa095e498a3effdfe1bfe9cbb3e7100ed9d77ca47ca63",
+      "encoder_bitwise_unchanged": true,
+      "elapsed_s": 477.3
+    },
+    "m2_seqA": {
+      "ckpt_path": null,
+      "sha256": "5c29358d870ad475c4c7a77dcf9fddb08dc914b7d414610a359ae2c1c7cad053",
+      "encoder_bitwise_unchanged": true,
+      "elapsed_s": 136.1
+    },
+    "m3_seqB": {
+      "ckpt_path": "/data_raid2/lyzhao/v23_evoqm_fusion_20261205/m3_seqB_qm2evo/last.pt",
+      "sha256": "75dd2f71c86e2a0141b15706a6031bb4e694b49f6959e5f1e5c0e18a95932bce",
+      "encoder_bitwise_unchanged": true,
+      "elapsed_s": 343.4
+    },
+    "m4_cotrain_alt": {
+      "ckpt_path": null,
+      "sha256": "f654ecaf863bb693f17abc6a74ad1ba88598f55d5fc94588dea203a1e781faa7",
+      "encoder_bitwise_unchanged": true,
+      "elapsed_s": 465.5
+    },
+    "m5_pareto_spatial": {
+      "ckpt_path": null,
+      "sha256": "934c9bfdc2c13e3db1c93b7638a5da959ce0be141f39df07d262782136b260ce",
+      "encoder_bitwise_unchanged": true,
+      "elapsed_s": 468.1
+    },
+    "m6_pcgrad": {
+      "ckpt_path": null,
+      "sha256": "5dd2045fb3979d6aa0321e2460a1ed53eeef18065c731c93cc1fe97ac9a87243",
+      "encoder_bitwise_unchanged": true,
+      "elapsed_s": 468.6
+    },
+    "m7_online_evoqm": {
+      "ckpt_path": null,
+      "sha256": "bf257787d27d8698513c5106a784e8fd5fecfa065ebe7a7a20b7737073f779e6",
+      "encoder_bitwise_unchanged": true,
+      "elapsed_s": 866.9
+    },
+    "v23_evorl_nextgen": {
+      "ckpt_path": null,
+      "sha256": null,
+      "encoder_bitwise_unchanged": true,
+      "elapsed_s": 699.9
+    },
+    "v23_orbqm_dpo": {
+      "ckpt_path": null,
+      "sha256": null,
+      "encoder_bitwise_unchanged": true,
+      "elapsed_s": 151.1
+    },
+    "m1_soup_a035": {
+      "ckpt_path": "/data_raid2/lyzhao/v23_evoqm_fusion_20261205/m1_soup/soup_a035.pt",
+      "sha256": "1aedd46f61f6454ed1debd1b13e74cf2d53f030213717eadd3c788fdf45cd1fd",
+      "encoder_bitwise_unchanged": true
+    },
+    "m1_soup_a050": {
+      "ckpt_path": "/data_raid2/lyzhao/v23_evoqm_fusion_20261205/m1_soup/m1_soup_best.pt",
+      "sha256": "45db814e1e43621c91cd57a5e58216d556ab931954e14b1adf3262f71d0da716",
+      "encoder_bitwise_unchanged": true
+    },
+    "m1b_soupv2_best": {
+      "ckpt_path": "/data_raid2/lyzhao/v23_evoqm_fusion_20261205/m1b_soup_v2/m1b_soup_best.pt",
+      "sha256": "b0f98f353d79f3d33368ddb5ca933290ccc97acd1d11fee392d1324981d4ba52",
+      "encoder_bitwise_unchanged": true
+    },
+    "v23_evorl_step800": {
+      "ckpt_path": "/data_raid2/lyzhao/v23_evorl_nextgen_20261205/grpo_online_modeb_1200/grpo_step800.pt",
+      "sha256": "93c6e7e0f855163771eb0123ad7fae42c1c301c611930940c6a8c21a74a6921c",
+      "encoder_bitwise_unchanged": true
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "method": "m5_cotrain_pareto_spatial",
+  "pairs_file": "/data_raid2/lyzhao/v23_evoqm_fusion_20261205/orbqm_5mod_pairs_pareto.jsonl",
+  "n_pairs": 796,
+  "pocket_only_qm": true,
+  "use_pcgrad": false,
+  "lambda_qm": 0.8,
+  "total_steps": 800,
+  "updates": 100,
+  "kl_beta": 0.05,
+  "sft_weight": 0.25,
+  "gate_active_frac": 0.1888,
+  "pcgrad_mean_cos": null,
+  "pcgrad_conflict_rate": null,
+  "encoder_bitwise_unchanged": true,
+  "sha256": "934c9bfdc2c13e3db1c93b7638a5da959ce0be141f39df07d262782136b260ce",
+  "elapsed_s": 468.1
+}

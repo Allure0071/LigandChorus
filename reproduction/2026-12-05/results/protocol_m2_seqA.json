@@ -1,0 +1,12 @@
+{
+  "method": "M2_SeqA_EvoRLv2_to_ConstrainedOrbQM",
+  "init_ckpt": "/data_raid2/lyzhao/v23_evoqm_fusion_20261205/evorl_v2_800/last.pt",
+  "ref_ckpt": "/data_raid2/lyzhao/v23_evoqm_fusion_20261205/evorl_v2_800/last.pt",
+  "epochs": 3,
+  "updates": 321,
+  "kl_weight": 0.5,
+  "sft_replay_weight": 0.35,
+  "encoder_bitwise_unchanged": true,
+  "sha256": "5c29358d870ad475c4c7a77dcf9fddb08dc914b7d414610a359ae2c1c7cad053",
+  "elapsed_s": 136.1
+}

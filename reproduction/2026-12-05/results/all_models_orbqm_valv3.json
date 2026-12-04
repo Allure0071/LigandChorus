@@ -1,0 +1,108 @@
+{
+  "models": {
+    "v23_base": {
+      "qc_pass": "41/50",
+      "n_paired_enzymes": 21,
+      "dG_median_kcal": -30.87,
+      "dG_mean_kcal": -55.22,
+      "delta_vs_base_med_kcal": 0.0,
+      "win_rate_vs_base_pct": 0.0
+    },
+    "v23_orbqm_dpo": {
+      "qc_pass": "44/50",
+      "n_paired_enzymes": 21,
+      "dG_median_kcal": -40.32,
+      "dG_mean_kcal": -53.59,
+      "delta_vs_base_med_kcal": -0.1,
+      "win_rate_vs_base_pct": 61.9
+    },
+    "v23_evorl_nextgen": {
+      "qc_pass": "40/50",
+      "n_paired_enzymes": 21,
+      "dG_median_kcal": -31.85,
+      "dG_mean_kcal": -53.67,
+      "delta_vs_base_med_kcal": -0.29,
+      "win_rate_vs_base_pct": 57.1
+    },
+    "evorl_v2_fixed": {
+      "qc_pass": "42/50",
+      "n_paired_enzymes": 21,
+      "dG_median_kcal": -33.43,
+      "dG_mean_kcal": -48.91,
+      "delta_vs_base_med_kcal": 0.02,
+      "win_rate_vs_base_pct": 47.6
+    },
+    "m1_soup_a035": {
+      "qc_pass": "41/50",
+      "n_paired_enzymes": 21,
+      "dG_median_kcal": -30.15,
+      "dG_mean_kcal": -50.7,
+      "delta_vs_base_med_kcal": -0.04,
+      "win_rate_vs_base_pct": 52.4
+    },
+    "m1_soup_a050": {
+      "qc_pass": "41/50",
+      "n_paired_enzymes": 21,
+      "dG_median_kcal": -37.08,
+      "dG_mean_kcal": -52.23,
+      "delta_vs_base_med_kcal": -0.05,
+      "win_rate_vs_base_pct": 52.4
+    },
+    "m1b_soupv2_best": {
+      "qc_pass": "43/50",
+      "n_paired_enzymes": 21,
+      "dG_median_kcal": -35.98,
+      "dG_mean_kcal": -54.97,
+      "delta_vs_base_med_kcal": -0.02,
+      "win_rate_vs_base_pct": 52.4
+    },
+    "m2_seqA_evo2qm": {
+      "qc_pass": "43/50",
+      "n_paired_enzymes": 21,
+      "dG_median_kcal": -32.6,
+      "dG_mean_kcal": -54.96,
+      "delta_vs_base_med_kcal": -0.11,
+      "win_rate_vs_base_pct": 57.1
+    },
+    "m3_seqB_qm2evo": {
+      "qc_pass": "42/50",
+      "n_paired_enzymes": 21,
+      "dG_median_kcal": -38.99,
+      "dG_mean_kcal": -58.95,
+      "delta_vs_base_med_kcal": -1.05,
+      "win_rate_vs_base_pct": 71.4
+    },
+    "m4_cotrain_alt": {
+      "qc_pass": "43/50",
+      "n_paired_enzymes": 21,
+      "dG_median_kcal": -32.02,
+      "dG_mean_kcal": -47.99,
+      "delta_vs_base_med_kcal": -0.07,
+      "win_rate_vs_base_pct": 57.1
+    },
+    "m5_pareto_spatial": {
+      "qc_pass": "42/50",
+      "n_paired_enzymes": 21,
+      "dG_median_kcal": -31.66,
+      "dG_mean_kcal": -50.85,
+      "delta_vs_base_med_kcal": -0.19,
+      "win_rate_vs_base_pct": 52.4
+    },
+    "m6_pcgrad_deep": {
+      "qc_pass": "42/50",
+      "n_paired_enzymes": 21,
+      "dG_median_kcal": -32.87,
+      "dG_mean_kcal": -47.51,
+      "delta_vs_base_med_kcal": 0.78,
+      "win_rate_vs_base_pct": 33.3
+    },
+    "m7_online_evoqm": {
+      "qc_pass": "42/50",
+      "n_paired_enzymes": 21,
+      "dG_median_kcal": -23.42,
+      "dG_mean_kcal": -44.57,
+      "delta_vs_base_med_kcal": 2.0,
+      "win_rate_vs_base_pct": 28.6
+    }
+  }
+}

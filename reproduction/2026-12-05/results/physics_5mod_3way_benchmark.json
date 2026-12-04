@@ -1,0 +1,331 @@
+{
+  "per_modality": {
+    "organic_small_mol": {
+      "GFN2-xTB (ALPB)": {
+        "n_total": 20,
+        "conv_n": 20,
+        "conv_rate": 1.0,
+        "qc_pass_n": 16,
+        "qc_pass_rate": 0.8,
+        "extreme_outliers": 4,
+        "median_kcal": -14.33,
+        "iqr_kcal": 14.85,
+        "mean_sec": 9.9,
+        "abs_qA_corr": -0.37
+      },
+      "g-xTB v2.0.1 (CPCM-X)": {
+        "n_total": 20,
+        "conv_n": 20,
+        "conv_rate": 1.0,
+        "qc_pass_n": 16,
+        "qc_pass_rate": 0.8,
+        "extreme_outliers": 4,
+        "median_kcal": -18.24,
+        "iqr_kcal": 15.56,
+        "mean_sec": 51.22,
+        "abs_qA_corr": 0.157
+      },
+      "OrbMol + ALPB (ThermoCycle)": {
+        "n_total": 20,
+        "conv_n": 20,
+        "conv_rate": 1.0,
+        "qc_pass_n": 16,
+        "qc_pass_rate": 0.8,
+        "extreme_outliers": 4,
+        "median_kcal": -15.86,
+        "iqr_kcal": 16.14,
+        "mean_sec": 0.08,
+        "abs_qA_corr": -0.308
+      },
+      "OrbMol (Vac only)": {
+        "n_total": 20,
+        "conv_n": 20,
+        "conv_rate": 1.0,
+        "qc_pass_n": 16,
+        "qc_pass_rate": 0.8,
+        "extreme_outliers": 4,
+        "median_kcal": -15.77,
+        "iqr_kcal": 13.52,
+        "mean_sec": 0.08,
+        "abs_qA_corr": 0.508
+      }
+    },
+    "catalytic_metal": {
+      "GFN2-xTB (ALPB)": {
+        "n_total": 20,
+        "conv_n": 20,
+        "conv_rate": 1.0,
+        "qc_pass_n": 8,
+        "qc_pass_rate": 0.4,
+        "extreme_outliers": 12,
+        "median_kcal": -148.6,
+        "iqr_kcal": 130.39,
+        "mean_sec": 4.15,
+        "abs_qA_corr": 0.995
+      },
+      "g-xTB v2.0.1 (CPCM-X)": {
+        "n_total": 20,
+        "conv_n": 18,
+        "conv_rate": 0.9,
+        "qc_pass_n": 11,
+        "qc_pass_rate": 0.55,
+        "extreme_outliers": 7,
+        "median_kcal": -174.84,
+        "iqr_kcal": 164.74,
+        "mean_sec": 37.99,
+        "abs_qA_corr": 0.968
+      },
+      "OrbMol + ALPB (ThermoCycle)": {
+        "n_total": 20,
+        "conv_n": 20,
+        "conv_rate": 1.0,
+        "qc_pass_n": 16,
+        "qc_pass_rate": 0.8,
+        "extreme_outliers": 4,
+        "median_kcal": -137.41,
+        "iqr_kcal": 115.95,
+        "mean_sec": 3.2,
+        "abs_qA_corr": -0.152
+      },
+      "OrbMol (Vac only)": {
+        "n_total": 20,
+        "conv_n": 20,
+        "conv_rate": 1.0,
+        "qc_pass_n": 12,
+        "qc_pass_rate": 0.6,
+        "extreme_outliers": 8,
+        "median_kcal": -155.29,
+        "iqr_kcal": 159.47,
+        "mean_sec": 3.2,
+        "abs_qA_corr": 0.877
+      }
+    },
+    "covalent": {
+      "GFN2-xTB (ALPB)": {
+        "n_total": 20,
+        "conv_n": 20,
+        "conv_rate": 1.0,
+        "qc_pass_n": 12,
+        "qc_pass_rate": 0.6,
+        "extreme_outliers": 8,
+        "median_kcal": -10.68,
+        "iqr_kcal": 28.78,
+        "mean_sec": 4.79,
+        "abs_qA_corr": -0.062
+      },
+      "g-xTB v2.0.1 (CPCM-X)": {
+        "n_total": 20,
+        "conv_n": 20,
+        "conv_rate": 1.0,
+        "qc_pass_n": 10,
+        "qc_pass_rate": 0.5,
+        "extreme_outliers": 10,
+        "median_kcal": -24.61,
+        "iqr_kcal": 14.54,
+        "mean_sec": 22.05,
+        "abs_qA_corr": 0.467
+      },
+      "OrbMol + ALPB (ThermoCycle)": {
+        "n_total": 20,
+        "conv_n": 20,
+        "conv_rate": 1.0,
+        "qc_pass_n": 12,
+        "qc_pass_rate": 0.6,
+        "extreme_outliers": 8,
+        "median_kcal": -13.01,
+        "iqr_kcal": 28.29,
+        "mean_sec": 0.08,
+        "abs_qA_corr": 0.047
+      },
+      "OrbMol (Vac only)": {
+        "n_total": 20,
+        "conv_n": 20,
+        "conv_rate": 1.0,
+        "qc_pass_n": 12,
+        "qc_pass_rate": 0.6,
+        "extreme_outliers": 8,
+        "median_kcal": -27.55,
+        "iqr_kcal": 80.45,
+        "mean_sec": 0.08,
+        "abs_qA_corr": 0.319
+      }
+    },
+    "multi_ligand": {
+      "GFN2-xTB (ALPB)": {
+        "n_total": 20,
+        "conv_n": 20,
+        "conv_rate": 1.0,
+        "qc_pass_n": 18,
+        "qc_pass_rate": 0.9,
+        "extreme_outliers": 2,
+        "median_kcal": -22.7,
+        "iqr_kcal": 18.47,
+        "mean_sec": 5.65,
+        "abs_qA_corr": 0.42
+      },
+      "g-xTB v2.0.1 (CPCM-X)": {
+        "n_total": 20,
+        "conv_n": 20,
+        "conv_rate": 1.0,
+        "qc_pass_n": 18,
+        "qc_pass_rate": 0.9,
+        "extreme_outliers": 2,
+        "median_kcal": -30.46,
+        "iqr_kcal": 32.66,
+        "mean_sec": 35.96,
+        "abs_qA_corr": 0.361
+      },
+      "OrbMol + ALPB (ThermoCycle)": {
+        "n_total": 20,
+        "conv_n": 20,
+        "conv_rate": 1.0,
+        "qc_pass_n": 19,
+        "qc_pass_rate": 0.95,
+        "extreme_outliers": 1,
+        "median_kcal": -26.13,
+        "iqr_kcal": 22.72,
+        "mean_sec": 0.09,
+        "abs_qA_corr": 0.021
+      },
+      "OrbMol (Vac only)": {
+        "n_total": 20,
+        "conv_n": 20,
+        "conv_rate": 1.0,
+        "qc_pass_n": 18,
+        "qc_pass_rate": 0.9,
+        "extreme_outliers": 2,
+        "median_kcal": -39.88,
+        "iqr_kcal": 39.15,
+        "mean_sec": 0.09,
+        "abs_qA_corr": 0.216
+      }
+    },
+    "short_peptide": {
+      "GFN2-xTB (ALPB)": {
+        "n_total": 20,
+        "conv_n": 20,
+        "conv_rate": 1.0,
+        "qc_pass_n": 19,
+        "qc_pass_rate": 0.95,
+        "extreme_outliers": 1,
+        "median_kcal": -29.65,
+        "iqr_kcal": 14.98,
+        "mean_sec": 14.59,
+        "abs_qA_corr": -0.088
+      },
+      "g-xTB v2.0.1 (CPCM-X)": {
+        "n_total": 20,
+        "conv_n": 14,
+        "conv_rate": 0.7,
+        "qc_pass_n": 13,
+        "qc_pass_rate": 0.65,
+        "extreme_outliers": 1,
+        "median_kcal": -42.17,
+        "iqr_kcal": 32.54,
+        "mean_sec": 97.65,
+        "abs_qA_corr": 0.237
+      },
+      "OrbMol + ALPB (ThermoCycle)": {
+        "n_total": 20,
+        "conv_n": 20,
+        "conv_rate": 1.0,
+        "qc_pass_n": 20,
+        "qc_pass_rate": 1.0,
+        "extreme_outliers": 0,
+        "median_kcal": -37.94,
+        "iqr_kcal": 20.79,
+        "mean_sec": 0.09,
+        "abs_qA_corr": -0.169
+      },
+      "OrbMol (Vac only)": {
+        "n_total": 20,
+        "conv_n": 20,
+        "conv_rate": 1.0,
+        "qc_pass_n": 20,
+        "qc_pass_rate": 1.0,
+        "extreme_outliers": 0,
+        "median_kcal": -52.32,
+        "iqr_kcal": 30.02,
+        "mean_sec": 0.09,
+        "abs_qA_corr": 0.135
+      }
+    },
+    "ALL": {
+      "GFN2-xTB (ALPB)": {
+        "n_total": 100,
+        "conv_n": 100,
+        "conv_rate": 1.0,
+        "qc_pass_n": 73,
+        "qc_pass_rate": 0.73,
+        "extreme_outliers": 27,
+        "median_kcal": -22.54,
+        "iqr_kcal": 21.31,
+        "mean_sec": 7.82,
+        "abs_qA_corr": -0.042
+      },
+      "g-xTB v2.0.1 (CPCM-X)": {
+        "n_total": 100,
+        "conv_n": 92,
+        "conv_rate": 0.92,
+        "qc_pass_n": 68,
+        "qc_pass_rate": 0.68,
+        "extreme_outliers": 24,
+        "median_kcal": -33.07,
+        "iqr_kcal": 36.03,
+        "mean_sec": 48.97,
+        "abs_qA_corr": 0.07
+      },
+      "OrbMol + ALPB (ThermoCycle)": {
+        "n_total": 100,
+        "conv_n": 100,
+        "conv_rate": 1.0,
+        "qc_pass_n": 83,
+        "qc_pass_rate": 0.83,
+        "extreme_outliers": 17,
+        "median_kcal": -28.04,
+        "iqr_kcal": 27.49,
+        "mean_sec": 0.71,
+        "abs_qA_corr": -0.254
+      },
+      "OrbMol (Vac only)": {
+        "n_total": 100,
+        "conv_n": 100,
+        "conv_rate": 1.0,
+        "qc_pass_n": 78,
+        "qc_pass_rate": 0.78,
+        "extreme_outliers": 22,
+        "median_kcal": -39.01,
+        "iqr_kcal": 43.61,
+        "mean_sec": 0.71,
+        "abs_qA_corr": 0.093
+      }
+    }
+  },
+  "within_enzyme_ranking_agreement": {
+    "g-xTB_CPCMX vs OrbMol_ALPB": {
+      "n_enzymes": 16,
+      "mean_spearman": 0.394,
+      "pairwise_agree": 0.722,
+      "pairs_agreed": "65/90"
+    },
+    "GFN2_ALPB vs g-xTB_CPCMX": {
+      "n_enzymes": 15,
+      "mean_spearman": 0.347,
+      "pairwise_agree": 0.678,
+      "pairs_agreed": "59/87"
+    },
+    "GFN2_ALPB vs OrbMol_ALPB": {
+      "n_enzymes": 18,
+      "mean_spearman": 0.406,
+      "pairwise_agree": 0.705,
+      "pairs_agreed": "74/105"
+    },
+    "OrbMol_Vac vs OrbMol_ALPB": {
+      "n_enzymes": 19,
+      "mean_spearman": 0.484,
+      "pairwise_agree": 0.737,
+      "pairs_agreed": "84/114"
+    }
+  },
+  "total_wall_s": 599.7
+}

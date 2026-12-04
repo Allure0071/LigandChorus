@@ -1,0 +1,19 @@
+{
+  "init_ckpt": "/data_raid2/lyzhao/ligandchorus_v2_3_formal200k/v2_step200000.pt",
+  "ref_ckpt": "/data_raid2/lyzhao/ligandchorus_v2_3_formal200k/v2_step200000.pt",
+  "last_ckpt": "/data_raid2/lyzhao/v23_evoqm_fusion_20261205/evorl_v2_800/last.pt",
+  "total_steps": 800,
+  "updates": 100,
+  "kl_beta": 0.05,
+  "sft_weight": 0.25,
+  "hinge": {
+    "mode": "sum_nddg_rel_median",
+    "floor": -2.0,
+    "scale": 3.0,
+    "min_gate": 0.25
+  },
+  "gate_active_frac": 0.1903,
+  "encoder_bitwise_unchanged": true,
+  "sha256": "c087878a84f5eb09a3afa095e498a3effdfe1bfe9cbb3e7100ed9d77ca47ca63",
+  "elapsed_s": 477.3
+}

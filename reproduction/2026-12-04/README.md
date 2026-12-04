@@ -1,10 +1,11 @@
 # 2026-12-04 补充评测与 V2.3 后训练完整归档
 
-本目录包含 `2026-12-04` 完成的四项评测与 `V2.3` 后训练对照的完整复现脚本、原始 xTB 打分与偏好对数据、逐项报告 JSON 及检查点校验清单：
+本目录包含 `2026-12-04` 完成的五项评测与 `V2.3` 后训练对照的完整复现脚本、原始 xTB 打分与偏好对数据、逐项报告 JSON 及检查点校验清单：
 1. `test140` RTX 5090 同卡测速
 2. `val_v3`（294 例）锁定配置序列恢复
 3. `val128` 的 109 酶 ESMFold 三维回折子集
 4. `V2.3` 后训练对照（`Winner-SFT`、`QM-DPO context16`、`QM-DPO context25` 修正版及分布诊断）
+5. `V2.3-200k` 推理调度诊断（`Exp 0 / Exp 0b`：`8+2` 骨架优先档位与 `val_v3` 100k+ 平台排查，详见 [DECODING_SCHEDULE_ANALYSIS.md](DECODING_SCHEDULE_ANALYSIS.md)）
 
 [顶层汇总 JSON](results.json) 中的恢复率和通过率使用 `0–1` 比例，耗时单位为毫秒；完整后训练模型权重发布于 GitHub Release [`v2.3-qmdpo-20261204`](https://github.com/Allure0071/LigandChorus/releases/tag/v2.3-qmdpo-20261204)，哈希校验见 [checkpoints.json](checkpoints.json)。
 
@@ -19,6 +20,8 @@
   - [train_eval_v23_posttrain_verified.py](scripts/train_eval_v23_posttrain_verified.py)：从 `V2.3-200k` 等步数训练 `Winner-SFT` 与 `QM-DPO`（`context16`）并在 `EnzBench-Dev` 上评测
   - [run_context25.py](scripts/run_context25.py)：将编码缓存配体上下文原子数修正为 `25` 后重训 `QM-DPO` 并做配对 bootstrap 统计检验
   - [eval_readonly.py](scripts/eval_readonly.py)：`val_v3` 与 `EnzBench-Dev` 晚期 12 家族分模态诊断脚本
+  - [exp0_decoding_schedule_diag.py](scripts/exp0_decoding_schedule_diag.py)：固定 `V2.3-200k` 扫描 `val_v3` 七组推理调度并做 `8+2 (0.28/0.43)` 109 酶 ESMFold 对照
+  - [exp0b_8p2_warm_verify.py](scripts/exp0b_8p2_warm_verify.py)：严格对齐多样性的 `8+2 (0.31/0.46, sb=-0.15)` 全套核验（`test140` 5090 测速 + `EnzBench-Dev` + 109 酶 ESMFold）
 - `data/`：选样审计、原始量子打分与清洗偏好对
   - [selection_audit.json](data/selection_audit.json)：226 酶选样与 708 禁用 PDB / 375 禁用 `c30` 簇零重叠核验
   - [xtb_scores.jsonl](data/xtb_scores.jsonl)：全部 1,086 个打包构象的 `GFN2-xTB // GFN-FF` 原始能量与质控记录
@@ -28,6 +31,8 @@
   - [esmfold_109_v23_ar_e18_summary.json](results/esmfold_109_v23_ar_e18_summary.json) · [esmfold_109_v23_ar_e18.per_case.jsonl](results/esmfold_109_v23_ar_e18.per_case.jsonl)：五模型（`V2.2`、`V2.3`、官方 AR、`Arm B`、`Q3 QM-DPO`）109 酶回折汇总与逐例记录
   - [v23_posttrain_enzbench_report.json](results/v23_posttrain_enzbench_report.json) · [v23_winner_sft_protocol.json](results/v23_winner_sft_protocol.json) · [v23_qm_dpo_protocol.json](results/v23_qm_dpo_protocol.json)
   - [context25_comparison.json](results/context25_comparison.json) · [qm_dpo_context25_protocol.json](results/qm_dpo_context25_protocol.json) · [diagnostic_summary.json](results/diagnostic_summary.json)
+  - [exp0_val_v3_schedules.json](results/exp0_val_v3_schedules.json) · [exp0b_8p2_warm_full_report.json](results/exp0b_8p2_warm_full_report.json) · [esmfold_109_8p2_sbm15.per_case.jsonl](results/esmfold_109_8p2_sbm15.per_case.jsonl) · [esmfold_109_8p2_warm.per_case.jsonl](results/esmfold_109_8p2_warm.per_case.jsonl)：`8+2` 精密档全套实测明细
+- [DECODING_SCHEDULE_ANALYSIS.md](DECODING_SCHEDULE_ANALYSIS.md)：`V2.3-200k` 双档位综合总表与 `val_v3` 100k+ 平台排查分析
 
 ## RTX 5090 同卡测速
 

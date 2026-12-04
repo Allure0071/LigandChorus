@@ -1,0 +1,615 @@
+{
+  "models": {
+    "v23_base": {
+      "enz81_pkt_med": 53.57,
+      "enz81_pkt_mean": 53.3,
+      "enz81_full_mean": 52.61,
+      "enz81_pdiv": 17.54,
+      "enz81_cdiv": 22.42,
+      "other69_pkt_mean": 53.23,
+      "late12_pkt_mean": 53.73,
+      "nonenz60_7fam_macro": 56.07,
+      "by_ec1_pkt_mean": {
+        "1": 46.25,
+        "2": 59.03,
+        "3": 58.66,
+        "4": 53.82,
+        "5": 57.15,
+        "6": 53.91,
+        "7": 46.87
+      },
+      "by_modality_pkt_mean": {
+        "catalytic_metal": 68.56,
+        "covalent": 49.75,
+        "multi_ligand": 46.63,
+        "organic_small_mol": 50.62,
+        "short_peptide": 51.25
+      }
+    },
+    "v23_orbqm_dpo": {
+      "enz81_pkt_med": 55.0,
+      "enz81_pkt_mean": 53.38,
+      "enz81_full_mean": 52.53,
+      "enz81_pdiv": 16.63,
+      "enz81_cdiv": 21.93,
+      "other69_pkt_mean": 53.43,
+      "late12_pkt_mean": 53.09,
+      "nonenz60_7fam_macro": 54.83,
+      "by_ec1_pkt_mean": {
+        "1": 46.68,
+        "2": 60.78,
+        "3": 57.58,
+        "4": 52.75,
+        "5": 56.65,
+        "6": 55.56,
+        "7": 46.3
+      },
+      "by_modality_pkt_mean": {
+        "catalytic_metal": 70.1,
+        "covalent": 53.4,
+        "multi_ligand": 46.01,
+        "organic_small_mol": 49.1,
+        "short_peptide": 49.57
+      }
+    },
+    "evorl_v2_fixed": {
+      "enz81_pkt_med": 55.0,
+      "enz81_pkt_mean": 53.37,
+      "enz81_full_mean": 52.16,
+      "enz81_pdiv": 19.21,
+      "enz81_cdiv": 23.95,
+      "other69_pkt_mean": 53.26,
+      "late12_pkt_mean": 53.98,
+      "nonenz60_7fam_macro": 56.45,
+      "by_ec1_pkt_mean": {
+        "1": 45.94,
+        "2": 59.42,
+        "3": 58.95,
+        "4": 52.59,
+        "5": 55.77,
+        "6": 55.04,
+        "7": 48.03
+      },
+      "by_modality_pkt_mean": {
+        "catalytic_metal": 68.68,
+        "covalent": 50.88,
+        "multi_ligand": 46.3,
+        "organic_small_mol": 50.88,
+        "short_peptide": 50.53
+      }
+    },
+    "m1_soup_a035": {
+      "enz81_pkt_med": 55.0,
+      "enz81_pkt_mean": 53.79,
+      "enz81_full_mean": 52.53,
+      "enz81_pdiv": 17.4,
+      "enz81_cdiv": 22.61,
+      "other69_pkt_mean": 53.99,
+      "late12_pkt_mean": 52.65,
+      "nonenz60_7fam_macro": 55.79,
+      "by_ec1_pkt_mean": {
+        "1": 48.8,
+        "2": 59.84,
+        "3": 58.18,
+        "4": 54.44,
+        "5": 56.03,
+        "6": 55.85,
+        "7": 46.26
+      },
+      "by_modality_pkt_mean": {
+        "catalytic_metal": 70.34,
+        "covalent": 53.15,
+        "multi_ligand": 47.25,
+        "organic_small_mol": 49.47,
+        "short_peptide": 49.85
+      }
+    },
+    "m4_cotrain_alt": {
+      "enz81_pkt_med": 54.17,
+      "enz81_pkt_mean": 53.53,
+      "enz81_full_mean": 52.63,
+      "enz81_pdiv": 17.64,
+      "enz81_cdiv": 22.77,
+      "other69_pkt_mean": 53.33,
+      "late12_pkt_mean": 54.7,
+      "nonenz60_7fam_macro": 56.15,
+      "by_ec1_pkt_mean": {
+        "1": 46.07,
+        "2": 59.19,
+        "3": 58.56,
+        "4": 53.4,
+        "5": 57.5,
+        "6": 54.44,
+        "7": 47.85
+      },
+      "by_modality_pkt_mean": {
+        "catalytic_metal": 68.76,
+        "covalent": 50.6,
+        "multi_ligand": 46.42,
+        "organic_small_mol": 51.1,
+        "short_peptide": 51.12
+      }
+    },
+    "m5_pareto_spatial": {
+      "enz81_pkt_med": 53.12,
+      "enz81_pkt_mean": 53.15,
+      "enz81_full_mean": 52.28,
+      "enz81_pdiv": 17.93,
+      "enz81_cdiv": 22.01,
+      "other69_pkt_mean": 53.01,
+      "late12_pkt_mean": 53.92,
+      "nonenz60_7fam_macro": 55.9,
+      "by_ec1_pkt_mean": {
+        "1": 47.14,
+        "2": 58.92,
+        "3": 58.13,
+        "4": 52.43,
+        "5": 55.26,
+        "6": 53.78,
+        "7": 48.19
+      },
+      "by_modality_pkt_mean": {
+        "catalytic_metal": 69.44,
+        "covalent": 49.58,
+        "multi_ligand": 46.04,
+        "organic_small_mol": 50.33,
+        "short_peptide": 50.67
+      }
+    },
+    "m6_pcgrad_deep": {
+      "enz81_pkt_med": 53.93,
+      "enz81_pkt_mean": 53.55,
+      "enz81_full_mean": 52.46,
+      "enz81_pdiv": 17.76,
+      "enz81_cdiv": 22.23,
+      "other69_pkt_mean": 53.52,
+      "late12_pkt_mean": 53.72,
+      "nonenz60_7fam_macro": 55.24,
+      "by_ec1_pkt_mean": {
+        "1": 45.68,
+        "2": 58.95,
+        "3": 59.43,
+        "4": 53.74,
+        "5": 56.31,
+        "6": 55.0,
+        "7": 48.07
+      },
+      "by_modality_pkt_mean": {
+        "catalytic_metal": 70.58,
+        "covalent": 48.77,
+        "multi_ligand": 46.84,
+        "organic_small_mol": 50.92,
+        "short_peptide": 50.64
+      }
+    }
+  },
+  "paired_bootstrap_vs_base": {
+    "v23_orbqm_dpo": {
+      "enz81": {
+        "n": 81,
+        "mean_delta": 0.074,
+        "ci95": [
+          -1.21,
+          1.323
+        ],
+        "W": 38,
+        "T": 16,
+        "L": 27
+      },
+      "other69": {
+        "n": 69,
+        "mean_delta": 0.198,
+        "ci95": [
+          -1.217,
+          1.534
+        ],
+        "W": 31,
+        "T": 15,
+        "L": 23
+      },
+      "late12": {
+        "n": 12,
+        "mean_delta": -0.639,
+        "ci95": [
+          -4.872,
+          2.5
+        ],
+        "W": 7,
+        "T": 1,
+        "L": 4
+      },
+      "nonenz_7fam": {
+        "n": 7,
+        "mean_delta": -1.241,
+        "ci95": [
+          -3.715,
+          1.046
+        ],
+        "W": 3,
+        "T": 0,
+        "L": 4
+      },
+      "metal": {
+        "n": 16,
+        "mean_delta": 1.537,
+        "ci95": [
+          -1.909,
+          4.74
+        ],
+        "W": 7,
+        "T": 6,
+        "L": 3
+      },
+      "covalent": {
+        "n": 13,
+        "mean_delta": 3.653,
+        "ci95": [
+          1.409,
+          6.809
+        ],
+        "W": 9,
+        "T": 4,
+        "L": 0
+      }
+    },
+    "evorl_v2_fixed": {
+      "enz81": {
+        "n": 81,
+        "mean_delta": 0.066,
+        "ci95": [
+          -0.71,
+          0.859
+        ],
+        "W": 33,
+        "T": 18,
+        "L": 30
+      },
+      "other69": {
+        "n": 69,
+        "mean_delta": 0.033,
+        "ci95": [
+          -0.849,
+          0.96
+        ],
+        "W": 27,
+        "T": 15,
+        "L": 27
+      },
+      "late12": {
+        "n": 12,
+        "mean_delta": 0.253,
+        "ci95": [
+          -0.737,
+          1.203
+        ],
+        "W": 6,
+        "T": 3,
+        "L": 3
+      },
+      "nonenz_7fam": {
+        "n": 7,
+        "mean_delta": 0.38,
+        "ci95": [
+          -0.832,
+          1.565
+        ],
+        "W": 4,
+        "T": 0,
+        "L": 3
+      },
+      "metal": {
+        "n": 16,
+        "mean_delta": 0.124,
+        "ci95": [
+          -1.813,
+          2.599
+        ],
+        "W": 4,
+        "T": 7,
+        "L": 5
+      },
+      "covalent": {
+        "n": 13,
+        "mean_delta": 1.133,
+        "ci95": [
+          -0.134,
+          2.549
+        ],
+        "W": 5,
+        "T": 5,
+        "L": 3
+      }
+    },
+    "m1_soup_a035": {
+      "enz81": {
+        "n": 81,
+        "mean_delta": 0.483,
+        "ci95": [
+          -0.541,
+          1.503
+        ],
+        "W": 40,
+        "T": 17,
+        "L": 24
+      },
+      "other69": {
+        "n": 69,
+        "mean_delta": 0.754,
+        "ci95": [
+          -0.301,
+          1.833
+        ],
+        "W": 35,
+        "T": 15,
+        "L": 19
+      },
+      "late12": {
+        "n": 12,
+        "mean_delta": -1.079,
+        "ci95": [
+          -4.539,
+          1.432
+        ],
+        "W": 5,
+        "T": 2,
+        "L": 5
+      },
+      "nonenz_7fam": {
+        "n": 7,
+        "mean_delta": -0.28,
+        "ci95": [
+          -2.463,
+          2.017
+        ],
+        "W": 3,
+        "T": 0,
+        "L": 4
+      },
+      "metal": {
+        "n": 16,
+        "mean_delta": 1.781,
+        "ci95": [
+          -0.339,
+          4.089
+        ],
+        "W": 6,
+        "T": 7,
+        "L": 3
+      },
+      "covalent": {
+        "n": 13,
+        "mean_delta": 3.4,
+        "ci95": [
+          1.171,
+          6.188
+        ],
+        "W": 9,
+        "T": 1,
+        "L": 3
+      }
+    },
+    "m4_cotrain_alt": {
+      "enz81": {
+        "n": 81,
+        "mean_delta": 0.226,
+        "ci95": [
+          -0.548,
+          0.985
+        ],
+        "W": 41,
+        "T": 11,
+        "L": 29
+      },
+      "other69": {
+        "n": 69,
+        "mean_delta": 0.096,
+        "ci95": [
+          -0.761,
+          0.931
+        ],
+        "W": 34,
+        "T": 9,
+        "L": 26
+      },
+      "late12": {
+        "n": 12,
+        "mean_delta": 0.973,
+        "ci95": [
+          -0.341,
+          2.339
+        ],
+        "W": 7,
+        "T": 2,
+        "L": 3
+      },
+      "nonenz_7fam": {
+        "n": 7,
+        "mean_delta": 0.081,
+        "ci95": [
+          -1.574,
+          1.959
+        ],
+        "W": 3,
+        "T": 0,
+        "L": 4
+      },
+      "metal": {
+        "n": 16,
+        "mean_delta": 0.199,
+        "ci95": [
+          -1.906,
+          1.988
+        ],
+        "W": 7,
+        "T": 5,
+        "L": 4
+      },
+      "covalent": {
+        "n": 13,
+        "mean_delta": 0.848,
+        "ci95": [
+          -1.022,
+          2.649
+        ],
+        "W": 7,
+        "T": 3,
+        "L": 3
+      }
+    },
+    "m5_pareto_spatial": {
+      "enz81": {
+        "n": 81,
+        "mean_delta": -0.157,
+        "ci95": [
+          -0.995,
+          0.686
+        ],
+        "W": 33,
+        "T": 15,
+        "L": 33
+      },
+      "other69": {
+        "n": 69,
+        "mean_delta": -0.217,
+        "ci95": [
+          -1.185,
+          0.747
+        ],
+        "W": 26,
+        "T": 15,
+        "L": 28
+      },
+      "late12": {
+        "n": 12,
+        "mean_delta": 0.19,
+        "ci95": [
+          -0.887,
+          1.219
+        ],
+        "W": 7,
+        "T": 0,
+        "L": 5
+      },
+      "nonenz_7fam": {
+        "n": 7,
+        "mean_delta": -0.166,
+        "ci95": [
+          -1.765,
+          1.449
+        ],
+        "W": 3,
+        "T": 0,
+        "L": 4
+      },
+      "metal": {
+        "n": 16,
+        "mean_delta": 0.879,
+        "ci95": [
+          -1.101,
+          3.212
+        ],
+        "W": 5,
+        "T": 4,
+        "L": 7
+      },
+      "covalent": {
+        "n": 13,
+        "mean_delta": -0.174,
+        "ci95": [
+          -1.71,
+          1.346
+        ],
+        "W": 5,
+        "T": 4,
+        "L": 4
+      }
+    },
+    "m6_pcgrad_deep": {
+      "enz81": {
+        "n": 81,
+        "mean_delta": 0.243,
+        "ci95": [
+          -0.43,
+          0.97
+        ],
+        "W": 32,
+        "T": 14,
+        "L": 35
+      },
+      "other69": {
+        "n": 69,
+        "mean_delta": 0.286,
+        "ci95": [
+          -0.474,
+          1.115
+        ],
+        "W": 28,
+        "T": 13,
+        "L": 28
+      },
+      "late12": {
+        "n": 12,
+        "mean_delta": -0.01,
+        "ci95": [
+          -0.826,
+          0.886
+        ],
+        "W": 4,
+        "T": 1,
+        "L": 7
+      },
+      "nonenz_7fam": {
+        "n": 7,
+        "mean_delta": -0.83,
+        "ci95": [
+          -1.695,
+          -0.078
+        ],
+        "W": 2,
+        "T": 0,
+        "L": 5
+      },
+      "metal": {
+        "n": 16,
+        "mean_delta": 2.019,
+        "ci95": [
+          0.232,
+          4.336
+        ],
+        "W": 6,
+        "T": 8,
+        "L": 2
+      },
+      "covalent": {
+        "n": 13,
+        "mean_delta": -0.983,
+        "ci95": [
+          -2.11,
+          0.073
+        ],
+        "W": 2,
+        "T": 2,
+        "L": 9
+      }
+    }
+  },
+  "diversity_matched_check": {
+    "v23_orbqm_dpo_T033_047": {
+      "enz81_pkt_mean": 53.28,
+      "enz81_pdiv": 17.37,
+      "enz81_cdiv": 22.16,
+      "late12_pkt_mean": 52.09,
+      "metal": 69.51,
+      "covalent": 52.87
+    },
+    "evorl_v2_fixed_T028_043": {
+      "enz81_pkt_mean": 53.88,
+      "enz81_pdiv": 18.21,
+      "enz81_cdiv": 22.69,
+      "late12_pkt_mean": 54.74,
+      "metal": 69.42,
+      "covalent": 51.23
+    }
+  },
+  "elapsed_s": 344.6
+}

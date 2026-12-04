@@ -10,6 +10,8 @@
 
 ## 主分支当前最新进展
 
+- **12 月 4 日补充评测**：归档 RTX 5090 同卡测速（V2.3 平均 40.85 ms，较官方基线快 16.24×）、val128 的 109 酶回折与 EnzBench-Dev 后训练对照。见 [结果汇总](reproduction/2026-12-04/README.md)。
+
 - **底座架构（`V2.3-Formal 200k`）**：在零架构改动前提下，使用清洗版 Plan A（`48,485`）+ `Enzyme Dataset V3` 全量（`31,634`）扁平二进制 `mmap` 与 `60:40` 均匀混采（Tier-1 `1.0` / Tier-2 `0.8` + `0.15 Å` 轻抖动）完成 `200k` 步训练与精细温度校准（`v2_step200000.pt @ 0.28/0.43`）；`val128` 均值达 `56.23%`（`+1.47 pp` vs V2.2），`test140` 80 酶口袋中位达 `66.67%`（`+2.50 pp` vs V2.2）、60 非酶中位 `63.15%` / 宏均值 `58.02%` 双双正面超越官方自回归 LigandMPNN，RTX 5090 单结构耗时 `43.2 ms`（`~17–20×` 加速），详见 [V2.3-Formal (200k) 正式结果报告](reproduction/v2_enzyme/V2_3_FORMAL_200K_REPORT.md)。
 - **底座架构（`V2.2-Formal 125k`）**：完成 4 层 Clean-Residual + 虚拟 Cβ + 边更新并行解码器在 Plan A 80/20 混合池（`50,000` 通用 + `5,044` 酶）上的 `125k` 步正式训练与双区温度标定，详见 [V2.2-Formal (125k) 正式结果报告](reproduction/v2_enzyme/V2_2_FORMAL_125K_REPORT.md)。
 - **后训练强化学习（`EnzyArena GRPO` & `ESMFold`）**：在冻结编码器的 `V2.2-125k` 上完成 Stage-A（1600 步）与 Stage-B Mode-B（800 步）实测及 `122` 酶 ESMFold 独立三维回折验证，并实现全程 Mode-B 逐残基优势与通用蛋白 SFT 回放代码（D05），详见 [Stage-A/Mode-B 实测报告](reproduction/enzyarena_rl/docs/03_V2_2_125k_GRPO_StageA与ModeB实测报告.md) 与 [ESMFold 回折报告](reproduction/enzyarena_rl/docs/04_V2_2_125k_ESMFold独立三维回折验证报告.md)。

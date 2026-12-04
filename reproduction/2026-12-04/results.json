@@ -1,0 +1,220 @@
+{
+  "date": "2026-12-04",
+  "test140_rtx_5090": {
+    "structures": 140,
+    "samples_per_structure": 10,
+    "e18_timing_checkpoint": "same-architecture one-step smoke checkpoint; not the formally trained E18 checkpoint",
+    "timing_ms_per_structure": {
+      "official_ligandmpnn_ar": {
+        "n": 140,
+        "mean_ms": 663.56,
+        "median_ms": 575.09,
+        "p95_ms": 1169.06,
+        "speedup_vs_ar_mean": 1,
+        "speedup_vs_ar_median": 1
+      },
+      "e18_nov27_arch": {
+        "n": 140,
+        "mean_ms": 16.33,
+        "median_ms": 15.03,
+        "p95_ms": 24.99,
+        "speedup_vs_ar_mean": 40.64,
+        "speedup_vs_ar_median": 38.27
+      },
+      "v2_2_125k": {
+        "n": 140,
+        "mean_ms": 40.86,
+        "median_ms": 35.49,
+        "p95_ms": 66.39,
+        "speedup_vs_ar_mean": 16.24,
+        "speedup_vs_ar_median": 16.2,
+        "encode_mean_ms": 11.29,
+        "sample_mean_ms": 29.57
+      },
+      "v2_3_200k": {
+        "n": 140,
+        "mean_ms": 40.85,
+        "median_ms": 35.43,
+        "p95_ms": 66.45,
+        "speedup_vs_ar_mean": 16.24,
+        "speedup_vs_ar_median": 16.23,
+        "encode_mean_ms": 11.29,
+        "sample_mean_ms": 29.56
+      }
+    }
+  },
+  "val_v3_locked_inference": {
+    "n": 294,
+    "overall": {
+      "v2_3_200k": {
+        "n": 294,
+        "median": {
+          "pocket_recovery": 0.58844,
+          "chain_recovery": 0.57744,
+          "pocket_diversity": 0.13333,
+          "chain_diversity": 0.19619
+        },
+        "mean": {
+          "pocket_recovery": 0.59028,
+          "chain_recovery": 0.56518,
+          "pocket_diversity": 0.14191,
+          "chain_diversity": 0.20433
+        }
+      },
+      "official_ligandmpnn_ar": {
+        "n": 294,
+        "median": {
+          "pocket_recovery": 0.60739,
+          "chain_recovery": 0.56532,
+          "pocket_diversity": 0.15657,
+          "chain_diversity": 0.19392
+        },
+        "mean": {
+          "pocket_recovery": 0.60071,
+          "chain_recovery": 0.55227,
+          "pocket_diversity": 0.16252,
+          "chain_diversity": 0.20045
+        }
+      },
+      "v2_2_125k": {
+        "n": 294,
+        "median": {
+          "pocket_recovery": 0.59139,
+          "chain_recovery": 0.56571,
+          "pocket_diversity": 0.14076,
+          "chain_diversity": 0.19212
+        },
+        "mean": {
+          "pocket_recovery": 0.58973,
+          "chain_recovery": 0.55541,
+          "pocket_diversity": 0.153,
+          "chain_diversity": 0.2036
+        }
+      }
+    }
+  },
+  "esmfold_val128_subset": {
+    "n_enzymes": 109,
+    "source_panel_n": 128,
+    "max_target_chain_length": 550,
+    "folds_per_enzyme": 2,
+    "folds_per_model": 218,
+    "mean_metrics": {
+      "v2_3_200k": {
+        "scTM": 0.94533,
+        "scRMSD": 2.42244,
+        "pocket_RMSD_local": 1.12435,
+        "pLDDT": 88.2988,
+        "pass_scTM_080": 0.9633,
+        "pass_scRMSD_2A": 0.66514,
+        "pass_pocket_2A": 0.79358,
+        "pass_all_strict": 0.62385
+      },
+      "official_ligandmpnn_ar": {
+        "scTM": 0.94983,
+        "scRMSD": 2.22738,
+        "pocket_RMSD_local": 1.12906,
+        "pLDDT": 89.4822,
+        "pass_scTM_080": 0.97706,
+        "pass_scRMSD_2A": 0.72477,
+        "pass_pocket_2A": 0.81651,
+        "pass_all_strict": 0.68349
+      }
+    }
+  },
+  "posttraining_enzbench_dev": {
+    "counts": {
+      "n_scored_rows": 1086,
+      "n_status_ok": 1054,
+      "n_qc_pass": 1036,
+      "n_unique_enzymes_qc": 223,
+      "n_candidate_pairs": 1965,
+      "n_pairs_kept": 567,
+      "n_unique_enzymes_in_pairs": 132
+    },
+    "nonenzyme_macro_definition": "Mean of per-family pocket-recovery medians",
+    "metrics": {
+      "v2_3_base": {
+        "enzyme_dev_all81": {
+          "n": 81,
+          "pocket_median": 0.54545,
+          "pocket_mean": 0.53232,
+          "chain_median": 0.53841,
+          "chain_mean": 0.52586,
+          "pocket_div": 0.16418
+        },
+        "enzyme_dev_post_lmpnn_12": {
+          "n": 12,
+          "pocket_median": 0.51371,
+          "pocket_mean": 0.54148,
+          "chain_median": 0.5386,
+          "chain_mean": 0.53806,
+          "pocket_div": 0.15115
+        },
+        "nonenzyme_60": {
+          "n": 60,
+          "pocket_median": 0.61767,
+          "pocket_mean": 0.59202,
+          "chain_median": 0.49365,
+          "chain_mean": 0.50464,
+          "pocket_div": 0.13394,
+          "pocket_macro_7fam": 0.57721
+        }
+      },
+      "v2_3_winner_sft": {
+        "enzyme_dev_all81": {
+          "n": 81,
+          "pocket_median": 0.525,
+          "pocket_mean": 0.53029,
+          "chain_median": 0.54525,
+          "chain_mean": 0.52962,
+          "pocket_div": 0.12954
+        },
+        "enzyme_dev_post_lmpnn_12": {
+          "n": 12,
+          "pocket_median": 0.49722,
+          "pocket_mean": 0.53582,
+          "chain_median": 0.54682,
+          "chain_mean": 0.54129,
+          "pocket_div": 0.12738
+        },
+        "nonenzyme_60": {
+          "n": 60,
+          "pocket_median": 0.61511,
+          "pocket_mean": 0.59554,
+          "chain_median": 0.49332,
+          "chain_mean": 0.50614,
+          "pocket_div": 0.1036,
+          "pocket_macro_7fam": 0.55197
+        }
+      },
+      "v2_3_qm_dpo": {
+        "enzyme_dev_all81": {
+          "n": 81,
+          "pocket_median": 0.53478,
+          "pocket_mean": 0.53181,
+          "chain_median": 0.54366,
+          "chain_mean": 0.52691,
+          "pocket_div": 0.14948
+        },
+        "enzyme_dev_post_lmpnn_12": {
+          "n": 12,
+          "pocket_median": 0.4907,
+          "pocket_mean": 0.50043,
+          "chain_median": 0.54719,
+          "chain_mean": 0.5368,
+          "pocket_div": 0.16291
+        },
+        "nonenzyme_60": {
+          "n": 60,
+          "pocket_median": 0.595,
+          "pocket_mean": 0.59345,
+          "chain_median": 0.48954,
+          "chain_mean": 0.5027,
+          "pocket_div": 0.13117,
+          "pocket_macro_7fam": 0.56724
+        }
+      }
+    }
+  }
+}

@@ -67,7 +67,13 @@ def compute_group_advantages(rewards: Sequence[float] | np.ndarray | torch.Tenso
 
 
 def k3_kl_divergence(log_pi: torch.Tensor, log_ref: torch.Tensor) -> torch.Tensor:
-    """Exact non-negative Schulman k3 KL estimator per token: exp(log_r) - log_r - 1 >= 0."""
+    """Return a non-negative Schulman k3 point estimate for each sampled token.
+
+    With inactive clipping, its expectation equals D_KL(policy || reference)
+    when tokens are drawn from the policy at the same state and temperature as
+    the evaluated probabilities. Here the probabilities describe a single
+    masked conditional prediction.
+    """
     log_ratio = (log_ref - log_pi).clamp(-20.0, 20.0)
     return torch.exp(log_ratio) - log_ratio - 1.0
 
@@ -239,7 +245,7 @@ def grpo_loss_for_group(
     sft_replay_batch: tuple[Mapping[str, torch.Tensor], torch.Tensor, torch.Tensor] | None = None,
     sft_replay_ratio: float = 0.5,
 ) -> tuple[torch.Tensor, dict[str, float]]:
-    """Compute clipped GRPO surrogate loss + exact k3 KL + optional SFT anchor.
+    """Compute clipped GRPO surrogate loss with a k3 KL estimate and optional SFT anchor.
 
     When ``token_advantages`` ([G, L] zero-mean per-residue advantages) is supplied and
     ``cfg.token_adv_weight > 0``, blends sequence-level and residue-level advantages at
@@ -289,7 +295,7 @@ def grpo_loss_for_group(
         ratio_mean = float(ratio.mean().item())
         adv_abs_mean = float(advantages.abs().mean().item())
 
-    # Token-level exact k3 KL with optional higher weight on M-CSA catalytic residues
+    # Token-level k3 KL estimate with optional higher weight on catalytic residues.
     kl_tok = k3_kl_divergence(pol_lp, ref_lp)
     kl_w = eval_mask.float()
     if catalytic_positions and cfg.catalytic_kl_mult != 1.0:

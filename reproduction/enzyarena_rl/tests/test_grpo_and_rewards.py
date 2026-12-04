@@ -169,13 +169,25 @@ class TestGRPO(unittest.TestCase):
         tie_adv = compute_group_advantages([2.5, 2.5, 2.5])
         self.assertTrue(torch.allclose(tie_adv, torch.zeros(3)))
 
-        # Exact k3 KL is strictly non-negative and zero at equality
+        # Token-level k3 terms are non-negative and zero at equality.
         lp = torch.tensor([-2.0, -0.5, -4.0, -1.2])
         self.assertTrue(torch.allclose(k3_kl_divergence(lp, lp), torch.zeros_like(lp), atol=1e-6))
         ref = torch.tensor([-1.0, -2.5, -0.3, -3.8])
         kl = k3_kl_divergence(lp, ref)
         self.assertTrue(bool((kl >= -1e-7).all()))
         self.assertGreater(float(kl.mean()), 0.0)
+
+    def test_k3_policy_weighted_expectation_matches_categorical_kl(self):
+        policy = torch.tensor([0.55, 0.30, 0.15], dtype=torch.float64)
+        reference = torch.tensor([0.25, 0.50, 0.25], dtype=torch.float64)
+        log_policy = policy.log()
+        log_reference = reference.log()
+
+        k3_terms = k3_kl_divergence(log_policy, log_reference)
+        expected_kl = torch.dot(policy, log_policy - log_reference)
+
+        torch.testing.assert_close(torch.dot(policy, k3_terms), expected_kl)
+        self.assertGreater(float((k3_terms.mean() - expected_kl).abs()), 1e-3)
 
     def test_end_to_end_ligandchorus_grpo_step_and_grad_flow(self):
         torch.manual_seed(0)

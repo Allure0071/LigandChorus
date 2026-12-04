@@ -8,6 +8,10 @@
 | QM-DPO | V2.2-125k，Q3 的 `test140` 对照 | V2.2 基底、GRPO Stage-B、Winner-SFT、QM-DPO 的对照，连同 Q0–Q3 审计和 R3/R4 回折汇总。[V2.2 审计归档](https://github.com/Allure0071/LigandChorus/tree/dad09d84b5199b03840cddfca6d0fca18777508c/reports/round_v22_to_qmdpo_20261203) |
 | QM-DPO | V2.3-200k，`EnzBench-Dev` | V2.3 基底、Winner-SFT 和 QM-DPO 的序列恢复率。[12 月 4 日评测](../2026-12-04/README.md#v23-后训练对照) · [汇总 JSON](../2026-12-04/results.json) |
 
+## GRPO 的 KL 审计口径
+
+`kl_k3` 是基于单步掩码条件预测和已采样位置的估计值。在概率比未触及截断时，若采样分布与用于估计的策略分布一致，且条件状态与温度相同，按策略概率取期望可得到该条件分布的 KL。多轮生成轨迹的 KL 需要单独衡量。
+
 ## 主要结果
 
 - **V2.2 GRPO** 在匹配序列多样性的 `val128` 对照里，Stage-A 和 Stage-B 的计算稳定性通过率分别比基底高约 8.0 和 5.0 个百分点。[实测报告](../enzyarena_rl/docs/03_V2_2_125k_GRPO_StageA与ModeB实测报告.md)

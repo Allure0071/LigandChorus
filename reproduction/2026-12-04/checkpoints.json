@@ -1,0 +1,47 @@
+{
+  "release_tag": "v2.3-qmdpo-20261204",
+  "release_url": "https://github.com/Allure0071/LigandChorus/releases/tag/v2.3-qmdpo-20261204",
+  "base_checkpoint": {
+    "name": "v2_3_formal200k_step200000",
+    "sha256": "6cc8ca6d406c1fb97c002f4f8adcc9609a6b2555194d4069737eaf48f177d08e",
+    "server_path_10666": "/data_raid2/lyzhao/ligandchorus_v2_3_formal200k/v2_step200000.pt",
+    "locked_temperature": {
+      "inside": 0.28,
+      "outside": 0.43,
+      "rounds": 3,
+      "refine_rounds": 1
+    }
+  },
+  "posttrained_checkpoints": {
+    "v23_winner_sft_last.pt": {
+      "mode": "winner_sft",
+      "context_atoms_in_cache": 16,
+      "updates": 284,
+      "n_pairs": 567,
+      "size_bytes": 15231367,
+      "sha256": "4c2edb16be0a376333f3ddd31b49e7cc7403cf76ffa03577a11494a59964d425",
+      "download_url": "https://github.com/Allure0071/LigandChorus/releases/download/v2.3-qmdpo-20261204/v23_winner_sft_last.pt",
+      "server_path_10666": "/data_raid2/yxhuang/v23_eval_and_posttrain_20261204/v23_posttrain_results/v23_winner_sft/v23_winner_sft_last.pt"
+    },
+    "v23_qm_dpo_last.pt": {
+      "mode": "qm_dpo",
+      "context_atoms_in_cache": 16,
+      "updates": 284,
+      "n_pairs": 567,
+      "size_bytes": 15230191,
+      "sha256": "869c164ba9eb62eead6878a6e998f5cd3bfa14ccfb661ee21cd9dadb61f78e80",
+      "download_url": "https://github.com/Allure0071/LigandChorus/releases/download/v2.3-qmdpo-20261204/v23_qm_dpo_last.pt",
+      "server_path_10666": "/data_raid2/yxhuang/v23_eval_and_posttrain_20261204/v23_posttrain_results/v23_qm_dpo/v23_qm_dpo_last.pt"
+    },
+    "qm_dpo_context25_last.pt": {
+      "mode": "qm_dpo",
+      "context_atoms_in_cache": 25,
+      "updates": 284,
+      "n_pairs": 567,
+      "size_bytes": 15231955,
+      "sha256": "b2c76b7e1332d2222f309378fcdb73b5fe9869f7e1cea68f0b974311a892161e",
+      "download_url": "https://github.com/Allure0071/LigandChorus/releases/download/v2.3-qmdpo-20261204/qm_dpo_context25_last.pt",
+      "server_path_10666": "/data_raid2/yxhuang/v23_eval_and_posttrain_20261204/v23_qmdpo_context25/qm_dpo_context25/qm_dpo_context25_last.pt"
+    }
+  }
+}

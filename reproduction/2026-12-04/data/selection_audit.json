@@ -1,0 +1,24 @@
+{
+  "n_enzymes_selected": 226,
+  "n_jobs_total": 1086,
+  "ec_distribution": {
+    "1": 30,
+    "2": 47,
+    "3": 77,
+    "4": 35,
+    "5": 26,
+    "6": 11
+  },
+  "forbidden_pdbs_checked": 708,
+  "forbidden_c30_checked": 375,
+  "overlap_with_forbidden_pdbs": 0,
+  "overlap_with_forbidden_c30": 0,
+  "sampling": {
+    "model": "/data_raid2/lyzhao/ligandchorus_v2_3_formal200k/v2_step200000.pt",
+    "T_in": 0.35,
+    "T_out": 0.43,
+    "K": 6,
+    "pack_seed": 42
+  },
+  "elapsed_s": 226.6
+}

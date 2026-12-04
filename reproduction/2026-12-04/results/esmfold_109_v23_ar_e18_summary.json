@@ -1,0 +1,381 @@
+{
+  "n_enzymes": 109,
+  "fold_k": 2,
+  "total_structures_per_model": 218,
+  "max_len": 550,
+  "seed": 1000,
+  "elapsed_seconds": 1030.0,
+  "baseline_for_deltas": "v2_2_base",
+  "summary": {
+    "v2_2_base": {
+      "scTM": {
+        "mean": 0.94591,
+        "median": 0.96297
+      },
+      "scRMSD": {
+        "mean": 2.30372,
+        "median": 1.47047
+      },
+      "pocket_RMSD_global": {
+        "mean": 1.61214,
+        "median": 1.10696
+      },
+      "pocket_RMSD_local": {
+        "mean": 1.09264,
+        "median": 0.7009
+      },
+      "pLDDT": {
+        "mean": 88.3164,
+        "median": 89.17804
+      },
+      "pocket_pLDDT": {
+        "mean": 86.75089,
+        "median": 88.2725
+      },
+      "pass_scTM_080": {
+        "mean": 0.97248,
+        "median": 1.0
+      },
+      "pass_scRMSD_2A": {
+        "mean": 0.69266,
+        "median": 1.0
+      },
+      "pass_pocket_2A": {
+        "mean": 0.79358,
+        "median": 1.0
+      },
+      "pass_all_strict": {
+        "mean": 0.63303,
+        "median": 1.0
+      }
+    },
+    "v2_3_200k": {
+      "scTM": {
+        "mean": 0.94533,
+        "median": 0.96345,
+        "delta_vs_base_mean": -0.00058,
+        "delta_vs_base_median": 2e-05,
+        "win_rate_vs_base": 0.5046,
+        "tie_rate_vs_base": 0.0
+      },
+      "scRMSD": {
+        "mean": 2.42244,
+        "median": 1.4367,
+        "delta_vs_base_mean": 0.11872,
+        "delta_vs_base_median": 0.0099,
+        "win_rate_vs_base": 0.4862,
+        "tie_rate_vs_base": 0.0
+      },
+      "pocket_RMSD_global": {
+        "mean": 1.67431,
+        "median": 1.08402,
+        "delta_vs_base_mean": 0.06218,
+        "delta_vs_base_median": -0.00161,
+        "win_rate_vs_base": 0.5138,
+        "tie_rate_vs_base": 0.0
+      },
+      "pocket_RMSD_local": {
+        "mean": 1.12435,
+        "median": 0.63921,
+        "delta_vs_base_mean": 0.0317,
+        "delta_vs_base_median": -0.00724,
+        "win_rate_vs_base": 0.5229,
+        "tie_rate_vs_base": 0.0
+      },
+      "pLDDT": {
+        "mean": 88.2988,
+        "median": 89.14085,
+        "delta_vs_base_mean": -0.0176,
+        "delta_vs_base_median": -0.04895,
+        "win_rate_vs_base": 0.4954,
+        "tie_rate_vs_base": 0.0
+      },
+      "pocket_pLDDT": {
+        "mean": 86.73418,
+        "median": 88.41641,
+        "delta_vs_base_mean": -0.01671,
+        "delta_vs_base_median": -0.05415,
+        "win_rate_vs_base": 0.4862,
+        "tie_rate_vs_base": 0.0
+      },
+      "pass_scTM_080": {
+        "mean": 0.9633,
+        "median": 1.0,
+        "delta_vs_base_mean": -0.00917,
+        "delta_vs_base_median": 0.0,
+        "win_rate_vs_base": 0.0183,
+        "tie_rate_vs_base": 0.9541
+      },
+      "pass_scRMSD_2A": {
+        "mean": 0.66514,
+        "median": 1.0,
+        "delta_vs_base_mean": -0.02752,
+        "delta_vs_base_median": 0.0,
+        "win_rate_vs_base": 0.0734,
+        "tie_rate_vs_base": 0.8165
+      },
+      "pass_pocket_2A": {
+        "mean": 0.79358,
+        "median": 1.0,
+        "delta_vs_base_mean": 0.0,
+        "delta_vs_base_median": 0.0,
+        "win_rate_vs_base": 0.0734,
+        "tie_rate_vs_base": 0.844
+      },
+      "pass_all_strict": {
+        "mean": 0.62385,
+        "median": 1.0,
+        "delta_vs_base_mean": -0.00917,
+        "delta_vs_base_median": 0.0,
+        "win_rate_vs_base": 0.0826,
+        "tie_rate_vs_base": 0.8073
+      }
+    },
+    "official_ligandmpnn_ar": {
+      "scTM": {
+        "mean": 0.94983,
+        "median": 0.96712,
+        "delta_vs_base_mean": 0.00392,
+        "delta_vs_base_median": 0.00062,
+        "win_rate_vs_base": 0.5321,
+        "tie_rate_vs_base": 0.0
+      },
+      "scRMSD": {
+        "mean": 2.22738,
+        "median": 1.46073,
+        "delta_vs_base_mean": -0.07634,
+        "delta_vs_base_median": -0.05056,
+        "win_rate_vs_base": 0.5413,
+        "tie_rate_vs_base": 0.0
+      },
+      "pocket_RMSD_global": {
+        "mean": 1.70739,
+        "median": 1.0335,
+        "delta_vs_base_mean": 0.09526,
+        "delta_vs_base_median": -0.05121,
+        "win_rate_vs_base": 0.578,
+        "tie_rate_vs_base": 0.0
+      },
+      "pocket_RMSD_local": {
+        "mean": 1.12906,
+        "median": 0.67947,
+        "delta_vs_base_mean": 0.03641,
+        "delta_vs_base_median": -0.03744,
+        "win_rate_vs_base": 0.6147,
+        "tie_rate_vs_base": 0.0
+      },
+      "pLDDT": {
+        "mean": 89.4822,
+        "median": 90.35689,
+        "delta_vs_base_mean": 1.1658,
+        "delta_vs_base_median": 1.00334,
+        "win_rate_vs_base": 0.7523,
+        "tie_rate_vs_base": 0.0
+      },
+      "pocket_pLDDT": {
+        "mean": 88.00623,
+        "median": 89.98739,
+        "delta_vs_base_mean": 1.25533,
+        "delta_vs_base_median": 0.97009,
+        "win_rate_vs_base": 0.6514,
+        "tie_rate_vs_base": 0.0
+      },
+      "pass_scTM_080": {
+        "mean": 0.97706,
+        "median": 1.0,
+        "delta_vs_base_mean": 0.00459,
+        "delta_vs_base_median": 0.0,
+        "win_rate_vs_base": 0.0092,
+        "tie_rate_vs_base": 0.9908
+      },
+      "pass_scRMSD_2A": {
+        "mean": 0.72477,
+        "median": 1.0,
+        "delta_vs_base_mean": 0.03211,
+        "delta_vs_base_median": 0.0,
+        "win_rate_vs_base": 0.1284,
+        "tie_rate_vs_base": 0.8165
+      },
+      "pass_pocket_2A": {
+        "mean": 0.81651,
+        "median": 1.0,
+        "delta_vs_base_mean": 0.02294,
+        "delta_vs_base_median": 0.0,
+        "win_rate_vs_base": 0.0917,
+        "tie_rate_vs_base": 0.8532
+      },
+      "pass_all_strict": {
+        "mean": 0.68349,
+        "median": 1.0,
+        "delta_vs_base_mean": 0.05046,
+        "delta_vs_base_median": 0.0,
+        "win_rate_vs_base": 0.1468,
+        "tie_rate_vs_base": 0.8073
+      }
+    },
+    "armB_winner": {
+      "scTM": {
+        "mean": 0.94391,
+        "median": 0.96459,
+        "delta_vs_base_mean": -0.002,
+        "delta_vs_base_median": -0.00185,
+        "win_rate_vs_base": 0.4037,
+        "tie_rate_vs_base": 0.0092
+      },
+      "scRMSD": {
+        "mean": 2.40682,
+        "median": 1.52222,
+        "delta_vs_base_mean": 0.10309,
+        "delta_vs_base_median": 0.04849,
+        "win_rate_vs_base": 0.4312,
+        "tie_rate_vs_base": 0.0
+      },
+      "pocket_RMSD_global": {
+        "mean": 1.61866,
+        "median": 1.08057,
+        "delta_vs_base_mean": 0.00652,
+        "delta_vs_base_median": -0.01192,
+        "win_rate_vs_base": 0.5229,
+        "tie_rate_vs_base": 0.0
+      },
+      "pocket_RMSD_local": {
+        "mean": 1.06809,
+        "median": 0.75653,
+        "delta_vs_base_mean": -0.02455,
+        "delta_vs_base_median": -0.02099,
+        "win_rate_vs_base": 0.578,
+        "tie_rate_vs_base": 0.0
+      },
+      "pLDDT": {
+        "mean": 88.19648,
+        "median": 89.08971,
+        "delta_vs_base_mean": -0.11992,
+        "delta_vs_base_median": -0.06596,
+        "win_rate_vs_base": 0.4587,
+        "tie_rate_vs_base": 0.0
+      },
+      "pocket_pLDDT": {
+        "mean": 86.79626,
+        "median": 87.9071,
+        "delta_vs_base_mean": 0.04537,
+        "delta_vs_base_median": -0.0071,
+        "win_rate_vs_base": 0.4954,
+        "tie_rate_vs_base": 0.0
+      },
+      "pass_scTM_080": {
+        "mean": 0.97248,
+        "median": 1.0,
+        "delta_vs_base_mean": 0.0,
+        "delta_vs_base_median": 0.0,
+        "win_rate_vs_base": 0.0092,
+        "tie_rate_vs_base": 0.9817
+      },
+      "pass_scRMSD_2A": {
+        "mean": 0.69725,
+        "median": 1.0,
+        "delta_vs_base_mean": 0.00459,
+        "delta_vs_base_median": 0.0,
+        "win_rate_vs_base": 0.0734,
+        "tie_rate_vs_base": 0.844
+      },
+      "pass_pocket_2A": {
+        "mean": 0.80275,
+        "median": 1.0,
+        "delta_vs_base_mean": 0.00917,
+        "delta_vs_base_median": 0.0,
+        "win_rate_vs_base": 0.0642,
+        "tie_rate_vs_base": 0.8807
+      },
+      "pass_all_strict": {
+        "mean": 0.62385,
+        "median": 1.0,
+        "delta_vs_base_mean": -0.00917,
+        "delta_vs_base_median": 0.0,
+        "win_rate_vs_base": 0.0826,
+        "tie_rate_vs_base": 0.8165
+      }
+    },
+    "q3_qm_dpo": {
+      "scTM": {
+        "mean": 0.947,
+        "median": 0.96456,
+        "delta_vs_base_mean": 0.0011,
+        "delta_vs_base_median": -2e-05,
+        "win_rate_vs_base": 0.4954,
+        "tie_rate_vs_base": 0.0
+      },
+      "scRMSD": {
+        "mean": 2.23163,
+        "median": 1.46027,
+        "delta_vs_base_mean": -0.07209,
+        "delta_vs_base_median": -0.01903,
+        "win_rate_vs_base": 0.5229,
+        "tie_rate_vs_base": 0.0
+      },
+      "pocket_RMSD_global": {
+        "mean": 1.53585,
+        "median": 1.06193,
+        "delta_vs_base_mean": -0.07629,
+        "delta_vs_base_median": -0.00726,
+        "win_rate_vs_base": 0.5321,
+        "tie_rate_vs_base": 0.0
+      },
+      "pocket_RMSD_local": {
+        "mean": 1.02198,
+        "median": 0.69991,
+        "delta_vs_base_mean": -0.07067,
+        "delta_vs_base_median": -0.01786,
+        "win_rate_vs_base": 0.5505,
+        "tie_rate_vs_base": 0.0
+      },
+      "pLDDT": {
+        "mean": 88.79895,
+        "median": 89.72585,
+        "delta_vs_base_mean": 0.48255,
+        "delta_vs_base_median": 0.33697,
+        "win_rate_vs_base": 0.6514,
+        "tie_rate_vs_base": 0.0
+      },
+      "pocket_pLDDT": {
+        "mean": 87.33868,
+        "median": 88.70207,
+        "delta_vs_base_mean": 0.58779,
+        "delta_vs_base_median": 0.16883,
+        "win_rate_vs_base": 0.5688,
+        "tie_rate_vs_base": 0.0
+      },
+      "pass_scTM_080": {
+        "mean": 0.98165,
+        "median": 1.0,
+        "delta_vs_base_mean": 0.00917,
+        "delta_vs_base_median": 0.0,
+        "win_rate_vs_base": 0.0183,
+        "tie_rate_vs_base": 0.9817
+      },
+      "pass_scRMSD_2A": {
+        "mean": 0.70183,
+        "median": 1.0,
+        "delta_vs_base_mean": 0.00917,
+        "delta_vs_base_median": 0.0,
+        "win_rate_vs_base": 0.0917,
+        "tie_rate_vs_base": 0.8257
+      },
+      "pass_pocket_2A": {
+        "mean": 0.83028,
+        "median": 1.0,
+        "delta_vs_base_mean": 0.0367,
+        "delta_vs_base_median": 0.0,
+        "win_rate_vs_base": 0.1101,
+        "tie_rate_vs_base": 0.844
+      },
+      "pass_all_strict": {
+        "mean": 0.64679,
+        "median": 1.0,
+        "delta_vs_base_mean": 0.01376,
+        "delta_vs_base_median": 0.0,
+        "win_rate_vs_base": 0.1193,
+        "tie_rate_vs_base": 0.7798
+      }
+    }
+  }
+}

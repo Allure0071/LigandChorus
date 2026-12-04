@@ -1,0 +1,360 @@
+{
+  "variable": "Training-time maximum ligand context atom count in cache_encodings",
+  "context_atoms": {
+    "context16": 16,
+    "context25": 25
+  },
+  "reference_trainer_sha256": "56b2868b3663849cc896d40bd89d53914b7e028d08753bd600796af8cd1e9ec3",
+  "source_weights": {
+    "base_sha256": "6cc8ca6d406c1fb97c002f4f8adcc9609a6b2555194d4069737eaf48f177d08e",
+    "context16_sha256": "869c164ba9eb62eead6878a6e998f5cd3bfa14ccfb661ee21cd9dadb61f78e80"
+  },
+  "frozen_pair_file_sha256": "0e847cb91d3b0af9b4a5b3029b04731fa8494b31dbbf8f3e0e3ee330a94fa327",
+  "train_seed": 2026,
+  "optimizer_updates": 284,
+  "encoder_tensor_count_unchanged": 197,
+  "training": {
+    "arm_name": "qm_dpo_context25",
+    "mode": "qm_dpo",
+    "base_weights": "/data_raid2/lyzhao/ligandchorus_v2_3_formal200k/v2_step200000.pt",
+    "output_weights": "/data_raid2/yxhuang/v23_eval_and_posttrain_20261204/v23_qmdpo_context25/qm_dpo_context25/qm_dpo_context25_last.pt",
+    "output_sha256": "b2c76b7e1332d2222f309378fcdb73b5fe9869f7e1cea68f0b974311a892161e",
+    "trainable_params": 1165844,
+    "updates": 284,
+    "n_pairs": 567,
+    "elapsed_s": 42.3,
+    "history": [
+      {
+        "epoch": 1,
+        "updates": 71,
+        "main_loss": 0.75445,
+        "kl_loss": 0.00496,
+        "gpu2_temp_c": 43
+      },
+      {
+        "epoch": 2,
+        "updates": 142,
+        "main_loss": 0.69606,
+        "kl_loss": 0.0126,
+        "gpu2_temp_c": 45
+      },
+      {
+        "epoch": 3,
+        "updates": 213,
+        "main_loss": 0.66028,
+        "kl_loss": 0.0174,
+        "gpu2_temp_c": 46
+      },
+      {
+        "epoch": 4,
+        "updates": 284,
+        "main_loss": 0.64136,
+        "kl_loss": 0.0216,
+        "gpu2_temp_c": 46
+      }
+    ]
+  },
+  "enzbench_dev": {
+    "base": {
+      "enzyme_dev_all81": {
+        "n": 81,
+        "pocket_median": 0.54545,
+        "pocket_mean": 0.53232,
+        "chain_median": 0.53841,
+        "chain_mean": 0.52586,
+        "pocket_div": 0.16418
+      },
+      "enzyme_dev_post_lmpnn_12": {
+        "n": 12,
+        "pocket_median": 0.51371,
+        "pocket_mean": 0.54148,
+        "chain_median": 0.5386,
+        "chain_mean": 0.53806,
+        "pocket_div": 0.15115
+      },
+      "enzyme_dev_by_modality": {
+        "catalytic_metal": {
+          "n": 16,
+          "pocket_median": 0.68286,
+          "pocket_mean": 0.67334,
+          "chain_median": 0.53792,
+          "chain_mean": 0.5411,
+          "pocket_div": 0.12127
+        },
+        "covalent": {
+          "n": 13,
+          "pocket_median": 0.50435,
+          "pocket_mean": 0.52611,
+          "chain_median": 0.55323,
+          "chain_mean": 0.52201,
+          "pocket_div": 0.20492
+        },
+        "multi_ligand": {
+          "n": 17,
+          "pocket_median": 0.52143,
+          "pocket_mean": 0.47077,
+          "chain_median": 0.50944,
+          "chain_mean": 0.53591,
+          "pocket_div": 0.15967
+        },
+        "organic_small_mol": {
+          "n": 20,
+          "pocket_median": 0.51369,
+          "pocket_mean": 0.49916,
+          "chain_median": 0.55364,
+          "chain_mean": 0.50023,
+          "pocket_div": 0.16065
+        },
+        "short_peptide": {
+          "n": 15,
+          "pocket_median": 0.52308,
+          "pocket_mean": 0.50124,
+          "chain_median": 0.53647,
+          "chain_mean": 0.53573,
+          "pocket_div": 0.18447
+        }
+      },
+      "nonenzyme_60": {
+        "n": 60,
+        "pocket_median": 0.61767,
+        "pocket_mean": 0.59202,
+        "chain_median": 0.49365,
+        "chain_mean": 0.50464,
+        "pocket_div": 0.13394,
+        "pocket_macro_7fam": 0.57721
+      }
+    },
+    "context16": {
+      "enzyme_dev_all81": {
+        "n": 81,
+        "pocket_median": 0.53478,
+        "pocket_mean": 0.53181,
+        "chain_median": 0.54366,
+        "chain_mean": 0.52691,
+        "pocket_div": 0.14948
+      },
+      "enzyme_dev_post_lmpnn_12": {
+        "n": 12,
+        "pocket_median": 0.4907,
+        "pocket_mean": 0.50043,
+        "chain_median": 0.54719,
+        "chain_mean": 0.5368,
+        "pocket_div": 0.16291
+      },
+      "enzyme_dev_by_modality": {
+        "catalytic_metal": {
+          "n": 16,
+          "pocket_median": 0.6125,
+          "pocket_mean": 0.68063,
+          "chain_median": 0.54211,
+          "chain_mean": 0.5477,
+          "pocket_div": 0.09343
+        },
+        "covalent": {
+          "n": 13,
+          "pocket_median": 0.49444,
+          "pocket_mean": 0.51039,
+          "chain_median": 0.55636,
+          "chain_mean": 0.52051,
+          "pocket_div": 0.19649
+        },
+        "multi_ligand": {
+          "n": 17,
+          "pocket_median": 0.5375,
+          "pocket_mean": 0.48523,
+          "chain_median": 0.51889,
+          "chain_mean": 0.53915,
+          "pocket_div": 0.14974
+        },
+        "organic_small_mol": {
+          "n": 20,
+          "pocket_median": 0.50917,
+          "pocket_mean": 0.49691,
+          "chain_median": 0.55327,
+          "chain_mean": 0.49904,
+          "pocket_div": 0.14924
+        },
+        "short_peptide": {
+          "n": 15,
+          "pocket_median": 0.49,
+          "pocket_mean": 0.49096,
+          "chain_median": 0.54021,
+          "chain_mean": 0.53357,
+          "pocket_div": 0.16854
+        }
+      },
+      "nonenzyme_60": {
+        "n": 60,
+        "pocket_median": 0.595,
+        "pocket_mean": 0.59345,
+        "chain_median": 0.48954,
+        "chain_mean": 0.5027,
+        "pocket_div": 0.13117,
+        "pocket_macro_7fam": 0.56724
+      }
+    },
+    "context25": {
+      "enzyme_dev_all81": {
+        "n": 81,
+        "pocket_median": 0.53333,
+        "pocket_mean": 0.53441,
+        "chain_median": 0.54253,
+        "chain_mean": 0.52688,
+        "pocket_div": 0.15503
+      },
+      "enzyme_dev_post_lmpnn_12": {
+        "n": 12,
+        "pocket_median": 0.50385,
+        "pocket_mean": 0.50906,
+        "chain_median": 0.55335,
+        "chain_mean": 0.53835,
+        "pocket_div": 0.15152
+      },
+      "enzyme_dev_by_modality": {
+        "catalytic_metal": {
+          "n": 16,
+          "pocket_median": 0.6775,
+          "pocket_mean": 0.68527,
+          "chain_median": 0.54627,
+          "chain_mean": 0.54753,
+          "pocket_div": 0.10434
+        },
+        "covalent": {
+          "n": 13,
+          "pocket_median": 0.46957,
+          "pocket_mean": 0.50971,
+          "chain_median": 0.56125,
+          "chain_mean": 0.52297,
+          "pocket_div": 0.20865
+        },
+        "multi_ligand": {
+          "n": 17,
+          "pocket_median": 0.5375,
+          "pocket_mean": 0.48599,
+          "chain_median": 0.52222,
+          "chain_mean": 0.5381,
+          "pocket_div": 0.14651
+        },
+        "organic_small_mol": {
+          "n": 20,
+          "pocket_median": 0.51417,
+          "pocket_mean": 0.50382,
+          "chain_median": 0.54909,
+          "chain_mean": 0.49767,
+          "pocket_div": 0.15872
+        },
+        "short_peptide": {
+          "n": 15,
+          "pocket_median": 0.50769,
+          "pocket_mean": 0.49054,
+          "chain_median": 0.53991,
+          "chain_mean": 0.53444,
+          "pocket_div": 0.1674
+        }
+      },
+      "nonenzyme_60": {
+        "n": 60,
+        "pocket_median": 0.60519,
+        "pocket_mean": 0.59334,
+        "chain_median": 0.49192,
+        "chain_mean": 0.50283,
+        "pocket_div": 0.12933,
+        "pocket_macro_7fam": 0.56912
+      }
+    }
+  },
+  "paired_comparisons": {
+    "context25_minus_base": {
+      "enzyme_all81": {
+        "n": 81,
+        "mean_pp": 0.209,
+        "paired_bootstrap_95_pp": [
+          -0.929,
+          1.326
+        ],
+        "improved": 38,
+        "declined": 31,
+        "ties": 12
+      },
+      "enzyme_late12": {
+        "n": 12,
+        "mean_pp": -3.241,
+        "paired_bootstrap_95_pp": [
+          -4.879,
+          -1.858
+        ],
+        "improved": 0,
+        "declined": 11,
+        "ties": 1
+      },
+      "enzyme_other69": {
+        "n": 69,
+        "mean_pp": 0.809,
+        "paired_bootstrap_95_pp": [
+          -0.493,
+          2.014
+        ],
+        "improved": 38,
+        "declined": 20,
+        "ties": 11
+      },
+      "nonenzyme_7family_macro": {
+        "n": 7,
+        "mean_pp": -0.809,
+        "paired_bootstrap_95_pp": [
+          -4.955,
+          2.338
+        ],
+        "improved": 3,
+        "declined": 4,
+        "ties": 0
+      }
+    },
+    "context25_minus_context16": {
+      "enzyme_all81": {
+        "n": 81,
+        "mean_pp": 0.26,
+        "paired_bootstrap_95_pp": [
+          -0.282,
+          0.867
+        ],
+        "improved": 24,
+        "declined": 27,
+        "ties": 30
+      },
+      "enzyme_late12": {
+        "n": 12,
+        "mean_pp": 0.863,
+        "paired_bootstrap_95_pp": [
+          -0.253,
+          1.984
+        ],
+        "improved": 8,
+        "declined": 2,
+        "ties": 2
+      },
+      "enzyme_other69": {
+        "n": 69,
+        "mean_pp": 0.155,
+        "paired_bootstrap_95_pp": [
+          -0.441,
+          0.87
+        ],
+        "improved": 16,
+        "declined": 25,
+        "ties": 28
+      },
+      "nonenzyme_7family_macro": {
+        "n": 7,
+        "mean_pp": 0.187,
+        "paired_bootstrap_95_pp": [
+          -1.497,
+          1.568
+        ],
+        "improved": 4,
+        "declined": 1,
+        "ties": 2
+      }
+    }
+  }
+}

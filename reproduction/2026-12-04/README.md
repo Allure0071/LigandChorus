@@ -1,6 +1,33 @@
-# 2026-12-04 补充评测结果
+# 2026-12-04 补充评测与 V2.3 后训练完整归档
 
-本次归档包含四项已完成的对照：`test140` 同卡测速、`val_v3` 序列恢复、`val128` 的 109 酶回折子集，以及 V2.3 的两组后训练评测。[汇总 JSON](results.json) 中的恢复率和通过率使用 0–1 比例，耗时单位为毫秒。
+本目录包含 `2026-12-04` 完成的四项评测与 `V2.3` 后训练对照的完整复现脚本、原始 xTB 打分与偏好对数据、逐项报告 JSON 及检查点校验清单：
+1. `test140` RTX 5090 同卡测速
+2. `val_v3`（294 例）锁定配置序列恢复
+3. `val128` 的 109 酶 ESMFold 三维回折子集
+4. `V2.3` 后训练对照（`Winner-SFT`、`QM-DPO context16`、`QM-DPO context25` 修正版及分布诊断）
+
+[顶层汇总 JSON](results.json) 中的恢复率和通过率使用 `0–1` 比例，耗时单位为毫秒；完整后训练模型权重发布于 GitHub Release [`v2.3-qmdpo-20261204`](https://github.com/Allure0071/LigandChorus/releases/tag/v2.3-qmdpo-20261204)，哈希校验见 [checkpoints.json](checkpoints.json)。
+
+## 目录结构
+
+- `scripts/`：完整评测、量子打分与后训练脚本
+  - [bench_5090_fair_and_valv3.py](scripts/bench_5090_fair_and_valv3.py)：RTX 5090 同卡 `test140` 测速与 `val_v3` 五模态序列恢复评测
+  - [run_esmfold_109_v23_ar_e18.py](scripts/run_esmfold_109_v23_ar_e18.py)：`val128` 109 酶 ESMFold 回折评测并与 `V2.2` 系列同口径合并
+  - [run_q1_noise_benchmark.py](scripts/run_q1_noise_benchmark.py)：固定天然口袋簇切分、切口 `-NH3+ → -NH2` 中性化、侧链打包与 `GFN2-xTB // GFN-FF (ALPB)` 四点能底层模块
+  - [sample_and_pack_v23_qmdpo_250.py](scripts/sample_and_pack_v23_qmdpo_250.py)：从 `train_enzyme_v3` 零泄漏筛选 226 个独立 `c30` 有机小分子酶并用 `V2.3-200k` 采样侧链打包
+  - [score_v23_qmdpo_250_xtb.py](scripts/score_v23_qmdpo_250_xtb.py)：48 核 CPU 并行 `GFN2-xTB // GFN-FF` 相互作用能与几何质控打分
+  - [train_eval_v23_posttrain_verified.py](scripts/train_eval_v23_posttrain_verified.py)：从 `V2.3-200k` 等步数训练 `Winner-SFT` 与 `QM-DPO`（`context16`）并在 `EnzBench-Dev` 上评测
+  - [run_context25.py](scripts/run_context25.py)：将编码缓存配体上下文原子数修正为 `25` 后重训 `QM-DPO` 并做配对 bootstrap 统计检验
+  - [eval_readonly.py](scripts/eval_readonly.py)：`val_v3` 与 `EnzBench-Dev` 晚期 12 家族分模态诊断脚本
+- `data/`：选样审计、原始量子打分与清洗偏好对
+  - [selection_audit.json](data/selection_audit.json)：226 酶选样与 708 禁用 PDB / 375 禁用 `c30` 簇零重叠核验
+  - [xtb_scores.jsonl](data/xtb_scores.jsonl)：全部 1,086 个打包构象的 `GFN2-xTB // GFN-FF` 原始能量与质控记录
+  - [v23_qmdpo_cleaned_pairs.jsonl](data/v23_qmdpo_cleaned_pairs.jsonl)：筛选得到的 567 对偏好样本（覆盖 132 个酶）
+- `results/`：逐项完整评测输出与训练协议
+  - [fair_5090_and_valv3_report.json](results/fair_5090_and_valv3_report.json)：同卡测速与 `val_v3` 分模态/分 EC 完整报表
+  - [esmfold_109_v23_ar_e18_summary.json](results/esmfold_109_v23_ar_e18_summary.json) · [esmfold_109_v23_ar_e18.per_case.jsonl](results/esmfold_109_v23_ar_e18.per_case.jsonl)：五模型（`V2.2`、`V2.3`、官方 AR、`Arm B`、`Q3 QM-DPO`）109 酶回折汇总与逐例记录
+  - [v23_posttrain_enzbench_report.json](results/v23_posttrain_enzbench_report.json) · [v23_winner_sft_protocol.json](results/v23_winner_sft_protocol.json) · [v23_qm_dpo_protocol.json](results/v23_qm_dpo_protocol.json)
+  - [context25_comparison.json](results/context25_comparison.json) · [qm_dpo_context25_protocol.json](results/qm_dpo_context25_protocol.json) · [diagnostic_summary.json](results/diagnostic_summary.json)
 
 ## RTX 5090 同卡测速
 
@@ -27,25 +54,27 @@ E18 的历史准确率使用正式训练权重，同卡测速使用同架构的�
 
 ## val128 的 109 酶回折子集
 
-从 Plan A 的 128 个验证结构中保留目标链长度不超过 550 个氨基酸的 109 例。每模型每例回折 2 条序列，共 218 次回折。该子集与早期回折实验沿用同一评测面板。
+从 Plan A 的 128 个验证结构中保留目标链长度不超过 550 个氨基酸的 109 例。每模型每例回折 2 条序列，共 218 次回折。完整五模型对比见 [esmfold_109_v23_ar_e18_summary.json](results/esmfold_109_v23_ar_e18_summary.json)。
 
-| 指标 | V2.3-200k | 官方 LigandMPNN |
-| --- | ---: | ---: |
-| scTM 均值 | 0.9453 | 0.9498 |
-| 全链 scRMSD 均值 | 2.422 Å | 2.227 Å |
-| scTM ≥ 0.80 | 96.33% | 97.71% |
-| 全链 scRMSD ≤ 2 Å | 66.51% | 72.48% |
-| 口袋局部 RMSD ≤ 2 Å | 79.36% | 81.65% |
-| 严格联合通过率 | 62.39% | 68.35% |
+| 指标 | V2.2-125k | V2.3-200k | V2.2 + Q3 QM-DPO | 官方 LigandMPNN |
+| --- | ---: | ---: | ---: | ---: |
+| scTM 均值 | 0.9459 | 0.9453 | 0.9470 | 0.9498 |
+| 全链 scRMSD 均值 | 2.304 Å | 2.422 Å | 2.232 Å | 2.227 Å |
+| 口袋局部 RMSD 均值 / 中位数 | 1.093 / 0.701 Å | 1.124 / 0.639 Å | 1.022 / 0.700 Å | 1.129 / 0.679 Å |
+| scTM ≥ 0.80 | 97.25% | 96.33% | 98.17% | 97.71% |
+| 全链 scRMSD ≤ 2 Å | 69.27% | 66.51% | 70.18% | 72.48% |
+| 口袋局部 RMSD ≤ 2 Å | 79.36% | 79.36% | 83.03% | 81.65% |
+| 严格联合通过率 | 63.30% | 62.39% | 64.68% | 68.35% |
 
 ## V2.3 后训练对照
 
-xTB 共记录 1,086 个任务，其中 1,036 条通过质控。后训练共使用 567 对偏好样本，来自 132 个酶。两组后训练和基底都使用锁定设置，在 [EnzBench-Dev](../enzbench_dev/README.md) 上评测。
+xTB 共记录 1,086 个任务，其中 1,036 条通过几何与能量反升质控。后训练共使用 567 对偏好样本（来自 132 个酶，均执行 284 次优化器更新），在 [EnzBench-Dev](../enzbench_dev/README.md) 上使用锁定推理设置评测：
 
-| 模型 | 81 酶家族口袋均值 | 81 酶家族全链均值 | 较晚发布的 12 个酶家族口袋均值 | 60 非酶口袋 7 家族宏均值 |
+| 模型 | 81 酶家族口袋中位 / 均值 | 81 酶家族全链均值 | 较晚发布的 12 个酶家族口袋均值 | 60 非酶口袋 7 家族宏均值 |
 | --- | ---: | ---: | ---: | ---: |
-| V2.3 基底 | 53.23% | 52.59% | 54.15% | 57.72% |
-| V2.3 + Winner-SFT | 53.03% | 52.96% | 53.58% | 55.20% |
-| V2.3 + QM-DPO | 53.18% | 52.69% | 50.04% | 56.72% |
+| V2.3 基底 | 54.55% / 53.23% | 52.59% | 54.15% | 57.72% |
+| V2.3 + Winner-SFT (`ctx=16`) | 52.50% / 53.03% | 52.96% | 53.58% | 55.20% |
+| V2.3 + QM-DPO (`ctx=16`) | 53.48% / 53.18% | 52.69% | 50.04% | 56.72% |
+| V2.3 + QM-DPO (`ctx=25` 修正) | 53.33% / 53.44% | 52.69% | 50.91% | 56.91% |
 
-非酶宏均值取 7 个家族各自的结构级口袋恢复率中位数，再等权平均。两种后训练的全链恢复均值小幅上升，酶口袋均值和非酶家族宏均值均下降。QM-DPO 在 12 个较晚发布家族上的口袋恢复均值下降 4.11 个百分点。此处评估的是序列恢复率，后训练候选在留出数据上的打分和功能效果仍待独立验证。`EnzBench-Blind` 的 65 个家族继续封存。
+非酶宏均值取 7 个家族各自的结构级口袋恢复率中位数，再等权平均。将编码缓存配体原子上限修正为 `25` 后，81 酶整体口袋恢复均值升至 `53.44%`（高于基底 `+0.21 pp`，在 `≤ 2022-12-16` 的 69 酶上为 `+0.81 pp`），但在 12 个较晚发布家族上仍下降 `3.24 pp`（配对 bootstrap 95% CI `[-4.88, -1.86] pp`），非酶宏均值下降 `0.81 pp`。此处评估的是序列恢复率，后训练候选在留出数据上的物理打分与独立回折仍待进一步验证。`EnzBench-Blind` 的 65 个家族继续封存。

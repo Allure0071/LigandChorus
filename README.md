@@ -12,7 +12,7 @@
 
 ## 主分支当前最新进展
 
-- **12 月 5 日 V2.3 双路升级与 7 种进化-量子融合基准（`cloud` 分支）**：基于 `V2.3-200k (26ea835)` 完成新一代 4 裁判在线 Mode-B 进化 RL（`VespaG v2 + ProSST-2048 3D + ESM3-open 1.4B 3D` × `ThermoMPNN-2025`）与全五模态 `OrbMol + ALPB` 量子 DPO（`93.2%` QC 通过率、`850` 条偏好对），并系统评测 7 种融合架构（Rewarded Soup/TIES、双向序贯、交替联合、Pareto 空间解耦、PCGrad 梯度手术与在线 Physics-in-the-Loop 联合 GRPO）。`M5 (Pareto-Spatial Co-Train)` 在独立 True-Holo `Boltz-2` 体检拿下 `Strict 3D = 46.4%`、`pktLoc = 2.51 Å`、`ipTM = 0.807`、`Holo Pass = 53.6%`（`+21.5 pp`）与 `ProSST-2048 3D` 胜率 `72.0%` 五项第一。详见 [12 月 5 日完整报告与代码归档](reproduction/2026-12-05/README.md)。
+- **12 月 5 日 V2.3 双路升级与 7 种进化-量子融合基准（Eval v2.0）**：基于 `V2.3-200k (26ea835)` 完成新一代 4 裁判在线 Mode-B 进化 RL（`VespaG v2 + ProSST-2048 3D + ESM3-open 1.4B 3D` × `ThermoMPNN-2025`）与全五模态 `OrbMol + ALPB` 量子 DPO（`93.2%` QC 通过率、`850` 条偏好对），并系统评测 7 种融合架构（Rewarded Soup/TIES、双向序贯、交替联合、Pareto 空间解耦、PCGrad 梯度手术与在线 Physics-in-the-Loop 联合 GRPO）及 Eval v2.0 融合体检（`EC 1–7`、同多样性校验、`109` 酶 ESMFold 对打官方 AR、True-Holo `Boltz-2` 10,000 次配对 Bootstrap 95% CI）。冠军 **`M5 (Pareto-Spatial Co-Train)`** 在独立 True-Holo `Boltz-2` 四项核心指标全部显著（`p < 0.05`，零退化 `6W/8T/0L`：`ΔpktLoc -1.002 Å`、`ΔipTM +0.050`、`ΔStrict +14.3 pp`、`ΔHoloPass +21.4 pp`），同时 `ProSST-2048 3D` 胜率 `72.0%` 全场第一。详见 [12 月 5 日完整报告与代码归档](reproduction/2026-12-05/README.md)。
 
 - **12 月 4 日补充评测**：归档 RTX 5090 同卡测速（V2.3 平均 40.85 ms，较官方基线快 16.24×）、val128 的 109 酶回折与 EnzBench-Dev 后训练对照。见 [结果汇总](reproduction/2026-12-04/README.md)。
 

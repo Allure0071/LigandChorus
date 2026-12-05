@@ -7,6 +7,7 @@
 | GRPO | V2.2-125k，`val128` | Stage-A 和 Stage-B 的匹配多样性对照，以及独立结构回折结果。R1/R2 审计和 D05 回放修复在专题分支。[实验结果索引](../enzyarena_rl/results/README.md) · [审计与修复分支](https://github.com/Allure0071/LigandChorus/tree/51ab0df44c4f6543b89629) |
 | QM-DPO | V2.2-125k，Q3 的 `test140` 对照 | V2.2 基底、GRPO Stage-B、Winner-SFT、QM-DPO 的对照，连同 Q0–Q3 审计和 R3/R4 回折汇总。[V2.2 审计归档](https://github.com/Allure0071/LigandChorus/tree/dad09d84b5199b03840cddfca6d0fca18777508c/reports/round_v22_to_qmdpo_20261203) |
 | QM-DPO | V2.3-200k，`EnzBench-Dev` | V2.3 基底、Winner-SFT 和 QM-DPO（`ctx=16` 与 `ctx=25` 修正版）的训练脚本、xTB 原始打分、567 对偏好样本、评测结果与权重发布。[12 月 4 日完整归档](../2026-12-04/README.md#v23-后训练对照) · [训练脚本](../2026-12-04/scripts/) · [偏好对数据](../2026-12-04/data/) · [权重与校验](../2026-12-04/checkpoints.json) |
+| EvoRL + OrbQM-DPO + 7 架构融合 | V2.3-200k，`EnzBench-Dev` + `val_v3` + `109`-enz ESMFold + True-Holo `Boltz-2` | 新一代 4 裁判在线 Mode-B 进化 RL、全五模态 `OrbMol + ALPB` 量子 DPO（850 对 / 796 Pareto 门控对）与 7 种融合架构（`M1–M7`）的完整脚本、Eval v2.0 配对 Bootstrap 95% CI 与校验清单，主力推荐 **`M5 (Pareto-Spatial Co-Train)`**。[12 月 5 日完整报告](../2026-12-05/README.md) · [训练与评测脚本](../2026-12-05/scripts/) · [偏好对数据](../2026-12-05/data/) · [权重清单](../2026-12-05/checkpoints.json) |
 
 ## GRPO 的 KL 审计口径
 

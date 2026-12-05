@@ -1,0 +1,31 @@
+{
+  "stage": "V3_Stage2_Enzyme_Specialization",
+  "init_stage1_ckpt": "/data_raid2/yxhuang/v3_two_stage_20261204/stage1_general_base_192d6L/stage1_last.pt",
+  "init_stage1_sha256": "363f26b7bda9adf72fcb68ddabfdeb1230cd03a37c23d9933adceaa9c389ab74",
+  "encoder_sha256": "161cd264061fda9680cbb940255522ae42f2966c552d045d87913d9452a80970",
+  "encoder_frozen": true,
+  "adapter_ctx_atoms": 48,
+  "adapter_params": 306240,
+  "decoder_params": 3992852,
+  "curriculum": {
+    "phase2a": "1..35000: 75% Enzyme V3 (31634, tier2 jitter=0.15A, mod_boost={'covalent': 2.0, 'multi_ligand': 1.5, 'organic_small_mol': 1.25}, EC1=1.4x) + 25% Clean Plan A",
+    "phase2b": "35001..50000: 75% Pure Tier-1 Crystal Enzymes (12423, jitter=0) + 25% Clean Plan A"
+  },
+  "config": {
+    "out": "/data_raid2/yxhuang/v3_two_stage_20261204/stage2_enzyme_spec_192d6L",
+    "steps": 50000,
+    "phase2a_steps": 35000,
+    "batch_size": 4,
+    "lr_adapter": 0.0002,
+    "lr_dec": 3e-05,
+    "pocket_weight": 1.6,
+    "kl_weight": 0.25,
+    "remask_prob": 0.4,
+    "warmup": 500,
+    "val_every": 5000,
+    "resume_every": 5000,
+    "seed": 20261205,
+    "resume": false,
+    "smoke": false
+  }
+}

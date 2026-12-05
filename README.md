@@ -3,7 +3,7 @@
 [单阶段 80/20 混合训练与 140 结构正式结果](reproduction/mixed_stage/README.md) · [混合训练报告](reproduction/mixed_stage/REPORT.md)  
 [两阶段训练与 140 个结构的正式结果](reproduction/two_stage/README.md) · [两阶段报告 PDF](reproduction/two_stage/REPORT.pdf)  
 [酶数据集 V2：8,487 清洗训练集与 59 家族时间外推测试集](reproduction/enzyme_dataset_v2/README.md) · [**酶数据集 V3：31,634 全模态全息训练集 + 294 验证集 + 146 家族测试集**](reproduction/enzyme_v3/README.md) · [**EnzBench-Dev (`test_dev_v3`) 中间态评测集与四模型榜单**](reproduction/enzbench_dev/README.md)  
-[V2/V2.1/V2.2/V2.3 酶感知并行架构](reproduction/v2_enzyme/README.md) · [V2.2-Formal (125k) 报告](reproduction/v2_enzyme/V2_2_FORMAL_125K_REPORT.md) · [**V2.3-Formal (200k · Enzyme V3) 正式结果报告**](reproduction/v2_enzyme/V2_3_FORMAL_200K_REPORT.md)  
+[V2/V2.1/V2.2/V2.3 酶感知并行架构](reproduction/v2_enzyme/README.md) · [V2.2-Formal (125k) 报告](reproduction/v2_enzyme/V2_2_FORMAL_125K_REPORT.md) · [**V2.3-Formal (200k · Enzyme V3) 正式结果报告**](reproduction/v2_enzyme/V2_3_FORMAL_200K_REPORT.md) · [**V3 两阶段架构（Stage 1 纯通用并行底座 + Stage 2 酶催化特化）**](reproduction/v3_two_stage/README.md)  
 [EnzyArena 实证驱动的酶活性 GRPO 强化学习](reproduction/enzyarena_rl/README.md) · [V2.2-125k GRPO 实测](reproduction/enzyarena_rl/docs/03_V2_2_125k_GRPO_StageA与ModeB实测报告.md) · [ESMFold 独立回折验证](reproduction/enzyarena_rl/docs/04_V2_2_125k_ESMFold独立三维回折验证报告.md) · [**全程 Mode-B 强化学习与基底协同方案 (D05)**](reproduction/enzyarena_rl/docs/05_全程ModeB强化学习与基底协同训练方案.md)
 
 **LigandChorus** 是面向配体条件固定骨架酶序列设计的结构感知并行解码研究实现（源自 E18 架构，并持续演进至 V2.2 干净残差并行解码器与 GRPO 后训练体系）。模型冻结官方 LigandMPNN 编码器，训练轻量级图解码器以并行恢复被掩码的残基序列；推理从全掩码序列出发，复用一次编码得到的结构表征，并按空间区域（活性口袋 / 非口袋骨架）应用差异化采样温度。
@@ -11,6 +11,8 @@
 [后训练评测归档](reproduction/post_training/README.md) 汇总 GRPO 与 QM-DPO 的公开结果和审计入口。
 
 ## 主分支当前最新进展
+
+- **12 月 5 日 V3 两阶段底座重构（`Stage 1` 通用并行底座已锁定 + `Stage 2` 酶催化特化 Phase 2A 收官）**：彻底解耦通用并行化与酶催化特化。**Stage 1（`192d × 6L` 并行解码器 `3.99M` + 100% 冻结原生 `ctx=25` 官方编码器，100% 纯非酶 Plan A 训 125k 步，0 酶数据）** 在 `EnzBench-Dev`（`8+2 calfix, 0.20/0.32`）上实现 81 酶口袋均值 **`56.25%`**（反超官方 AR `55.81%`、超 V2.3 `+3.02 pp`）、零记忆 `post-LMPNN 12` **`55.77% / 56.36%`**（超 AR `+9.32 / +4.19 pp`）、`NonEnz-60` 宏均 **`57.65%`**（超 AR `+0.61 pp`），109 酶 ESMFold 达 `scTM 0.9484` / `scRMSD 2.242 Å` / `pkt_RMSD 1.577 Å`（双胜 AR）。**Stage 2（零初始化壳层门控 48 原子 `CatalyticShellAdapter` + 非口袋 KL 防遗忘锚点）** 完成 Phase 2A 35k 步后 `val_v3` 冲至 **`60.31%`**（`novel_fam 57.83%`、`LOO 65.17%`、`covalent 61.55%`），同时 `val128` 零遗忘反升至 **`56.25% / 55.94%`**（Phase 2B 纯晶体抛光运行中）。详见 [V3 两阶段架构与实测归档](reproduction/v3_two_stage/README.md)。
 
 - **12 月 5 日 V2.3 双路升级与 7 种进化-量子融合基准（Eval v2.0）**：基于 `V2.3-200k (26ea835)` 完成新一代 4 裁判在线 Mode-B 进化 RL（`VespaG v2 + ProSST-2048 3D + ESM3-open 1.4B 3D` × `ThermoMPNN-2025`）与全五模态 `OrbMol + ALPB` 量子 DPO（`93.2%` QC 通过率、`850` 条偏好对），并系统评测 7 种融合架构（Rewarded Soup/TIES、双向序贯、交替联合、Pareto 空间解耦、PCGrad 梯度手术与在线 Physics-in-the-Loop 联合 GRPO）及 Eval v2.0 融合体检（`EC 1–7`、同多样性校验、`109` 酶 ESMFold 对打官方 AR、True-Holo `Boltz-2` 10,000 次配对 Bootstrap 95% CI）。冠军 **`M5 (Pareto-Spatial Co-Train)`** 在独立 True-Holo `Boltz-2` 四项核心指标全部显著（`p < 0.05`，零退化 `6W/8T/0L`：`ΔpktLoc -1.002 Å`、`ΔipTM +0.050`、`ΔStrict +14.3 pp`、`ΔHoloPass +21.4 pp`），同时 `ProSST-2048 3D` 胜率 `72.0%` 全场第一。详见 [12 月 5 日完整报告与代码归档](reproduction/2026-12-05/README.md)。
 

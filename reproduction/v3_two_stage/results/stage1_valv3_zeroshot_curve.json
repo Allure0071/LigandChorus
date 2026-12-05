@@ -1,0 +1,262 @@
+[
+  {
+    "step": 10000,
+    "mode_3p1": {
+      "n": 294,
+      "mean": {
+        "pocket_recovery": 0.52214,
+        "chain_recovery": 0.50197,
+        "pocket_diversity": 0.21067,
+        "chain_diversity": 0.28539
+      },
+      "median": {
+        "pocket_recovery": 0.525,
+        "chain_recovery": 0.51621,
+        "pocket_diversity": 0.20713,
+        "chain_diversity": 0.27685
+      },
+      "oracle_loo_mean": 0.54883,
+      "novel_fam_pkt_mean": 0.53065
+    }
+  },
+  {
+    "step": 20000,
+    "mode_3p1": {
+      "n": 294,
+      "mean": {
+        "pocket_recovery": 0.53894,
+        "chain_recovery": 0.51974,
+        "pocket_diversity": 0.20047,
+        "chain_diversity": 0.27786
+      },
+      "median": {
+        "pocket_recovery": 0.54545,
+        "chain_recovery": 0.53144,
+        "pocket_diversity": 0.19393,
+        "chain_diversity": 0.26921
+      },
+      "oracle_loo_mean": 0.5772,
+      "novel_fam_pkt_mean": 0.54344
+    }
+  },
+  {
+    "step": 30000,
+    "mode_3p1": {
+      "n": 294,
+      "mean": {
+        "pocket_recovery": 0.55709,
+        "chain_recovery": 0.53238,
+        "pocket_diversity": 0.17745,
+        "chain_diversity": 0.26276
+      },
+      "median": {
+        "pocket_recovery": 0.56199,
+        "chain_recovery": 0.54326,
+        "pocket_diversity": 0.17044,
+        "chain_diversity": 0.25513
+      },
+      "oracle_loo_mean": 0.59372,
+      "novel_fam_pkt_mean": 0.56219
+    }
+  },
+  {
+    "step": 40000,
+    "mode_3p1": {
+      "n": 294,
+      "mean": {
+        "pocket_recovery": 0.55389,
+        "chain_recovery": 0.53996,
+        "pocket_diversity": 0.16479,
+        "chain_diversity": 0.24397
+      },
+      "median": {
+        "pocket_recovery": 0.56077,
+        "chain_recovery": 0.54963,
+        "pocket_diversity": 0.16056,
+        "chain_diversity": 0.23542
+      },
+      "oracle_loo_mean": 0.59239,
+      "novel_fam_pkt_mean": 0.55701
+    }
+  },
+  {
+    "step": 50000,
+    "mode_3p1": {
+      "n": 294,
+      "mean": {
+        "pocket_recovery": 0.5673,
+        "chain_recovery": 0.54472,
+        "pocket_diversity": 0.17273,
+        "chain_diversity": 0.25451
+      },
+      "median": {
+        "pocket_recovery": 0.57238,
+        "chain_recovery": 0.55473,
+        "pocket_diversity": 0.16917,
+        "chain_diversity": 0.24353
+      },
+      "oracle_loo_mean": 0.60969,
+      "novel_fam_pkt_mean": 0.56387
+    }
+  },
+  {
+    "step": 60000,
+    "mode_3p1": {
+      "n": 294,
+      "mean": {
+        "pocket_recovery": 0.57304,
+        "chain_recovery": 0.55164,
+        "pocket_diversity": 0.16278,
+        "chain_diversity": 0.23435
+      },
+      "median": {
+        "pocket_recovery": 0.58661,
+        "chain_recovery": 0.56597,
+        "pocket_diversity": 0.1513,
+        "chain_diversity": 0.22218
+      },
+      "oracle_loo_mean": 0.61935,
+      "novel_fam_pkt_mean": 0.5687
+    }
+  },
+  {
+    "step": 70000,
+    "mode_3p1": {
+      "n": 294,
+      "mean": {
+        "pocket_recovery": 0.58204,
+        "chain_recovery": 0.55694,
+        "pocket_diversity": 0.15626,
+        "chain_diversity": 0.22621
+      },
+      "median": {
+        "pocket_recovery": 0.59,
+        "chain_recovery": 0.56925,
+        "pocket_diversity": 0.15397,
+        "chain_diversity": 0.21737
+      },
+      "oracle_loo_mean": 0.6224,
+      "novel_fam_pkt_mean": 0.57515
+    }
+  },
+  {
+    "step": 80000,
+    "mode_3p1": {
+      "n": 294,
+      "mean": {
+        "pocket_recovery": 0.58397,
+        "chain_recovery": 0.5613,
+        "pocket_diversity": 0.15963,
+        "chain_diversity": 0.2285
+      },
+      "median": {
+        "pocket_recovery": 0.6,
+        "chain_recovery": 0.57248,
+        "pocket_diversity": 0.15311,
+        "chain_diversity": 0.21748
+      },
+      "oracle_loo_mean": 0.63088,
+      "novel_fam_pkt_mean": 0.56691
+    }
+  },
+  {
+    "step": 90000,
+    "mode_3p1": {
+      "n": 294,
+      "mean": {
+        "pocket_recovery": 0.59078,
+        "chain_recovery": 0.56281,
+        "pocket_diversity": 0.16482,
+        "chain_diversity": 0.23373
+      },
+      "median": {
+        "pocket_recovery": 0.60871,
+        "chain_recovery": 0.57466,
+        "pocket_diversity": 0.15597,
+        "chain_diversity": 0.22316
+      },
+      "oracle_loo_mean": 0.62542,
+      "novel_fam_pkt_mean": 0.57741
+    }
+  },
+  {
+    "step": 100000,
+    "mode_3p1": {
+      "n": 294,
+      "mean": {
+        "pocket_recovery": 0.59087,
+        "chain_recovery": 0.56535,
+        "pocket_diversity": 0.16061,
+        "chain_diversity": 0.23355
+      },
+      "median": {
+        "pocket_recovery": 0.58824,
+        "chain_recovery": 0.57586,
+        "pocket_diversity": 0.15321,
+        "chain_diversity": 0.2214
+      },
+      "oracle_loo_mean": 0.63122,
+      "novel_fam_pkt_mean": 0.58031
+    }
+  },
+  {
+    "step": 110000,
+    "mode_3p1": {
+      "n": 294,
+      "mean": {
+        "pocket_recovery": 0.58956,
+        "chain_recovery": 0.56731,
+        "pocket_diversity": 0.15669,
+        "chain_diversity": 0.22915
+      },
+      "median": {
+        "pocket_recovery": 0.59215,
+        "chain_recovery": 0.5799,
+        "pocket_diversity": 0.14783,
+        "chain_diversity": 0.21873
+      },
+      "oracle_loo_mean": 0.63953,
+      "novel_fam_pkt_mean": 0.56959
+    }
+  },
+  {
+    "step": 120000,
+    "mode_3p1": {
+      "n": 294,
+      "mean": {
+        "pocket_recovery": 0.59179,
+        "chain_recovery": 0.567,
+        "pocket_diversity": 0.16331,
+        "chain_diversity": 0.23383
+      },
+      "median": {
+        "pocket_recovery": 0.6,
+        "chain_recovery": 0.5777,
+        "pocket_diversity": 0.15247,
+        "chain_diversity": 0.22259
+      },
+      "oracle_loo_mean": 0.63788,
+      "novel_fam_pkt_mean": 0.57739
+    }
+  },
+  {
+    "step": 125000,
+    "mode_3p1": {
+      "n": 294,
+      "mean": {
+        "pocket_recovery": 0.59111,
+        "chain_recovery": 0.56874,
+        "pocket_diversity": 0.15752,
+        "chain_diversity": 0.22771
+      },
+      "median": {
+        "pocket_recovery": 0.61214,
+        "chain_recovery": 0.57986,
+        "pocket_diversity": 0.14735,
+        "chain_diversity": 0.21602
+      },
+      "oracle_loo_mean": 0.63399,
+      "novel_fam_pkt_mean": 0.57623
+    }
+  }
+]

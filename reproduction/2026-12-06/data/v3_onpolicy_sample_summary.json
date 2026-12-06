@@ -1,0 +1,20 @@
+{
+  "n_enzymes_packed": 242,
+  "n_jobs": 1150,
+  "per_modality": {
+    "short_peptide": 17,
+    "multi_ligand": 10,
+    "covalent": 60,
+    "catalytic_metal": 55,
+    "organic_small_mol": 100
+  },
+  "stage2_ckpt": "/data_raid2/yxhuang/v3_two_stage_20261204/stage2_enzyme_spec_192d6L/stage2_last.pt",
+  "schedule": {
+    "rounds": 8,
+    "refine": 2,
+    "sb": -0.15,
+    "T_in": 0.28,
+    "T_out": 0.38
+  },
+  "elapsed_s": 264.1
+}

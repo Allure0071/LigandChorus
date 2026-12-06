@@ -1,0 +1,20 @@
+{
+  "models": {
+    "v3_stage2_base": {
+      "qc_pass": 44,
+      "total": 50,
+      "median_dG_kcal": -27.085,
+      "mean_dG_kcal": -51.041,
+      "n_common_vs_v3base": 22,
+      "win_pct_vs_v3base": 0.0
+    },
+    "v3_stage2_m5": {
+      "qc_pass": 43,
+      "total": 50,
+      "median_dG_kcal": -33.602,
+      "mean_dG_kcal": -58.005,
+      "n_common_vs_v3base": 22,
+      "win_pct_vs_v3base": 68.2
+    }
+  }
+}

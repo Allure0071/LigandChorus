@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-06",
+  "architecture": "LigandChorus V3 Stage 2 (Frozen Native ctx=25 Official LigandMPNN Encoder + 192d x 6L Parallel Decoder + Zero-Init Shell-Gated 48-Atom CatalyticShellAdapter) + M5 Pareto-Spatial Co-Train",
+  "checkpoints": {
+    "v3_stage2_50k_last": {
+      "ckpt_path": "/data_raid2/yxhuang/v3_two_stage_20261204/stage2_enzyme_spec_192d6L/stage2_last.pt",
+      "sha256": "8c10b8a4e77e4c6c98bb2019289534aef885ec8e1f961bc2fa47632d634ea1cf",
+      "encoder_bitwise_unchanged": true,
+      "calibrated_3p1": {"inside": 0.28, "outside": 0.38, "rounds": 3, "refine": 1, "shell_bonus": 0.0},
+      "calibrated_8p2": {"inside": 0.22, "outside": 0.32, "rounds": 8, "refine": 2, "shell_bonus": -0.15}
+    },
+    "v3_stage2_m5_offpolicy": {
+      "init_from": "v3_stage2_50k_last",
+      "pairs_source": "reproduction/2026-12-05/data/orbqm_5mod_pairs_pareto.jsonl (796 V2.3-sampled Pareto pairs)",
+      "ckpt_path": "/data_raid2/lyzhao/v3_m5_posttrain_20261206/v3_stage2_m5_pareto_spatial/v3_stage2_m5_last.pt",
+      "sha256": "69e7bb64a0bebe8e7eaa3621e8bb186062667bca1a14bae9f64e17e9b155ccde",
+      "encoder_bitwise_unchanged": true,
+      "training_steps": 800,
+      "updates": 100,
+      "lr_adapter": 2.5e-05,
+      "lr_dec": 6.0e-06,
+      "kl_beta": 0.05,
+      "elapsed_s": 555.8,
+      "mean_kl_k3": 0.00109,
+      "gate_active_frac": 0.1862,
+      "recommended_3p1": {"inside": 0.28, "outside": 0.38, "rounds": 3, "refine": 1, "shell_bonus": 0.0},
+      "recommended_8p2": {"inside": 0.22, "outside": 0.32, "rounds": 8, "refine": 2, "shell_bonus": -0.15}
+    },
+    "v3_stage2_m5_onpolicy": {
+      "role": "recommended_primary_v3_posttrained_model",
+      "init_from": "v3_stage2_50k_last",
+      "pairs_source": "reproduction/2026-12-06/data/v3_onpolicy_pareto_pairs.jsonl (788 V3-Stage2 on-policy Pareto pairs)",
+      "ckpt_path": "/data_raid2/lyzhao/v3_m5_posttrain_20261206/v3_stage2_m5_onpolicy/v3_stage2_m5_last.pt",
+      "sha256": "1ec140a7d672e99c3a3330277ab73a3f0743f43e6d85aea1ea9648f0e6c309ec",
+      "encoder_bitwise_unchanged": true,
+      "training_steps": 800,
+      "updates": 100,
+      "lr_adapter": 2.0e-05,
+      "lr_dec": 5.0e-06,
+      "kl_beta": 0.06,
+      "elapsed_s": 575.2,
+      "mean_kl_k3": 0.00101,
+      "gate_active_frac": 0.1844,
+      "recommended_3p1": {"inside": 0.28, "outside": 0.38, "rounds": 3, "refine": 1, "shell_bonus": 0.0},
+      "recommended_8p2": {"inside": 0.22, "outside": 0.32, "rounds": 8, "refine": 2, "shell_bonus": -0.15}
+    }
+  }
+}

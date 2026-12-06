@@ -1,0 +1,65 @@
+{
+  "n_enzymes": 25,
+  "models": {
+    "v3_stage2_base": {
+      "vespag_w": -1.6598,
+      "prosst_3d": -2.1364,
+      "esm3_3d": -1.3361,
+      "thermo_sum_nddg": -17.8414,
+      "pkt_rec_pct": 63.2433,
+      "vespag_w_win_vs_v3base": 0.0,
+      "prosst_3d_win_vs_v3base": 0.0,
+      "esm3_3d_win_vs_v3base": 0.0,
+      "thermo_sum_nddg_win_vs_v3base": 0.0,
+      "vespag_w_win_vs_v23base": 68.0,
+      "prosst_3d_win_vs_v23base": 32.0,
+      "esm3_3d_win_vs_v23base": 44.0,
+      "thermo_sum_nddg_win_vs_v23base": 84.0
+    },
+    "v3_stage2_m5": {
+      "vespag_w": -1.6578,
+      "prosst_3d": -2.1174,
+      "esm3_3d": -1.3144,
+      "thermo_sum_nddg": -17.9786,
+      "pkt_rec_pct": 63.9611,
+      "vespag_w_win_vs_v3base": 44.0,
+      "prosst_3d_win_vs_v3base": 56.0,
+      "esm3_3d_win_vs_v3base": 64.0,
+      "thermo_sum_nddg_win_vs_v3base": 48.0,
+      "vespag_w_win_vs_v23base": 68.0,
+      "prosst_3d_win_vs_v23base": 48.0,
+      "esm3_3d_win_vs_v23base": 52.0,
+      "thermo_sum_nddg_win_vs_v23base": 76.0
+    },
+    "v23_base": {
+      "vespag_w": -1.6707,
+      "prosst_3d": -2.1098,
+      "esm3_3d": -1.3059,
+      "thermo_sum_nddg": -20.43,
+      "pkt_rec_pct": 62.173,
+      "vespag_w_win_vs_v3base": 32.0,
+      "prosst_3d_win_vs_v3base": 68.0,
+      "esm3_3d_win_vs_v3base": 56.0,
+      "thermo_sum_nddg_win_vs_v3base": 16.0,
+      "vespag_w_win_vs_v23base": 0.0,
+      "prosst_3d_win_vs_v23base": 0.0,
+      "esm3_3d_win_vs_v23base": 0.0,
+      "thermo_sum_nddg_win_vs_v23base": 0.0
+    },
+    "m5_pareto_spatial": {
+      "vespag_w": -1.6722,
+      "prosst_3d": -2.0899,
+      "esm3_3d": -1.2932,
+      "thermo_sum_nddg": -20.6154,
+      "pkt_rec_pct": 61.9507,
+      "vespag_w_win_vs_v3base": 36.0,
+      "prosst_3d_win_vs_v3base": 68.0,
+      "esm3_3d_win_vs_v3base": 72.0,
+      "thermo_sum_nddg_win_vs_v3base": 12.0,
+      "vespag_w_win_vs_v23base": 44.0,
+      "prosst_3d_win_vs_v23base": 72.0,
+      "esm3_3d_win_vs_v23base": 52.0,
+      "thermo_sum_nddg_win_vs_v23base": 48.0
+    }
+  }
+}

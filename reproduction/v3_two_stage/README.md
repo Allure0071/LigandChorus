@@ -18,6 +18,8 @@
   - [`scripts/train_v3_stage2_enzyme.py`](scripts/train_v3_stage2_enzyme.py) — 正式 Stage 2（Phase 2A 35k 全量酶 V3 + Phase 2B 15k 纯 Tier-1 晶体抛光 + 非口袋 KL 锚点 `λ=0.25`）
   - [`scripts/eval_v3_step1_boltz2_bf16.py`](scripts/eval_v3_step1_boltz2_bf16.py) — Step 1 补充评测（RTX 5090 `EnzBench-Dev` FP32/BF16 测速 + True-Holo `Boltz-2` 补齐 `Official AR / Stage 1 / Stage 2` + `Stage 2 3+1` 109 酶 ESMFold）
   - [`scripts/bench_v3_test140_speed.py`](scripts/bench_v3_test140_speed.py) — RTX 5090 `test140`（140 结构 × 10 序列）FP32/BF16 同卡测速与 `V3 Stage 2` 精度核验
+  - [`scripts/eval_v3_m5_3p1_suite.py`](scripts/eval_v3_m5_3p1_suite.py) — `V3-Stage2-M5`（On-Policy & Off-Policy）`3+1` 极速档补测（`test140` + True-Holo `Boltz-2` + 109 酶 Apo `ESMFold`）
+  - [`scripts/eval_v3_m5_calib_boltz2.py`](scripts/eval_v3_m5_calib_boltz2.py) — `V3-Stage2-M5 (On-Policy)` 独立 `val128` 严格同多样性重校准 + `EnzBench-Dev` + True-Holo `Boltz-2` 机理核验
   - [`scripts/pilot_stage2_enzyme_spec.py`](scripts/pilot_stage2_enzyme_spec.py) / [`scripts/pilot_stage2b_shell_adapter.py`](scripts/pilot_stage2b_shell_adapter.py) — 架构消融 Pilot 2a（反面：解冻编码器 `V_C` + 强切 `ctx=48`）与 Pilot 2b（正面：冻结编码器 + 壳层门控适配器）
 - **资产与结果**：
   - [`checkpoints.json`](checkpoints.json) — 服务器权重路径与完整 SHA256 校验清单（二进制 `.pt` 按仓库 `.gitignore` 规则不入 git 库）
@@ -90,6 +92,17 @@
   - `V3 Stage 2 (3+1)`：`scTM = 0.7210`, `scRMSD = 5.72 Å`, `pktLoc = 3.85 Å`, `RMSD≤2Å = 35.7%`, `pkt≤2Å = 35.7%`, `Strict = 28.6%`, `ipTM = 0.740`, `HoloPass = 32.1%`
   - `V3 Stage 2 (8+2)`：`scTM = 0.7570`, `scRMSD = 5.49 Å`, `pktLoc = 3.81 Å`, `RMSD≤2Å = 28.6%`, **`pkt≤2Å = 46.4%`（`+10.7 pp` vs Stage 1，持平 AR）**, `Strict = 28.6%`, `ipTM = 0.743`, **`HoloPass = 39.3%`（`+7.2 pp` vs Stage 1 & V2.3 Base）**
 
-### 4. 前期架构消融摘要（Pilot 2a vs Pilot 2b）
+### 4. `V3-Stage2-M5` 极速档（`3+1`）全套补测与独立 `val128` 同多样性重校准
+
+原始数据见 [`results/v3_m5_3p1_suite_report.json`](results/v3_m5_3p1_suite_report.json)、[`results/v3_m5_calib_boltz2_report.json`](results/v3_m5_calib_boltz2_report.json) 与 `esmfold_109_v3_m5_{onpolicy,offpolicy}_3p1.per_case.jsonl`。
+
+- **`3+1` 极速档 109 酶 Apo ESMFold + True-Holo `Boltz-2` + `test140`（BF16 `7.58×–8.18×`）**：
+  - **`V3-M5 (On-Policy, 3+1 0.28/0.38)`**：`test140` 80 酶中位 **`69.98%`** / 60 非酶中位 **`62.17%`**（双胜 AR `68.47% / 61.88%`）；Apo `ESMFold` **`scTM = 0.9475 / scRMSD = 2.238 Å`**（距 AR 仅差 `0.011 Å`）、口袋 RMSD `1.578 / 1.061 Å`（双胜 AR）、`pLDDT = 88.54`、`Strict = 62.84%`；True-Holo `Boltz-2` 爆发至 **`scTM = 0.7962 / pktLoc = 2.80 Å / pkt≤2 = 64.3% / Strict = 42.9% / HoloPass = 57.1%`**（全场历史第一）。
+  - **`V3-M5 (Off-Policy, 3+1 0.28/0.38)`**：`test140` `69.41% / 62.02%`；Apo `ESMFold` `scTM = 0.9453 / scRMSD = 2.345 Å / pkt 1.670 / 1.085 Å / Strict = 61.01%`；True-Holo `Boltz-2` `HoloPass = 32.1%`（证实 On-Policy 在 3D 全息结合上的 `+25.0 pp` 压倒性优势）。
+- **独立 `val128` 严格同多样性重校准（`V3-M5 On-Policy` 对照官方 AR `16.55% / 20.36%`）**：
+  - **`3+1 (0.30/0.36)`**（`val128 max_gap = 0.63 pp`，`EnzBench-Dev` 多样性 `17.11% / 21.78%` 几乎 1:1 贴齐 AR `17.42% / 21.79%`）：`EnzBench 81` 酶 `57.14 / 56.19%`、True-Holo `Boltz-2` **`pktLoc = 3.08 Å / pkt≤2 = 50.0% / ipTM = 0.778 / HoloPass = 42.9%`**（在 8× 速与 1:1 同多样性下全面追平/超越官方 AR）。
+  - **`8+2 (0.24/0.32)` / `(0.26/0.32)`**（`val128 max_gap = 0.51 / 0.60 pp`，后者 `EnzBench` 多样性 `17.59% / 22.63%` 双超 AR）：`EnzBench 81` 酶 `57.14 / 56.50%`（`late12 56.35 / 56.69%`, `NonEnz 61.77 / 57.50%`），而 `8+2 (sb=-0.15)` 无论温度怎么调 `Boltz-2` 均在 `28.6%–35.7%`，证实 `8+2` 先锁骨架利于 Apo 折叠、而 `3+1 (sb=0.0)` 骨架-口袋协同生成更利于 True-Holo 配体共折叠。
+
+### 5. 前期架构消融摘要（Pilot 2a vs Pilot 2b）
 - **Pilot 2a（反面，10k 早停）**：解冻官方编码器 `V_C` + 强切 `ctx=25→48` 造成跨家族表征退化（`loo_nov 60.01% → 58.49%`、`chn -2.23 pp`），证实官方编码器必须全程 100% 冻结。
 - **Pilot 2b（正面，15k 完整）**：冻结原生 `ctx=25` 编码器 + 零初始化壳层门控 48 原子适配器 + Phase 2B 纯晶体抛光，零遗忘保住 `NonEnz-60`（`-0.02 pp`），并将 `EnzBench-Dev` (`8+2w`) 81 酶口袋均值提升 `+0.87 pp`、`EC 1` 提升 `+2.22 pp`（详据见 [`results/pilot_stage2b_full_report.json`](results/pilot_stage2b_full_report.json)）。

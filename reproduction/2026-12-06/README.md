@@ -58,6 +58,18 @@ Starting from the completed **LigandChorus V3 Stage 2 (50,000 steps)** enzyme-sp
 *\* Statistically significant improvement over `V3 Stage 2 (50k)` Base (`p < 0.05`, 10,000-resample paired bootstrap 95% CI strictly excludes 0: `ΔscTM = +0.0038 [+0.0007, +0.0072]`, `ΔscRMSD = -0.1534 Å [-0.3324, -0.0048]`).*  
 *† `Official AR` and `V3 Stage 1 (8+2)` True-Holo `Boltz-2` baselines measured on the exact same 14 WT-foldable `val_v3` panel (`n=28`, `seed=20261205+idx_k`) in [`../v3_two_stage/results/step1_boltz2_bf16_report.json`](../v3_two_stage/results/step1_boltz2_bf16_report.json). Same-card RTX 5090 FP32/BF16 inference speeds for the shared `V3 Stage 2 / V3-Stage2-M5` architecture (`EnzBench-Dev`: BF16 `3+1 130.0 ms / 7.58×`, `5+1 184.6 ms / 5.34×`, `8+2 273.5 ms / 3.61×`; `test140`: BF16 `3+1 81.1 ms / 8.18×`, `5+1 114.1 ms / 5.82×`, `8+2 180.0 ms / 3.69×`) are archived in [`../v3_two_stage/results/v3_test140_speed_report.json`](../v3_two_stage/results/v3_test140_speed_report.json).*
 
+### 3. Fast-Mode (`3+1`) 3D Benchmarks, `test140`, & Independent Diversity-Matched `val128` Calibration
+
+Archived in [`../v3_two_stage/results/v3_m5_3p1_suite_report.json`](../v3_two_stage/results/v3_m5_3p1_suite_report.json) and [`../v3_two_stage/results/v3_m5_calib_boltz2_report.json`](../v3_two_stage/results/v3_m5_calib_boltz2_report.json):
+
+| Model (`Mode`, `T_in/T_out`) | `EnzBench` Div (`pkt/chn`) | `test140` `enz80` / `nonenz60` med | **ESMFold (`n=218`)** `scTM` / `scRMSD` / `pktG` / `pktL` / `Strict` | **Boltz-2 (`n=28`)** `scTM` / `pktL` / `pkt≤2` / `ipTM` / `HoloPass` |
+|---|---:|---:|---|---|
+| `V3-M5 Off-Policy (3+1, 0.28/0.38)` | `16.07 / 22.91%` | `69.41 / 62.02%` | `0.9453 / 2.345 / 1.670 / 1.085 / 61.01%` | `0.7342 / 4.14 Å / 32.1% / 0.741 / 32.1%` |
+| **`V3-M5 On-Policy (3+1, 0.28/0.38)`** | `16.36 / 22.71%` | **`69.98 / 62.17%`** | **`0.9475 / 2.238 / 1.578 / 1.061 / 62.84%`** | **`0.7962 / 2.80 Å / 64.3% / 0.765 / 57.1%`** |
+| **`V3-M5 On-Policy (3+1, 0.30/0.36)`** *(1:1 AR div)* | **`17.11 / 21.78%`** | — | — | **`0.7868 / 3.08 Å / 50.0% / 0.778 / 42.9%`** |
+| `V3-M5 On-Policy (8+2, 0.24/0.32)` *(val128 0.51pp)* | `16.92 / 22.58%` | — | — | `0.7576 / 3.85 Å / 42.9% / 0.716 / 28.6%` |
+| `V3-M5 On-Policy (8+2, 0.26/0.32)` *(>AR div)* | **`17.59 / 22.63%`** | — | — | `0.7608 / 3.84 Å / 42.9% / 0.707 / 32.1%` |
+
 ---
 
 ## Directory Structure

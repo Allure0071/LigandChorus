@@ -1,0 +1,106 @@
+{
+  "panel": "formal_inputs_140 (80 enzymes + 60 non-enzymes, 10 seqs/structure)",
+  "ar_baseline_ms": {
+    "mean_ms": 663.56,
+    "median_ms": 575.09
+  },
+  "v3_stage1": {
+    "fp32_3p1": {
+      "mean_ms": 96.21,
+      "median_ms": 82.44,
+      "p95_ms": 163.88,
+      "speedup_vs_ar_663_56ms": 6.9
+    },
+    "bf16_3p1": {
+      "mean_ms": 78.54,
+      "median_ms": 69.31,
+      "p95_ms": 131.45,
+      "speedup_vs_ar_663_56ms": 8.45
+    },
+    "fp32_8p2": {
+      "mean_ms": 224.66,
+      "median_ms": 191.41,
+      "p95_ms": 392.5,
+      "speedup_vs_ar_663_56ms": 2.95
+    },
+    "bf16_8p2": {
+      "mean_ms": 177.45,
+      "median_ms": 153.64,
+      "p95_ms": 309.88,
+      "speedup_vs_ar_663_56ms": 3.74
+    }
+  },
+  "v3_stage2": {
+    "fp32_3p1": {
+      "mean_ms": 99.29,
+      "median_ms": 85.2,
+      "p95_ms": 167.34,
+      "speedup_vs_ar_663_56ms": 6.68,
+      "accuracy": {
+        "enzyme_80_pocket_median_pct": 70.28,
+        "enzyme_80_pocket_mean_pct": 68.01,
+        "enzyme_80_chain_mean_pct": 55.08,
+        "nonenzyme_60_pocket_median_pct": 61.94,
+        "nonenzyme_60_family_macro_pct": 55.91,
+        "nonenzyme_60_chain_mean_pct": 51.27
+      }
+    },
+    "bf16_3p1": {
+      "mean_ms": 81.14,
+      "median_ms": 71.41,
+      "p95_ms": 134.32,
+      "speedup_vs_ar_663_56ms": 8.18,
+      "accuracy": {
+        "enzyme_80_pocket_median_pct": 70.65,
+        "enzyme_80_pocket_mean_pct": 68.07,
+        "enzyme_80_chain_mean_pct": 55.09,
+        "nonenzyme_60_pocket_median_pct": 61.25,
+        "nonenzyme_60_family_macro_pct": 56.55,
+        "nonenzyme_60_chain_mean_pct": 51.25
+      }
+    },
+    "bf16_5p1": {
+      "mean_ms": 114.07,
+      "median_ms": 99.9,
+      "p95_ms": 193.93,
+      "speedup_vs_ar_663_56ms": 5.82,
+      "accuracy": {
+        "enzyme_80_pocket_median_pct": 70.28,
+        "enzyme_80_pocket_mean_pct": 67.98,
+        "enzyme_80_chain_mean_pct": 55.23,
+        "nonenzyme_60_pocket_median_pct": 60.24,
+        "nonenzyme_60_family_macro_pct": 56.27,
+        "nonenzyme_60_chain_mean_pct": 51.57
+      }
+    },
+    "fp32_8p2": {
+      "mean_ms": 227.77,
+      "median_ms": 193.65,
+      "p95_ms": 396.34,
+      "speedup_vs_ar_663_56ms": 2.91,
+      "accuracy": {
+        "enzyme_80_pocket_median_pct": 69.44,
+        "enzyme_80_pocket_mean_pct": 67.91,
+        "enzyme_80_chain_mean_pct": 55.06,
+        "nonenzyme_60_pocket_median_pct": 61.44,
+        "nonenzyme_60_family_macro_pct": 57.1,
+        "nonenzyme_60_chain_mean_pct": 51.51
+      }
+    },
+    "bf16_8p2": {
+      "mean_ms": 180.03,
+      "median_ms": 156.02,
+      "p95_ms": 313.13,
+      "speedup_vs_ar_663_56ms": 3.69,
+      "accuracy": {
+        "enzyme_80_pocket_median_pct": 70.0,
+        "enzyme_80_pocket_mean_pct": 67.68,
+        "enzyme_80_chain_mean_pct": 54.93,
+        "nonenzyme_60_pocket_median_pct": 61.1,
+        "nonenzyme_60_family_macro_pct": 56.23,
+        "nonenzyme_60_chain_mean_pct": 51.42
+      }
+    }
+  },
+  "elapsed_s": 187.4
+}

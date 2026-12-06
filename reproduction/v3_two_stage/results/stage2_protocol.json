@@ -25,7 +25,7 @@
     "val_every": 5000,
     "resume_every": 5000,
     "seed": 20261205,
-    "resume": false,
+    "resume": true,
     "smoke": false
   }
 }

@@ -16,6 +16,8 @@
   - [`scripts/train_v3_stage1_base.py`](scripts/train_v3_stage1_base.py) — 正式 Stage 1（125k 步纯非酶 Clean Plan A）+ 自动双模式校准 + `EnzBench-Dev` + 109 酶 ESMFold
   - [`scripts/fix_stage1_8p2_calib_esmfold.py`](scripts/fix_stage1_8p2_calib_esmfold.py) — 扩展 `8+2` 温度下界网格校准修正 + `EnzBench-Dev` + 109 酶 ESMFold
   - [`scripts/train_v3_stage2_enzyme.py`](scripts/train_v3_stage2_enzyme.py) — 正式 Stage 2（Phase 2A 35k 全量酶 V3 + Phase 2B 15k 纯 Tier-1 晶体抛光 + 非口袋 KL 锚点 `λ=0.25`）
+  - [`scripts/eval_v3_step1_boltz2_bf16.py`](scripts/eval_v3_step1_boltz2_bf16.py) — Step 1 补充评测（RTX 5090 `EnzBench-Dev` FP32/BF16 测速 + True-Holo `Boltz-2` 补齐 `Official AR / Stage 1 / Stage 2` + `Stage 2 3+1` 109 酶 ESMFold）
+  - [`scripts/bench_v3_test140_speed.py`](scripts/bench_v3_test140_speed.py) — RTX 5090 `test140`（140 结构 × 10 序列）FP32/BF16 同卡测速与 `V3 Stage 2` 精度核验
   - [`scripts/pilot_stage2_enzyme_spec.py`](scripts/pilot_stage2_enzyme_spec.py) / [`scripts/pilot_stage2b_shell_adapter.py`](scripts/pilot_stage2b_shell_adapter.py) — 架构消融 Pilot 2a（反面：解冻编码器 `V_C` + 强切 `ctx=48`）与 Pilot 2b（正面：冻结编码器 + 壳层门控适配器）
 - **资产与结果**：
   - [`checkpoints.json`](checkpoints.json) — 服务器权重路径与完整 SHA256 校验清单（二进制 `.pt` 按仓库 `.gitignore` 规则不入 git 库）
@@ -63,7 +65,31 @@
 - **`3+1`（`T=0.28/0.38`, `max_gap=0.76pp`）**：`81` 酶口袋 **`57.14% / 56.18%`**、整链 `54.07%`、`post-LMPNN 12` **`53.79% / 56.64%`**、`multi_ligand` `53.35%`、`NonEnz-60` `61.08% / 56.57%`（`149.3 ms, 6.60×`）。
 - **`8+2`（`T=0.22/0.32, sb=-0.15`, `max_gap=0.67pp`）**：`81` 酶口袋 **`57.14% / 56.68%`**（超 AR `+0.87 pp`）、整链 **`54.21%`**（超 AR `+1.96 pp`）、`post-LMPNN 12` **`55.77% / 56.11%`**（超 AR `+9.32/+3.94 pp`）、`multi_ligand` **`53.67%`**、`EC 1` **`48.49%`**、`NonEnz-60` `61.17% / 55.29%`（`353.4 ms, 2.79×`）。
 - **109 酶 Apo ESMFold（`8+2, T=0.22/0.32`, `n=218`）**：`scTM = 0.9451`、`scRMSD = 2.355 Å`、`pkt_RMSD 全局 = 1.564 Å`（胜 AR `1.707 Å` & Stage 1 `1.577 Å`）、`pkt_RMSD 局部 = 1.043 Å`（胜 AR `1.129 Å` & Stage 1 `1.054 Å`）、`pLDDT = 88.82`、`pocket_pLDDT = 87.58`、**`scTM ≥ 0.8 = 98.17%`**（胜 AR `97.71%`）、`scRMSD ≤ 2 Å = 67.89%`、`pkt ≤ 2 Å = 80.28%`、`Strict = 62.39%`。
+- **109 酶 Apo ESMFold（`3+1` 极速档, `T=0.28/0.38`, `n=218`）**（见 [`results/step1_boltz2_bf16_report.json`](results/step1_boltz2_bf16_report.json) 与 [`results/esmfold_109_stage2_3p1.per_case.jsonl`](results/esmfold_109_stage2_3p1.per_case.jsonl)）：`scTM = 0.9466`、`scRMSD = 2.313 Å`（胜 `V2.3 3+1` `2.422 Å`）、`pkt_RMSD 全局 = 1.606 Å`（胜 AR `1.707 Å`）、`pkt_RMSD 局部 = 1.076 Å`（胜 AR `1.129 Å`）、`pLDDT = 88.29`、**`scTM ≥ 0.8 = 97.71%`**（平 AR）、`scRMSD ≤ 2 Å = 66.97%`、`pkt ≤ 2 Å = 78.44%`、`Strict = 61.93%`。
 
-### 3. 前期架构消融摘要（Pilot 2a vs Pilot 2b）
+### 3. RTX 5090 同卡测速（FP32 vs BF16 · `EnzBench-Dev` & `test140`）与 True-Holo `Boltz-2` 基准补全
+
+原始数据见 [`results/step1_boltz2_bf16_report.json`](results/step1_boltz2_bf16_report.json) 与 [`results/v3_test140_speed_report.json`](results/v3_test140_speed_report.json)。注：`V3-Stage2-M5` 与 `V3 Stage 2` 架构完全一致，推理速度零额外开销。
+
+| 模型与解码档位 | 精度 | `EnzBench-Dev` 耗时 (均/中) | `EnzBench-Dev` 加速比 | `test140` 耗时 (均/中) | `test140` 加速比 | `test140` 80 酶口袋 (中/均) | `test140` 60 非酶 (中/7 族) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 官方 LigandMPNN (AR) | FP32 | `985.82 ms` / — | `1.00×` | `663.56 / 575.09 ms` | `1.00×` | `68.47%` / — | `61.88%` / — |
+| `V2.3-200k` / `V2.3 + M5` (`3+1`) | FP32 | `59.32 ms` / — | `16.62×` | `40.85 / 35.43 ms` | `16.24×` | `66.67%` / — | `63.15% / 58.02%` |
+| `V2.3-200k` / `V2.3 + M5` (`8+2`) | FP32 | `128.89 ms` / — | `7.65×` | `85.36 ms` / — | `7.77×` | — | — |
+| V3 Stage 1 (`3+1`) | FP32 / **BF16** | — | — | `96.21` / **`78.54 ms`** | `6.90×` / **`8.45×`** | — | — |
+| V3 Stage 1 (`8+2`) | FP32 / **BF16** | — | — | `224.66` / **`177.45 ms`** | `2.95×` / **`3.74×`** | — | — |
+| **V3 Stage 2 / V3-M5 (`3+1`)** | FP32 | `161.83 / 107.70 ms` | `6.09×` | `99.29 / 85.20 ms` | `6.68×` | `70.28 / 68.01%` | **`61.94`** `/ 55.91%` |
+| **V3 Stage 2 / V3-M5 (`3+1`)** | **BF16** | **`130.01 / 87.56 ms`** | **`7.58×`** | **`81.14 / 71.41 ms`** | **`8.18×`** | **`70.65 / 68.07%`** | `61.25 / 56.55%` |
+| **V3 Stage 2 / V3-M5 (`5+1`)** | **BF16** | **`184.61 / 119.59 ms`** | **`5.34×`** | **`114.07 / 99.90 ms`** | **`5.82×`** | `70.28 / 67.98%` | `60.24 / 56.27%` |
+| **V3 Stage 2 / V3-M5 (`8+2`)** | FP32 | `362.21 / 211.37 ms` | `2.72×` | `227.77 / 193.65 ms` | `2.91×` | `69.44 / 67.91%` | `61.44 / 57.10%` |
+| **V3 Stage 2 / V3-M5 (`8+2`)** | **BF16** | **`273.45 / 167.42 ms`** | **`3.61×`** | **`180.03 / 156.02 ms`** | **`3.69×`** | `70.00 / 67.68%` | `61.10 / 56.23%` |
+
+- **True-Holo `Boltz-2`（`n=28`, 14 WT 可折叠原生 CCD 酶，无 MSA 单序列）统一补充对照**：
+  - `Official LigandMPNN (AR)`：`scTM = 0.7999`, `scRMSD = 4.60 Å`, `pktLoc = 3.38 Å`, `RMSD≤2Å = 39.3%`, `pkt≤2Å = 46.4%`, `Strict = 35.7%`, `ipTM = 0.776`, `HoloPass = 42.9%`
+  - `V3 Stage 1 (8+2, 0 酶)`：`scTM = 0.7403`, `scRMSD = 5.84 Å`, `pktLoc = 3.89 Å`, `RMSD≤2Å = 25.0%`, `pkt≤2Å = 35.7%`, `Strict = 25.0%`, `ipTM = 0.770`, `HoloPass = 32.1%`
+  - `V3 Stage 2 (3+1)`：`scTM = 0.7210`, `scRMSD = 5.72 Å`, `pktLoc = 3.85 Å`, `RMSD≤2Å = 35.7%`, `pkt≤2Å = 35.7%`, `Strict = 28.6%`, `ipTM = 0.740`, `HoloPass = 32.1%`
+  - `V3 Stage 2 (8+2)`：`scTM = 0.7570`, `scRMSD = 5.49 Å`, `pktLoc = 3.81 Å`, `RMSD≤2Å = 28.6%`, **`pkt≤2Å = 46.4%`（`+10.7 pp` vs Stage 1，持平 AR）**, `Strict = 28.6%`, `ipTM = 0.743`, **`HoloPass = 39.3%`（`+7.2 pp` vs Stage 1 & V2.3 Base）**
+
+### 4. 前期架构消融摘要（Pilot 2a vs Pilot 2b）
 - **Pilot 2a（反面，10k 早停）**：解冻官方编码器 `V_C` + 强切 `ctx=25→48` 造成跨家族表征退化（`loo_nov 60.01% → 58.49%`、`chn -2.23 pp`），证实官方编码器必须全程 100% 冻结。
 - **Pilot 2b（正面，15k 完整）**：冻结原生 `ctx=25` 编码器 + 零初始化壳层门控 48 原子适配器 + Phase 2B 纯晶体抛光，零遗忘保住 `NonEnz-60`（`-0.02 pp`），并将 `EnzBench-Dev` (`8+2w`) 81 酶口袋均值提升 `+0.87 pp`、`EC 1` 提升 `+2.22 pp`（详据见 [`results/pilot_stage2b_full_report.json`](results/pilot_stage2b_full_report.json)）。

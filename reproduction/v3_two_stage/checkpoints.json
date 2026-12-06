@@ -47,6 +47,17 @@
       "sha256": "dd581d0f98b3afb9b2dcb92e031eecbcc450c7730c85750bb92ce68d15417b01",
       "encoder_bitwise_unchanged": true
     },
+    "v3_stage2_50k_last": {
+      "stage": "Stage 2 Enzyme Specialization Final (50,000 steps: Phase 2A 35k + Phase 2B 15k pure Tier-1 crystal polish)",
+      "init_from": "v3_stage1_last_125k (sha256=363f26b7bda9adf72fcb68ddabfdeb1230cd03a37c23d9933adceaa9c389ab74)",
+      "ckpt_path": "/data_raid2/yxhuang/v3_two_stage_20261204/stage2_enzyme_spec_192d6L/stage2_last.pt",
+      "size_mb": 27,
+      "sha256": "8c10b8a4e77e4c6c98bb2019289534aef885ec8e1f961bc2fa47632d634ea1cf",
+      "encoder_bitwise_unchanged": true,
+      "calibrated_3p1": {"inside": 0.28, "outside": 0.38, "rounds": 3, "refine": 1, "shell_bonus": 0.0, "val128_pkt": 0.56449, "max_gap_pp": 0.756},
+      "calibrated_8p2": {"inside": 0.22, "outside": 0.32, "rounds": 8, "refine": 2, "shell_bonus": -0.15, "val128_pkt": 0.56833, "max_gap_pp": 0.671},
+      "val_v3_50k": {"pocket": 0.6144, "in_family": 0.6279, "novel_fam": 0.5858, "chain": 0.5784, "loo": 0.6530, "covalent": 0.6235, "gate_abs_mean": 0.0220}
+    },
     "pilot_stage2b_shell_adapter_15k": {
       "stage": "Ablation Proof-of-Concept Pilot 2b on V2.3-200k (15k steps, frozen native ctx=25 encoder + 48-atom CatalyticShellAdapter)",
       "ckpt_path": "/data_raid2/yxhuang/v3_stage_diag_20261204/pilot_stage2b_shell_adapter/pilot_stage2b_last.pt",

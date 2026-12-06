@@ -1,0 +1,192 @@
+[
+  {
+    "step": 0,
+    "phase": "init_stage1",
+    "n": 128,
+    "mean": {
+      "pocket_recovery": 0.55729,
+      "chain_recovery": 0.55818,
+      "pocket_diversity": 0.15793,
+      "chain_diversity": 0.20795
+    },
+    "median": {
+      "pocket_recovery": 0.56,
+      "chain_recovery": 0.56452,
+      "pocket_diversity": 0.14424,
+      "chain_diversity": 0.19894
+    },
+    "gate_abs_mean": 0.0,
+    "oracle_loo_mean": 0.588
+  },
+  {
+    "step": 5000,
+    "phase": "2A-V3",
+    "n": 128,
+    "mean": {
+      "pocket_recovery": 0.555,
+      "chain_recovery": 0.55318,
+      "pocket_diversity": 0.17074,
+      "chain_diversity": 0.21023
+    },
+    "median": {
+      "pocket_recovery": 0.57284,
+      "chain_recovery": 0.55578,
+      "pocket_diversity": 0.15873,
+      "chain_diversity": 0.20389
+    },
+    "gate_abs_mean": 0.00613,
+    "oracle_loo_mean": 0.59253
+  },
+  {
+    "step": 10000,
+    "phase": "2A-V3",
+    "n": 128,
+    "mean": {
+      "pocket_recovery": 0.55983,
+      "chain_recovery": 0.55567,
+      "pocket_diversity": 0.18253,
+      "chain_diversity": 0.21562
+    },
+    "median": {
+      "pocket_recovery": 0.55741,
+      "chain_recovery": 0.56271,
+      "pocket_diversity": 0.17322,
+      "chain_diversity": 0.20788
+    },
+    "gate_abs_mean": 0.00937,
+    "oracle_loo_mean": 0.6047
+  },
+  {
+    "step": 15000,
+    "phase": "2A-V3",
+    "n": 128,
+    "mean": {
+      "pocket_recovery": 0.56215,
+      "chain_recovery": 0.55839,
+      "pocket_diversity": 0.16907,
+      "chain_diversity": 0.20419
+    },
+    "median": {
+      "pocket_recovery": 0.5775,
+      "chain_recovery": 0.5641,
+      "pocket_diversity": 0.16746,
+      "chain_diversity": 0.19678
+    },
+    "gate_abs_mean": 0.01298,
+    "oracle_loo_mean": 0.59708
+  },
+  {
+    "step": 20000,
+    "phase": "2A-V3",
+    "n": 128,
+    "mean": {
+      "pocket_recovery": 0.55432,
+      "chain_recovery": 0.5577,
+      "pocket_diversity": 0.17215,
+      "chain_diversity": 0.21381
+    },
+    "median": {
+      "pocket_recovery": 0.57208,
+      "chain_recovery": 0.56457,
+      "pocket_diversity": 0.14749,
+      "chain_diversity": 0.20667
+    },
+    "gate_abs_mean": 0.01582,
+    "oracle_loo_mean": 0.60101
+  },
+  {
+    "step": 25000,
+    "phase": "2A-V3",
+    "n": 128,
+    "mean": {
+      "pocket_recovery": 0.55955,
+      "chain_recovery": 0.55753,
+      "pocket_diversity": 0.17403,
+      "chain_diversity": 0.21543
+    },
+    "median": {
+      "pocket_recovery": 0.57386,
+      "chain_recovery": 0.56269,
+      "pocket_diversity": 0.16216,
+      "chain_diversity": 0.20556
+    },
+    "gate_abs_mean": 0.01807,
+    "oracle_loo_mean": 0.60045
+  },
+  {
+    "step": 30000,
+    "phase": "2A-V3",
+    "n": 128,
+    "mean": {
+      "pocket_recovery": 0.5579,
+      "chain_recovery": 0.55884,
+      "pocket_diversity": 0.16926,
+      "chain_diversity": 0.21087
+    },
+    "median": {
+      "pocket_recovery": 0.57692,
+      "chain_recovery": 0.56339,
+      "pocket_diversity": 0.1569,
+      "chain_diversity": 0.20004
+    },
+    "gate_abs_mean": 0.02025,
+    "oracle_loo_mean": 0.60302
+  },
+  {
+    "step": 35000,
+    "phase": "2A-V3",
+    "n": 128,
+    "mean": {
+      "pocket_recovery": 0.56254,
+      "chain_recovery": 0.55936,
+      "pocket_diversity": 0.16158,
+      "chain_diversity": 0.21158
+    },
+    "median": {
+      "pocket_recovery": 0.58686,
+      "chain_recovery": 0.56171,
+      "pocket_diversity": 0.15556,
+      "chain_diversity": 0.20472
+    },
+    "gate_abs_mean": 0.0217,
+    "oracle_loo_mean": 0.60349
+  },
+  {
+    "step": 45000,
+    "phase": "2B-T1",
+    "n": 128,
+    "mean": {
+      "pocket_recovery": 0.56264,
+      "chain_recovery": 0.56154,
+      "pocket_diversity": 0.16114,
+      "chain_diversity": 0.21319
+    },
+    "median": {
+      "pocket_recovery": 0.57947,
+      "chain_recovery": 0.56567,
+      "pocket_diversity": 0.1516,
+      "chain_diversity": 0.20516
+    },
+    "gate_abs_mean": 0.02172,
+    "oracle_loo_mean": 0.6022
+  },
+  {
+    "step": 50000,
+    "phase": "2B-T1",
+    "n": 128,
+    "mean": {
+      "pocket_recovery": 0.56449,
+      "chain_recovery": 0.56155,
+      "pocket_diversity": 0.15974,
+      "chain_diversity": 0.21116
+    },
+    "median": {
+      "pocket_recovery": 0.58377,
+      "chain_recovery": 0.56464,
+      "pocket_diversity": 0.15787,
+      "chain_diversity": 0.2025
+    },
+    "gate_abs_mean": 0.02199,
+    "oracle_loo_mean": 0.60237
+  }
+]

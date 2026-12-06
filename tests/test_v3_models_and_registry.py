@@ -1,0 +1,181 @@
+"""Architectural invariant tests for LigandChorus V3, CatalyticShellAdapter, and checkpoint registry."""
+
+from pathlib import Path
+
+import pytest
+import torch
+
+from ligandchorus.data import structure_to_feature_dict
+from ligandchorus.model import build_model as build_v1_model
+from ligandchorus.models import (
+    BUILTIN_PRESETS,
+    CatalyticShellAdapter,
+    LigandChorusV3,
+    build_v3_stage2_model,
+    load_checkpoint,
+    load_decoding_presets,
+    verify_encoder_frozen,
+)
+from ligandchorus.v2_model import build_v2_model
+from tests.conftest import build_tiny_v3_stage2
+
+
+def test_v3_exact_paper_parameter_counts():
+    model = build_v3_stage2_model("cpu", encoder_weights_path=None)
+    dec_params = sum(p.numel() for p in model.decoder_parameters())
+    ad_params = sum(p.numel() for p in model.adapter_parameters())
+    enc_trainable = sum(p.numel() for p in model.ligandmpnn.parameters() if p.requires_grad)
+
+    assert dec_params == 3_992_852
+    assert ad_params == 306_240
+    assert enc_trainable == 0
+
+    # Putting V3 into train() must keep frozen encoder strictly in eval()
+    model.train()
+    assert model.ligandmpnn.training is False
+
+
+def test_stage2_step0_bitwise_identical_to_stage1(synthetic_record):
+    device = torch.device("cpu")
+    v3_s2 = build_tiny_v3_stage2(device).eval()
+    v3_s1 = LigandChorusV3(v3_s2.base, adapter=None).eval()
+
+    feat = structure_to_feature_dict(synthetic_record, device, include_ctx48=True)
+    enc_s1 = v3_s1.encode(feat)
+    enc_s2 = v3_s2.encode(feat)
+    assert torch.equal(enc_s1[0], enc_s2[0])
+
+    noisy = torch.full_like(feat["S"], v3_s2.mask_token)
+    clock = torch.zeros(1, device=device)
+    logits_s1 = v3_s1.decode(enc_s1, feat["mask"], noisy, clock)
+    logits_s2 = v3_s2.decode(enc_s2, feat["mask"], noisy, clock)
+    assert torch.equal(logits_s1, logits_s2)
+
+
+def test_catalytic_shell_adapter_zero_non_shell_leakage(synthetic_record):
+    device = torch.device("cpu")
+    v3 = build_tiny_v3_stage2(device).eval()
+    # Open the gate so adapter actively injects 48-atom chemical context
+    with torch.no_grad():
+        v3.adapter.gate.fill_(0.5)
+
+    feat = structure_to_feature_dict(synthetic_record, device, include_ctx48=True)
+    static_enc = v3.encode_static(feat)
+    h_V_base, _, _, _, shell = v3.base.apply_vcb(static_enc)
+    Y48, Yt48, Ym48 = feat["_ctx48"]
+
+    # Confirm fixture contains both active-shell and non-shell residues
+    assert bool(shell.any()) and bool((~shell).any())
+
+    out_orig = v3.adapter(h_V_base, feat["X"], Y48, Yt48, Ym48, shell)
+
+    # Non-shell residues must have EXACT zero change from h_V_base
+    assert torch.equal(out_orig[:, ~shell[0]], h_V_base[:, ~shell[0]])
+    # Active-shell residues must be non-trivially updated and finite
+    assert torch.isfinite(out_orig).all()
+    assert not torch.allclose(out_orig[:, shell[0]], h_V_base[:, shell[0]])
+
+    # Perturbing 48-atom features on non-shell residues cannot leak into ANY residue
+    Y48_pert = Y48.clone()
+    Yt48_pert = Yt48.clone()
+    Y48_pert[:, ~shell[0]] += 100.0
+    Yt48_pert[:, ~shell[0]] = 26
+    out_pert = v3.adapter(h_V_base, feat["X"], Y48_pert, Yt48_pert, Ym48, shell)
+    assert torch.equal(out_orig, out_pert)
+
+
+def test_checkpoint_autodetect_and_roundtrip_all_generations(tmp_path: Path, synthetic_record):
+    device = torch.device("cpu")
+    feat = structure_to_feature_dict(synthetic_record, device, include_ctx48=True)
+    noisy = torch.full_like(feat["S"], 20)
+    clock = torch.zeros(1, device=device)
+
+    # 1. V1
+    v1 = build_v1_model(device).eval()
+    p_v1 = tmp_path / "v1.pt"
+    torch.save(v1.state_dict(), p_v1)
+    loaded_v1, kind_v1 = load_checkpoint(p_v1, device)
+    assert kind_v1 == "v1"
+    with torch.no_grad():
+        assert torch.allclose(
+            v1.decode(v1.ligandmpnn.encode(feat), feat["mask"], noisy, clock),
+            loaded_v1.decode(loaded_v1.ligandmpnn.encode(feat), feat["mask"], noisy, clock),
+        )
+
+    # 2. V2 (uses 128d encoder directly without projection)
+    v2 = build_v2_model(device, hidden_dim=128, num_decoder_layers=2, clean_residual=True).eval()
+    p_v2 = tmp_path / "v2.pt"
+    torch.save(v2.state_dict(), p_v2)
+    loaded_v2, kind_v2 = load_checkpoint(p_v2, device)
+    assert kind_v2 == "v2"
+    with torch.no_grad():
+        assert torch.allclose(
+            v2.decode(v2.encode(feat), feat["mask"], noisy, clock),
+            loaded_v2.decode(loaded_v2.encode(feat), feat["mask"], noisy, clock),
+        )
+
+    # 3. V3 Stage 1
+    v3_s2 = build_tiny_v3_stage2(device).eval()
+    v3_s1 = LigandChorusV3(v3_s2.base, adapter=None).eval()
+    p_s1 = v3_s1.save_checkpoint(tmp_path / "v3_s1.pt")
+    loaded_s1, kind_s1 = load_checkpoint(p_s1, device)
+    assert kind_s1 == "v3_stage1"
+    assert not loaded_s1.has_adapter
+
+    # 4. V3 Stage 2 / M5
+    with torch.no_grad():
+        v3_s2.adapter.gate.fill_(0.25)
+    p_s2 = v3_s2.save_checkpoint(tmp_path / "v3_s2.pt")
+    loaded_s2, kind_s2 = load_checkpoint(p_s2, device)
+    assert kind_s2 == "v3_stage2"
+    assert loaded_s2.has_adapter
+    with torch.no_grad():
+        assert torch.equal(
+            v3_s2.decode(v3_s2.encode(feat), feat["mask"], noisy, clock),
+            loaded_s2.decode(loaded_s2.encode(feat), feat["mask"], noisy, clock),
+        )
+
+    # Encoder freeze verifier detects 1-ULP tampering
+    ref_enc = {k: v.detach().cpu().clone() for k, v in loaded_s2.ligandmpnn.state_dict().items()}
+    assert verify_encoder_frozen(loaded_s2, ref_enc) is True
+    with torch.no_grad():
+        next(loaded_s2.ligandmpnn.parameters()).add_(1e-6)
+    assert verify_encoder_frozen(loaded_s2, ref_enc) is False
+
+
+def test_decoding_presets_json_matches_builtins():
+    cfg_path = Path(__file__).resolve().parents[1] / "configs" / "decoding_presets.json"
+    loaded = load_decoding_presets(cfg_path)
+    assert set(BUILTIN_PRESETS.keys()).issubset(loaded.keys())
+    for name, preset in BUILTIN_PRESETS.items():
+        assert loaded[name].inside == preset.inside
+        assert loaded[name].outside == preset.outside
+        assert loaded[name].rounds == preset.rounds
+        assert loaded[name].refine_rounds == preset.refine_rounds
+        assert loaded[name].shell_bonus == preset.shell_bonus
+        assert loaded[name].use_bf16 == preset.use_bf16
+
+
+def test_v3_sampling_determinism_and_optional_cuda_bf16(synthetic_record):
+    device = torch.device("cpu")
+    model = build_tiny_v3_stage2(device).eval()
+    feat = structure_to_feature_dict(synthetic_record, device, include_ctx48=True)
+    enc = model.encode(feat)
+    design = feat["mask"].bool()
+
+    s_a = model.sample_v2(enc, feat["mask"], design, samples=4, rounds=3, refine_rounds=1, seed=101)
+    s_b = model.sample_v2(enc, feat["mask"], design, samples=4, rounds=3, refine_rounds=1, seed=101)
+    s_c = model.sample_v2(enc, feat["mask"], design, samples=4, rounds=3, refine_rounds=1, seed=202)
+    assert torch.equal(s_a, s_b)
+    assert not torch.equal(s_a, s_c)
+    assert int(s_a.min()) >= 0 and int(s_a.max()) < 20
+
+    if torch.cuda.is_available():
+        cu = torch.device("cuda")
+        m_cu = build_tiny_v3_stage2(cu).eval()
+        f_cu = structure_to_feature_dict(synthetic_record, cu, include_ctx48=True)
+        out_bf16 = m_cu.sample_v2(
+            m_cu.encode(f_cu), f_cu["mask"], f_cu["mask"].bool(), samples=4, rounds=3, refine_rounds=1, use_bf16=True
+        )
+        assert out_bf16.shape == (4, synthetic_record["X"].shape[0])
+        assert int(out_bf16.min()) >= 0 and int(out_bf16.max()) < 20

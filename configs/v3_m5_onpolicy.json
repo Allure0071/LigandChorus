@@ -1,0 +1,48 @@
+{
+  "stage": "v3_stage3_m5_onpolicy_pareto_spatial",
+  "optimization": {
+    "total_steps": 800,
+    "grad_accum": 8,
+    "lr_adapter": 2e-05,
+    "lr_decoder": 5e-06,
+    "weight_decay": 0.01,
+    "max_grad_norm": 1.0,
+    "seed": 20261206
+  },
+  "grpo": {
+    "group_size": 8,
+    "clip_eps": 0.2,
+    "kl_beta": 0.06,
+    "sft_replay_weight": 0.25,
+    "sft_label_smoothing": 0.05,
+    "rollout_inside_temp": 0.26,
+    "rollout_outside_temp": 0.36,
+    "v2_rounds": 4,
+    "v2_refine_rounds": 1,
+    "v2_remask_frac": 0.2,
+    "v2_shell_bonus": -0.15,
+    "eval_mask_fraction": 0.5
+  },
+  "evo_rewards": {
+    "w_vespag": 0.35,
+    "w_prosst": 0.50,
+    "w_esm3": 0.15,
+    "thermompnn_hinge_floor": -2.0,
+    "thermompnn_hinge_scale": 3.0,
+    "thermompnn_hinge_min_gate": 0.25
+  },
+  "qm_dpo": {
+    "lambda_qm": 0.80,
+    "interleave_every": 2,
+    "beta": 2.0,
+    "kl_weight": 0.20,
+    "pocket_only": true,
+    "max_context_keep": 0.85,
+    "margin_norm": 20.0,
+    "min_margin_weight": 0.5,
+    "max_margin_weight": 2.0,
+    "pareto_min_dg_gain": 2.0,
+    "pareto_min_dth_sum": -1.5,
+    "pareto_min_dvg": -0.25
+  }
+}

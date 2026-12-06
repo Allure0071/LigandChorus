@@ -1,0 +1,35 @@
+{
+  "stage": "v3_stage2_enzyme_specialization",
+  "architecture": {
+    "hidden_dim": 192,
+    "num_decoder_layers": 6,
+    "adapter_ctx_atoms": 48,
+    "adapter_heads": 4,
+    "encoder_frozen": true
+  },
+  "curriculum": {
+    "phase2a_steps": 35000,
+    "total_steps": 50000,
+    "enzyme_ratio": 0.75,
+    "general_replay_ratio": 0.25,
+    "phase2a_tier2_jitter_sigma": 0.15,
+    "phase2a_modality_boost": {
+      "covalent": 2.0,
+      "multi_ligand": 1.5,
+      "organic_small_mol": 1.25
+    },
+    "phase2a_ec1_boost": 1.4,
+    "phase2b_tier1_only": true,
+    "phase2b_jitter_sigma": 0.0
+  },
+  "optimization": {
+    "batch_size": 4,
+    "lr_adapter": 0.0002,
+    "lr_decoder": 3e-05,
+    "pocket_loss_weight": 1.6,
+    "non_pocket_kl_weight": 0.25,
+    "remask_prob": 0.4,
+    "warmup_steps": 500,
+    "seed": 20261205
+  }
+}

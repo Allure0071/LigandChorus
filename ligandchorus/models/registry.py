@@ -55,7 +55,12 @@ BUILTIN_PRESETS: dict[str, DecodingPreset] = {
     "v3_m5_warm_8p2": DecodingPreset(
         name="v3_m5_warm_8p2", inside=0.26, outside=0.32, rounds=8, refine_rounds=2,
         shell_bonus=-0.15, use_bf16=True,
-        description="V3-M5 precision mode with >AR diversity (17.59%/22.63%, Apo scRMSD 2.198A p<0.05 / Strict 65.14%)",
+        description="V3-M5 precision mode with >AR diversity (Protenix-ISM pktG 1.344A / ligC<=3A 60.48% / physStrict 56.45%, metal 88.33%)",
+    ),
+    "v3_m5_co_8p2": DecodingPreset(
+        name="v3_m5_co_8p2", inside=0.26, outside=0.32, rounds=8, refine_rounds=2,
+        shell_bonus=0.0, use_bf16=True,
+        description="V3-M5 co-generation 8+2 mode with >AR diversity (Protenix-ISM scTM 0.9267 / scRMSD 1.999A / ipTM 0.7544 / post-LMPNN 57.44%)",
     ),
     "v23_m5_8p2": DecodingPreset(
         name="v23_m5_8p2", inside=0.31, outside=0.46, rounds=8, refine_rounds=2,

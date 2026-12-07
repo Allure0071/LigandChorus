@@ -1,0 +1,2687 @@
+{
+  "benchmark": "EnzBench-Dev Unified Multi-Axis Evaluation",
+  "models": [
+    "official_ar",
+    "v3_stage1_8p2",
+    "v3_stage2_8p2",
+    "v3_m5_warm_8p2",
+    "v3_m5_strict_3p1",
+    "v3_m5_co_8p2",
+    "v3_m5_co_5p1"
+  ],
+  "sequence": {
+    "official_ar": {
+      "label": "Official LigandMPNN (AR 0.10)",
+      "elapsed_s": 149.3,
+      "enz81": {
+        "n": 81,
+        "pocket_recovery_median": 0.58333,
+        "pocket_recovery_mean": 0.56484,
+        "chain_recovery_mean": 0.52321,
+        "pocket_diversity_mean": 0.16904,
+        "chain_diversity_mean": 0.21834
+      },
+      "post12": {
+        "n": 12,
+        "pocket_recovery_median": 0.45577,
+        "pocket_recovery_mean": 0.5343,
+        "chain_recovery_mean": 0.51943,
+        "pocket_diversity_mean": 0.15966,
+        "chain_diversity_mean": 0.21137
+      },
+      "nonenz60": {
+        "n": 60,
+        "pocket_recovery_median": 0.61496,
+        "pocket_recovery_mean": 0.59287,
+        "chain_recovery_mean": 0.50939,
+        "pocket_diversity_mean": 0.16521,
+        "chain_diversity_mean": 0.2333,
+        "n_families": 7,
+        "pocket_recovery_7fam_macro": 0.56431
+      },
+      "by_modality": {
+        "catalytic_metal": {
+          "n": 16,
+          "pocket_recovery_median": 0.735,
+          "pocket_recovery_mean": 0.7321,
+          "chain_recovery_mean": 0.54716,
+          "pocket_diversity_mean": 0.09569,
+          "chain_diversity_mean": 0.20785
+        },
+        "covalent": {
+          "n": 13,
+          "pocket_recovery_median": 0.45,
+          "pocket_recovery_mean": 0.50272,
+          "chain_recovery_mean": 0.51488,
+          "pocket_diversity_mean": 0.20728,
+          "chain_diversity_mean": 0.20991
+        },
+        "multi_ligand": {
+          "n": 17,
+          "pocket_recovery_median": 0.58462,
+          "pocket_recovery_mean": 0.52833,
+          "chain_recovery_mean": 0.54527,
+          "pocket_diversity_mean": 0.19286,
+          "chain_diversity_mean": 0.21636
+        },
+        "organic_small_mol": {
+          "n": 20,
+          "pocket_recovery_median": 0.58606,
+          "pocket_recovery_mean": 0.55275,
+          "chain_recovery_mean": 0.48927,
+          "pocket_diversity_mean": 0.14866,
+          "chain_diversity_mean": 0.23708
+        },
+        "short_peptide": {
+          "n": 15,
+          "pocket_recovery_median": 0.53571,
+          "pocket_recovery_mean": 0.49776,
+          "chain_recovery_mean": 0.52513,
+          "pocket_diversity_mean": 0.21432,
+          "chain_diversity_mean": 0.2141
+        }
+      },
+      "catalytic": {
+        "n_inner45_enzymes": 76,
+        "n_inner45_sites": 610,
+        "inner_45_mean": 0.62741,
+        "inner_45_micro": 0.62115,
+        "n_metal_enzymes": 17,
+        "n_metal_hcde_sites": 40,
+        "metal_hcde_exact_mean": 0.82745,
+        "metal_hcde_exact_micro": 0.76,
+        "metal_hcde_chem_mean": 0.84706,
+        "metal_hcde_chem_micro": 0.785,
+        "metal_hcde_ext_mean": 0.88784
+      }
+    },
+    "v3_stage1_8p2": {
+      "label": "V3 Stage 1 (8+2, 0.20/0.32, sb=-0.15)",
+      "elapsed_s": 38.9,
+      "enz81": {
+        "n": 81,
+        "pocket_recovery_median": 0.555,
+        "pocket_recovery_mean": 0.54633,
+        "chain_recovery_mean": 0.53629,
+        "pocket_diversity_mean": 0.1658,
+        "chain_diversity_mean": 0.23217
+      },
+      "post12": {
+        "n": 12,
+        "pocket_recovery_median": 0.53312,
+        "pocket_recovery_mean": 0.52723,
+        "chain_recovery_mean": 0.54429,
+        "pocket_diversity_mean": 0.16358,
+        "chain_diversity_mean": 0.21952
+      },
+      "nonenz60": {
+        "n": 60,
+        "pocket_recovery_median": 0.60714,
+        "pocket_recovery_mean": 0.58848,
+        "chain_recovery_mean": 0.50712,
+        "pocket_diversity_mean": 0.13366,
+        "chain_diversity_mean": 0.26268,
+        "n_families": 7,
+        "pocket_recovery_7fam_macro": 0.56395
+      },
+      "by_modality": {
+        "catalytic_metal": {
+          "n": 16,
+          "pocket_recovery_median": 0.7,
+          "pocket_recovery_mean": 0.72418,
+          "chain_recovery_mean": 0.55849,
+          "pocket_diversity_mean": 0.11347,
+          "chain_diversity_mean": 0.2281
+        },
+        "covalent": {
+          "n": 13,
+          "pocket_recovery_median": 0.3913,
+          "pocket_recovery_mean": 0.44936,
+          "chain_recovery_mean": 0.52138,
+          "pocket_diversity_mean": 0.22286,
+          "chain_diversity_mean": 0.22692
+        },
+        "multi_ligand": {
+          "n": 17,
+          "pocket_recovery_median": 0.52609,
+          "pocket_recovery_mean": 0.50732,
+          "chain_recovery_mean": 0.55886,
+          "pocket_diversity_mean": 0.14594,
+          "chain_diversity_mean": 0.2097
+        },
+        "organic_small_mol": {
+          "n": 20,
+          "pocket_recovery_median": 0.49615,
+          "pocket_recovery_mean": 0.50861,
+          "chain_recovery_mean": 0.50178,
+          "pocket_diversity_mean": 0.18573,
+          "chain_diversity_mean": 0.25837
+        },
+        "short_peptide": {
+          "n": 15,
+          "pocket_recovery_median": 0.55714,
+          "pocket_recovery_mean": 0.53517,
+          "chain_recovery_mean": 0.54594,
+          "pocket_diversity_mean": 0.16811,
+          "chain_diversity_mean": 0.23159
+        }
+      },
+      "catalytic": {
+        "n_inner45_enzymes": 76,
+        "n_inner45_sites": 610,
+        "inner_45_mean": 0.60723,
+        "inner_45_micro": 0.61295,
+        "n_metal_enzymes": 17,
+        "n_metal_hcde_sites": 40,
+        "metal_hcde_exact_mean": 0.85196,
+        "metal_hcde_exact_micro": 0.77,
+        "metal_hcde_chem_mean": 0.8898,
+        "metal_hcde_chem_micro": 0.82,
+        "metal_hcde_ext_mean": 0.95373
+      }
+    },
+    "v3_stage2_8p2": {
+      "label": "V3 Stage 2 (8+2, 0.22/0.32, sb=-0.15)",
+      "elapsed_s": 38.8,
+      "enz81": {
+        "n": 81,
+        "pocket_recovery_median": 0.56563,
+        "pocket_recovery_mean": 0.56903,
+        "chain_recovery_mean": 0.54038,
+        "pocket_diversity_mean": 0.15602,
+        "chain_diversity_mean": 0.23057
+      },
+      "post12": {
+        "n": 12,
+        "pocket_recovery_median": 0.5369,
+        "pocket_recovery_mean": 0.56046,
+        "chain_recovery_mean": 0.55362,
+        "pocket_diversity_mean": 0.14496,
+        "chain_diversity_mean": 0.21658
+      },
+      "nonenz60": {
+        "n": 60,
+        "pocket_recovery_median": 0.61769,
+        "pocket_recovery_mean": 0.59491,
+        "chain_recovery_mean": 0.51493,
+        "pocket_diversity_mean": 0.1397,
+        "chain_diversity_mean": 0.26574,
+        "n_families": 7,
+        "pocket_recovery_7fam_macro": 0.57134
+      },
+      "by_modality": {
+        "catalytic_metal": {
+          "n": 16,
+          "pocket_recovery_median": 0.745,
+          "pocket_recovery_mean": 0.7403,
+          "chain_recovery_mean": 0.55157,
+          "pocket_diversity_mean": 0.07469,
+          "chain_diversity_mean": 0.23132
+        },
+        "covalent": {
+          "n": 13,
+          "pocket_recovery_median": 0.41739,
+          "pocket_recovery_mean": 0.46945,
+          "chain_recovery_mean": 0.5282,
+          "pocket_diversity_mean": 0.22221,
+          "chain_diversity_mean": 0.22499
+        },
+        "multi_ligand": {
+          "n": 17,
+          "pocket_recovery_median": 0.55385,
+          "pocket_recovery_mean": 0.53001,
+          "chain_recovery_mean": 0.5617,
+          "pocket_diversity_mean": 0.15612,
+          "chain_diversity_mean": 0.20858
+        },
+        "organic_small_mol": {
+          "n": 20,
+          "pocket_recovery_median": 0.56571,
+          "pocket_recovery_mean": 0.53082,
+          "chain_recovery_mean": 0.50887,
+          "pocket_diversity_mean": 0.16242,
+          "chain_diversity_mean": 0.25605
+        },
+        "short_peptide": {
+          "n": 15,
+          "pocket_recovery_median": 0.58571,
+          "pocket_recovery_mean": 0.56783,
+          "chain_recovery_mean": 0.55688,
+          "pocket_diversity_mean": 0.17673,
+          "chain_diversity_mean": 0.22556
+        }
+      },
+      "catalytic": {
+        "n_inner45_enzymes": 76,
+        "n_inner45_sites": 610,
+        "inner_45_mean": 0.62266,
+        "inner_45_micro": 0.63508,
+        "n_metal_enzymes": 17,
+        "n_metal_hcde_sites": 40,
+        "metal_hcde_exact_mean": 0.86902,
+        "metal_hcde_exact_micro": 0.81,
+        "metal_hcde_chem_mean": 0.89647,
+        "metal_hcde_chem_micro": 0.835,
+        "metal_hcde_ext_mean": 0.95882
+      }
+    },
+    "v3_m5_warm_8p2": {
+      "label": "V3-M5 On-Policy (8+2, 0.26/0.32, sb=-0.15)",
+      "elapsed_s": 38.9,
+      "enz81": {
+        "n": 81,
+        "pocket_recovery_median": 0.57143,
+        "pocket_recovery_mean": 0.56901,
+        "chain_recovery_mean": 0.54022,
+        "pocket_diversity_mean": 0.17074,
+        "chain_diversity_mean": 0.22879
+      },
+      "post12": {
+        "n": 12,
+        "pocket_recovery_median": 0.54615,
+        "pocket_recovery_mean": 0.57079,
+        "chain_recovery_mean": 0.55283,
+        "pocket_diversity_mean": 0.16031,
+        "chain_diversity_mean": 0.21163
+      },
+      "nonenz60": {
+        "n": 60,
+        "pocket_recovery_median": 0.61822,
+        "pocket_recovery_mean": 0.59067,
+        "chain_recovery_mean": 0.51221,
+        "pocket_diversity_mean": 0.1502,
+        "chain_diversity_mean": 0.26305,
+        "n_families": 7,
+        "pocket_recovery_7fam_macro": 0.56216
+      },
+      "by_modality": {
+        "catalytic_metal": {
+          "n": 16,
+          "pocket_recovery_median": 0.74464,
+          "pocket_recovery_mean": 0.7567,
+          "chain_recovery_mean": 0.55226,
+          "pocket_diversity_mean": 0.07096,
+          "chain_diversity_mean": 0.2257
+        },
+        "covalent": {
+          "n": 13,
+          "pocket_recovery_median": 0.41667,
+          "pocket_recovery_mean": 0.46198,
+          "chain_recovery_mean": 0.52881,
+          "pocket_diversity_mean": 0.24132,
+          "chain_diversity_mean": 0.22403
+        },
+        "multi_ligand": {
+          "n": 17,
+          "pocket_recovery_median": 0.5625,
+          "pocket_recovery_mean": 0.52783,
+          "chain_recovery_mean": 0.56266,
+          "pocket_diversity_mean": 0.17223,
+          "chain_diversity_mean": 0.20715
+        },
+        "organic_small_mol": {
+          "n": 20,
+          "pocket_recovery_median": 0.56905,
+          "pocket_recovery_mean": 0.52987,
+          "chain_recovery_mean": 0.50867,
+          "pocket_diversity_mean": 0.18372,
+          "chain_diversity_mean": 0.25128
+        },
+        "short_peptide": {
+          "n": 15,
+          "pocket_recovery_median": 0.59231,
+          "pocket_recovery_mean": 0.56041,
+          "chain_recovery_mean": 0.55392,
+          "pocket_diversity_mean": 0.19699,
+          "chain_diversity_mean": 0.23077
+        }
+      },
+      "catalytic": {
+        "n_inner45_enzymes": 76,
+        "n_inner45_sites": 610,
+        "inner_45_mean": 0.6231,
+        "inner_45_micro": 0.6323,
+        "n_metal_enzymes": 17,
+        "n_metal_hcde_sites": 40,
+        "metal_hcde_exact_mean": 0.88333,
+        "metal_hcde_exact_micro": 0.83,
+        "metal_hcde_chem_mean": 0.90804,
+        "metal_hcde_chem_micro": 0.8575,
+        "metal_hcde_ext_mean": 0.95745
+      }
+    },
+    "v3_m5_strict_3p1": {
+      "label": "V3-M5 On-Policy (3+1, 0.30/0.36, sb=0.00)",
+      "elapsed_s": 16.9,
+      "enz81": {
+        "n": 81,
+        "pocket_recovery_median": 0.57857,
+        "pocket_recovery_mean": 0.56554,
+        "chain_recovery_mean": 0.54033,
+        "pocket_diversity_mean": 0.16965,
+        "chain_diversity_mean": 0.21959
+      },
+      "post12": {
+        "n": 12,
+        "pocket_recovery_median": 0.53452,
+        "pocket_recovery_mean": 0.55613,
+        "chain_recovery_mean": 0.551,
+        "pocket_diversity_mean": 0.14743,
+        "chain_diversity_mean": 0.20422
+      },
+      "nonenz60": {
+        "n": 60,
+        "pocket_recovery_median": 0.62938,
+        "pocket_recovery_mean": 0.59943,
+        "chain_recovery_mean": 0.51414,
+        "pocket_diversity_mean": 0.14671,
+        "chain_diversity_mean": 0.24706,
+        "n_families": 7,
+        "pocket_recovery_7fam_macro": 0.57389
+      },
+      "by_modality": {
+        "catalytic_metal": {
+          "n": 16,
+          "pocket_recovery_median": 0.71964,
+          "pocket_recovery_mean": 0.73904,
+          "chain_recovery_mean": 0.55454,
+          "pocket_diversity_mean": 0.09186,
+          "chain_diversity_mean": 0.21274
+        },
+        "covalent": {
+          "n": 13,
+          "pocket_recovery_median": 0.43333,
+          "pocket_recovery_mean": 0.47014,
+          "chain_recovery_mean": 0.52735,
+          "pocket_diversity_mean": 0.22349,
+          "chain_diversity_mean": 0.21298
+        },
+        "multi_ligand": {
+          "n": 17,
+          "pocket_recovery_median": 0.55385,
+          "pocket_recovery_mean": 0.53193,
+          "chain_recovery_mean": 0.5605,
+          "pocket_diversity_mean": 0.16135,
+          "chain_diversity_mean": 0.20123
+        },
+        "organic_small_mol": {
+          "n": 20,
+          "pocket_recovery_median": 0.56238,
+          "pocket_recovery_mean": 0.52026,
+          "chain_recovery_mean": 0.509,
+          "pocket_diversity_mean": 0.19186,
+          "chain_diversity_mean": 0.24536
+        },
+        "short_peptide": {
+          "n": 15,
+          "pocket_recovery_median": 0.57857,
+          "pocket_recovery_mean": 0.56161,
+          "chain_recovery_mean": 0.55532,
+          "pocket_diversity_mean": 0.18579,
+          "chain_diversity_mean": 0.21904
+        }
+      },
+      "catalytic": {
+        "n_inner45_enzymes": 76,
+        "n_inner45_sites": 610,
+        "inner_45_mean": 0.61742,
+        "inner_45_micro": 0.62918,
+        "n_metal_enzymes": 17,
+        "n_metal_hcde_sites": 40,
+        "metal_hcde_exact_mean": 0.88255,
+        "metal_hcde_exact_micro": 0.8275,
+        "metal_hcde_chem_mean": 0.9002,
+        "metal_hcde_chem_micro": 0.8425,
+        "metal_hcde_ext_mean": 0.96059
+      }
+    },
+    "v3_m5_co_8p2": {
+      "label": "V3-M5 On-Policy (8+2, 0.26/0.32, sb=0.00)",
+      "elapsed_s": 38.7,
+      "enz81": {
+        "n": 81,
+        "pocket_recovery_median": 0.57857,
+        "pocket_recovery_mean": 0.56415,
+        "chain_recovery_mean": 0.54033,
+        "pocket_diversity_mean": 0.17237,
+        "chain_diversity_mean": 0.22776
+      },
+      "post12": {
+        "n": 12,
+        "pocket_recovery_median": 0.5744,
+        "pocket_recovery_mean": 0.56899,
+        "chain_recovery_mean": 0.55609,
+        "pocket_diversity_mean": 0.15677,
+        "chain_diversity_mean": 0.21038
+      },
+      "nonenz60": {
+        "n": 60,
+        "pocket_recovery_median": 0.61569,
+        "pocket_recovery_mean": 0.5926,
+        "chain_recovery_mean": 0.51111,
+        "pocket_diversity_mean": 0.13328,
+        "chain_diversity_mean": 0.26222,
+        "n_families": 7,
+        "pocket_recovery_7fam_macro": 0.56983
+      },
+      "by_modality": {
+        "catalytic_metal": {
+          "n": 16,
+          "pocket_recovery_median": 0.7325,
+          "pocket_recovery_mean": 0.74132,
+          "chain_recovery_mean": 0.5522,
+          "pocket_diversity_mean": 0.07071,
+          "chain_diversity_mean": 0.22199
+        },
+        "covalent": {
+          "n": 13,
+          "pocket_recovery_median": 0.4,
+          "pocket_recovery_mean": 0.45113,
+          "chain_recovery_mean": 0.52377,
+          "pocket_diversity_mean": 0.23624,
+          "chain_diversity_mean": 0.2232
+        },
+        "multi_ligand": {
+          "n": 17,
+          "pocket_recovery_median": 0.58261,
+          "pocket_recovery_mean": 0.5302,
+          "chain_recovery_mean": 0.56257,
+          "pocket_diversity_mean": 0.16975,
+          "chain_diversity_mean": 0.20725
+        },
+        "organic_small_mol": {
+          "n": 20,
+          "pocket_recovery_median": 0.56905,
+          "pocket_recovery_mean": 0.52695,
+          "chain_recovery_mean": 0.51269,
+          "pocket_diversity_mean": 0.18303,
+          "chain_diversity_mean": 0.24913
+        },
+        "short_peptide": {
+          "n": 15,
+          "pocket_recovery_median": 0.585,
+          "pocket_recovery_mean": 0.56122,
+          "chain_recovery_mean": 0.55365,
+          "pocket_diversity_mean": 0.21424,
+          "chain_diversity_mean": 0.23261
+        }
+      },
+      "catalytic": {
+        "n_inner45_enzymes": 76,
+        "n_inner45_sites": 610,
+        "inner_45_mean": 0.61751,
+        "inner_45_micro": 0.62869,
+        "n_metal_enzymes": 17,
+        "n_metal_hcde_sites": 40,
+        "metal_hcde_exact_mean": 0.86255,
+        "metal_hcde_exact_micro": 0.8075,
+        "metal_hcde_chem_mean": 0.90314,
+        "metal_hcde_chem_micro": 0.8475,
+        "metal_hcde_ext_mean": 0.96235
+      }
+    },
+    "v3_m5_co_5p1": {
+      "label": "V3-M5 On-Policy (5+1, 0.26/0.34, sb=0.00)",
+      "elapsed_s": 24.2,
+      "enz81": {
+        "n": 81,
+        "pocket_recovery_median": 0.5625,
+        "pocket_recovery_mean": 0.56016,
+        "chain_recovery_mean": 0.53974,
+        "pocket_diversity_mean": 0.17573,
+        "chain_diversity_mean": 0.23865
+      },
+      "post12": {
+        "n": 12,
+        "pocket_recovery_median": 0.56508,
+        "pocket_recovery_mean": 0.56224,
+        "chain_recovery_mean": 0.55246,
+        "pocket_diversity_mean": 0.16516,
+        "chain_diversity_mean": 0.2217
+      },
+      "nonenz60": {
+        "n": 60,
+        "pocket_recovery_median": 0.61325,
+        "pocket_recovery_mean": 0.5936,
+        "chain_recovery_mean": 0.51095,
+        "pocket_diversity_mean": 0.14285,
+        "chain_diversity_mean": 0.26819,
+        "n_families": 7,
+        "pocket_recovery_7fam_macro": 0.57268
+      },
+      "by_modality": {
+        "catalytic_metal": {
+          "n": 16,
+          "pocket_recovery_median": 0.72143,
+          "pocket_recovery_mean": 0.72712,
+          "chain_recovery_mean": 0.55086,
+          "pocket_diversity_mean": 0.10209,
+          "chain_diversity_mean": 0.23441
+        },
+        "covalent": {
+          "n": 13,
+          "pocket_recovery_median": 0.41667,
+          "pocket_recovery_mean": 0.45609,
+          "chain_recovery_mean": 0.5286,
+          "pocket_diversity_mean": 0.23026,
+          "chain_diversity_mean": 0.23077
+        },
+        "multi_ligand": {
+          "n": 17,
+          "pocket_recovery_median": 0.5625,
+          "pocket_recovery_mean": 0.52505,
+          "chain_recovery_mean": 0.55889,
+          "pocket_diversity_mean": 0.17759,
+          "chain_diversity_mean": 0.21675
+        },
+        "organic_small_mol": {
+          "n": 20,
+          "pocket_recovery_median": 0.54208,
+          "pocket_recovery_mean": 0.52031,
+          "chain_recovery_mean": 0.51021,
+          "pocket_diversity_mean": 0.17498,
+          "chain_diversity_mean": 0.26253
+        },
+        "short_peptide": {
+          "n": 15,
+          "pocket_recovery_median": 0.6,
+          "pocket_recovery_mean": 0.56517,
+          "chain_recovery_mean": 0.55523,
+          "pocket_diversity_mean": 0.20591,
+          "chain_diversity_mean": 0.24297
+        }
+      },
+      "catalytic": {
+        "n_inner45_enzymes": 76,
+        "n_inner45_sites": 610,
+        "inner_45_mean": 0.61846,
+        "inner_45_micro": 0.63148,
+        "n_metal_enzymes": 17,
+        "n_metal_hcde_sites": 40,
+        "metal_hcde_exact_mean": 0.86255,
+        "metal_hcde_exact_micro": 0.8075,
+        "metal_hcde_chem_mean": 0.9,
+        "metal_hcde_chem_micro": 0.8425,
+        "metal_hcde_ext_mean": 0.96314
+      }
+    }
+  },
+  "esmfold_81": {},
+  "protenix_ism_62": {
+    "official_ar": {
+      "name": "official_ar",
+      "k_per_enzyme": 2,
+      "ode_samples": 5,
+      "elapsed_s": 363.4,
+      "all62": {
+        "n_enzymes": 62,
+        "n_structures": 124,
+        "scTM": 0.916,
+        "scRMSD": 2.123,
+        "pkt_global": 1.528,
+        "pkt_local": 0.914,
+        "ligC": 6.866,
+        "ipTM": 0.7508,
+        "pTM": 0.8853,
+        "pLDDT": 88.17,
+        "pass_tm08": 93.55,
+        "pass_pktg2": 84.68,
+        "pass_lig3": 57.26,
+        "pass_phys_strict": 52.42,
+        "pass_holo_iptm07": 62.1
+      },
+      "post_lmpnn": {
+        "n_enzymes": 10,
+        "n_structures": 20,
+        "scTM": 0.8192,
+        "scRMSD": 3.953,
+        "pkt_global": 3.335,
+        "pkt_local": 1.667,
+        "ligC": 7.232,
+        "ipTM": 0.7305,
+        "pTM": 0.8036,
+        "pLDDT": 84.15,
+        "pass_tm08": 80.0,
+        "pass_pktg2": 70.0,
+        "pass_lig3": 40.0,
+        "pass_phys_strict": 40.0,
+        "pass_holo_iptm07": 60.0
+      },
+      "by_modality": {
+        "catalytic_metal": {
+          "n_enzymes": 14,
+          "n_structures": 28,
+          "scTM": 0.9517,
+          "scRMSD": 1.541,
+          "pkt_global": 0.953,
+          "pkt_local": 0.622,
+          "ligC": 4.501,
+          "ipTM": 0.8909,
+          "pTM": 0.9216,
+          "pLDDT": 90.54,
+          "pass_tm08": 100.0,
+          "pass_pktg2": 92.86,
+          "pass_lig3": 78.57,
+          "pass_phys_strict": 78.57,
+          "pass_holo_iptm07": 82.14
+        },
+        "covalent": {
+          "n_enzymes": 8,
+          "n_structures": 16,
+          "scTM": 0.9568,
+          "scRMSD": 1.296,
+          "pkt_global": 1.003,
+          "pkt_local": 0.699,
+          "ligC": 9.23,
+          "ipTM": 0.6753,
+          "pTM": 0.9058,
+          "pLDDT": 91.32,
+          "pass_tm08": 100.0,
+          "pass_pktg2": 87.5,
+          "pass_lig3": 31.25,
+          "pass_phys_strict": 25.0,
+          "pass_holo_iptm07": 50.0
+        },
+        "multi_ligand": {
+          "n_enzymes": 13,
+          "n_structures": 26,
+          "scTM": 0.8861,
+          "scRMSD": 2.918,
+          "pkt_global": 2.201,
+          "pkt_local": 1.253,
+          "ligC": 8.981,
+          "ipTM": 0.6909,
+          "pTM": 0.862,
+          "pLDDT": 86.71,
+          "pass_tm08": 88.46,
+          "pass_pktg2": 61.54,
+          "pass_lig3": 46.15,
+          "pass_phys_strict": 26.92,
+          "pass_holo_iptm07": 50.0
+        },
+        "organic_small_mol": {
+          "n_enzymes": 14,
+          "n_structures": 28,
+          "scTM": 0.9626,
+          "scRMSD": 1.408,
+          "pkt_global": 0.764,
+          "pkt_local": 0.477,
+          "ligC": 2.317,
+          "ipTM": 0.9113,
+          "pTM": 0.9206,
+          "pLDDT": 90.06,
+          "pass_tm08": 100.0,
+          "pass_pktg2": 100.0,
+          "pass_lig3": 92.86,
+          "pass_phys_strict": 92.86,
+          "pass_holo_iptm07": 85.71
+        },
+        "short_peptide": {
+          "n_enzymes": 13,
+          "n_structures": 26,
+          "scTM": 0.8321,
+          "scRMSD": 3.231,
+          "pkt_global": 2.624,
+          "pkt_local": 1.491,
+          "ligC": 10.74,
+          "ipTM": 0.5332,
+          "pTM": 0.8189,
+          "pLDDT": 83.08,
+          "pass_tm08": 80.77,
+          "pass_pktg2": 80.77,
+          "pass_lig3": 23.08,
+          "pass_phys_strict": 23.08,
+          "pass_holo_iptm07": 34.62
+        }
+      }
+    },
+    "v3_stage1_8p2": {
+      "name": "v3_stage1_8p2",
+      "k_per_enzyme": 2,
+      "ode_samples": 5,
+      "elapsed_s": 363.4,
+      "all62": {
+        "n_enzymes": 62,
+        "n_structures": 124,
+        "scTM": 0.917,
+        "scRMSD": 2.212,
+        "pkt_global": 1.637,
+        "pkt_local": 0.922,
+        "ligC": 7.747,
+        "ipTM": 0.7369,
+        "pTM": 0.8839,
+        "pLDDT": 87.67,
+        "pass_tm08": 92.74,
+        "pass_pktg2": 87.9,
+        "pass_lig3": 55.65,
+        "pass_phys_strict": 54.03,
+        "pass_holo_iptm07": 59.68
+      },
+      "post_lmpnn": {
+        "n_enzymes": 10,
+        "n_structures": 20,
+        "scTM": 0.8043,
+        "scRMSD": 4.396,
+        "pkt_global": 3.68,
+        "pkt_local": 1.59,
+        "ligC": 9.057,
+        "ipTM": 0.6725,
+        "pTM": 0.7904,
+        "pLDDT": 82.89,
+        "pass_tm08": 80.0,
+        "pass_pktg2": 70.0,
+        "pass_lig3": 40.0,
+        "pass_phys_strict": 40.0,
+        "pass_holo_iptm07": 50.0
+      },
+      "by_modality": {
+        "catalytic_metal": {
+          "n_enzymes": 14,
+          "n_structures": 28,
+          "scTM": 0.9523,
+          "scRMSD": 1.703,
+          "pkt_global": 0.926,
+          "pkt_local": 0.639,
+          "ligC": 4.546,
+          "ipTM": 0.8476,
+          "pTM": 0.9087,
+          "pLDDT": 89.46,
+          "pass_tm08": 100.0,
+          "pass_pktg2": 92.86,
+          "pass_lig3": 75.0,
+          "pass_phys_strict": 75.0,
+          "pass_holo_iptm07": 78.57
+        },
+        "covalent": {
+          "n_enzymes": 8,
+          "n_structures": 16,
+          "scTM": 0.9523,
+          "scRMSD": 1.429,
+          "pkt_global": 0.982,
+          "pkt_local": 0.711,
+          "ligC": 12.265,
+          "ipTM": 0.6526,
+          "pTM": 0.8965,
+          "pLDDT": 90.48,
+          "pass_tm08": 93.75,
+          "pass_pktg2": 93.75,
+          "pass_lig3": 25.0,
+          "pass_phys_strict": 25.0,
+          "pass_holo_iptm07": 37.5
+        },
+        "multi_ligand": {
+          "n_enzymes": 13,
+          "n_structures": 26,
+          "scTM": 0.8894,
+          "scRMSD": 3.019,
+          "pkt_global": 2.394,
+          "pkt_local": 1.144,
+          "ligC": 8.874,
+          "ipTM": 0.6772,
+          "pTM": 0.8691,
+          "pLDDT": 87.05,
+          "pass_tm08": 88.46,
+          "pass_pktg2": 76.92,
+          "pass_lig3": 42.31,
+          "pass_phys_strict": 38.46,
+          "pass_holo_iptm07": 42.31
+        },
+        "organic_small_mol": {
+          "n_enzymes": 14,
+          "n_structures": 28,
+          "scTM": 0.9528,
+          "scRMSD": 1.681,
+          "pkt_global": 0.907,
+          "pkt_local": 0.559,
+          "ligC": 2.495,
+          "ipTM": 0.9216,
+          "pTM": 0.9156,
+          "pLDDT": 89.03,
+          "pass_tm08": 100.0,
+          "pass_pktg2": 96.43,
+          "pass_lig3": 92.86,
+          "pass_phys_strict": 89.29,
+          "pass_holo_iptm07": 92.86
+        },
+        "short_peptide": {
+          "n_enzymes": 13,
+          "n_structures": 26,
+          "scTM": 0.8465,
+          "scRMSD": 3.007,
+          "pkt_global": 2.837,
+          "pkt_local": 1.523,
+          "ligC": 12.944,
+          "ipTM": 0.5304,
+          "pTM": 0.8301,
+          "pLDDT": 83.15,
+          "pass_tm08": 80.77,
+          "pass_pktg2": 80.77,
+          "pass_lig3": 26.92,
+          "pass_phys_strict": 26.92,
+          "pass_holo_iptm07": 34.62
+        }
+      }
+    },
+    "v3_stage2_8p2": {
+      "name": "v3_stage2_8p2",
+      "k_per_enzyme": 2,
+      "ode_samples": 5,
+      "elapsed_s": 359.5,
+      "all62": {
+        "n_enzymes": 62,
+        "n_structures": 124,
+        "scTM": 0.9231,
+        "scRMSD": 2.015,
+        "pkt_global": 1.49,
+        "pkt_local": 0.839,
+        "ligC": 7.581,
+        "ipTM": 0.7403,
+        "pTM": 0.8923,
+        "pLDDT": 88.37,
+        "pass_tm08": 92.74,
+        "pass_pktg2": 83.87,
+        "pass_lig3": 54.84,
+        "pass_phys_strict": 52.42,
+        "pass_holo_iptm07": 57.26
+      },
+      "post_lmpnn": {
+        "n_enzymes": 10,
+        "n_structures": 20,
+        "scTM": 0.8335,
+        "scRMSD": 3.618,
+        "pkt_global": 2.896,
+        "pkt_local": 1.13,
+        "ligC": 7.277,
+        "ipTM": 0.707,
+        "pTM": 0.8166,
+        "pLDDT": 85.0,
+        "pass_tm08": 80.0,
+        "pass_pktg2": 65.0,
+        "pass_lig3": 50.0,
+        "pass_phys_strict": 50.0,
+        "pass_holo_iptm07": 50.0
+      },
+      "by_modality": {
+        "catalytic_metal": {
+          "n_enzymes": 14,
+          "n_structures": 28,
+          "scTM": 0.9497,
+          "scRMSD": 1.634,
+          "pkt_global": 0.936,
+          "pkt_local": 0.654,
+          "ligC": 4.915,
+          "ipTM": 0.8599,
+          "pTM": 0.912,
+          "pLDDT": 89.36,
+          "pass_tm08": 100.0,
+          "pass_pktg2": 92.86,
+          "pass_lig3": 71.43,
+          "pass_phys_strict": 71.43,
+          "pass_holo_iptm07": 78.57
+        },
+        "covalent": {
+          "n_enzymes": 8,
+          "n_structures": 16,
+          "scTM": 0.9567,
+          "scRMSD": 1.251,
+          "pkt_global": 0.957,
+          "pkt_local": 0.685,
+          "ligC": 13.643,
+          "ipTM": 0.6583,
+          "pTM": 0.8943,
+          "pLDDT": 90.36,
+          "pass_tm08": 100.0,
+          "pass_pktg2": 100.0,
+          "pass_lig3": 37.5,
+          "pass_phys_strict": 37.5,
+          "pass_holo_iptm07": 37.5
+        },
+        "multi_ligand": {
+          "n_enzymes": 13,
+          "n_structures": 26,
+          "scTM": 0.9068,
+          "scRMSD": 2.736,
+          "pkt_global": 2.203,
+          "pkt_local": 1.177,
+          "ligC": 8.631,
+          "ipTM": 0.677,
+          "pTM": 0.8693,
+          "pLDDT": 87.23,
+          "pass_tm08": 96.15,
+          "pass_pktg2": 69.23,
+          "pass_lig3": 50.0,
+          "pass_phys_strict": 38.46,
+          "pass_holo_iptm07": 38.46
+        },
+        "organic_small_mol": {
+          "n_enzymes": 14,
+          "n_structures": 28,
+          "scTM": 0.9519,
+          "scRMSD": 1.546,
+          "pkt_global": 0.926,
+          "pkt_local": 0.6,
+          "ligC": 2.473,
+          "ipTM": 0.9139,
+          "pTM": 0.9144,
+          "pLDDT": 89.23,
+          "pass_tm08": 96.43,
+          "pass_pktg2": 89.29,
+          "pass_lig3": 85.71,
+          "pass_phys_strict": 85.71,
+          "pass_holo_iptm07": 92.86
+        },
+        "short_peptide": {
+          "n_enzymes": 13,
+          "n_structures": 26,
+          "scTM": 0.8593,
+          "scRMSD": 2.68,
+          "pkt_global": 2.308,
+          "pkt_local": 1.051,
+          "ligC": 11.171,
+          "ipTM": 0.5382,
+          "pTM": 0.8691,
+          "pLDDT": 86.32,
+          "pass_tm08": 73.08,
+          "pass_pktg2": 73.08,
+          "pass_lig3": 19.23,
+          "pass_phys_strict": 19.23,
+          "pass_holo_iptm07": 26.92
+        }
+      }
+    },
+    "v3_m5_warm_8p2": {
+      "name": "v3_m5_warm_8p2",
+      "k_per_enzyme": 2,
+      "ode_samples": 5,
+      "elapsed_s": 359.5,
+      "all62": {
+        "n_enzymes": 62,
+        "n_structures": 124,
+        "scTM": 0.925,
+        "scRMSD": 2.045,
+        "pkt_global": 1.344,
+        "pkt_local": 0.788,
+        "ligC": 7.512,
+        "ipTM": 0.748,
+        "pTM": 0.8906,
+        "pLDDT": 88.14,
+        "pass_tm08": 92.74,
+        "pass_pktg2": 86.29,
+        "pass_lig3": 60.48,
+        "pass_phys_strict": 56.45,
+        "pass_holo_iptm07": 60.48
+      },
+      "post_lmpnn": {
+        "n_enzymes": 10,
+        "n_structures": 20,
+        "scTM": 0.8388,
+        "scRMSD": 3.605,
+        "pkt_global": 2.218,
+        "pkt_local": 1.023,
+        "ligC": 6.374,
+        "ipTM": 0.6988,
+        "pTM": 0.8226,
+        "pLDDT": 85.01,
+        "pass_tm08": 70.0,
+        "pass_pktg2": 60.0,
+        "pass_lig3": 50.0,
+        "pass_phys_strict": 45.0,
+        "pass_holo_iptm07": 60.0
+      },
+      "by_modality": {
+        "catalytic_metal": {
+          "n_enzymes": 14,
+          "n_structures": 28,
+          "scTM": 0.9557,
+          "scRMSD": 1.635,
+          "pkt_global": 0.933,
+          "pkt_local": 0.635,
+          "ligC": 4.349,
+          "ipTM": 0.8471,
+          "pTM": 0.9168,
+          "pLDDT": 89.78,
+          "pass_tm08": 100.0,
+          "pass_pktg2": 92.86,
+          "pass_lig3": 82.14,
+          "pass_phys_strict": 78.57,
+          "pass_holo_iptm07": 75.0
+        },
+        "covalent": {
+          "n_enzymes": 8,
+          "n_structures": 16,
+          "scTM": 0.9594,
+          "scRMSD": 1.264,
+          "pkt_global": 1.055,
+          "pkt_local": 0.677,
+          "ligC": 13.627,
+          "ipTM": 0.6742,
+          "pTM": 0.8975,
+          "pLDDT": 90.41,
+          "pass_tm08": 100.0,
+          "pass_pktg2": 100.0,
+          "pass_lig3": 37.5,
+          "pass_phys_strict": 37.5,
+          "pass_holo_iptm07": 50.0
+        },
+        "multi_ligand": {
+          "n_enzymes": 13,
+          "n_structures": 26,
+          "scTM": 0.9088,
+          "scRMSD": 2.563,
+          "pkt_global": 1.872,
+          "pkt_local": 1.144,
+          "ligC": 8.602,
+          "ipTM": 0.6948,
+          "pTM": 0.8686,
+          "pLDDT": 87.05,
+          "pass_tm08": 92.31,
+          "pass_pktg2": 76.92,
+          "pass_lig3": 53.85,
+          "pass_phys_strict": 38.46,
+          "pass_holo_iptm07": 50.0
+        },
+        "organic_small_mol": {
+          "n_enzymes": 14,
+          "n_structures": 28,
+          "scTM": 0.948,
+          "scRMSD": 1.695,
+          "pkt_global": 0.881,
+          "pkt_local": 0.516,
+          "ligC": 2.461,
+          "ipTM": 0.9185,
+          "pTM": 0.9124,
+          "pLDDT": 88.75,
+          "pass_tm08": 92.86,
+          "pass_pktg2": 89.29,
+          "pass_lig3": 89.29,
+          "pass_phys_strict": 89.29,
+          "pass_holo_iptm07": 89.29
+        },
+        "short_peptide": {
+          "n_enzymes": 13,
+          "n_structures": 26,
+          "scTM": 0.862,
+          "scRMSD": 2.824,
+          "pkt_global": 1.934,
+          "pkt_local": 0.961,
+          "ligC": 11.503,
+          "ipTM": 0.556,
+          "pTM": 0.8565,
+          "pLDDT": 85.42,
+          "pass_tm08": 80.77,
+          "pass_pktg2": 76.92,
+          "pass_lig3": 26.92,
+          "pass_phys_strict": 26.92,
+          "pass_holo_iptm07": 30.77
+        }
+      }
+    },
+    "v3_m5_strict_3p1": {
+      "name": "v3_m5_strict_3p1",
+      "k_per_enzyme": 2,
+      "ode_samples": 5,
+      "elapsed_s": 356.1,
+      "all62": {
+        "n_enzymes": 62,
+        "n_structures": 124,
+        "scTM": 0.9154,
+        "scRMSD": 2.183,
+        "pkt_global": 1.53,
+        "pkt_local": 0.815,
+        "ligC": 7.399,
+        "ipTM": 0.7371,
+        "pTM": 0.8849,
+        "pLDDT": 87.64,
+        "pass_tm08": 91.94,
+        "pass_pktg2": 84.68,
+        "pass_lig3": 57.26,
+        "pass_phys_strict": 53.23,
+        "pass_holo_iptm07": 60.48
+      },
+      "post_lmpnn": {
+        "n_enzymes": 10,
+        "n_structures": 20,
+        "scTM": 0.8116,
+        "scRMSD": 4.136,
+        "pkt_global": 3.058,
+        "pkt_local": 1.177,
+        "ligC": 7.735,
+        "ipTM": 0.7111,
+        "pTM": 0.8111,
+        "pLDDT": 84.02,
+        "pass_tm08": 75.0,
+        "pass_pktg2": 65.0,
+        "pass_lig3": 50.0,
+        "pass_phys_strict": 50.0,
+        "pass_holo_iptm07": 60.0
+      },
+      "by_modality": {
+        "catalytic_metal": {
+          "n_enzymes": 14,
+          "n_structures": 28,
+          "scTM": 0.9474,
+          "scRMSD": 1.786,
+          "pkt_global": 0.922,
+          "pkt_local": 0.608,
+          "ligC": 4.386,
+          "ipTM": 0.8641,
+          "pTM": 0.9128,
+          "pLDDT": 89.49,
+          "pass_tm08": 100.0,
+          "pass_pktg2": 92.86,
+          "pass_lig3": 78.57,
+          "pass_phys_strict": 78.57,
+          "pass_holo_iptm07": 78.57
+        },
+        "covalent": {
+          "n_enzymes": 8,
+          "n_structures": 16,
+          "scTM": 0.9578,
+          "scRMSD": 1.329,
+          "pkt_global": 1.003,
+          "pkt_local": 0.652,
+          "ligC": 11.844,
+          "ipTM": 0.6744,
+          "pTM": 0.8998,
+          "pLDDT": 90.7,
+          "pass_tm08": 100.0,
+          "pass_pktg2": 100.0,
+          "pass_lig3": 31.25,
+          "pass_phys_strict": 31.25,
+          "pass_holo_iptm07": 56.25
+        },
+        "multi_ligand": {
+          "n_enzymes": 13,
+          "n_structures": 26,
+          "scTM": 0.8951,
+          "scRMSD": 2.801,
+          "pkt_global": 2.129,
+          "pkt_local": 1.112,
+          "ligC": 8.742,
+          "ipTM": 0.6793,
+          "pTM": 0.8619,
+          "pLDDT": 86.37,
+          "pass_tm08": 92.31,
+          "pass_pktg2": 65.38,
+          "pass_lig3": 42.31,
+          "pass_phys_strict": 23.08,
+          "pass_holo_iptm07": 42.31
+        },
+        "organic_small_mol": {
+          "n_enzymes": 14,
+          "n_structures": 28,
+          "scTM": 0.9542,
+          "scRMSD": 1.569,
+          "pkt_global": 0.818,
+          "pkt_local": 0.48,
+          "ligC": 2.534,
+          "ipTM": 0.9189,
+          "pTM": 0.9162,
+          "pLDDT": 88.95,
+          "pass_tm08": 96.43,
+          "pass_pktg2": 96.43,
+          "pass_lig3": 89.29,
+          "pass_phys_strict": 89.29,
+          "pass_holo_iptm07": 92.86
+        },
+        "short_peptide": {
+          "n_enzymes": 13,
+          "n_structures": 26,
+          "scTM": 0.8333,
+          "scRMSD": 3.182,
+          "pkt_global": 2.675,
+          "pkt_local": 1.201,
+          "ligC": 11.808,
+          "ipTM": 0.5009,
+          "pTM": 0.8348,
+          "pLDDT": 83.62,
+          "pass_tm08": 73.08,
+          "pass_pktg2": 73.08,
+          "pass_lig3": 30.77,
+          "pass_phys_strict": 30.77,
+          "pass_holo_iptm07": 26.92
+        }
+      }
+    },
+    "v3_m5_co_8p2": {
+      "name": "v3_m5_co_8p2",
+      "k_per_enzyme": 2,
+      "ode_samples": 5,
+      "elapsed_s": 356.1,
+      "all62": {
+        "n_enzymes": 62,
+        "n_structures": 124,
+        "scTM": 0.9267,
+        "scRMSD": 1.999,
+        "pkt_global": 1.478,
+        "pkt_local": 0.85,
+        "ligC": 7.626,
+        "ipTM": 0.7544,
+        "pTM": 0.8932,
+        "pLDDT": 88.2,
+        "pass_tm08": 92.74,
+        "pass_pktg2": 86.29,
+        "pass_lig3": 57.26,
+        "pass_phys_strict": 55.65,
+        "pass_holo_iptm07": 61.29
+      },
+      "post_lmpnn": {
+        "n_enzymes": 10,
+        "n_structures": 20,
+        "scTM": 0.853,
+        "scRMSD": 3.306,
+        "pkt_global": 2.951,
+        "pkt_local": 1.265,
+        "ligC": 8.08,
+        "ipTM": 0.7174,
+        "pTM": 0.8202,
+        "pLDDT": 84.57,
+        "pass_tm08": 80.0,
+        "pass_pktg2": 70.0,
+        "pass_lig3": 50.0,
+        "pass_phys_strict": 50.0,
+        "pass_holo_iptm07": 60.0
+      },
+      "by_modality": {
+        "catalytic_metal": {
+          "n_enzymes": 14,
+          "n_structures": 28,
+          "scTM": 0.9554,
+          "scRMSD": 1.522,
+          "pkt_global": 0.925,
+          "pkt_local": 0.679,
+          "ligC": 5.813,
+          "ipTM": 0.8689,
+          "pTM": 0.9141,
+          "pLDDT": 89.69,
+          "pass_tm08": 100.0,
+          "pass_pktg2": 92.86,
+          "pass_lig3": 78.57,
+          "pass_phys_strict": 78.57,
+          "pass_holo_iptm07": 78.57
+        },
+        "covalent": {
+          "n_enzymes": 8,
+          "n_structures": 16,
+          "scTM": 0.9587,
+          "scRMSD": 1.308,
+          "pkt_global": 0.921,
+          "pkt_local": 0.615,
+          "ligC": 12.186,
+          "ipTM": 0.6908,
+          "pTM": 0.8991,
+          "pLDDT": 90.18,
+          "pass_tm08": 100.0,
+          "pass_pktg2": 100.0,
+          "pass_lig3": 37.5,
+          "pass_phys_strict": 37.5,
+          "pass_holo_iptm07": 56.25
+        },
+        "multi_ligand": {
+          "n_enzymes": 13,
+          "n_structures": 26,
+          "scTM": 0.9068,
+          "scRMSD": 2.634,
+          "pkt_global": 2.13,
+          "pkt_local": 1.149,
+          "ligC": 8.129,
+          "ipTM": 0.6944,
+          "pTM": 0.8712,
+          "pLDDT": 86.97,
+          "pass_tm08": 88.46,
+          "pass_pktg2": 73.08,
+          "pass_lig3": 46.15,
+          "pass_phys_strict": 38.46,
+          "pass_holo_iptm07": 46.15
+        },
+        "organic_small_mol": {
+          "n_enzymes": 14,
+          "n_structures": 28,
+          "scTM": 0.9597,
+          "scRMSD": 1.514,
+          "pkt_global": 0.927,
+          "pkt_local": 0.568,
+          "ligC": 2.458,
+          "ipTM": 0.9194,
+          "pTM": 0.9174,
+          "pLDDT": 89.33,
+          "pass_tm08": 100.0,
+          "pass_pktg2": 92.86,
+          "pass_lig3": 85.71,
+          "pass_phys_strict": 85.71,
+          "pass_holo_iptm07": 89.29
+        },
+        "short_peptide": {
+          "n_enzymes": 13,
+          "n_structures": 26,
+          "scTM": 0.8606,
+          "scRMSD": 2.823,
+          "pkt_global": 2.357,
+          "pkt_local": 1.185,
+          "ligC": 11.835,
+          "ipTM": 0.5528,
+          "pTM": 0.8628,
+          "pLDDT": 85.39,
+          "pass_tm08": 76.92,
+          "pass_pktg2": 76.92,
+          "pass_lig3": 26.92,
+          "pass_phys_strict": 26.92,
+          "pass_holo_iptm07": 30.77
+        }
+      }
+    },
+    "v3_m5_co_5p1": {
+      "name": "v3_m5_co_5p1",
+      "k_per_enzyme": 2,
+      "ode_samples": 5,
+      "elapsed_s": 347.5,
+      "all62": {
+        "n_enzymes": 62,
+        "n_structures": 124,
+        "scTM": 0.9157,
+        "scRMSD": 2.177,
+        "pkt_global": 1.532,
+        "pkt_local": 0.856,
+        "ligC": 7.175,
+        "ipTM": 0.7434,
+        "pTM": 0.8866,
+        "pLDDT": 87.88,
+        "pass_tm08": 92.74,
+        "pass_pktg2": 87.1,
+        "pass_lig3": 55.65,
+        "pass_phys_strict": 52.42,
+        "pass_holo_iptm07": 60.48
+      },
+      "post_lmpnn": {
+        "n_enzymes": 10,
+        "n_structures": 20,
+        "scTM": 0.8171,
+        "scRMSD": 4.185,
+        "pkt_global": 3.046,
+        "pkt_local": 1.195,
+        "ligC": 6.458,
+        "ipTM": 0.6963,
+        "pTM": 0.8151,
+        "pLDDT": 84.35,
+        "pass_tm08": 75.0,
+        "pass_pktg2": 65.0,
+        "pass_lig3": 45.0,
+        "pass_phys_strict": 45.0,
+        "pass_holo_iptm07": 55.0
+      },
+      "by_modality": {
+        "catalytic_metal": {
+          "n_enzymes": 14,
+          "n_structures": 28,
+          "scTM": 0.9267,
+          "scRMSD": 1.973,
+          "pkt_global": 1.038,
+          "pkt_local": 0.659,
+          "ligC": 4.598,
+          "ipTM": 0.8549,
+          "pTM": 0.8925,
+          "pLDDT": 88.13,
+          "pass_tm08": 96.43,
+          "pass_pktg2": 89.29,
+          "pass_lig3": 75.0,
+          "pass_phys_strict": 75.0,
+          "pass_holo_iptm07": 75.0
+        },
+        "covalent": {
+          "n_enzymes": 8,
+          "n_structures": 16,
+          "scTM": 0.962,
+          "scRMSD": 1.21,
+          "pkt_global": 0.882,
+          "pkt_local": 0.616,
+          "ligC": 10.737,
+          "ipTM": 0.6576,
+          "pTM": 0.8935,
+          "pLDDT": 90.24,
+          "pass_tm08": 100.0,
+          "pass_pktg2": 100.0,
+          "pass_lig3": 31.25,
+          "pass_phys_strict": 31.25,
+          "pass_holo_iptm07": 43.75
+        },
+        "multi_ligand": {
+          "n_enzymes": 13,
+          "n_structures": 26,
+          "scTM": 0.8902,
+          "scRMSD": 2.944,
+          "pkt_global": 2.453,
+          "pkt_local": 1.361,
+          "ligC": 8.491,
+          "ipTM": 0.7023,
+          "pTM": 0.8717,
+          "pLDDT": 87.02,
+          "pass_tm08": 92.31,
+          "pass_pktg2": 73.08,
+          "pass_lig3": 50.0,
+          "pass_phys_strict": 34.62,
+          "pass_holo_iptm07": 50.0
+        },
+        "organic_small_mol": {
+          "n_enzymes": 14,
+          "n_structures": 28,
+          "scTM": 0.9527,
+          "scRMSD": 1.679,
+          "pkt_global": 0.781,
+          "pkt_local": 0.447,
+          "ligC": 2.295,
+          "ipTM": 0.913,
+          "pTM": 0.9154,
+          "pLDDT": 89.32,
+          "pass_tm08": 96.43,
+          "pass_pktg2": 96.43,
+          "pass_lig3": 85.71,
+          "pass_phys_strict": 85.71,
+          "pass_holo_iptm07": 89.29
+        },
+        "short_peptide": {
+          "n_enzymes": 13,
+          "n_structures": 26,
+          "scTM": 0.861,
+          "scRMSD": 2.763,
+          "pkt_global": 2.352,
+          "pkt_local": 1.153,
+          "ligC": 11.696,
+          "ipTM": 0.5345,
+          "pTM": 0.8598,
+          "pLDDT": 85.46,
+          "pass_tm08": 80.77,
+          "pass_pktg2": 80.77,
+          "pass_lig3": 23.08,
+          "pass_phys_strict": 23.08,
+          "pass_holo_iptm07": 34.62
+        }
+      }
+    }
+  },
+  "bootstrap_vs_official_ar": {
+    "esmfold_81": {},
+    "protenix_ism_62": {
+      "v3_stage1_8p2": {
+        "scTM": {
+          "n": 62,
+          "mean_delta": 0.001,
+          "ci95": [
+            -0.007,
+            0.011
+          ],
+          "sig_p05": false,
+          "wins": 32,
+          "ties": 0,
+          "losses": 30
+        },
+        "scRMSD": {
+          "n": 62,
+          "mean_delta": 0.0896,
+          "ci95": [
+            -0.1055,
+            0.2735
+          ],
+          "sig_p05": false,
+          "wins": 32,
+          "ties": 0,
+          "losses": 30
+        },
+        "pkt_global": {
+          "n": 62,
+          "mean_delta": 0.109,
+          "ci95": [
+            -0.0853,
+            0.3663
+          ],
+          "sig_p05": false,
+          "wins": 32,
+          "ties": 0,
+          "losses": 30
+        },
+        "ligC": {
+          "n": 62,
+          "mean_delta": 0.8819,
+          "ci95": [
+            0.0406,
+            1.831
+          ],
+          "sig_p05": true,
+          "wins": 34,
+          "ties": 0,
+          "losses": 28
+        },
+        "ipTM": {
+          "n": 62,
+          "mean_delta": -0.0139,
+          "ci95": [
+            -0.0373,
+            0.0073
+          ],
+          "sig_p05": false,
+          "wins": 31,
+          "ties": 0,
+          "losses": 31
+        },
+        "pass_lig3": {
+          "n": 62,
+          "mean_delta": -1.6129,
+          "ci95": [
+            -5.6452,
+            3.2258
+          ],
+          "sig_p05": false,
+          "wins": 1,
+          "ties": 57,
+          "losses": 4
+        },
+        "pass_phys_strict": {
+          "n": 62,
+          "mean_delta": 1.6129,
+          "ci95": [
+            -4.0323,
+            8.0645
+          ],
+          "sig_p05": false,
+          "wins": 4,
+          "ties": 54,
+          "losses": 4
+        },
+        "pass_holo_iptm07": {
+          "n": 62,
+          "mean_delta": -2.4194,
+          "ci95": [
+            -8.871,
+            4.0323
+          ],
+          "sig_p05": false,
+          "wins": 3,
+          "ties": 54,
+          "losses": 5
+        }
+      },
+      "v3_stage2_8p2": {
+        "scTM": {
+          "n": 62,
+          "mean_delta": 0.0071,
+          "ci95": [
+            -0.0064,
+            0.0246
+          ],
+          "sig_p05": false,
+          "wins": 30,
+          "ties": 0,
+          "losses": 32
+        },
+        "scRMSD": {
+          "n": 62,
+          "mean_delta": -0.1075,
+          "ci95": [
+            -0.4171,
+            0.1235
+          ],
+          "sig_p05": false,
+          "wins": 33,
+          "ties": 0,
+          "losses": 29
+        },
+        "pkt_global": {
+          "n": 62,
+          "mean_delta": -0.0385,
+          "ci95": [
+            -0.2937,
+            0.1551
+          ],
+          "sig_p05": false,
+          "wins": 31,
+          "ties": 0,
+          "losses": 31
+        },
+        "ligC": {
+          "n": 62,
+          "mean_delta": 0.7153,
+          "ci95": [
+            -0.1109,
+            1.6057
+          ],
+          "sig_p05": false,
+          "wins": 32,
+          "ties": 0,
+          "losses": 30
+        },
+        "ipTM": {
+          "n": 62,
+          "mean_delta": -0.0105,
+          "ci95": [
+            -0.0321,
+            0.0106
+          ],
+          "sig_p05": false,
+          "wins": 29,
+          "ties": 1,
+          "losses": 32
+        },
+        "pass_lig3": {
+          "n": 62,
+          "mean_delta": -2.4194,
+          "ci95": [
+            -9.6774,
+            4.8387
+          ],
+          "sig_p05": false,
+          "wins": 3,
+          "ties": 53,
+          "losses": 6
+        },
+        "pass_phys_strict": {
+          "n": 62,
+          "mean_delta": 0.0,
+          "ci95": [
+            -8.0645,
+            8.0645
+          ],
+          "sig_p05": false,
+          "wins": 5,
+          "ties": 51,
+          "losses": 6
+        },
+        "pass_holo_iptm07": {
+          "n": 62,
+          "mean_delta": -4.8387,
+          "ci95": [
+            -11.2903,
+            0.8065
+          ],
+          "sig_p05": false,
+          "wins": 1,
+          "ties": 55,
+          "losses": 6
+        }
+      },
+      "v3_m5_warm_8p2": {
+        "scTM": {
+          "n": 62,
+          "mean_delta": 0.009,
+          "ci95": [
+            -0.0013,
+            0.0211
+          ],
+          "sig_p05": false,
+          "wins": 31,
+          "ties": 0,
+          "losses": 31
+        },
+        "scRMSD": {
+          "n": 62,
+          "mean_delta": -0.078,
+          "ci95": [
+            -0.275,
+            0.0927
+          ],
+          "sig_p05": false,
+          "wins": 34,
+          "ties": 0,
+          "losses": 28
+        },
+        "pkt_global": {
+          "n": 62,
+          "mean_delta": -0.1844,
+          "ci95": [
+            -0.5604,
+            0.0535
+          ],
+          "sig_p05": false,
+          "wins": 29,
+          "ties": 0,
+          "losses": 33
+        },
+        "ligC": {
+          "n": 62,
+          "mean_delta": 0.646,
+          "ci95": [
+            -0.0136,
+            1.4041
+          ],
+          "sig_p05": false,
+          "wins": 35,
+          "ties": 0,
+          "losses": 27
+        },
+        "ipTM": {
+          "n": 62,
+          "mean_delta": -0.0028,
+          "ci95": [
+            -0.0228,
+            0.0167
+          ],
+          "sig_p05": false,
+          "wins": 29,
+          "ties": 0,
+          "losses": 33
+        },
+        "pass_lig3": {
+          "n": 62,
+          "mean_delta": 3.2258,
+          "ci95": [
+            -2.4194,
+            9.6774
+          ],
+          "sig_p05": false,
+          "wins": 5,
+          "ties": 54,
+          "losses": 3
+        },
+        "pass_phys_strict": {
+          "n": 62,
+          "mean_delta": 4.0323,
+          "ci95": [
+            -2.4194,
+            10.4839
+          ],
+          "sig_p05": false,
+          "wins": 7,
+          "ties": 51,
+          "losses": 4
+        },
+        "pass_holo_iptm07": {
+          "n": 62,
+          "mean_delta": -1.6129,
+          "ci95": [
+            -5.6452,
+            2.4194
+          ],
+          "sig_p05": false,
+          "wins": 2,
+          "ties": 56,
+          "losses": 4
+        }
+      },
+      "v3_m5_strict_3p1": {
+        "scTM": {
+          "n": 62,
+          "mean_delta": -0.0006,
+          "ci95": [
+            -0.0104,
+            0.0105
+          ],
+          "sig_p05": false,
+          "wins": 27,
+          "ties": 0,
+          "losses": 35
+        },
+        "scRMSD": {
+          "n": 62,
+          "mean_delta": 0.0609,
+          "ci95": [
+            -0.1408,
+            0.2277
+          ],
+          "sig_p05": false,
+          "wins": 37,
+          "ties": 0,
+          "losses": 25
+        },
+        "pkt_global": {
+          "n": 62,
+          "mean_delta": 0.001,
+          "ci95": [
+            -0.2178,
+            0.2138
+          ],
+          "sig_p05": false,
+          "wins": 31,
+          "ties": 0,
+          "losses": 31
+        },
+        "ligC": {
+          "n": 62,
+          "mean_delta": 0.534,
+          "ci95": [
+            -0.007,
+            1.1603
+          ],
+          "sig_p05": false,
+          "wins": 35,
+          "ties": 0,
+          "losses": 27
+        },
+        "ipTM": {
+          "n": 62,
+          "mean_delta": -0.0137,
+          "ci95": [
+            -0.0352,
+            0.0067
+          ],
+          "sig_p05": false,
+          "wins": 29,
+          "ties": 0,
+          "losses": 33
+        },
+        "pass_lig3": {
+          "n": 62,
+          "mean_delta": 0.0,
+          "ci95": [
+            -4.8387,
+            4.8387
+          ],
+          "sig_p05": false,
+          "wins": 3,
+          "ties": 55,
+          "losses": 4
+        },
+        "pass_phys_strict": {
+          "n": 62,
+          "mean_delta": 0.8065,
+          "ci95": [
+            -4.8387,
+            7.2581
+          ],
+          "sig_p05": false,
+          "wins": 4,
+          "ties": 53,
+          "losses": 5
+        },
+        "pass_holo_iptm07": {
+          "n": 62,
+          "mean_delta": -1.6129,
+          "ci95": [
+            -7.2581,
+            4.0323
+          ],
+          "sig_p05": false,
+          "wins": 2,
+          "ties": 56,
+          "losses": 4
+        }
+      },
+      "v3_m5_co_8p2": {
+        "scTM": {
+          "n": 62,
+          "mean_delta": 0.0108,
+          "ci95": [
+            -0.0009,
+            0.0263
+          ],
+          "sig_p05": false,
+          "wins": 34,
+          "ties": 0,
+          "losses": 28
+        },
+        "scRMSD": {
+          "n": 62,
+          "mean_delta": -0.1239,
+          "ci95": [
+            -0.3734,
+            0.0738
+          ],
+          "sig_p05": false,
+          "wins": 33,
+          "ties": 0,
+          "losses": 29
+        },
+        "pkt_global": {
+          "n": 62,
+          "mean_delta": -0.0506,
+          "ci95": [
+            -0.2381,
+            0.0912
+          ],
+          "sig_p05": false,
+          "wins": 31,
+          "ties": 0,
+          "losses": 31
+        },
+        "ligC": {
+          "n": 62,
+          "mean_delta": 0.7606,
+          "ci95": [
+            -0.0126,
+            1.6428
+          ],
+          "sig_p05": false,
+          "wins": 31,
+          "ties": 0,
+          "losses": 31
+        },
+        "ipTM": {
+          "n": 62,
+          "mean_delta": 0.0037,
+          "ci95": [
+            -0.0129,
+            0.0208
+          ],
+          "sig_p05": false,
+          "wins": 31,
+          "ties": 0,
+          "losses": 31
+        },
+        "pass_lig3": {
+          "n": 62,
+          "mean_delta": 0.0,
+          "ci95": [
+            -6.4516,
+            6.4516
+          ],
+          "sig_p05": false,
+          "wins": 3,
+          "ties": 55,
+          "losses": 4
+        },
+        "pass_phys_strict": {
+          "n": 62,
+          "mean_delta": 3.2258,
+          "ci95": [
+            -3.2258,
+            9.6774
+          ],
+          "sig_p05": false,
+          "wins": 6,
+          "ties": 53,
+          "losses": 3
+        },
+        "pass_holo_iptm07": {
+          "n": 62,
+          "mean_delta": -0.8065,
+          "ci95": [
+            -5.6452,
+            3.2258
+          ],
+          "sig_p05": false,
+          "wins": 3,
+          "ties": 56,
+          "losses": 3
+        }
+      },
+      "v3_m5_co_5p1": {
+        "scTM": {
+          "n": 62,
+          "mean_delta": -0.0003,
+          "ci95": [
+            -0.0192,
+            0.0198
+          ],
+          "sig_p05": false,
+          "wins": 29,
+          "ties": 0,
+          "losses": 33
+        },
+        "scRMSD": {
+          "n": 62,
+          "mean_delta": 0.0548,
+          "ci95": [
+            -0.309,
+            0.3806
+          ],
+          "sig_p05": false,
+          "wins": 32,
+          "ties": 0,
+          "losses": 30
+        },
+        "pkt_global": {
+          "n": 62,
+          "mean_delta": 0.0036,
+          "ci95": [
+            -0.2508,
+            0.2702
+          ],
+          "sig_p05": false,
+          "wins": 28,
+          "ties": 0,
+          "losses": 34
+        },
+        "ligC": {
+          "n": 62,
+          "mean_delta": 0.309,
+          "ci95": [
+            -0.2076,
+            0.8794
+          ],
+          "sig_p05": false,
+          "wins": 29,
+          "ties": 0,
+          "losses": 33
+        },
+        "ipTM": {
+          "n": 62,
+          "mean_delta": -0.0074,
+          "ci95": [
+            -0.0271,
+            0.0106
+          ],
+          "sig_p05": false,
+          "wins": 31,
+          "ties": 0,
+          "losses": 31
+        },
+        "pass_lig3": {
+          "n": 62,
+          "mean_delta": -1.6129,
+          "ci95": [
+            -8.871,
+            5.6452
+          ],
+          "sig_p05": false,
+          "wins": 3,
+          "ties": 54,
+          "losses": 5
+        },
+        "pass_phys_strict": {
+          "n": 62,
+          "mean_delta": 0.0,
+          "ci95": [
+            -7.2581,
+            7.2581
+          ],
+          "sig_p05": false,
+          "wins": 5,
+          "ties": 52,
+          "losses": 5
+        },
+        "pass_holo_iptm07": {
+          "n": 62,
+          "mean_delta": -1.6129,
+          "ci95": [
+            -6.4516,
+            3.2258
+          ],
+          "sig_p05": false,
+          "wins": 4,
+          "ties": 52,
+          "losses": 6
+        }
+      }
+    }
+  },
+  "bootstrap_vs_v3_stage2": {
+    "esmfold_81": {},
+    "protenix_ism_62": {
+      "official_ar": {
+        "scTM": {
+          "n": 62,
+          "mean_delta": -0.0071,
+          "ci95": [
+            -0.0246,
+            0.0064
+          ],
+          "sig_p05": false,
+          "wins": 32,
+          "ties": 0,
+          "losses": 30
+        },
+        "scRMSD": {
+          "n": 62,
+          "mean_delta": 0.1075,
+          "ci95": [
+            -0.1235,
+            0.4171
+          ],
+          "sig_p05": false,
+          "wins": 29,
+          "ties": 0,
+          "losses": 33
+        },
+        "pkt_global": {
+          "n": 62,
+          "mean_delta": 0.0385,
+          "ci95": [
+            -0.1551,
+            0.2937
+          ],
+          "sig_p05": false,
+          "wins": 31,
+          "ties": 0,
+          "losses": 31
+        },
+        "ligC": {
+          "n": 62,
+          "mean_delta": -0.7153,
+          "ci95": [
+            -1.6057,
+            0.1109
+          ],
+          "sig_p05": false,
+          "wins": 30,
+          "ties": 0,
+          "losses": 32
+        },
+        "ipTM": {
+          "n": 62,
+          "mean_delta": 0.0105,
+          "ci95": [
+            -0.0106,
+            0.0321
+          ],
+          "sig_p05": false,
+          "wins": 32,
+          "ties": 1,
+          "losses": 29
+        },
+        "pass_lig3": {
+          "n": 62,
+          "mean_delta": 2.4194,
+          "ci95": [
+            -4.8387,
+            9.6774
+          ],
+          "sig_p05": false,
+          "wins": 6,
+          "ties": 53,
+          "losses": 3
+        },
+        "pass_phys_strict": {
+          "n": 62,
+          "mean_delta": 0.0,
+          "ci95": [
+            -8.0645,
+            8.0645
+          ],
+          "sig_p05": false,
+          "wins": 6,
+          "ties": 51,
+          "losses": 5
+        },
+        "pass_holo_iptm07": {
+          "n": 62,
+          "mean_delta": 4.8387,
+          "ci95": [
+            -0.8065,
+            11.2903
+          ],
+          "sig_p05": false,
+          "wins": 6,
+          "ties": 55,
+          "losses": 1
+        }
+      },
+      "v3_stage1_8p2": {
+        "scTM": {
+          "n": 62,
+          "mean_delta": -0.0061,
+          "ci95": [
+            -0.0187,
+            0.005
+          ],
+          "sig_p05": false,
+          "wins": 30,
+          "ties": 0,
+          "losses": 32
+        },
+        "scRMSD": {
+          "n": 62,
+          "mean_delta": 0.1971,
+          "ci95": [
+            -0.0044,
+            0.4324
+          ],
+          "sig_p05": false,
+          "wins": 35,
+          "ties": 0,
+          "losses": 27
+        },
+        "pkt_global": {
+          "n": 62,
+          "mean_delta": 0.1474,
+          "ci95": [
+            -0.0238,
+            0.3703
+          ],
+          "sig_p05": false,
+          "wins": 29,
+          "ties": 0,
+          "losses": 33
+        },
+        "ligC": {
+          "n": 62,
+          "mean_delta": 0.1666,
+          "ci95": [
+            -0.5775,
+            0.9462
+          ],
+          "sig_p05": false,
+          "wins": 35,
+          "ties": 1,
+          "losses": 26
+        },
+        "ipTM": {
+          "n": 62,
+          "mean_delta": -0.0034,
+          "ci95": [
+            -0.0247,
+            0.0157
+          ],
+          "sig_p05": false,
+          "wins": 29,
+          "ties": 0,
+          "losses": 33
+        },
+        "pass_lig3": {
+          "n": 62,
+          "mean_delta": 0.8065,
+          "ci95": [
+            -4.8387,
+            6.4516
+          ],
+          "sig_p05": false,
+          "wins": 4,
+          "ties": 55,
+          "losses": 3
+        },
+        "pass_phys_strict": {
+          "n": 62,
+          "mean_delta": 1.6129,
+          "ci95": [
+            -4.0323,
+            6.4516
+          ],
+          "sig_p05": false,
+          "wins": 6,
+          "ties": 53,
+          "losses": 3
+        },
+        "pass_holo_iptm07": {
+          "n": 62,
+          "mean_delta": 2.4194,
+          "ci95": [
+            -2.4194,
+            8.0645
+          ],
+          "sig_p05": false,
+          "wins": 5,
+          "ties": 54,
+          "losses": 3
+        }
+      },
+      "v3_m5_warm_8p2": {
+        "scTM": {
+          "n": 62,
+          "mean_delta": 0.0018,
+          "ci95": [
+            -0.0074,
+            0.0097
+          ],
+          "sig_p05": false,
+          "wins": 29,
+          "ties": 1,
+          "losses": 32
+        },
+        "scRMSD": {
+          "n": 62,
+          "mean_delta": 0.0295,
+          "ci95": [
+            -0.1257,
+            0.2223
+          ],
+          "sig_p05": false,
+          "wins": 34,
+          "ties": 0,
+          "losses": 28
+        },
+        "pkt_global": {
+          "n": 62,
+          "mean_delta": -0.1459,
+          "ci95": [
+            -0.3371,
+            -0.0029
+          ],
+          "sig_p05": true,
+          "wins": 30,
+          "ties": 0,
+          "losses": 32
+        },
+        "ligC": {
+          "n": 62,
+          "mean_delta": -0.0693,
+          "ci95": [
+            -0.8029,
+            0.6791
+          ],
+          "sig_p05": false,
+          "wins": 32,
+          "ties": 0,
+          "losses": 30
+        },
+        "ipTM": {
+          "n": 62,
+          "mean_delta": 0.0077,
+          "ci95": [
+            -0.0073,
+            0.0228
+          ],
+          "sig_p05": false,
+          "wins": 35,
+          "ties": 0,
+          "losses": 27
+        },
+        "pass_lig3": {
+          "n": 62,
+          "mean_delta": 5.6452,
+          "ci95": [
+            0.0,
+            11.2903
+          ],
+          "sig_p05": false,
+          "wins": 8,
+          "ties": 52,
+          "losses": 2
+        },
+        "pass_phys_strict": {
+          "n": 62,
+          "mean_delta": 4.0323,
+          "ci95": [
+            -0.8065,
+            8.871
+          ],
+          "sig_p05": false,
+          "wins": 7,
+          "ties": 53,
+          "losses": 2
+        },
+        "pass_holo_iptm07": {
+          "n": 62,
+          "mean_delta": 3.2258,
+          "ci95": [
+            -1.6129,
+            8.0645
+          ],
+          "sig_p05": false,
+          "wins": 5,
+          "ties": 55,
+          "losses": 2
+        }
+      },
+      "v3_m5_strict_3p1": {
+        "scTM": {
+          "n": 62,
+          "mean_delta": -0.0077,
+          "ci95": [
+            -0.0181,
+            0.001
+          ],
+          "sig_p05": false,
+          "wins": 26,
+          "ties": 0,
+          "losses": 36
+        },
+        "scRMSD": {
+          "n": 62,
+          "mean_delta": 0.1684,
+          "ci95": [
+            -0.0121,
+            0.3692
+          ],
+          "sig_p05": false,
+          "wins": 35,
+          "ties": 0,
+          "losses": 27
+        },
+        "pkt_global": {
+          "n": 62,
+          "mean_delta": 0.0395,
+          "ci95": [
+            -0.0834,
+            0.1665
+          ],
+          "sig_p05": false,
+          "wins": 34,
+          "ties": 0,
+          "losses": 28
+        },
+        "ligC": {
+          "n": 62,
+          "mean_delta": -0.1813,
+          "ci95": [
+            -0.8977,
+            0.532
+          ],
+          "sig_p05": false,
+          "wins": 32,
+          "ties": 1,
+          "losses": 29
+        },
+        "ipTM": {
+          "n": 62,
+          "mean_delta": -0.0032,
+          "ci95": [
+            -0.0202,
+            0.0118
+          ],
+          "sig_p05": false,
+          "wins": 36,
+          "ties": 1,
+          "losses": 25
+        },
+        "pass_lig3": {
+          "n": 62,
+          "mean_delta": 2.4194,
+          "ci95": [
+            -2.4194,
+            7.2581
+          ],
+          "sig_p05": false,
+          "wins": 6,
+          "ties": 53,
+          "losses": 3
+        },
+        "pass_phys_strict": {
+          "n": 62,
+          "mean_delta": 0.8065,
+          "ci95": [
+            -4.8387,
+            5.6452
+          ],
+          "sig_p05": false,
+          "wins": 6,
+          "ties": 51,
+          "losses": 5
+        },
+        "pass_holo_iptm07": {
+          "n": 62,
+          "mean_delta": 3.2258,
+          "ci95": [
+            -2.4194,
+            8.871
+          ],
+          "sig_p05": false,
+          "wins": 5,
+          "ties": 56,
+          "losses": 1
+        }
+      },
+      "v3_m5_co_8p2": {
+        "scTM": {
+          "n": 62,
+          "mean_delta": 0.0036,
+          "ci95": [
+            -0.0013,
+            0.0097
+          ],
+          "sig_p05": false,
+          "wins": 32,
+          "ties": 0,
+          "losses": 30
+        },
+        "scRMSD": {
+          "n": 62,
+          "mean_delta": -0.0164,
+          "ci95": [
+            -0.1338,
+            0.1048
+          ],
+          "sig_p05": false,
+          "wins": 33,
+          "ties": 0,
+          "losses": 29
+        },
+        "pkt_global": {
+          "n": 62,
+          "mean_delta": -0.0121,
+          "ci95": [
+            -0.1073,
+            0.0812
+          ],
+          "sig_p05": false,
+          "wins": 32,
+          "ties": 0,
+          "losses": 30
+        },
+        "ligC": {
+          "n": 62,
+          "mean_delta": 0.0453,
+          "ci95": [
+            -0.9264,
+            0.97
+          ],
+          "sig_p05": false,
+          "wins": 33,
+          "ties": 0,
+          "losses": 29
+        },
+        "ipTM": {
+          "n": 62,
+          "mean_delta": 0.0141,
+          "ci95": [
+            -0.0021,
+            0.0317
+          ],
+          "sig_p05": false,
+          "wins": 34,
+          "ties": 0,
+          "losses": 28
+        },
+        "pass_lig3": {
+          "n": 62,
+          "mean_delta": 2.4194,
+          "ci95": [
+            -0.8065,
+            6.4516
+          ],
+          "sig_p05": false,
+          "wins": 4,
+          "ties": 57,
+          "losses": 1
+        },
+        "pass_phys_strict": {
+          "n": 62,
+          "mean_delta": 3.2258,
+          "ci95": [
+            -0.8065,
+            8.0645
+          ],
+          "sig_p05": false,
+          "wins": 6,
+          "ties": 54,
+          "losses": 2
+        },
+        "pass_holo_iptm07": {
+          "n": 62,
+          "mean_delta": 4.0323,
+          "ci95": [
+            0.0,
+            8.871
+          ],
+          "sig_p05": false,
+          "wins": 5,
+          "ties": 56,
+          "losses": 1
+        }
+      },
+      "v3_m5_co_5p1": {
+        "scTM": {
+          "n": 62,
+          "mean_delta": -0.0074,
+          "ci95": [
+            -0.0243,
+            0.0056
+          ],
+          "sig_p05": false,
+          "wins": 31,
+          "ties": 0,
+          "losses": 31
+        },
+        "scRMSD": {
+          "n": 62,
+          "mean_delta": 0.1623,
+          "ci95": [
+            -0.0887,
+            0.4621
+          ],
+          "sig_p05": false,
+          "wins": 32,
+          "ties": 0,
+          "losses": 30
+        },
+        "pkt_global": {
+          "n": 62,
+          "mean_delta": 0.0421,
+          "ci95": [
+            -0.1351,
+            0.2327
+          ],
+          "sig_p05": false,
+          "wins": 32,
+          "ties": 0,
+          "losses": 30
+        },
+        "ligC": {
+          "n": 62,
+          "mean_delta": -0.4062,
+          "ci95": [
+            -1.2808,
+            0.3421
+          ],
+          "sig_p05": false,
+          "wins": 28,
+          "ties": 0,
+          "losses": 34
+        },
+        "ipTM": {
+          "n": 62,
+          "mean_delta": 0.0031,
+          "ci95": [
+            -0.0137,
+            0.0187
+          ],
+          "sig_p05": false,
+          "wins": 34,
+          "ties": 0,
+          "losses": 28
+        },
+        "pass_lig3": {
+          "n": 62,
+          "mean_delta": 0.8065,
+          "ci95": [
+            -3.2258,
+            5.6452
+          ],
+          "sig_p05": false,
+          "wins": 3,
+          "ties": 56,
+          "losses": 3
+        },
+        "pass_phys_strict": {
+          "n": 62,
+          "mean_delta": 0.0,
+          "ci95": [
+            -4.0323,
+            4.0323
+          ],
+          "sig_p05": false,
+          "wins": 3,
+          "ties": 56,
+          "losses": 3
+        },
+        "pass_holo_iptm07": {
+          "n": 62,
+          "mean_delta": 3.2258,
+          "ci95": [
+            -1.6129,
+            8.0645
+          ],
+          "sig_p05": false,
+          "wins": 7,
+          "ties": 52,
+          "losses": 3
+        }
+      }
+    }
+  }
+}

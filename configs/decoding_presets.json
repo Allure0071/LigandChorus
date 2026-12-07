@@ -17,7 +17,7 @@
     "remask_frac": 0.2,
     "shell_bonus": 0.0,
     "use_bf16": true,
-    "description": "V3-M5 On-Policy strict 1:1 AR-diversity matched fast mode (Boltz-2 ipTM 0.778 / HoloPass 42.9%)"
+    "description": "V3-M5 On-Policy strict 1:1 AR-diversity matched fast mode (test140 70.59%, Apo scRMSD 2.276A, Boltz-2 ipTM 0.778 / HoloPass 42.9%)"
   },
   "v3_m5_balanced_5p1": {
     "inside": 0.24,
@@ -47,7 +47,17 @@
     "remask_frac": 0.2,
     "shell_bonus": -0.15,
     "use_bf16": true,
-    "description": "V3-M5 precision mode strictly calibrated to val128 AR diversity"
+    "description": "V3-M5 precision mode strictly calibrated to val128 AR diversity (max_gap 0.51pp, Apo scTM 0.9489 / scRMSD 2.205A / pktL 1.026A)"
+  },
+  "v3_m5_warm_8p2": {
+    "inside": 0.26,
+    "outside": 0.32,
+    "rounds": 8,
+    "refine_rounds": 2,
+    "remask_frac": 0.2,
+    "shell_bonus": -0.15,
+    "use_bf16": true,
+    "description": "V3-M5 precision mode with >AR diversity on both pocket & chain (17.59%/22.63%, Apo scRMSD 2.198A p<0.05 / Strict 65.14%)"
   },
   "v23_m5_8p2": {
     "inside": 0.31,

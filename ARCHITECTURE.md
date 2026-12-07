@@ -82,7 +82,8 @@ flowchart LR
 | `v3_m5_strict_3p1` | `3+1` | `0.30 / 0.36` | `0.00` | BF16 | Strict 1:1 AR-diversity matched fast mode |
 | `v3_m5_balanced_5p1` | `5+1` | `0.24 / 0.34` | `-0.15` | BF16 | Balanced throughput (`5.82×` AR) & accuracy |
 | `v3_m5_prec_8p2` | `8+2` | `0.22 / 0.32` | `-0.15` | BF16 | Best Apo ESMFold (`2.202 Å` scRMSD / `65.60%` Strict) |
-| `v3_m5_strict_8p2` | `8+2` | `0.24 / 0.32` | `-0.15` | BF16 | Diversity-aligned `8+2` precision mode |
+| `v3_m5_strict_8p2` | `8+2` | `0.24 / 0.32` | `-0.15` | BF16 | Strict `val128` diversity-aligned (`max_gap 0.51 pp`, Apo `2.205 Å` / `pktL 1.026 Å`) |
+| `v3_m5_warm_8p2` | `8+2` | `0.26 / 0.32` | `-0.15` | BF16 | `>AR` diversity (`17.59%/22.63%`, best Apo `scRMSD 2.198 Å` `p<0.05` / `Strict 65.14%`) |
 | `v23_m5_8p2` | `8+2` | `0.31 / 0.46` | `-0.15` | FP32 | Lightweight V2.3-M5 checkpoint (`7.77×` AR) |
 
 ## 6. Verification & Testing

@@ -35,7 +35,7 @@ BUILTIN_PRESETS: dict[str, DecodingPreset] = {
     "v3_m5_strict_3p1": DecodingPreset(
         name="v3_m5_strict_3p1", inside=0.30, outside=0.36, rounds=3, refine_rounds=1,
         shell_bonus=0.0, use_bf16=True,
-        description="V3-M5 On-Policy strict 1:1 AR-diversity matched fast mode",
+        description="V3-M5 On-Policy strict 1:1 AR-diversity matched fast mode (test140 70.59%, Boltz-2 42.9%)",
     ),
     "v3_m5_balanced_5p1": DecodingPreset(
         name="v3_m5_balanced_5p1", inside=0.24, outside=0.34, rounds=5, refine_rounds=1,
@@ -50,7 +50,12 @@ BUILTIN_PRESETS: dict[str, DecodingPreset] = {
     "v3_m5_strict_8p2": DecodingPreset(
         name="v3_m5_strict_8p2", inside=0.24, outside=0.32, rounds=8, refine_rounds=2,
         shell_bonus=-0.15, use_bf16=True,
-        description="V3-M5 precision mode strictly calibrated to val128 AR diversity",
+        description="V3-M5 precision mode strictly calibrated to val128 AR diversity (scRMSD 2.205A / pktL 1.026A)",
+    ),
+    "v3_m5_warm_8p2": DecodingPreset(
+        name="v3_m5_warm_8p2", inside=0.26, outside=0.32, rounds=8, refine_rounds=2,
+        shell_bonus=-0.15, use_bf16=True,
+        description="V3-M5 precision mode with >AR diversity (17.59%/22.63%, Apo scRMSD 2.198A p<0.05 / Strict 65.14%)",
     ),
     "v23_m5_8p2": DecodingPreset(
         name="v23_m5_8p2", inside=0.31, outside=0.46, rounds=8, refine_rounds=2,

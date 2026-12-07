@@ -4,14 +4,24 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ligandchorus"
-version = "0.1.0"
-description = "E18 structure-aware parallel decoding for fixed-backbone enzyme sequence design"
+version = "3.0.0"
+description = "Structure-aware parallel decoding and evolutionary-quantum post-training for fixed-backbone enzyme sequence design"
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 dependencies = ["numpy>=1.23.5", "torch>=2.5.1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+ligandchorus-infer = "ligandchorus.infer:main"
 
 [tool.setuptools.packages.find]
 include = ["ligandchorus*"]
 
 [tool.setuptools.package-data]
 "ligandchorus._vendor" = ["LIGANDMPNN_LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

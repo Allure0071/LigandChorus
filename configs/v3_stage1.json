@@ -1,0 +1,28 @@
+{
+  "stage": "v3_stage1_general_base",
+  "architecture": {
+    "enc_dim": 128,
+    "hidden_dim": 192,
+    "num_decoder_layers": 6,
+    "encoder_ctx_atoms": 25,
+    "encoder_frozen": true,
+    "use_vcb": true,
+    "use_edge_update": true,
+    "clean_residual": true,
+    "decoder_dropout": 0.0,
+    "shell_cb_cutoff": 6.5,
+    "shell_cos_min": -0.1,
+    "shell_ca_cutoff": 5.0
+  },
+  "training": {
+    "dataset": "planA_general_clean_48485",
+    "enzyme_ratio": 0.0,
+    "max_release_date": "2025-07-31",
+    "steps": 125000,
+    "batch_size": 4,
+    "lr": 0.00015,
+    "warmup_steps": 1000,
+    "remask_prob": 0.4,
+    "seed": 20261204
+  }
+}

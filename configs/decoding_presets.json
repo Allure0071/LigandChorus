@@ -1,0 +1,62 @@
+{
+  "v3_m5_fast_3p1": {
+    "inside": 0.28,
+    "outside": 0.38,
+    "rounds": 3,
+    "refine_rounds": 1,
+    "remask_frac": 0.2,
+    "shell_bonus": 0.0,
+    "use_bf16": true,
+    "description": "V3-M5 On-Policy fast BF16 mode (8.18x AR on test140, Boltz-2 HoloPass 57.1%)"
+  },
+  "v3_m5_strict_3p1": {
+    "inside": 0.30,
+    "outside": 0.36,
+    "rounds": 3,
+    "refine_rounds": 1,
+    "remask_frac": 0.2,
+    "shell_bonus": 0.0,
+    "use_bf16": true,
+    "description": "V3-M5 On-Policy strict 1:1 AR-diversity matched fast mode (Boltz-2 ipTM 0.778 / HoloPass 42.9%)"
+  },
+  "v3_m5_balanced_5p1": {
+    "inside": 0.24,
+    "outside": 0.34,
+    "rounds": 5,
+    "refine_rounds": 1,
+    "remask_frac": 0.2,
+    "shell_bonus": -0.15,
+    "use_bf16": true,
+    "description": "V3-M5 balanced BF16 mode (5.82x AR on test140)"
+  },
+  "v3_m5_prec_8p2": {
+    "inside": 0.22,
+    "outside": 0.32,
+    "rounds": 8,
+    "refine_rounds": 2,
+    "remask_frac": 0.2,
+    "shell_bonus": -0.15,
+    "use_bf16": true,
+    "description": "V3-M5 precision BF16 mode (3.69x AR, Apo ESMFold scRMSD 2.202A / Strict 65.60%)"
+  },
+  "v3_m5_strict_8p2": {
+    "inside": 0.24,
+    "outside": 0.32,
+    "rounds": 8,
+    "refine_rounds": 2,
+    "remask_frac": 0.2,
+    "shell_bonus": -0.15,
+    "use_bf16": true,
+    "description": "V3-M5 precision mode strictly calibrated to val128 AR diversity"
+  },
+  "v23_m5_8p2": {
+    "inside": 0.31,
+    "outside": 0.46,
+    "rounds": 8,
+    "refine_rounds": 2,
+    "remask_frac": 0.2,
+    "shell_bonus": -0.15,
+    "use_bf16": false,
+    "description": "V2.3-M5 lightweight FP32 mode (7.77x AR, Boltz-2 ipTM 0.807 / HoloPass 53.6%)"
+  }
+}

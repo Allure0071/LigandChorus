@@ -90,13 +90,41 @@
 - **2026-12-04 · `V2.3-200k` 同卡测速、109 酶回折与 `8+2` 调度诊断**：[12 月 4 日补充评测汇总](reproduction/2026-12-04/README.md) · [推理调度分析报告](reproduction/2026-12-04/DECODING_SCHEDULE_ANALYSIS.md)
 - **底座架构与数据资产**：[Enzyme Dataset V3（31,634 训练集 + 294 验证 + 146 家族测试）](reproduction/enzyme_v3/README.md) · [V2.3-Formal (200k) 报告](reproduction/v2_enzyme/V2_3_FORMAL_200K_REPORT.md) · [V2.2-Formal (125k) 报告](reproduction/v2_enzyme/V2_2_FORMAL_125K_REPORT.md) · [EnzyArena GRPO 与 ESMFold](reproduction/enzyarena_rl/README.md) · [11 月 27 日 E18 复现归档](reproduction/2026-11-27/README.md)
 
-## 安装环境
+## 安装环境与工程架构
+
+完整模块架构、三阶段解耦契约与检查点规范见 [ARCHITECTURE.md](ARCHITECTURE.md)。核心包按 `data / models / post_training / evaluation` 分层，配套声明式配置 [configs/](configs/)、无硬编码路径脚本 [scripts/](scripts/) 与离线单元测试 [tests/](tests/)；历史实验与论文归档完整保留于 [reproduction/](reproduction/)。
 
 ```sh
-python -m pip install -e .
+python -m pip install -e ".[dev]"
+pytest -v
 ```
 
-训练与推理入口可通过以下命令查看完整参数说明：`python -m ligandchorus.train --help` 与 `python -m ligandchorus.infer --help`。
+### 统一推理入口（自动识别 V1 / V2 / V3 / V3-M5 检查点）
+
+`ligandchorus-infer`（或 `python -m ligandchorus.infer`）自动检测检查点代数并加载预设解码档位（[configs/decoding_presets.json](configs/decoding_presets.json)）：
+
+```sh
+# V3-M5 极速全息档（3+1 BF16，可选同时导出 FASTA）
+python -m ligandchorus.infer \
+  --input structure.npz \
+  --weights v3_stage2_m5_last.pt \
+  --preset v3_m5_fast_3p1 \
+  --samples 10 \
+  --output samples.npy \
+  --fasta samples.fasta
+
+# 批量面板评测与推理耗时统计（支持任意 V1/V2/V3/M5 检查点）
+python scripts/eval_panel.py \
+  --panel panel.jsonl \
+  --weights v3_stage2_m5_last.pt \
+  --preset v3_m5_prec_8p2 \
+  --output eval_report.json
+
+# Stage-3 M5 Pareto-Spatial 后训练（路径全参数化，读 configs/v3_m5_onpolicy.json）
+python scripts/train_v3_m5.py --help
+```
+
+查看完整参数说明：`python -m ligandchorus.infer --help` 与 `python -m ligandchorus.train --help`。
 
 ## 结构输入格式
 

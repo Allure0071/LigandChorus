@@ -10,16 +10,7 @@
 
 ## 核心架构：三阶段解耦范式
 
-```mermaid
-flowchart LR
-    ENC["冻结官方编码器\nLigandMPNN (ctx=25, 0 可训参数)"]
-    S1["Stage 1：通用并行底座\n192d × 6L 解码器 (3.99M)\nClean Plan A 48,485 (0 酶, 125k 步)"]
-    S2["Stage 2：酶催化特化\n零初始化 48 原子壳层适配器 (306K)\n非口袋 KL=0.25 · 2A(35k) → 2B(15k)"]
-    S3["Stage 3：M5 进化–量子对齐\n788 On-Policy Pareto 量子偏好对\n+ 4 裁判 Mode-B 进化 RL"]
-    INF["统一 CLI 与 BF16 预设\n3+1 (8.2×) / 5+1 (5.8×) / 8+2 (3.7×)"]
-
-    ENC --> S1 --> S2 --> S3 --> INF
-```
+![LigandChorus v3.0.0 整体网络架构与三阶段解耦训练范式](assets/ligandchorus_v3_architecture.png)
 
 ### 快速选型指南（推荐推理预设）
 

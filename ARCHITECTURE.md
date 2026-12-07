@@ -36,6 +36,8 @@ LigandChorus/
 
 ## 2. Three-Stage Decoupled Pipeline
 
+![LigandChorus v3.0.0 Architecture](assets/ligandchorus_v3_architecture.png)
+
 ```mermaid
 flowchart LR
     ENC["Frozen LigandMPNN Encoder\n128d, native ctx=25, 0 trainable params"]

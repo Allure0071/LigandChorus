@@ -1,0 +1,3520 @@
+{
+  "benchmark": "EnzBench-Dev Road A Eval v3.1 Physical & Statistical Audit",
+  "elapsed_s": 20.7,
+  "protenix_v31_3d": {
+    "models": {
+      "proteinmpnn": {
+        "all62": {
+          "n_enzymes": 62,
+          "lig_rmsd_pkt_mean": 9.08,
+          "lig_rmsd_pkt_median": 4.477,
+          "pass_lig_rmsd2_pct": 41.13,
+          "pass_lig_rmsd3_pct": 45.97,
+          "pass_strict_v31_pct": 36.29,
+          "ent_shift_mean_A": 9.827,
+          "ent_shift_max_A": 9.827,
+          "pass_all_ents_3A_pct": 41.13,
+          "mean_raw_clashes_2A": 0.911,
+          "mean_noncov_clashes_2A": 0.855,
+          "clash_free_raw_pct": 70.16,
+          "clash_free_noncov_pct": 73.39
+        },
+        "multi_ligand_13": {
+          "n_enzymes": 13,
+          "lig_rmsd_pkt_mean": 10.08,
+          "lig_rmsd_pkt_median": 4.775,
+          "pass_lig_rmsd2_pct": 34.62,
+          "pass_lig_rmsd3_pct": 42.31,
+          "pass_strict_v31_pct": 11.54,
+          "ent_shift_mean_A": 10.852,
+          "ent_shift_max_A": 10.852,
+          "pass_all_ents_3A_pct": 19.23,
+          "mean_raw_clashes_2A": 0.731,
+          "mean_noncov_clashes_2A": 0.731,
+          "clash_free_raw_pct": 65.38,
+          "clash_free_noncov_pct": 65.38
+        }
+      },
+      "official_ar": {
+        "all62": {
+          "n_enzymes": 62,
+          "lig_rmsd_pkt_mean": 6.212,
+          "lig_rmsd_pkt_median": 1.427,
+          "pass_lig_rmsd2_pct": 55.65,
+          "pass_lig_rmsd3_pct": 61.29,
+          "pass_strict_v31_pct": 45.16,
+          "ent_shift_mean_A": 6.916,
+          "ent_shift_max_A": 6.916,
+          "pass_all_ents_3A_pct": 59.68,
+          "mean_raw_clashes_2A": 2.032,
+          "mean_noncov_clashes_2A": 1.984,
+          "clash_free_raw_pct": 66.94,
+          "clash_free_noncov_pct": 70.16
+        },
+        "multi_ligand_13": {
+          "n_enzymes": 13,
+          "lig_rmsd_pkt_mean": 7.539,
+          "lig_rmsd_pkt_median": 2.183,
+          "pass_lig_rmsd2_pct": 38.46,
+          "pass_lig_rmsd3_pct": 50.0,
+          "pass_strict_v31_pct": 15.38,
+          "ent_shift_mean_A": 8.937,
+          "ent_shift_max_A": 8.937,
+          "pass_all_ents_3A_pct": 42.31,
+          "mean_raw_clashes_2A": 1.423,
+          "mean_noncov_clashes_2A": 1.423,
+          "clash_free_raw_pct": 61.54,
+          "clash_free_noncov_pct": 61.54
+        }
+      },
+      "lasermpnn": {
+        "all62": {
+          "n_enzymes": 62,
+          "lig_rmsd_pkt_mean": 7.599,
+          "lig_rmsd_pkt_median": 1.669,
+          "pass_lig_rmsd2_pct": 52.42,
+          "pass_lig_rmsd3_pct": 59.68,
+          "pass_strict_v31_pct": 41.94,
+          "ent_shift_mean_A": 8.278,
+          "ent_shift_max_A": 8.278,
+          "pass_all_ents_3A_pct": 53.23,
+          "mean_raw_clashes_2A": 1.903,
+          "mean_noncov_clashes_2A": 1.855,
+          "clash_free_raw_pct": 68.55,
+          "clash_free_noncov_pct": 72.58
+        },
+        "multi_ligand_13": {
+          "n_enzymes": 13,
+          "lig_rmsd_pkt_mean": 8.386,
+          "lig_rmsd_pkt_median": 2.731,
+          "pass_lig_rmsd2_pct": 30.77,
+          "pass_lig_rmsd3_pct": 42.31,
+          "pass_strict_v31_pct": 19.23,
+          "ent_shift_mean_A": 9.194,
+          "ent_shift_max_A": 9.194,
+          "pass_all_ents_3A_pct": 30.77,
+          "mean_raw_clashes_2A": 2.885,
+          "mean_noncov_clashes_2A": 2.885,
+          "clash_free_raw_pct": 73.08,
+          "clash_free_noncov_pct": 73.08
+        }
+      },
+      "adflip": {
+        "all62": {
+          "n_enzymes": 62,
+          "lig_rmsd_pkt_mean": 7.185,
+          "lig_rmsd_pkt_median": 1.996,
+          "pass_lig_rmsd2_pct": 50.0,
+          "pass_lig_rmsd3_pct": 58.06,
+          "pass_strict_v31_pct": 41.94,
+          "ent_shift_mean_A": 7.63,
+          "ent_shift_max_A": 7.63,
+          "pass_all_ents_3A_pct": 50.81,
+          "mean_raw_clashes_2A": 1.597,
+          "mean_noncov_clashes_2A": 1.54,
+          "clash_free_raw_pct": 69.35,
+          "clash_free_noncov_pct": 72.58
+        },
+        "multi_ligand_13": {
+          "n_enzymes": 13,
+          "lig_rmsd_pkt_mean": 9.138,
+          "lig_rmsd_pkt_median": 2.56,
+          "pass_lig_rmsd2_pct": 46.15,
+          "pass_lig_rmsd3_pct": 53.85,
+          "pass_strict_v31_pct": 23.08,
+          "ent_shift_mean_A": 9.368,
+          "ent_shift_max_A": 9.368,
+          "pass_all_ents_3A_pct": 34.62,
+          "mean_raw_clashes_2A": 2.769,
+          "mean_noncov_clashes_2A": 2.769,
+          "clash_free_raw_pct": 65.38,
+          "clash_free_noncov_pct": 65.38
+        }
+      },
+      "v3_stage1_8p2": {
+        "all62": {
+          "n_enzymes": 62,
+          "lig_rmsd_pkt_mean": 6.951,
+          "lig_rmsd_pkt_median": 1.27,
+          "pass_lig_rmsd2_pct": 55.65,
+          "pass_lig_rmsd3_pct": 59.68,
+          "pass_strict_v31_pct": 47.58,
+          "ent_shift_mean_A": 8.012,
+          "ent_shift_max_A": 8.012,
+          "pass_all_ents_3A_pct": 58.87,
+          "mean_raw_clashes_2A": 1.879,
+          "mean_noncov_clashes_2A": 1.839,
+          "clash_free_raw_pct": 74.19,
+          "clash_free_noncov_pct": 75.0
+        },
+        "multi_ligand_13": {
+          "n_enzymes": 13,
+          "lig_rmsd_pkt_mean": 8.122,
+          "lig_rmsd_pkt_median": 3.036,
+          "pass_lig_rmsd2_pct": 38.46,
+          "pass_lig_rmsd3_pct": 50.0,
+          "pass_strict_v31_pct": 34.62,
+          "ent_shift_mean_A": 9.672,
+          "ent_shift_max_A": 9.672,
+          "pass_all_ents_3A_pct": 46.15,
+          "mean_raw_clashes_2A": 1.846,
+          "mean_noncov_clashes_2A": 1.846,
+          "clash_free_raw_pct": 69.23,
+          "clash_free_noncov_pct": 69.23
+        }
+      },
+      "v3_stage2_8p2": {
+        "all62": {
+          "n_enzymes": 62,
+          "lig_rmsd_pkt_mean": 6.813,
+          "lig_rmsd_pkt_median": 1.396,
+          "pass_lig_rmsd2_pct": 54.03,
+          "pass_lig_rmsd3_pct": 59.68,
+          "pass_strict_v31_pct": 44.35,
+          "ent_shift_mean_A": 7.729,
+          "ent_shift_max_A": 7.729,
+          "pass_all_ents_3A_pct": 56.45,
+          "mean_raw_clashes_2A": 1.218,
+          "mean_noncov_clashes_2A": 1.185,
+          "clash_free_raw_pct": 75.0,
+          "clash_free_noncov_pct": 75.81
+        },
+        "multi_ligand_13": {
+          "n_enzymes": 13,
+          "lig_rmsd_pkt_mean": 7.754,
+          "lig_rmsd_pkt_median": 2.111,
+          "pass_lig_rmsd2_pct": 42.31,
+          "pass_lig_rmsd3_pct": 53.85,
+          "pass_strict_v31_pct": 26.92,
+          "ent_shift_mean_A": 9.115,
+          "ent_shift_max_A": 9.115,
+          "pass_all_ents_3A_pct": 42.31,
+          "mean_raw_clashes_2A": 3.308,
+          "mean_noncov_clashes_2A": 3.308,
+          "clash_free_raw_pct": 69.23,
+          "clash_free_noncov_pct": 69.23
+        }
+      },
+      "v3_m5_warm_8p2": {
+        "all62": {
+          "n_enzymes": 62,
+          "lig_rmsd_pkt_mean": 6.998,
+          "lig_rmsd_pkt_median": 2.0,
+          "pass_lig_rmsd2_pct": 51.61,
+          "pass_lig_rmsd3_pct": 60.48,
+          "pass_strict_v31_pct": 51.61,
+          "ent_shift_mean_A": 7.884,
+          "ent_shift_max_A": 7.884,
+          "pass_all_ents_3A_pct": 62.1,
+          "mean_raw_clashes_2A": 1.54,
+          "mean_noncov_clashes_2A": 1.484,
+          "clash_free_raw_pct": 75.81,
+          "clash_free_noncov_pct": 79.03
+        },
+        "multi_ligand_13": {
+          "n_enzymes": 13,
+          "lig_rmsd_pkt_mean": 9.009,
+          "lig_rmsd_pkt_median": 3.322,
+          "pass_lig_rmsd2_pct": 34.62,
+          "pass_lig_rmsd3_pct": 50.0,
+          "pass_strict_v31_pct": 34.62,
+          "ent_shift_mean_A": 9.974,
+          "ent_shift_max_A": 9.974,
+          "pass_all_ents_3A_pct": 57.69,
+          "mean_raw_clashes_2A": 1.692,
+          "mean_noncov_clashes_2A": 1.692,
+          "clash_free_raw_pct": 73.08,
+          "clash_free_noncov_pct": 73.08
+        }
+      },
+      "v3_m5_co_8p2": {
+        "all62": {
+          "n_enzymes": 62,
+          "lig_rmsd_pkt_mean": 7.003,
+          "lig_rmsd_pkt_median": 1.273,
+          "pass_lig_rmsd2_pct": 55.65,
+          "pass_lig_rmsd3_pct": 61.29,
+          "pass_strict_v31_pct": 46.77,
+          "ent_shift_mean_A": 7.744,
+          "ent_shift_max_A": 7.744,
+          "pass_all_ents_3A_pct": 57.26,
+          "mean_raw_clashes_2A": 0.54,
+          "mean_noncov_clashes_2A": 0.5,
+          "clash_free_raw_pct": 77.42,
+          "clash_free_noncov_pct": 79.03
+        },
+        "multi_ligand_13": {
+          "n_enzymes": 13,
+          "lig_rmsd_pkt_mean": 8.586,
+          "lig_rmsd_pkt_median": 3.718,
+          "pass_lig_rmsd2_pct": 34.62,
+          "pass_lig_rmsd3_pct": 50.0,
+          "pass_strict_v31_pct": 34.62,
+          "ent_shift_mean_A": 8.83,
+          "ent_shift_max_A": 8.83,
+          "pass_all_ents_3A_pct": 42.31,
+          "mean_raw_clashes_2A": 0.615,
+          "mean_noncov_clashes_2A": 0.615,
+          "clash_free_raw_pct": 80.77,
+          "clash_free_noncov_pct": 80.77
+        }
+      },
+      "v3_m5_co_5p1": {
+        "all62": {
+          "n_enzymes": 62,
+          "lig_rmsd_pkt_mean": 6.519,
+          "lig_rmsd_pkt_median": 1.224,
+          "pass_lig_rmsd2_pct": 55.65,
+          "pass_lig_rmsd3_pct": 64.52,
+          "pass_strict_v31_pct": 49.19,
+          "ent_shift_mean_A": 7.529,
+          "ent_shift_max_A": 7.529,
+          "pass_all_ents_3A_pct": 58.06,
+          "mean_raw_clashes_2A": 1.234,
+          "mean_noncov_clashes_2A": 1.161,
+          "clash_free_raw_pct": 71.77,
+          "clash_free_noncov_pct": 75.81
+        },
+        "multi_ligand_13": {
+          "n_enzymes": 13,
+          "lig_rmsd_pkt_mean": 8.129,
+          "lig_rmsd_pkt_median": 2.217,
+          "pass_lig_rmsd2_pct": 34.62,
+          "pass_lig_rmsd3_pct": 57.69,
+          "pass_strict_v31_pct": 34.62,
+          "ent_shift_mean_A": 9.695,
+          "ent_shift_max_A": 9.695,
+          "pass_all_ents_3A_pct": 50.0,
+          "mean_raw_clashes_2A": 1.231,
+          "mean_noncov_clashes_2A": 1.231,
+          "clash_free_raw_pct": 80.77,
+          "clash_free_noncov_pct": 80.77
+        }
+      },
+      "v3_m5_strict_3p1": {
+        "all62": {
+          "n_enzymes": 62,
+          "lig_rmsd_pkt_mean": 6.6,
+          "lig_rmsd_pkt_median": 1.289,
+          "pass_lig_rmsd2_pct": 56.45,
+          "pass_lig_rmsd3_pct": 62.1,
+          "pass_strict_v31_pct": 44.35,
+          "ent_shift_mean_A": 7.567,
+          "ent_shift_max_A": 7.567,
+          "pass_all_ents_3A_pct": 57.26,
+          "mean_raw_clashes_2A": 1.266,
+          "mean_noncov_clashes_2A": 1.226,
+          "clash_free_raw_pct": 69.35,
+          "clash_free_noncov_pct": 71.77
+        },
+        "multi_ligand_13": {
+          "n_enzymes": 13,
+          "lig_rmsd_pkt_mean": 8.208,
+          "lig_rmsd_pkt_median": 2.385,
+          "pass_lig_rmsd2_pct": 38.46,
+          "pass_lig_rmsd3_pct": 50.0,
+          "pass_strict_v31_pct": 19.23,
+          "ent_shift_mean_A": 9.662,
+          "ent_shift_max_A": 9.662,
+          "pass_all_ents_3A_pct": 38.46,
+          "mean_raw_clashes_2A": 0.731,
+          "mean_noncov_clashes_2A": 0.731,
+          "clash_free_raw_pct": 73.08,
+          "clash_free_noncov_pct": 73.08
+        }
+      }
+    },
+    "bootstrap": {
+      "vs_official_ar": {
+        "proteinmpnn": {
+          "lig_rmsd_pkt": {
+            "n": 62,
+            "mean_delta": 2.8679,
+            "ci95": [
+              1.5806,
+              4.2689
+            ],
+            "sig_p05": true,
+            "wins": 48,
+            "ties": 0,
+            "losses": 14
+          },
+          "pass_lig_rmsd2": {
+            "n": 62,
+            "mean_delta": -14.5161,
+            "ci95": [
+              -23.3871,
+              -6.4516
+            ],
+            "sig_p05": true,
+            "wins": 2,
+            "ties": 46,
+            "losses": 14
+          },
+          "pass_lig_rmsd3": {
+            "n": 62,
+            "mean_delta": -15.3226,
+            "ci95": [
+              -24.1935,
+              -6.4516
+            ],
+            "sig_p05": true,
+            "wins": 2,
+            "ties": 46,
+            "losses": 14
+          },
+          "pass_strict_v31": {
+            "n": 62,
+            "mean_delta": -8.871,
+            "ci95": [
+              -18.5484,
+              0.0
+            ],
+            "sig_p05": false,
+            "wins": 6,
+            "ties": 43,
+            "losses": 13
+          },
+          "clash_free_noncov": {
+            "n": 62,
+            "mean_delta": 3.2258,
+            "ci95": [
+              -7.2581,
+              13.7097
+            ],
+            "sig_p05": false,
+            "wins": 18,
+            "ties": 30,
+            "losses": 14
+          },
+          "pass_all_ents_3A": {
+            "n": 62,
+            "mean_delta": -18.5484,
+            "ci95": [
+              -28.2258,
+              -10.4637
+            ],
+            "sig_p05": true,
+            "wins": 1,
+            "ties": 45,
+            "losses": 16
+          }
+        },
+        "lasermpnn": {
+          "lig_rmsd_pkt": {
+            "n": 62,
+            "mean_delta": 1.3868,
+            "ci95": [
+              0.2222,
+              2.818
+            ],
+            "sig_p05": true,
+            "wins": 39,
+            "ties": 0,
+            "losses": 23
+          },
+          "pass_lig_rmsd2": {
+            "n": 62,
+            "mean_delta": -3.2258,
+            "ci95": [
+              -9.6774,
+              2.4194
+            ],
+            "sig_p05": false,
+            "wins": 4,
+            "ties": 51,
+            "losses": 7
+          },
+          "pass_lig_rmsd3": {
+            "n": 62,
+            "mean_delta": -1.6129,
+            "ci95": [
+              -6.4516,
+              2.4194
+            ],
+            "sig_p05": false,
+            "wins": 3,
+            "ties": 54,
+            "losses": 5
+          },
+          "pass_strict_v31": {
+            "n": 62,
+            "mean_delta": -3.2258,
+            "ci95": [
+              -10.4839,
+              4.0323
+            ],
+            "sig_p05": false,
+            "wins": 7,
+            "ties": 43,
+            "losses": 12
+          },
+          "clash_free_noncov": {
+            "n": 62,
+            "mean_delta": 2.4194,
+            "ci95": [
+              -7.2581,
+              12.9032
+            ],
+            "sig_p05": false,
+            "wins": 14,
+            "ties": 35,
+            "losses": 13
+          },
+          "pass_all_ents_3A": {
+            "n": 62,
+            "mean_delta": -6.4516,
+            "ci95": [
+              -12.9032,
+              -0.8065
+            ],
+            "sig_p05": true,
+            "wins": 2,
+            "ties": 52,
+            "losses": 8
+          }
+        },
+        "adflip": {
+          "lig_rmsd_pkt": {
+            "n": 62,
+            "mean_delta": 0.9727,
+            "ci95": [
+              -0.0413,
+              2.0657
+            ],
+            "sig_p05": false,
+            "wins": 40,
+            "ties": 0,
+            "losses": 22
+          },
+          "pass_lig_rmsd2": {
+            "n": 62,
+            "mean_delta": -5.6452,
+            "ci95": [
+              -12.0968,
+              0.0
+            ],
+            "sig_p05": false,
+            "wins": 3,
+            "ties": 50,
+            "losses": 9
+          },
+          "pass_lig_rmsd3": {
+            "n": 62,
+            "mean_delta": -3.2258,
+            "ci95": [
+              -8.871,
+              2.4194
+            ],
+            "sig_p05": false,
+            "wins": 5,
+            "ties": 48,
+            "losses": 9
+          },
+          "pass_strict_v31": {
+            "n": 62,
+            "mean_delta": -3.2258,
+            "ci95": [
+              -12.0968,
+              5.6452
+            ],
+            "sig_p05": false,
+            "wins": 9,
+            "ties": 40,
+            "losses": 13
+          },
+          "clash_free_noncov": {
+            "n": 62,
+            "mean_delta": 2.4194,
+            "ci95": [
+              -7.2581,
+              12.0968
+            ],
+            "sig_p05": false,
+            "wins": 14,
+            "ties": 37,
+            "losses": 11
+          },
+          "pass_all_ents_3A": {
+            "n": 62,
+            "mean_delta": -8.871,
+            "ci95": [
+              -16.9355,
+              -1.6129
+            ],
+            "sig_p05": true,
+            "wins": 3,
+            "ties": 50,
+            "losses": 9
+          }
+        },
+        "v3_stage1_8p2": {
+          "lig_rmsd_pkt": {
+            "n": 62,
+            "mean_delta": 0.7389,
+            "ci95": [
+              -0.3484,
+              1.9926
+            ],
+            "sig_p05": false,
+            "wins": 33,
+            "ties": 0,
+            "losses": 29
+          },
+          "pass_lig_rmsd2": {
+            "n": 62,
+            "mean_delta": 0.0,
+            "ci95": [
+              -4.8387,
+              4.8387
+            ],
+            "sig_p05": false,
+            "wins": 5,
+            "ties": 52,
+            "losses": 5
+          },
+          "pass_lig_rmsd3": {
+            "n": 62,
+            "mean_delta": -1.6129,
+            "ci95": [
+              -5.6452,
+              2.4194
+            ],
+            "sig_p05": false,
+            "wins": 2,
+            "ties": 56,
+            "losses": 4
+          },
+          "pass_strict_v31": {
+            "n": 62,
+            "mean_delta": 2.4194,
+            "ci95": [
+              -5.6452,
+              11.2903
+            ],
+            "sig_p05": false,
+            "wins": 9,
+            "ties": 45,
+            "losses": 8
+          },
+          "clash_free_noncov": {
+            "n": 62,
+            "mean_delta": 4.8387,
+            "ci95": [
+              -4.8387,
+              15.3226
+            ],
+            "sig_p05": false,
+            "wins": 13,
+            "ties": 40,
+            "losses": 9
+          },
+          "pass_all_ents_3A": {
+            "n": 62,
+            "mean_delta": -0.8065,
+            "ci95": [
+              -6.4516,
+              4.0323
+            ],
+            "sig_p05": false,
+            "wins": 4,
+            "ties": 54,
+            "losses": 4
+          }
+        },
+        "v3_stage2_8p2": {
+          "lig_rmsd_pkt": {
+            "n": 62,
+            "mean_delta": 0.601,
+            "ci95": [
+              -0.4076,
+              1.8135
+            ],
+            "sig_p05": false,
+            "wins": 33,
+            "ties": 0,
+            "losses": 29
+          },
+          "pass_lig_rmsd2": {
+            "n": 62,
+            "mean_delta": -1.6129,
+            "ci95": [
+              -6.4516,
+              3.2258
+            ],
+            "sig_p05": false,
+            "wins": 4,
+            "ties": 52,
+            "losses": 6
+          },
+          "pass_lig_rmsd3": {
+            "n": 62,
+            "mean_delta": -1.6129,
+            "ci95": [
+              -6.4516,
+              3.2258
+            ],
+            "sig_p05": false,
+            "wins": 4,
+            "ties": 52,
+            "losses": 6
+          },
+          "pass_strict_v31": {
+            "n": 62,
+            "mean_delta": -0.8065,
+            "ci95": [
+              -8.0645,
+              6.4516
+            ],
+            "sig_p05": false,
+            "wins": 8,
+            "ties": 44,
+            "losses": 10
+          },
+          "clash_free_noncov": {
+            "n": 62,
+            "mean_delta": 5.6452,
+            "ci95": [
+              -2.4194,
+              14.5161
+            ],
+            "sig_p05": false,
+            "wins": 13,
+            "ties": 40,
+            "losses": 9
+          },
+          "pass_all_ents_3A": {
+            "n": 62,
+            "mean_delta": -3.2258,
+            "ci95": [
+              -9.6774,
+              3.2258
+            ],
+            "sig_p05": false,
+            "wins": 3,
+            "ties": 53,
+            "losses": 6
+          }
+        },
+        "v3_m5_warm_8p2": {
+          "lig_rmsd_pkt": {
+            "n": 62,
+            "mean_delta": 0.7865,
+            "ci95": [
+              -0.2011,
+              1.9663
+            ],
+            "sig_p05": false,
+            "wins": 35,
+            "ties": 0,
+            "losses": 27
+          },
+          "pass_lig_rmsd2": {
+            "n": 62,
+            "mean_delta": -4.0323,
+            "ci95": [
+              -9.6774,
+              1.6129
+            ],
+            "sig_p05": false,
+            "wins": 3,
+            "ties": 52,
+            "losses": 7
+          },
+          "pass_lig_rmsd3": {
+            "n": 62,
+            "mean_delta": -0.8065,
+            "ci95": [
+              -4.8387,
+              3.2258
+            ],
+            "sig_p05": false,
+            "wins": 3,
+            "ties": 55,
+            "losses": 4
+          },
+          "pass_strict_v31": {
+            "n": 62,
+            "mean_delta": 6.4516,
+            "ci95": [
+              -2.4194,
+              15.3226
+            ],
+            "sig_p05": false,
+            "wins": 12,
+            "ties": 44,
+            "losses": 6
+          },
+          "clash_free_noncov": {
+            "n": 62,
+            "mean_delta": 8.871,
+            "ci95": [
+              0.0,
+              18.5484
+            ],
+            "sig_p05": false,
+            "wins": 17,
+            "ties": 37,
+            "losses": 8
+          },
+          "pass_all_ents_3A": {
+            "n": 62,
+            "mean_delta": 2.4194,
+            "ci95": [
+              -4.0323,
+              9.6774
+            ],
+            "sig_p05": false,
+            "wins": 6,
+            "ties": 52,
+            "losses": 4
+          }
+        },
+        "v3_m5_co_8p2": {
+          "lig_rmsd_pkt": {
+            "n": 62,
+            "mean_delta": 0.7908,
+            "ci95": [
+              -0.2266,
+              2.1199
+            ],
+            "sig_p05": false,
+            "wins": 30,
+            "ties": 0,
+            "losses": 32
+          },
+          "pass_lig_rmsd2": {
+            "n": 62,
+            "mean_delta": 0.0,
+            "ci95": [
+              -5.6452,
+              5.6452
+            ],
+            "sig_p05": false,
+            "wins": 4,
+            "ties": 53,
+            "losses": 5
+          },
+          "pass_lig_rmsd3": {
+            "n": 62,
+            "mean_delta": 0.0,
+            "ci95": [
+              -5.6452,
+              5.6452
+            ],
+            "sig_p05": false,
+            "wins": 4,
+            "ties": 53,
+            "losses": 5
+          },
+          "pass_strict_v31": {
+            "n": 62,
+            "mean_delta": 1.6129,
+            "ci95": [
+              -5.6452,
+              9.6774
+            ],
+            "sig_p05": false,
+            "wins": 9,
+            "ties": 44,
+            "losses": 9
+          },
+          "clash_free_noncov": {
+            "n": 62,
+            "mean_delta": 8.871,
+            "ci95": [
+              0.8065,
+              16.9355
+            ],
+            "sig_p05": true,
+            "wins": 14,
+            "ties": 42,
+            "losses": 6
+          },
+          "pass_all_ents_3A": {
+            "n": 62,
+            "mean_delta": -2.4194,
+            "ci95": [
+              -9.6774,
+              4.8387
+            ],
+            "sig_p05": false,
+            "wins": 5,
+            "ties": 50,
+            "losses": 7
+          }
+        },
+        "v3_m5_co_5p1": {
+          "lig_rmsd_pkt": {
+            "n": 62,
+            "mean_delta": 0.3071,
+            "ci95": [
+              -0.3708,
+              1.0861
+            ],
+            "sig_p05": false,
+            "wins": 30,
+            "ties": 0,
+            "losses": 32
+          },
+          "pass_lig_rmsd2": {
+            "n": 62,
+            "mean_delta": 0.0,
+            "ci95": [
+              -6.4516,
+              6.4516
+            ],
+            "sig_p05": false,
+            "wins": 6,
+            "ties": 49,
+            "losses": 7
+          },
+          "pass_lig_rmsd3": {
+            "n": 62,
+            "mean_delta": 3.2258,
+            "ci95": [
+              -0.8065,
+              7.2782
+            ],
+            "sig_p05": false,
+            "wins": 6,
+            "ties": 54,
+            "losses": 2
+          },
+          "pass_strict_v31": {
+            "n": 62,
+            "mean_delta": 4.0323,
+            "ci95": [
+              -3.2258,
+              11.2903
+            ],
+            "sig_p05": false,
+            "wins": 10,
+            "ties": 47,
+            "losses": 5
+          },
+          "clash_free_noncov": {
+            "n": 62,
+            "mean_delta": 5.6452,
+            "ci95": [
+              -3.2258,
+              14.5161
+            ],
+            "sig_p05": false,
+            "wins": 14,
+            "ties": 40,
+            "losses": 8
+          },
+          "pass_all_ents_3A": {
+            "n": 62,
+            "mean_delta": -1.6129,
+            "ci95": [
+              -8.0645,
+              4.8387
+            ],
+            "sig_p05": false,
+            "wins": 5,
+            "ties": 50,
+            "losses": 7
+          }
+        },
+        "v3_m5_strict_3p1": {
+          "lig_rmsd_pkt": {
+            "n": 62,
+            "mean_delta": 0.388,
+            "ci95": [
+              -0.3029,
+              1.1732
+            ],
+            "sig_p05": false,
+            "wins": 36,
+            "ties": 0,
+            "losses": 26
+          },
+          "pass_lig_rmsd2": {
+            "n": 62,
+            "mean_delta": 0.8065,
+            "ci95": [
+              -4.0323,
+              5.6452
+            ],
+            "sig_p05": false,
+            "wins": 5,
+            "ties": 53,
+            "losses": 4
+          },
+          "pass_lig_rmsd3": {
+            "n": 62,
+            "mean_delta": 0.8065,
+            "ci95": [
+              -4.8387,
+              7.2581
+            ],
+            "sig_p05": false,
+            "wins": 6,
+            "ties": 50,
+            "losses": 6
+          },
+          "pass_strict_v31": {
+            "n": 62,
+            "mean_delta": -0.8065,
+            "ci95": [
+              -9.6774,
+              8.0645
+            ],
+            "sig_p05": false,
+            "wins": 8,
+            "ties": 43,
+            "losses": 11
+          },
+          "clash_free_noncov": {
+            "n": 62,
+            "mean_delta": 1.6129,
+            "ci95": [
+              -9.6774,
+              12.9032
+            ],
+            "sig_p05": false,
+            "wins": 15,
+            "ties": 34,
+            "losses": 13
+          },
+          "pass_all_ents_3A": {
+            "n": 62,
+            "mean_delta": -2.4194,
+            "ci95": [
+              -8.871,
+              2.4194
+            ],
+            "sig_p05": false,
+            "wins": 3,
+            "ties": 55,
+            "losses": 4
+          }
+        }
+      },
+      "vs_v3_stage2": {
+        "proteinmpnn": {
+          "lig_rmsd_pkt": {
+            "n": 62,
+            "mean_delta": 2.2669,
+            "ci95": [
+              0.689,
+              3.8435
+            ],
+            "sig_p05": true,
+            "wins": 45,
+            "ties": 0,
+            "losses": 17
+          },
+          "pass_lig_rmsd2": {
+            "n": 62,
+            "mean_delta": -12.9032,
+            "ci95": [
+              -22.5806,
+              -4.0323
+            ],
+            "sig_p05": true,
+            "wins": 3,
+            "ties": 49,
+            "losses": 10
+          },
+          "pass_lig_rmsd3": {
+            "n": 62,
+            "mean_delta": -13.7097,
+            "ci95": [
+              -24.1935,
+              -4.0323
+            ],
+            "sig_p05": true,
+            "wins": 4,
+            "ties": 44,
+            "losses": 14
+          },
+          "pass_strict_v31": {
+            "n": 62,
+            "mean_delta": -8.0645,
+            "ci95": [
+              -17.7419,
+              1.6129
+            ],
+            "sig_p05": false,
+            "wins": 7,
+            "ties": 42,
+            "losses": 13
+          },
+          "clash_free_noncov": {
+            "n": 62,
+            "mean_delta": -2.4194,
+            "ci95": [
+              -12.0968,
+              7.2581
+            ],
+            "sig_p05": false,
+            "wins": 12,
+            "ties": 37,
+            "losses": 13
+          },
+          "pass_all_ents_3A": {
+            "n": 62,
+            "mean_delta": -15.3226,
+            "ci95": [
+              -25.0,
+              -5.6452
+            ],
+            "sig_p05": true,
+            "wins": 2,
+            "ties": 46,
+            "losses": 14
+          }
+        },
+        "official_ar": {
+          "lig_rmsd_pkt": {
+            "n": 62,
+            "mean_delta": -0.601,
+            "ci95": [
+              -1.8135,
+              0.4076
+            ],
+            "sig_p05": false,
+            "wins": 29,
+            "ties": 0,
+            "losses": 33
+          },
+          "pass_lig_rmsd2": {
+            "n": 62,
+            "mean_delta": 1.6129,
+            "ci95": [
+              -3.2258,
+              6.4516
+            ],
+            "sig_p05": false,
+            "wins": 6,
+            "ties": 52,
+            "losses": 4
+          },
+          "pass_lig_rmsd3": {
+            "n": 62,
+            "mean_delta": 1.6129,
+            "ci95": [
+              -3.2258,
+              6.4516
+            ],
+            "sig_p05": false,
+            "wins": 6,
+            "ties": 52,
+            "losses": 4
+          },
+          "pass_strict_v31": {
+            "n": 62,
+            "mean_delta": 0.8065,
+            "ci95": [
+              -6.4516,
+              8.0645
+            ],
+            "sig_p05": false,
+            "wins": 10,
+            "ties": 44,
+            "losses": 8
+          },
+          "clash_free_noncov": {
+            "n": 62,
+            "mean_delta": -5.6452,
+            "ci95": [
+              -14.5161,
+              2.4194
+            ],
+            "sig_p05": false,
+            "wins": 9,
+            "ties": 40,
+            "losses": 13
+          },
+          "pass_all_ents_3A": {
+            "n": 62,
+            "mean_delta": 3.2258,
+            "ci95": [
+              -3.2258,
+              9.6774
+            ],
+            "sig_p05": false,
+            "wins": 6,
+            "ties": 53,
+            "losses": 3
+          }
+        },
+        "lasermpnn": {
+          "lig_rmsd_pkt": {
+            "n": 62,
+            "mean_delta": 0.7858,
+            "ci95": [
+              -0.2159,
+              1.995
+            ],
+            "sig_p05": false,
+            "wins": 37,
+            "ties": 0,
+            "losses": 25
+          },
+          "pass_lig_rmsd2": {
+            "n": 62,
+            "mean_delta": -1.6129,
+            "ci95": [
+              -8.0645,
+              4.8387
+            ],
+            "sig_p05": false,
+            "wins": 4,
+            "ties": 52,
+            "losses": 6
+          },
+          "pass_lig_rmsd3": {
+            "n": 62,
+            "mean_delta": 0.0,
+            "ci95": [
+              -4.8387,
+              4.8387
+            ],
+            "sig_p05": false,
+            "wins": 5,
+            "ties": 52,
+            "losses": 5
+          },
+          "pass_strict_v31": {
+            "n": 62,
+            "mean_delta": -2.4194,
+            "ci95": [
+              -9.6774,
+              4.8387
+            ],
+            "sig_p05": false,
+            "wins": 9,
+            "ties": 42,
+            "losses": 11
+          },
+          "clash_free_noncov": {
+            "n": 62,
+            "mean_delta": -3.2258,
+            "ci95": [
+              -11.2903,
+              4.8387
+            ],
+            "sig_p05": false,
+            "wins": 11,
+            "ties": 37,
+            "losses": 14
+          },
+          "pass_all_ents_3A": {
+            "n": 62,
+            "mean_delta": -3.2258,
+            "ci95": [
+              -8.871,
+              1.6129
+            ],
+            "sig_p05": false,
+            "wins": 3,
+            "ties": 53,
+            "losses": 6
+          }
+        },
+        "adflip": {
+          "lig_rmsd_pkt": {
+            "n": 62,
+            "mean_delta": 0.3717,
+            "ci95": [
+              -1.19,
+              1.9057
+            ],
+            "sig_p05": false,
+            "wins": 38,
+            "ties": 0,
+            "losses": 24
+          },
+          "pass_lig_rmsd2": {
+            "n": 62,
+            "mean_delta": -4.0323,
+            "ci95": [
+              -9.6774,
+              0.8065
+            ],
+            "sig_p05": false,
+            "wins": 2,
+            "ties": 54,
+            "losses": 6
+          },
+          "pass_lig_rmsd3": {
+            "n": 62,
+            "mean_delta": -1.6129,
+            "ci95": [
+              -7.2581,
+              4.0323
+            ],
+            "sig_p05": false,
+            "wins": 4,
+            "ties": 51,
+            "losses": 7
+          },
+          "pass_strict_v31": {
+            "n": 62,
+            "mean_delta": -2.4194,
+            "ci95": [
+              -9.6774,
+              5.6452
+            ],
+            "sig_p05": false,
+            "wins": 6,
+            "ties": 45,
+            "losses": 11
+          },
+          "clash_free_noncov": {
+            "n": 62,
+            "mean_delta": -3.2258,
+            "ci95": [
+              -12.0968,
+              5.6452
+            ],
+            "sig_p05": false,
+            "wins": 9,
+            "ties": 40,
+            "losses": 13
+          },
+          "pass_all_ents_3A": {
+            "n": 62,
+            "mean_delta": -5.6452,
+            "ci95": [
+              -13.7097,
+              2.4194
+            ],
+            "sig_p05": false,
+            "wins": 5,
+            "ties": 47,
+            "losses": 10
+          }
+        },
+        "v3_stage1_8p2": {
+          "lig_rmsd_pkt": {
+            "n": 62,
+            "mean_delta": 0.1379,
+            "ci95": [
+              -0.5897,
+              0.8672
+            ],
+            "sig_p05": false,
+            "wins": 33,
+            "ties": 0,
+            "losses": 29
+          },
+          "pass_lig_rmsd2": {
+            "n": 62,
+            "mean_delta": 1.6129,
+            "ci95": [
+              -1.6129,
+              4.8387
+            ],
+            "sig_p05": false,
+            "wins": 3,
+            "ties": 58,
+            "losses": 1
+          },
+          "pass_lig_rmsd3": {
+            "n": 62,
+            "mean_delta": 0.0,
+            "ci95": [
+              -4.0323,
+              4.0323
+            ],
+            "sig_p05": false,
+            "wins": 3,
+            "ties": 56,
+            "losses": 3
+          },
+          "pass_strict_v31": {
+            "n": 62,
+            "mean_delta": 3.2258,
+            "ci95": [
+              -2.4194,
+              8.871
+            ],
+            "sig_p05": false,
+            "wins": 7,
+            "ties": 51,
+            "losses": 4
+          },
+          "clash_free_noncov": {
+            "n": 62,
+            "mean_delta": -0.8065,
+            "ci95": [
+              -8.0645,
+              6.4516
+            ],
+            "sig_p05": false,
+            "wins": 7,
+            "ties": 47,
+            "losses": 8
+          },
+          "pass_all_ents_3A": {
+            "n": 62,
+            "mean_delta": 2.4194,
+            "ci95": [
+              -3.2258,
+              8.0645
+            ],
+            "sig_p05": false,
+            "wins": 5,
+            "ties": 55,
+            "losses": 2
+          }
+        },
+        "v3_m5_warm_8p2": {
+          "lig_rmsd_pkt": {
+            "n": 62,
+            "mean_delta": 0.1855,
+            "ci95": [
+              -0.5029,
+              0.9141
+            ],
+            "sig_p05": false,
+            "wins": 29,
+            "ties": 0,
+            "losses": 33
+          },
+          "pass_lig_rmsd2": {
+            "n": 62,
+            "mean_delta": -2.4194,
+            "ci95": [
+              -8.871,
+              3.2258
+            ],
+            "sig_p05": false,
+            "wins": 4,
+            "ties": 53,
+            "losses": 5
+          },
+          "pass_lig_rmsd3": {
+            "n": 62,
+            "mean_delta": 0.8065,
+            "ci95": [
+              -2.4194,
+              4.0323
+            ],
+            "sig_p05": false,
+            "wins": 3,
+            "ties": 57,
+            "losses": 2
+          },
+          "pass_strict_v31": {
+            "n": 62,
+            "mean_delta": 7.2581,
+            "ci95": [
+              1.6129,
+              12.9032
+            ],
+            "sig_p05": true,
+            "wins": 10,
+            "ties": 50,
+            "losses": 2
+          },
+          "clash_free_noncov": {
+            "n": 62,
+            "mean_delta": 3.2258,
+            "ci95": [
+              -4.0323,
+              10.4839
+            ],
+            "sig_p05": false,
+            "wins": 9,
+            "ties": 46,
+            "losses": 7
+          },
+          "pass_all_ents_3A": {
+            "n": 62,
+            "mean_delta": 5.6452,
+            "ci95": [
+              0.0,
+              12.0968
+            ],
+            "sig_p05": false,
+            "wins": 7,
+            "ties": 53,
+            "losses": 2
+          }
+        },
+        "v3_m5_co_8p2": {
+          "lig_rmsd_pkt": {
+            "n": 62,
+            "mean_delta": 0.1897,
+            "ci95": [
+              -0.8132,
+              1.2309
+            ],
+            "sig_p05": false,
+            "wins": 31,
+            "ties": 0,
+            "losses": 31
+          },
+          "pass_lig_rmsd2": {
+            "n": 62,
+            "mean_delta": 1.6129,
+            "ci95": [
+              -2.4194,
+              6.4516
+            ],
+            "sig_p05": false,
+            "wins": 3,
+            "ties": 57,
+            "losses": 2
+          },
+          "pass_lig_rmsd3": {
+            "n": 62,
+            "mean_delta": 1.6129,
+            "ci95": [
+              -2.4194,
+              5.6452
+            ],
+            "sig_p05": false,
+            "wins": 4,
+            "ties": 56,
+            "losses": 2
+          },
+          "pass_strict_v31": {
+            "n": 62,
+            "mean_delta": 2.4194,
+            "ci95": [
+              -4.0323,
+              8.0645
+            ],
+            "sig_p05": false,
+            "wins": 9,
+            "ties": 47,
+            "losses": 6
+          },
+          "clash_free_noncov": {
+            "n": 62,
+            "mean_delta": 3.2258,
+            "ci95": [
+              -4.0323,
+              10.4839
+            ],
+            "sig_p05": false,
+            "wins": 12,
+            "ties": 42,
+            "losses": 8
+          },
+          "pass_all_ents_3A": {
+            "n": 62,
+            "mean_delta": 0.8065,
+            "ci95": [
+              -3.2258,
+              4.8387
+            ],
+            "sig_p05": false,
+            "wins": 4,
+            "ties": 55,
+            "losses": 3
+          }
+        },
+        "v3_m5_co_5p1": {
+          "lig_rmsd_pkt": {
+            "n": 62,
+            "mean_delta": -0.294,
+            "ci95": [
+              -1.1576,
+              0.4894
+            ],
+            "sig_p05": false,
+            "wins": 30,
+            "ties": 0,
+            "losses": 32
+          },
+          "pass_lig_rmsd2": {
+            "n": 62,
+            "mean_delta": 1.6129,
+            "ci95": [
+              -3.2258,
+              6.4516
+            ],
+            "sig_p05": false,
+            "wins": 4,
+            "ties": 55,
+            "losses": 3
+          },
+          "pass_lig_rmsd3": {
+            "n": 62,
+            "mean_delta": 4.8387,
+            "ci95": [
+              0.8065,
+              9.6774
+            ],
+            "sig_p05": true,
+            "wins": 7,
+            "ties": 54,
+            "losses": 1
+          },
+          "pass_strict_v31": {
+            "n": 62,
+            "mean_delta": 4.8387,
+            "ci95": [
+              -0.8065,
+              10.4839
+            ],
+            "sig_p05": false,
+            "wins": 10,
+            "ties": 48,
+            "losses": 4
+          },
+          "clash_free_noncov": {
+            "n": 62,
+            "mean_delta": 0.0,
+            "ci95": [
+              -8.0645,
+              8.0645
+            ],
+            "sig_p05": false,
+            "wins": 10,
+            "ties": 41,
+            "losses": 11
+          },
+          "pass_all_ents_3A": {
+            "n": 62,
+            "mean_delta": 1.6129,
+            "ci95": [
+              -3.2258,
+              6.4516
+            ],
+            "sig_p05": false,
+            "wins": 4,
+            "ties": 55,
+            "losses": 3
+          }
+        },
+        "v3_m5_strict_3p1": {
+          "lig_rmsd_pkt": {
+            "n": 62,
+            "mean_delta": -0.213,
+            "ci95": [
+              -0.9967,
+              0.492
+            ],
+            "sig_p05": false,
+            "wins": 38,
+            "ties": 0,
+            "losses": 24
+          },
+          "pass_lig_rmsd2": {
+            "n": 62,
+            "mean_delta": 2.4194,
+            "ci95": [
+              -0.8065,
+              6.4516
+            ],
+            "sig_p05": false,
+            "wins": 4,
+            "ties": 57,
+            "losses": 1
+          },
+          "pass_lig_rmsd3": {
+            "n": 62,
+            "mean_delta": 2.4194,
+            "ci95": [
+              -2.4194,
+              8.0645
+            ],
+            "sig_p05": false,
+            "wins": 5,
+            "ties": 54,
+            "losses": 3
+          },
+          "pass_strict_v31": {
+            "n": 62,
+            "mean_delta": 0.0,
+            "ci95": [
+              -7.2581,
+              7.2581
+            ],
+            "sig_p05": false,
+            "wins": 8,
+            "ties": 46,
+            "losses": 8
+          },
+          "clash_free_noncov": {
+            "n": 62,
+            "mean_delta": -4.0323,
+            "ci95": [
+              -13.7097,
+              5.6452
+            ],
+            "sig_p05": false,
+            "wins": 12,
+            "ties": 35,
+            "losses": 15
+          },
+          "pass_all_ents_3A": {
+            "n": 62,
+            "mean_delta": 0.8065,
+            "ci95": [
+              -2.4194,
+              4.0323
+            ],
+            "sig_p05": false,
+            "wins": 3,
+            "ties": 57,
+            "losses": 2
+          }
+        }
+      }
+    }
+  },
+  "stage_a_v31": {
+    "mcsa_catalytic_retention": {
+      "proteinmpnn": {
+        "n_enzymes_all": 23,
+        "n_enzymes_nonmetal": 21,
+        "mcsa_all_macro_pct": 47.5,
+        "mcsa_all_micro_pct": 47.22,
+        "mcsa_nonmetal_macro_pct": 42.5,
+        "mcsa_nonmetal_micro_pct": 40.62
+      },
+      "official_ar": {
+        "n_enzymes_all": 23,
+        "n_enzymes_nonmetal": 21,
+        "mcsa_all_macro_pct": 60.11,
+        "mcsa_all_micro_pct": 56.94,
+        "mcsa_nonmetal_macro_pct": 56.31,
+        "mcsa_nonmetal_micro_pct": 51.56
+      },
+      "lasermpnn": {
+        "n_enzymes_all": 23,
+        "n_enzymes_nonmetal": 21,
+        "mcsa_all_macro_pct": 55.33,
+        "mcsa_all_micro_pct": 52.78,
+        "mcsa_nonmetal_macro_pct": 53.45,
+        "mcsa_nonmetal_micro_pct": 50.0
+      },
+      "adflip": {
+        "n_enzymes_all": 23,
+        "n_enzymes_nonmetal": 21,
+        "mcsa_all_macro_pct": 65.0,
+        "mcsa_all_micro_pct": 58.06,
+        "mcsa_nonmetal_macro_pct": 61.9,
+        "mcsa_nonmetal_micro_pct": 53.12
+      },
+      "v3_stage1_8p2": {
+        "n_enzymes_all": 23,
+        "n_enzymes_nonmetal": 21,
+        "mcsa_all_macro_pct": 63.48,
+        "mcsa_all_micro_pct": 58.33,
+        "mcsa_nonmetal_macro_pct": 63.33,
+        "mcsa_nonmetal_micro_pct": 57.5
+      },
+      "v3_stage2_8p2": {
+        "n_enzymes_all": 23,
+        "n_enzymes_nonmetal": 21,
+        "mcsa_all_macro_pct": 64.24,
+        "mcsa_all_micro_pct": 61.11,
+        "mcsa_nonmetal_macro_pct": 63.45,
+        "mcsa_nonmetal_micro_pct": 59.69
+      },
+      "v3_m5_warm_8p2": {
+        "n_enzymes_all": 23,
+        "n_enzymes_nonmetal": 21,
+        "mcsa_all_macro_pct": 68.8,
+        "mcsa_all_micro_pct": 65.0,
+        "mcsa_nonmetal_macro_pct": 68.45,
+        "mcsa_nonmetal_micro_pct": 64.06
+      },
+      "v3_m5_co_8p2": {
+        "n_enzymes_all": 23,
+        "n_enzymes_nonmetal": 21,
+        "mcsa_all_macro_pct": 67.39,
+        "mcsa_all_micro_pct": 64.17,
+        "mcsa_nonmetal_macro_pct": 67.14,
+        "mcsa_nonmetal_micro_pct": 63.44
+      },
+      "v3_m5_co_5p1": {
+        "n_enzymes_all": 23,
+        "n_enzymes_nonmetal": 21,
+        "mcsa_all_macro_pct": 64.35,
+        "mcsa_all_micro_pct": 61.11,
+        "mcsa_nonmetal_macro_pct": 63.57,
+        "mcsa_nonmetal_micro_pct": 59.69
+      },
+      "v3_m5_strict_3p1": {
+        "n_enzymes_all": 23,
+        "n_enzymes_nonmetal": 21,
+        "mcsa_all_macro_pct": 66.63,
+        "mcsa_all_micro_pct": 63.06,
+        "mcsa_nonmetal_macro_pct": 65.83,
+        "mcsa_nonmetal_micro_pct": 61.56
+      }
+    },
+    "stage_a_bootstrap": {
+      "vs_official_ar": {
+        "proteinmpnn": {
+          "enz81_pocket": {
+            "n": 81,
+            "mean_delta": -18.798,
+            "ci95": [
+              -22.8784,
+              -14.8415
+            ],
+            "sig_p05": true,
+            "wins": 9,
+            "ties": 1,
+            "losses": 71
+          },
+          "enz81_chain": {
+            "n": 81,
+            "mean_delta": -5.4576,
+            "ci95": [
+              -6.1657,
+              -4.7286
+            ],
+            "sig_p05": true,
+            "wins": 5,
+            "ties": 0,
+            "losses": 76
+          },
+          "post12_pocket": {
+            "n": 12,
+            "mean_delta": -16.4436,
+            "ci95": [
+              -24.8274,
+              -8.2987
+            ],
+            "sig_p05": true,
+            "wins": 1,
+            "ties": 0,
+            "losses": 11
+          },
+          "nonenz60_pocket": {
+            "n": 60,
+            "mean_delta": -19.8813,
+            "ci95": [
+              -22.4486,
+              -17.3414
+            ],
+            "sig_p05": true,
+            "wins": 1,
+            "ties": 0,
+            "losses": 59
+          },
+          "inner_45": {
+            "n": 76,
+            "mean_delta": -17.8708,
+            "ci95": [
+              -23.0269,
+              -12.9872
+            ],
+            "sig_p05": true,
+            "wins": 12,
+            "ties": 5,
+            "losses": 59
+          },
+          "metal_hcde_exact": {
+            "n": 17,
+            "mean_delta": -33.8922,
+            "ci95": [
+              -54.6275,
+              -13.9115
+            ],
+            "sig_p05": true,
+            "wins": 2,
+            "ties": 3,
+            "losses": 12
+          },
+          "mcsa_all": {
+            "n": 23,
+            "mean_delta": -12.6087,
+            "ci95": [
+              -28.6957,
+              4.0217
+            ],
+            "sig_p05": false,
+            "wins": 4,
+            "ties": 8,
+            "losses": 11
+          },
+          "mcsa_nonmetal": {
+            "n": 21,
+            "mean_delta": -13.8095,
+            "ci95": [
+              -31.7857,
+              3.9315
+            ],
+            "sig_p05": false,
+            "wins": 4,
+            "ties": 6,
+            "losses": 11
+          }
+        },
+        "lasermpnn": {
+          "enz81_pocket": {
+            "n": 81,
+            "mean_delta": -3.3498,
+            "ci95": [
+              -6.4179,
+              -0.4304
+            ],
+            "sig_p05": true,
+            "wins": 24,
+            "ties": 5,
+            "losses": 52
+          },
+          "enz81_chain": {
+            "n": 81,
+            "mean_delta": 1.1659,
+            "ci95": [
+              0.4616,
+              1.8381
+            ],
+            "sig_p05": true,
+            "wins": 59,
+            "ties": 1,
+            "losses": 21
+          },
+          "post12_pocket": {
+            "n": 12,
+            "mean_delta": -5.2552,
+            "ci95": [
+              -13.5237,
+              1.9809
+            ],
+            "sig_p05": false,
+            "wins": 3,
+            "ties": 1,
+            "losses": 8
+          },
+          "nonenz60_pocket": {
+            "n": 60,
+            "mean_delta": -2.2341,
+            "ci95": [
+              -4.5525,
+              -0.0198
+            ],
+            "sig_p05": true,
+            "wins": 25,
+            "ties": 3,
+            "losses": 32
+          },
+          "inner_45": {
+            "n": 76,
+            "mean_delta": -1.6982,
+            "ci95": [
+              -6.2792,
+              2.7103
+            ],
+            "sig_p05": false,
+            "wins": 32,
+            "ties": 9,
+            "losses": 35
+          },
+          "metal_hcde_exact": {
+            "n": 17,
+            "mean_delta": 5.8824,
+            "ci95": [
+              -5.8824,
+              18.5294
+            ],
+            "sig_p05": false,
+            "wins": 5,
+            "ties": 10,
+            "losses": 2
+          },
+          "mcsa_all": {
+            "n": 23,
+            "mean_delta": -4.7826,
+            "ci95": [
+              -21.087,
+              11.9565
+            ],
+            "sig_p05": false,
+            "wins": 6,
+            "ties": 8,
+            "losses": 9
+          },
+          "mcsa_nonmetal": {
+            "n": 21,
+            "mean_delta": -2.8571,
+            "ci95": [
+              -20.7143,
+              15.5952
+            ],
+            "sig_p05": false,
+            "wins": 6,
+            "ties": 8,
+            "losses": 7
+          }
+        },
+        "adflip": {
+          "enz81_pocket": {
+            "n": 81,
+            "mean_delta": -5.0325,
+            "ci95": [
+              -7.6529,
+              -2.3866
+            ],
+            "sig_p05": true,
+            "wins": 22,
+            "ties": 10,
+            "losses": 49
+          },
+          "enz81_chain": {
+            "n": 81,
+            "mean_delta": -2.4507,
+            "ci95": [
+              -3.1642,
+              -1.7473
+            ],
+            "sig_p05": true,
+            "wins": 19,
+            "ties": 0,
+            "losses": 62
+          },
+          "post12_pocket": {
+            "n": 12,
+            "mean_delta": -4.817,
+            "ci95": [
+              -10.4856,
+              1.025
+            ],
+            "sig_p05": false,
+            "wins": 4,
+            "ties": 0,
+            "losses": 8
+          },
+          "nonenz60_pocket": {
+            "n": 60,
+            "mean_delta": -8.0704,
+            "ci95": [
+              -9.9532,
+              -6.1866
+            ],
+            "sig_p05": true,
+            "wins": 12,
+            "ties": 1,
+            "losses": 47
+          },
+          "inner_45": {
+            "n": 76,
+            "mean_delta": -4.5699,
+            "ci95": [
+              -7.8633,
+              -1.3769
+            ],
+            "sig_p05": true,
+            "wins": 27,
+            "ties": 12,
+            "losses": 37
+          },
+          "metal_hcde_exact": {
+            "n": 17,
+            "mean_delta": 0.9019,
+            "ci95": [
+              -6.0588,
+              6.8823
+            ],
+            "sig_p05": false,
+            "wins": 4,
+            "ties": 12,
+            "losses": 1
+          },
+          "mcsa_all": {
+            "n": 23,
+            "mean_delta": 4.8913,
+            "ci95": [
+              -12.5,
+              22.3913
+            ],
+            "sig_p05": false,
+            "wins": 5,
+            "ties": 12,
+            "losses": 6
+          },
+          "mcsa_nonmetal": {
+            "n": 21,
+            "mean_delta": 5.5952,
+            "ci95": [
+              -13.8095,
+              24.7619
+            ],
+            "sig_p05": false,
+            "wins": 5,
+            "ties": 11,
+            "losses": 5
+          }
+        },
+        "v3_stage1_8p2": {
+          "enz81_pocket": {
+            "n": 81,
+            "mean_delta": -1.8509,
+            "ci95": [
+              -4.3299,
+              0.6969
+            ],
+            "sig_p05": false,
+            "wins": 29,
+            "ties": 5,
+            "losses": 47
+          },
+          "enz81_chain": {
+            "n": 81,
+            "mean_delta": 1.3076,
+            "ci95": [
+              0.6813,
+              1.9438
+            ],
+            "sig_p05": true,
+            "wins": 54,
+            "ties": 0,
+            "losses": 27
+          },
+          "post12_pocket": {
+            "n": 12,
+            "mean_delta": -0.7065,
+            "ci95": [
+              -5.396,
+              3.7507
+            ],
+            "sig_p05": false,
+            "wins": 6,
+            "ties": 0,
+            "losses": 6
+          },
+          "nonenz60_pocket": {
+            "n": 60,
+            "mean_delta": -0.4385,
+            "ci95": [
+              -2.2434,
+              1.376
+            ],
+            "sig_p05": false,
+            "wins": 24,
+            "ties": 4,
+            "losses": 32
+          },
+          "inner_45": {
+            "n": 76,
+            "mean_delta": -2.0174,
+            "ci95": [
+              -5.7522,
+              1.5349
+            ],
+            "sig_p05": false,
+            "wins": 26,
+            "ties": 14,
+            "losses": 36
+          },
+          "metal_hcde_exact": {
+            "n": 17,
+            "mean_delta": 2.4509,
+            "ci95": [
+              -10.0981,
+              16.8627
+            ],
+            "sig_p05": false,
+            "wins": 5,
+            "ties": 8,
+            "losses": 4
+          },
+          "mcsa_all": {
+            "n": 23,
+            "mean_delta": 3.3696,
+            "ci95": [
+              -5.3261,
+              13.8043
+            ],
+            "sig_p05": false,
+            "wins": 6,
+            "ties": 12,
+            "losses": 5
+          },
+          "mcsa_nonmetal": {
+            "n": 21,
+            "mean_delta": 7.0238,
+            "ci95": [
+              -0.2381,
+              17.381
+            ],
+            "sig_p05": false,
+            "wins": 6,
+            "ties": 12,
+            "losses": 3
+          }
+        },
+        "v3_stage2_8p2": {
+          "enz81_pocket": {
+            "n": 81,
+            "mean_delta": 0.4193,
+            "ci95": [
+              -2.2351,
+              3.1466
+            ],
+            "sig_p05": false,
+            "wins": 35,
+            "ties": 4,
+            "losses": 42
+          },
+          "enz81_chain": {
+            "n": 81,
+            "mean_delta": 1.7175,
+            "ci95": [
+              1.0787,
+              2.3678
+            ],
+            "sig_p05": true,
+            "wins": 58,
+            "ties": 0,
+            "losses": 23
+          },
+          "post12_pocket": {
+            "n": 12,
+            "mean_delta": 2.6162,
+            "ci95": [
+              -3.5193,
+              10.2847
+            ],
+            "sig_p05": false,
+            "wins": 4,
+            "ties": 0,
+            "losses": 8
+          },
+          "nonenz60_pocket": {
+            "n": 60,
+            "mean_delta": 0.2048,
+            "ci95": [
+              -1.5364,
+              1.9736
+            ],
+            "sig_p05": false,
+            "wins": 29,
+            "ties": 5,
+            "losses": 26
+          },
+          "inner_45": {
+            "n": 76,
+            "mean_delta": -0.4743,
+            "ci95": [
+              -4.6873,
+              3.3216
+            ],
+            "sig_p05": false,
+            "wins": 31,
+            "ties": 16,
+            "losses": 29
+          },
+          "metal_hcde_exact": {
+            "n": 17,
+            "mean_delta": 4.1568,
+            "ci95": [
+              -9.6079,
+              19.6279
+            ],
+            "sig_p05": false,
+            "wins": 5,
+            "ties": 8,
+            "losses": 4
+          },
+          "mcsa_all": {
+            "n": 23,
+            "mean_delta": 4.1304,
+            "ci95": [
+              -3.4783,
+              12.3913
+            ],
+            "sig_p05": false,
+            "wins": 6,
+            "ties": 13,
+            "losses": 4
+          },
+          "mcsa_nonmetal": {
+            "n": 21,
+            "mean_delta": 7.1429,
+            "ci95": [
+              0.9524,
+              14.7619
+            ],
+            "sig_p05": true,
+            "wins": 6,
+            "ties": 13,
+            "losses": 2
+          }
+        },
+        "v3_m5_warm_8p2": {
+          "enz81_pocket": {
+            "n": 81,
+            "mean_delta": 0.4169,
+            "ci95": [
+              -2.1245,
+              3.1102
+            ],
+            "sig_p05": false,
+            "wins": 32,
+            "ties": 7,
+            "losses": 42
+          },
+          "enz81_chain": {
+            "n": 81,
+            "mean_delta": 1.7015,
+            "ci95": [
+              1.1072,
+              2.3051
+            ],
+            "sig_p05": true,
+            "wins": 60,
+            "ties": 0,
+            "losses": 21
+          },
+          "post12_pocket": {
+            "n": 12,
+            "mean_delta": 3.6491,
+            "ci95": [
+              -2.9515,
+              12.078
+            ],
+            "sig_p05": false,
+            "wins": 6,
+            "ties": 0,
+            "losses": 6
+          },
+          "nonenz60_pocket": {
+            "n": 60,
+            "mean_delta": -0.2195,
+            "ci95": [
+              -1.9528,
+              1.4948
+            ],
+            "sig_p05": false,
+            "wins": 26,
+            "ties": 1,
+            "losses": 33
+          },
+          "inner_45": {
+            "n": 76,
+            "mean_delta": -0.4311,
+            "ci95": [
+              -4.2722,
+              3.1272
+            ],
+            "sig_p05": false,
+            "wins": 32,
+            "ties": 12,
+            "losses": 32
+          },
+          "metal_hcde_exact": {
+            "n": 17,
+            "mean_delta": 5.5882,
+            "ci95": [
+              -7.9414,
+              20.9803
+            ],
+            "sig_p05": false,
+            "wins": 6,
+            "ties": 7,
+            "losses": 4
+          },
+          "mcsa_all": {
+            "n": 23,
+            "mean_delta": 8.6957,
+            "ci95": [
+              -0.5435,
+              18.4783
+            ],
+            "sig_p05": false,
+            "wins": 8,
+            "ties": 12,
+            "losses": 3
+          },
+          "mcsa_nonmetal": {
+            "n": 21,
+            "mean_delta": 12.1429,
+            "ci95": [
+              4.2857,
+              21.4286
+            ],
+            "sig_p05": true,
+            "wins": 8,
+            "ties": 12,
+            "losses": 1
+          }
+        },
+        "v3_m5_co_8p2": {
+          "enz81_pocket": {
+            "n": 81,
+            "mean_delta": -0.0685,
+            "ci95": [
+              -2.6971,
+              2.7271
+            ],
+            "sig_p05": false,
+            "wins": 33,
+            "ties": 3,
+            "losses": 45
+          },
+          "enz81_chain": {
+            "n": 81,
+            "mean_delta": 1.7118,
+            "ci95": [
+              1.0838,
+              2.3488
+            ],
+            "sig_p05": true,
+            "wins": 59,
+            "ties": 0,
+            "losses": 22
+          },
+          "post12_pocket": {
+            "n": 12,
+            "mean_delta": 3.4696,
+            "ci95": [
+              -3.418,
+              11.8365
+            ],
+            "sig_p05": false,
+            "wins": 5,
+            "ties": 0,
+            "losses": 7
+          },
+          "nonenz60_pocket": {
+            "n": 60,
+            "mean_delta": -0.027,
+            "ci95": [
+              -1.7547,
+              1.7199
+            ],
+            "sig_p05": false,
+            "wins": 27,
+            "ties": 2,
+            "losses": 31
+          },
+          "inner_45": {
+            "n": 76,
+            "mean_delta": -0.9896,
+            "ci95": [
+              -4.8578,
+              2.6093
+            ],
+            "sig_p05": false,
+            "wins": 32,
+            "ties": 11,
+            "losses": 33
+          },
+          "metal_hcde_exact": {
+            "n": 17,
+            "mean_delta": 3.5098,
+            "ci95": [
+              -10.902,
+              19.4118
+            ],
+            "sig_p05": false,
+            "wins": 5,
+            "ties": 8,
+            "losses": 4
+          },
+          "mcsa_all": {
+            "n": 23,
+            "mean_delta": 7.2826,
+            "ci95": [
+              -1.1957,
+              16.087
+            ],
+            "sig_p05": false,
+            "wins": 8,
+            "ties": 13,
+            "losses": 2
+          },
+          "mcsa_nonmetal": {
+            "n": 21,
+            "mean_delta": 10.8333,
+            "ci95": [
+              4.1667,
+              18.9286
+            ],
+            "sig_p05": true,
+            "wins": 8,
+            "ties": 13,
+            "losses": 0
+          }
+        },
+        "v3_m5_co_5p1": {
+          "enz81_pocket": {
+            "n": 81,
+            "mean_delta": -0.468,
+            "ci95": [
+              -2.9656,
+              2.2146
+            ],
+            "sig_p05": false,
+            "wins": 32,
+            "ties": 5,
+            "losses": 44
+          },
+          "enz81_chain": {
+            "n": 81,
+            "mean_delta": 1.6533,
+            "ci95": [
+              1.048,
+              2.2881
+            ],
+            "sig_p05": true,
+            "wins": 56,
+            "ties": 0,
+            "losses": 25
+          },
+          "post12_pocket": {
+            "n": 12,
+            "mean_delta": 2.7941,
+            "ci95": [
+              -3.8049,
+              11.1149
+            ],
+            "sig_p05": false,
+            "wins": 5,
+            "ties": 0,
+            "losses": 7
+          },
+          "nonenz60_pocket": {
+            "n": 60,
+            "mean_delta": 0.073,
+            "ci95": [
+              -1.7562,
+              1.9138
+            ],
+            "sig_p05": false,
+            "wins": 26,
+            "ties": 3,
+            "losses": 31
+          },
+          "inner_45": {
+            "n": 76,
+            "mean_delta": -0.8947,
+            "ci95": [
+              -4.6654,
+              2.55
+            ],
+            "sig_p05": false,
+            "wins": 31,
+            "ties": 14,
+            "losses": 31
+          },
+          "metal_hcde_exact": {
+            "n": 17,
+            "mean_delta": 3.5098,
+            "ci95": [
+              -10.7845,
+              19.2941
+            ],
+            "sig_p05": false,
+            "wins": 5,
+            "ties": 8,
+            "losses": 4
+          },
+          "mcsa_all": {
+            "n": 23,
+            "mean_delta": 4.2391,
+            "ci95": [
+              -7.1739,
+              15.2174
+            ],
+            "sig_p05": false,
+            "wins": 7,
+            "ties": 13,
+            "losses": 3
+          },
+          "mcsa_nonmetal": {
+            "n": 21,
+            "mean_delta": 7.2619,
+            "ci95": [
+              -3.9286,
+              17.9762
+            ],
+            "sig_p05": false,
+            "wins": 7,
+            "ties": 13,
+            "losses": 1
+          }
+        },
+        "v3_m5_strict_3p1": {
+          "enz81_pocket": {
+            "n": 81,
+            "mean_delta": 0.0701,
+            "ci95": [
+              -2.519,
+              2.9165
+            ],
+            "sig_p05": false,
+            "wins": 31,
+            "ties": 5,
+            "losses": 45
+          },
+          "enz81_chain": {
+            "n": 81,
+            "mean_delta": 1.7117,
+            "ci95": [
+              1.1148,
+              2.3196
+            ],
+            "sig_p05": true,
+            "wins": 55,
+            "ties": 0,
+            "losses": 26
+          },
+          "post12_pocket": {
+            "n": 12,
+            "mean_delta": 2.1834,
+            "ci95": [
+              -4.617,
+              11.057
+            ],
+            "sig_p05": false,
+            "wins": 4,
+            "ties": 0,
+            "losses": 8
+          },
+          "nonenz60_pocket": {
+            "n": 60,
+            "mean_delta": 0.6568,
+            "ci95": [
+              -0.9801,
+              2.3429
+            ],
+            "sig_p05": false,
+            "wins": 27,
+            "ties": 3,
+            "losses": 30
+          },
+          "inner_45": {
+            "n": 76,
+            "mean_delta": -0.9985,
+            "ci95": [
+              -5.0397,
+              2.616
+            ],
+            "sig_p05": false,
+            "wins": 32,
+            "ties": 10,
+            "losses": 34
+          },
+          "metal_hcde_exact": {
+            "n": 17,
+            "mean_delta": 5.5098,
+            "ci95": [
+              -7.8433,
+              20.9024
+            ],
+            "sig_p05": false,
+            "wins": 5,
+            "ties": 8,
+            "losses": 4
+          },
+          "mcsa_all": {
+            "n": 23,
+            "mean_delta": 6.5217,
+            "ci95": [
+              -2.6087,
+              16.087
+            ],
+            "sig_p05": false,
+            "wins": 7,
+            "ties": 13,
+            "losses": 3
+          },
+          "mcsa_nonmetal": {
+            "n": 21,
+            "mean_delta": 9.5238,
+            "ci95": [
+              1.4286,
+              18.5714
+            ],
+            "sig_p05": true,
+            "wins": 7,
+            "ties": 12,
+            "losses": 2
+          }
+        }
+      },
+      "vs_v3_stage2": {
+        "proteinmpnn": {
+          "enz81_pocket": {
+            "n": 81,
+            "mean_delta": -19.2173,
+            "ci95": [
+              -23.2287,
+              -15.3081
+            ],
+            "sig_p05": true,
+            "wins": 9,
+            "ties": 1,
+            "losses": 71
+          },
+          "enz81_chain": {
+            "n": 81,
+            "mean_delta": -7.1751,
+            "ci95": [
+              -7.9857,
+              -6.3555
+            ],
+            "sig_p05": true,
+            "wins": 2,
+            "ties": 2,
+            "losses": 77
+          },
+          "post12_pocket": {
+            "n": 12,
+            "mean_delta": -19.0599,
+            "ci95": [
+              -25.9996,
+              -12.6596
+            ],
+            "sig_p05": true,
+            "wins": 0,
+            "ties": 0,
+            "losses": 12
+          },
+          "nonenz60_pocket": {
+            "n": 60,
+            "mean_delta": -20.0861,
+            "ci95": [
+              -22.8243,
+              -17.4533
+            ],
+            "sig_p05": true,
+            "wins": 1,
+            "ties": 0,
+            "losses": 59
+          },
+          "inner_45": {
+            "n": 76,
+            "mean_delta": -17.3965,
+            "ci95": [
+              -21.8506,
+              -13.0138
+            ],
+            "sig_p05": true,
+            "wins": 11,
+            "ties": 3,
+            "losses": 62
+          },
+          "metal_hcde_exact": {
+            "n": 17,
+            "mean_delta": -38.049,
+            "ci95": [
+              -58.8272,
+              -16.3318
+            ],
+            "sig_p05": true,
+            "wins": 1,
+            "ties": 3,
+            "losses": 13
+          },
+          "mcsa_all": {
+            "n": 23,
+            "mean_delta": -16.7391,
+            "ci95": [
+              -35.3261,
+              2.5
+            ],
+            "sig_p05": false,
+            "wins": 5,
+            "ties": 5,
+            "losses": 13
+          },
+          "mcsa_nonmetal": {
+            "n": 21,
+            "mean_delta": -20.9524,
+            "ci95": [
+              -40.7143,
+              -1.0714
+            ],
+            "sig_p05": true,
+            "wins": 3,
+            "ties": 5,
+            "losses": 13
+          }
+        },
+        "official_ar": {
+          "enz81_pocket": {
+            "n": 81,
+            "mean_delta": -0.4193,
+            "ci95": [
+              -3.1466,
+              2.2351
+            ],
+            "sig_p05": false,
+            "wins": 42,
+            "ties": 4,
+            "losses": 35
+          },
+          "enz81_chain": {
+            "n": 81,
+            "mean_delta": -1.7175,
+            "ci95": [
+              -2.3678,
+              -1.0787
+            ],
+            "sig_p05": true,
+            "wins": 23,
+            "ties": 0,
+            "losses": 58
+          },
+          "post12_pocket": {
+            "n": 12,
+            "mean_delta": -2.6162,
+            "ci95": [
+              -10.2847,
+              3.5193
+            ],
+            "sig_p05": false,
+            "wins": 8,
+            "ties": 0,
+            "losses": 4
+          },
+          "nonenz60_pocket": {
+            "n": 60,
+            "mean_delta": -0.2048,
+            "ci95": [
+              -1.9736,
+              1.5364
+            ],
+            "sig_p05": false,
+            "wins": 26,
+            "ties": 5,
+            "losses": 29
+          },
+          "inner_45": {
+            "n": 76,
+            "mean_delta": 0.4743,
+            "ci95": [
+              -3.3216,
+              4.6873
+            ],
+            "sig_p05": false,
+            "wins": 29,
+            "ties": 16,
+            "losses": 31
+          },
+          "metal_hcde_exact": {
+            "n": 17,
+            "mean_delta": -4.1568,
+            "ci95": [
+              -19.6279,
+              9.6079
+            ],
+            "sig_p05": false,
+            "wins": 4,
+            "ties": 8,
+            "losses": 5
+          },
+          "mcsa_all": {
+            "n": 23,
+            "mean_delta": -4.1304,
+            "ci95": [
+              -12.3913,
+              3.4783
+            ],
+            "sig_p05": false,
+            "wins": 4,
+            "ties": 13,
+            "losses": 6
+          },
+          "mcsa_nonmetal": {
+            "n": 21,
+            "mean_delta": -7.1429,
+            "ci95": [
+              -14.7619,
+              -0.9524
+            ],
+            "sig_p05": true,
+            "wins": 2,
+            "ties": 13,
+            "losses": 6
+          }
+        },
+        "lasermpnn": {
+          "enz81_pocket": {
+            "n": 81,
+            "mean_delta": -3.7692,
+            "ci95": [
+              -6.88,
+              -0.6371
+            ],
+            "sig_p05": true,
+            "wins": 30,
+            "ties": 4,
+            "losses": 47
+          },
+          "enz81_chain": {
+            "n": 81,
+            "mean_delta": -0.5516,
+            "ci95": [
+              -1.3541,
+              0.2597
+            ],
+            "sig_p05": false,
+            "wins": 35,
+            "ties": 1,
+            "losses": 45
+          },
+          "post12_pocket": {
+            "n": 12,
+            "mean_delta": -7.8715,
+            "ci95": [
+              -17.6509,
+              1.4499
+            ],
+            "sig_p05": false,
+            "wins": 5,
+            "ties": 0,
+            "losses": 7
+          },
+          "nonenz60_pocket": {
+            "n": 60,
+            "mean_delta": -2.4389,
+            "ci95": [
+              -4.838,
+              -0.1353
+            ],
+            "sig_p05": true,
+            "wins": 26,
+            "ties": 2,
+            "losses": 32
+          },
+          "inner_45": {
+            "n": 76,
+            "mean_delta": -1.2239,
+            "ci95": [
+              -4.8637,
+              2.5148
+            ],
+            "sig_p05": false,
+            "wins": 32,
+            "ties": 9,
+            "losses": 35
+          },
+          "metal_hcde_exact": {
+            "n": 17,
+            "mean_delta": 1.7255,
+            "ci95": [
+              -8.0789,
+              13.1374
+            ],
+            "sig_p05": false,
+            "wins": 4,
+            "ties": 8,
+            "losses": 5
+          },
+          "mcsa_all": {
+            "n": 23,
+            "mean_delta": -8.913,
+            "ci95": [
+              -27.7174,
+              9.894
+            ],
+            "sig_p05": false,
+            "wins": 6,
+            "ties": 8,
+            "losses": 9
+          },
+          "mcsa_nonmetal": {
+            "n": 21,
+            "mean_delta": -10.0,
+            "ci95": [
+              -30.3601,
+              10.3601
+            ],
+            "sig_p05": false,
+            "wins": 5,
+            "ties": 8,
+            "losses": 8
+          }
+        },
+        "adflip": {
+          "enz81_pocket": {
+            "n": 81,
+            "mean_delta": -5.4518,
+            "ci95": [
+              -8.8885,
+              -1.952
+            ],
+            "sig_p05": true,
+            "wins": 28,
+            "ties": 2,
+            "losses": 51
+          },
+          "enz81_chain": {
+            "n": 81,
+            "mean_delta": -4.1681,
+            "ci95": [
+              -4.9819,
+              -3.3784
+            ],
+            "sig_p05": true,
+            "wins": 7,
+            "ties": 0,
+            "losses": 74
+          },
+          "post12_pocket": {
+            "n": 12,
+            "mean_delta": -7.4332,
+            "ci95": [
+              -16.677,
+              1.2266
+            ],
+            "sig_p05": false,
+            "wins": 4,
+            "ties": 0,
+            "losses": 8
+          },
+          "nonenz60_pocket": {
+            "n": 60,
+            "mean_delta": -8.2752,
+            "ci95": [
+              -10.5644,
+              -6.0432
+            ],
+            "sig_p05": true,
+            "wins": 10,
+            "ties": 2,
+            "losses": 48
+          },
+          "inner_45": {
+            "n": 76,
+            "mean_delta": -4.0956,
+            "ci95": [
+              -7.8193,
+              -0.2803
+            ],
+            "sig_p05": true,
+            "wins": 24,
+            "ties": 9,
+            "losses": 43
+          },
+          "metal_hcde_exact": {
+            "n": 17,
+            "mean_delta": -3.2549,
+            "ci95": [
+              -18.7843,
+              11.0804
+            ],
+            "sig_p05": false,
+            "wins": 4,
+            "ties": 9,
+            "losses": 4
+          },
+          "mcsa_all": {
+            "n": 23,
+            "mean_delta": 0.7609,
+            "ci95": [
+              -19.4565,
+              21.413
+            ],
+            "sig_p05": false,
+            "wins": 7,
+            "ties": 9,
+            "losses": 7
+          },
+          "mcsa_nonmetal": {
+            "n": 21,
+            "mean_delta": -1.5476,
+            "ci95": [
+              -23.9286,
+              20.5982
+            ],
+            "sig_p05": false,
+            "wins": 5,
+            "ties": 9,
+            "losses": 7
+          }
+        },
+        "v3_stage1_8p2": {
+          "enz81_pocket": {
+            "n": 81,
+            "mean_delta": -2.2702,
+            "ci95": [
+              -3.6667,
+              -0.8845
+            ],
+            "sig_p05": true,
+            "wins": 24,
+            "ties": 4,
+            "losses": 53
+          },
+          "enz81_chain": {
+            "n": 81,
+            "mean_delta": -0.4098,
+            "ci95": [
+              -0.7287,
+              -0.0818
+            ],
+            "sig_p05": true,
+            "wins": 31,
+            "ties": 0,
+            "losses": 50
+          },
+          "post12_pocket": {
+            "n": 12,
+            "mean_delta": -3.3227,
+            "ci95": [
+              -8.6605,
+              0.8704
+            ],
+            "sig_p05": false,
+            "wins": 3,
+            "ties": 0,
+            "losses": 9
+          },
+          "nonenz60_pocket": {
+            "n": 60,
+            "mean_delta": -0.6433,
+            "ci95": [
+              -1.6228,
+              0.3368
+            ],
+            "sig_p05": false,
+            "wins": 25,
+            "ties": 5,
+            "losses": 30
+          },
+          "inner_45": {
+            "n": 76,
+            "mean_delta": -1.5431,
+            "ci95": [
+              -3.3855,
+              0.2704
+            ],
+            "sig_p05": false,
+            "wins": 19,
+            "ties": 22,
+            "losses": 35
+          },
+          "metal_hcde_exact": {
+            "n": 17,
+            "mean_delta": -1.7059,
+            "ci95": [
+              -6.8824,
+              2.3529
+            ],
+            "sig_p05": false,
+            "wins": 1,
+            "ties": 14,
+            "losses": 2
+          },
+          "mcsa_all": {
+            "n": 23,
+            "mean_delta": -0.7609,
+            "ci95": [
+              -4.1304,
+              3.0435
+            ],
+            "sig_p05": false,
+            "wins": 3,
+            "ties": 15,
+            "losses": 5
+          },
+          "mcsa_nonmetal": {
+            "n": 21,
+            "mean_delta": -0.119,
+            "ci95": [
+              -3.5714,
+              3.9286
+            ],
+            "sig_p05": false,
+            "wins": 3,
+            "ties": 14,
+            "losses": 4
+          }
+        },
+        "v3_m5_warm_8p2": {
+          "enz81_pocket": {
+            "n": 81,
+            "mean_delta": -0.0025,
+            "ci95": [
+              -0.7519,
+              0.7937
+            ],
+            "sig_p05": false,
+            "wins": 31,
+            "ties": 19,
+            "losses": 31
+          },
+          "enz81_chain": {
+            "n": 81,
+            "mean_delta": -0.016,
+            "ci95": [
+              -0.1586,
+              0.1251
+            ],
+            "sig_p05": false,
+            "wins": 39,
+            "ties": 4,
+            "losses": 38
+          },
+          "post12_pocket": {
+            "n": 12,
+            "mean_delta": 1.0328,
+            "ci95": [
+              -0.2812,
+              2.3237
+            ],
+            "sig_p05": false,
+            "wins": 7,
+            "ties": 2,
+            "losses": 3
+          },
+          "nonenz60_pocket": {
+            "n": 60,
+            "mean_delta": -0.4243,
+            "ci95": [
+              -0.9485,
+              0.0879
+            ],
+            "sig_p05": false,
+            "wins": 19,
+            "ties": 11,
+            "losses": 30
+          },
+          "inner_45": {
+            "n": 76,
+            "mean_delta": 0.0431,
+            "ci95": [
+              -0.9067,
+              1.0513
+            ],
+            "sig_p05": false,
+            "wins": 25,
+            "ties": 23,
+            "losses": 28
+          },
+          "metal_hcde_exact": {
+            "n": 17,
+            "mean_delta": 1.4314,
+            "ci95": [
+              -0.4902,
+              4.1181
+            ],
+            "sig_p05": false,
+            "wins": 3,
+            "ties": 13,
+            "losses": 1
+          },
+          "mcsa_all": {
+            "n": 23,
+            "mean_delta": 4.5652,
+            "ci95": [
+              -0.8696,
+              12.2826
+            ],
+            "sig_p05": false,
+            "wins": 4,
+            "ties": 17,
+            "losses": 2
+          },
+          "mcsa_nonmetal": {
+            "n": 21,
+            "mean_delta": 5.0,
+            "ci95": [
+              -0.9524,
+              13.4524
+            ],
+            "sig_p05": false,
+            "wins": 4,
+            "ties": 15,
+            "losses": 2
+          }
+        },
+        "v3_m5_co_8p2": {
+          "enz81_pocket": {
+            "n": 81,
+            "mean_delta": -0.4878,
+            "ci95": [
+              -1.3195,
+              0.3238
+            ],
+            "sig_p05": false,
+            "wins": 27,
+            "ties": 16,
+            "losses": 38
+          },
+          "enz81_chain": {
+            "n": 81,
+            "mean_delta": -0.0056,
+            "ci95": [
+              -0.2036,
+              0.1832
+            ],
+            "sig_p05": false,
+            "wins": 44,
+            "ties": 1,
+            "losses": 36
+          },
+          "post12_pocket": {
+            "n": 12,
+            "mean_delta": 0.8534,
+            "ci95": [
+              -0.4678,
+              2.184
+            ],
+            "sig_p05": false,
+            "wins": 6,
+            "ties": 1,
+            "losses": 5
+          },
+          "nonenz60_pocket": {
+            "n": 60,
+            "mean_delta": -0.2318,
+            "ci95": [
+              -0.9081,
+              0.4217
+            ],
+            "sig_p05": false,
+            "wins": 22,
+            "ties": 8,
+            "losses": 30
+          },
+          "inner_45": {
+            "n": 76,
+            "mean_delta": -0.5153,
+            "ci95": [
+              -1.572,
+              0.5987
+            ],
+            "sig_p05": false,
+            "wins": 19,
+            "ties": 23,
+            "losses": 34
+          },
+          "metal_hcde_exact": {
+            "n": 17,
+            "mean_delta": -0.6471,
+            "ci95": [
+              -2.1176,
+              0.4706
+            ],
+            "sig_p05": false,
+            "wins": 1,
+            "ties": 14,
+            "losses": 2
+          },
+          "mcsa_all": {
+            "n": 23,
+            "mean_delta": 3.1522,
+            "ci95": [
+              -0.981,
+              9.4565
+            ],
+            "sig_p05": false,
+            "wins": 6,
+            "ties": 14,
+            "losses": 3
+          },
+          "mcsa_nonmetal": {
+            "n": 21,
+            "mean_delta": 3.6905,
+            "ci95": [
+              -0.8333,
+              10.3571
+            ],
+            "sig_p05": false,
+            "wins": 6,
+            "ties": 13,
+            "losses": 2
+          }
+        },
+        "v3_m5_co_5p1": {
+          "enz81_pocket": {
+            "n": 81,
+            "mean_delta": -0.8873,
+            "ci95": [
+              -1.9581,
+              0.2423
+            ],
+            "sig_p05": false,
+            "wins": 30,
+            "ties": 10,
+            "losses": 41
+          },
+          "enz81_chain": {
+            "n": 81,
+            "mean_delta": -0.0641,
+            "ci95": [
+              -0.2431,
+              0.111
+            ],
+            "sig_p05": false,
+            "wins": 43,
+            "ties": 3,
+            "losses": 35
+          },
+          "post12_pocket": {
+            "n": 12,
+            "mean_delta": 0.1779,
+            "ci95": [
+              -1.1151,
+              1.4759
+            ],
+            "sig_p05": false,
+            "wins": 6,
+            "ties": 0,
+            "losses": 6
+          },
+          "nonenz60_pocket": {
+            "n": 60,
+            "mean_delta": -0.1318,
+            "ci95": [
+              -0.9162,
+              0.6142
+            ],
+            "sig_p05": false,
+            "wins": 24,
+            "ties": 11,
+            "losses": 25
+          },
+          "inner_45": {
+            "n": 76,
+            "mean_delta": -0.4205,
+            "ci95": [
+              -1.8031,
+              1.0265
+            ],
+            "sig_p05": false,
+            "wins": 23,
+            "ties": 27,
+            "losses": 26
+          },
+          "metal_hcde_exact": {
+            "n": 17,
+            "mean_delta": -0.6471,
+            "ci95": [
+              -2.1176,
+              0.4706
+            ],
+            "sig_p05": false,
+            "wins": 1,
+            "ties": 14,
+            "losses": 2
+          },
+          "mcsa_all": {
+            "n": 23,
+            "mean_delta": 0.1087,
+            "ci95": [
+              -10.8696,
+              10.1087
+            ],
+            "sig_p05": false,
+            "wins": 4,
+            "ties": 15,
+            "losses": 4
+          },
+          "mcsa_nonmetal": {
+            "n": 21,
+            "mean_delta": 0.119,
+            "ci95": [
+              -11.7857,
+              11.1905
+            ],
+            "sig_p05": false,
+            "wins": 4,
+            "ties": 13,
+            "losses": 4
+          }
+        },
+        "v3_m5_strict_3p1": {
+          "enz81_pocket": {
+            "n": 81,
+            "mean_delta": -0.3492,
+            "ci95": [
+              -1.318,
+              0.652
+            ],
+            "sig_p05": false,
+            "wins": 29,
+            "ties": 14,
+            "losses": 38
+          },
+          "enz81_chain": {
+            "n": 81,
+            "mean_delta": -0.0058,
+            "ci95": [
+              -0.2171,
+              0.1977
+            ],
+            "sig_p05": false,
+            "wins": 39,
+            "ties": 3,
+            "losses": 39
+          },
+          "post12_pocket": {
+            "n": 12,
+            "mean_delta": -0.4328,
+            "ci95": [
+              -1.8915,
+              1.2506
+            ],
+            "sig_p05": false,
+            "wins": 4,
+            "ties": 2,
+            "losses": 6
+          },
+          "nonenz60_pocket": {
+            "n": 60,
+            "mean_delta": 0.452,
+            "ci95": [
+              -0.3068,
+              1.2269
+            ],
+            "sig_p05": false,
+            "wins": 30,
+            "ties": 9,
+            "losses": 21
+          },
+          "inner_45": {
+            "n": 76,
+            "mean_delta": -0.5242,
+            "ci95": [
+              -1.9021,
+              0.7792
+            ],
+            "sig_p05": false,
+            "wins": 22,
+            "ties": 23,
+            "losses": 31
+          },
+          "metal_hcde_exact": {
+            "n": 17,
+            "mean_delta": 1.3529,
+            "ci95": [
+              -0.2941,
+              3.5882
+            ],
+            "sig_p05": false,
+            "wins": 3,
+            "ties": 13,
+            "losses": 1
+          },
+          "mcsa_all": {
+            "n": 23,
+            "mean_delta": 2.3913,
+            "ci95": [
+              -3.4783,
+              10.2174
+            ],
+            "sig_p05": false,
+            "wins": 3,
+            "ties": 17,
+            "losses": 3
+          },
+          "mcsa_nonmetal": {
+            "n": 21,
+            "mean_delta": 2.381,
+            "ci95": [
+              -3.8095,
+              10.7143
+            ],
+            "sig_p05": false,
+            "wins": 2,
+            "ties": 16,
+            "losses": 3
+          }
+        }
+      }
+    }
+  }
+}

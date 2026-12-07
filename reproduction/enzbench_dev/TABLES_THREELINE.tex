@@ -45,3 +45,27 @@ LigandChorus V3 Stage 2 (8+2) & -1.7127 & -2.2119 & -1.4053 & -18.82 & 40/50 & -
 \bottomrule
 \end{tabular}
 \end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Road A Eval v3.1 fine-grained 3D physical quality (pocket-aligned heavy-atom ligand RMSD, steric clash-free rate $<2.0$\,\AA, multi-ligand all-entity matching) and experimentally verified M-CSA / UniProt catalytic residue exact retention ($^*$ denotes $p<0.05$ via 10,000-resample paired bootstrap).}
+\label{tab:enzbench_dev_v31}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+Model & ligRMSD Med/Mean (\AA) $\downarrow$ & ligRMSD $\le$2/\,3\AA $\uparrow$ & Clash-Free ($<$2\AA) $\uparrow$ & Quad-Strict V3.1 $\uparrow$ & Multi-Lig All $\le$3\AA $\uparrow$ & M-CSA All (23) $\uparrow$ & M-CSA Non-Metal (21) $\uparrow$ \\
+\midrule
+Official ProteinMPNN & 4.48 / 9.08$^*$ & 41.13 / 45.97\%$^*$ & 73.39\% (0.85) & 36.29\% & 19.23\% & 47.50\% & 42.50\% \\
+Official LigandMPNN (AR) & 1.43 / 6.21 & 55.65 / 61.29\% & 70.16\% (1.98) & 45.16\% & 42.31\% & 60.11\% & 56.31\% \\
+LASErMPNN & 1.67 / 7.60$^*$ & 52.42 / 59.68\% & 72.58\% (1.85) & 41.94\% & 30.77\% & 55.33\% & 53.45\% \\
+ADFLIP (ICML'25) & 2.00 / 7.18 & 50.00 / 58.06\% & 72.58\% (1.54) & 41.94\% & 34.62\% & 65.00\% & 61.90\% \\
+\midrule
+LigandChorus V3 Stage 1 (8+2) & 1.27 / 6.95 & 55.65 / 59.68\% & 75.00\% (1.84) & 47.58\% & 46.15\% & 63.48\% & 63.33\% \\
+LigandChorus V3 Stage 2 (8+2) & 1.40 / 6.81 & 54.03 / 59.68\% & 75.81\% (1.19) & 44.35\% & 42.31\% & 64.24\% & 63.45\% \\
+\textbf{LigandChorus V3-M5 (warm 8+2)} & 2.00 / 7.00 & 51.61 / 60.48\% & \textbf{79.03\%} (1.48) & \textbf{51.61\%}$^*$ & \textbf{57.69\%} & \textbf{68.80\%} & \textbf{68.45\%}$^*$ \\
+\textbf{LigandChorus V3-M5 (co 8+2)} & 1.27 / 7.00 & 55.65 / 61.29\% & \textbf{79.03\%}$^*$ (\textbf{0.50}) & 46.77\% & 42.31\% & 67.39\% & \textbf{67.14\%}$^*$ \\
+LigandChorus V3-M5 (co 5+1) & \textbf{1.22} / 6.52 & 55.65 / \textbf{64.52\%}$^*$ & 75.81\% (1.16) & 49.19\% & 50.00\% & 64.35\% & 63.57\% \\
+\textbf{LigandChorus V3-M5 (strict 3+1)} & 1.29 / 6.60 & \textbf{56.45} / 62.10\% & 71.77\% (1.23) & 44.35\% & 38.46\% & 66.63\% & \textbf{65.83\%}$^*$ \\
+\bottomrule
+\end{tabular}}
+\end{table*}

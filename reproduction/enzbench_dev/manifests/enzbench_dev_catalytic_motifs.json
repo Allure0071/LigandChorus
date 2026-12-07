@@ -1,0 +1,1254 @@
+{
+  "n_enzymes": 81,
+  "n_with_annotated_catalytic_sites": 23,
+  "n_mcsa_uniprot_mapped": 5,
+  "n_uniprot_act_site_only": 18,
+  "n_mcsa_direct_pdb": 0,
+  "total_annotated_catalytic_residues": 36,
+  "by_modality_covered": {
+    "catalytic_metal": 2,
+    "covalent": 2,
+    "multi_ligand": 8,
+    "organic_small_mol": 7,
+    "short_peptide": 4
+  },
+  "entries": [
+    {
+      "key": "2obm",
+      "modality": "organic_small_mol",
+      "ec1": "7",
+      "is_post_lmpnn": false,
+      "uniprot_id": "B7UMA6",
+      "length": 340,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    },
+    {
+      "key": "7r8p",
+      "modality": "organic_small_mol",
+      "ec1": "6",
+      "is_post_lmpnn": false,
+      "uniprot_id": "Q2FWC5",
+      "length": 364,
+      "source": "uniprot_act_site",
+      "catalytic_sites": [
+        {
+          "pos_0based": 273,
+          "aa": "R",
+          "source": "uniprot_act_site",
+          "role": "Critical for catalysis",
+          "in_pocket": false
+        }
+      ],
+      "catalytic_positions_0based": [
+        273
+      ]
+    },
+    {
+      "key": "2xom",
+      "modality": "organic_small_mol",
+      "ec1": "3",
+      "is_post_lmpnn": false,
+      "uniprot_id": "Q9X0S8",
+      "length": 145,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    },
+    {
+      "key": "6d31",
+      "modality": "organic_small_mol",
+      "ec1": "4",
+      "is_post_lmpnn": false,
+      "uniprot_id": "Q9BQ65",
+      "length": 188,
+      "source": "uniprot_act_site",
+      "catalytic_sites": [
+        {
+          "pos_0based": 42,
+          "aa": "H",
+          "source": "uniprot_act_site",
+          "role": "Proton acceptor",
+          "in_pocket": true
+        },
+        {
+          "pos_0based": 130,
+          "aa": "H",
+          "source": "uniprot_act_site",
+          "role": "Proton donor",
+          "in_pocket": true
+        }
+      ],
+      "catalytic_positions_0based": [
+        42,
+        130
+      ]
+    },
+    {
+      "key": "4zvf",
+      "modality": "organic_small_mol",
+      "ec1": "2",
+      "is_post_lmpnn": false,
+      "uniprot_id": "P0AA89",
+      "length": 164,
+      "source": "uniprot_act_site",
+      "catalytic_sites": [
+        {
+          "pos_0based": 79,
+          "aa": "D",
+          "source": "uniprot_act_site",
+          "role": "Proton acceptor",
+          "in_pocket": true
+        }
+      ],
+      "catalytic_positions_0based": [
+        79
+      ]
+    },
+    {
+      "key": "1oxv",
+      "modality": "organic_small_mol",
+      "ec1": "7",
+      "is_post_lmpnn": false,
+      "uniprot_id": "Q97UY8",
+      "length": 353,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    },
+    {
+      "key": "5i90",
+      "modality": "organic_small_mol",
+      "ec1": "2",
+      "is_post_lmpnn": false,
+      "uniprot_id": "G3XCY5",
+      "length": 390,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    },
+    {
+      "key": "4dja",
+      "modality": "organic_small_mol",
+      "ec1": "4",
+      "is_post_lmpnn": false,
+      "uniprot_id": "A9CH39",
+      "length": 509,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    },
+    {
+      "key": "9n84",
+      "modality": "organic_small_mol",
+      "ec1": "7",
+      "is_post_lmpnn": true,
+      "uniprot_id": "P32897",
+      "length": 135,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    },
+    {
+      "key": "4erc",
+      "modality": "organic_small_mol",
+      "ec1": "3",
+      "is_post_lmpnn": false,
+      "uniprot_id": "Q9BVJ7",
+      "length": 150,
+      "source": "uniprot_act_site",
+      "catalytic_sites": [
+        {
+          "pos_0based": 94,
+          "aa": "C",
+          "source": "uniprot_act_site",
+          "role": "Phosphocysteine intermediate",
+          "in_pocket": true
+        }
+      ],
+      "catalytic_positions_0based": [
+        94
+      ]
+    },
+    {
+      "key": "1mo8",
+      "modality": "organic_small_mol",
+      "ec1": "7",
+      "is_post_lmpnn": false,
+      "uniprot_id": "P06685",
+      "length": 213,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    },
+    {
+      "key": "4ytb",
+      "modality": "multi_ligand",
+      "ec1": "3",
+      "is_post_lmpnn": false,
+      "uniprot_id": "Q9RQJ2",
+      "length": 422,
+      "source": "uniprot_act_site",
+      "catalytic_sites": [
+        {
+          "pos_0based": 307,
+          "aa": "C",
+          "source": "uniprot_act_site",
+          "role": "Amidino-cysteine intermediate",
+          "in_pocket": false
+        }
+      ],
+      "catalytic_positions_0based": [
+        307
+      ]
+    },
+    {
+      "key": "7v5c",
+      "modality": "organic_small_mol",
+      "ec1": "7",
+      "is_post_lmpnn": false,
+      "uniprot_id": "Q9JJ59",
+      "length": 572,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    },
+    {
+      "key": "8ips",
+      "modality": "organic_small_mol",
+      "ec1": "7",
+      "is_post_lmpnn": false,
+      "uniprot_id": "P29018",
+      "length": 588,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    },
+    {
+      "key": "1jkv",
+      "modality": "organic_small_mol",
+      "ec1": "1",
+      "is_post_lmpnn": false,
+      "uniprot_id": "P60355",
+      "length": 266,
+      "source": "mcsa_uniprot",
+      "catalytic_sites": [
+        {
+          "pos_0based": 177,
+          "aa": "E",
+          "source": "mcsa_uniprot",
+          "mcsa_id": "M0572",
+          "role": "proton shuttle (general acid/base)",
+          "in_pocket": true
+        }
+      ],
+      "catalytic_positions_0based": [
+        177
+      ]
+    },
+    {
+      "key": "1u3g",
+      "modality": "multi_ligand",
+      "ec1": "6",
+      "is_post_lmpnn": false,
+      "uniprot_id": "P75430",
+      "length": 164,
+      "source": "mcsa_uniprot",
+      "catalytic_sites": [
+        {
+          "pos_0based": 114,
+          "aa": "R",
+          "source": "mcsa_uniprot",
+          "mcsa_id": "M0541",
+          "role": "electrostatic stabiliser",
+          "in_pocket": true
+        }
+      ],
+      "catalytic_positions_0based": [
+        114
+      ]
+    },
+    {
+      "key": "9uyc",
+      "modality": "organic_small_mol",
+      "ec1": "1",
+      "is_post_lmpnn": true,
+      "uniprot_id": "C9ZDC6",
+      "length": 406,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    },
+    {
+      "key": "2zux",
+      "modality": "multi_ligand",
+      "ec1": "4",
+      "is_post_lmpnn": false,
+      "uniprot_id": "O31526",
+      "length": 582,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    },
+    {
+      "key": "7kri",
+      "modality": "multi_ligand",
+      "ec1": "2",
+      "is_post_lmpnn": false,
+      "uniprot_id": "P0DTD1",
+      "length": 127,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    },
+    {
+      "key": "1orr",
+      "modality": "organic_small_mol",
+      "ec1": "5",
+      "is_post_lmpnn": false,
+      "uniprot_id": "P14169",
+      "length": 336,
+      "source": "uniprot_act_site",
+      "catalytic_sites": [
+        {
+          "pos_0based": 163,
+          "aa": "Y",
+          "source": "uniprot_act_site",
+          "role": "Proton acceptor",
+          "in_pocket": true
+        }
+      ],
+      "catalytic_positions_0based": [
+        163
+      ]
+    },
+    {
+      "key": "7vf6",
+      "modality": "organic_small_mol",
+      "ec1": "6",
+      "is_post_lmpnn": true,
+      "uniprot_id": "A0A7L7SI10",
+      "length": 366,
+      "source": "uniprot_act_site",
+      "catalytic_sites": [
+        {
+          "pos_0based": 13,
+          "aa": "S",
+          "source": "uniprot_act_site",
+          "role": "Proton acceptor",
+          "in_pocket": true
+        }
+      ],
+      "catalytic_positions_0based": [
+        13
+      ]
+    },
+    {
+      "key": "2kmx",
+      "modality": "organic_small_mol",
+      "ec1": "7",
+      "is_post_lmpnn": false,
+      "uniprot_id": "Q04656",
+      "length": 185,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    },
+    {
+      "key": "5nbd",
+      "modality": "organic_small_mol",
+      "ec1": "7",
+      "is_post_lmpnn": false,
+      "uniprot_id": "Q0P9C4",
+      "length": 564,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    },
+    {
+      "key": "4m7t",
+      "modality": "multi_ligand",
+      "ec1": "1",
+      "is_post_lmpnn": false,
+      "uniprot_id": "Q8G907",
+      "length": 246,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    },
+    {
+      "key": "6vo6",
+      "modality": "organic_small_mol",
+      "ec1": "5",
+      "is_post_lmpnn": false,
+      "uniprot_id": "Q0P8I7",
+      "length": 310,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    },
+    {
+      "key": "3wwc",
+      "modality": "multi_ligand",
+      "ec1": "3",
+      "is_post_lmpnn": false,
+      "uniprot_id": "Q9LCQ7",
+      "length": 335,
+      "source": "uniprot_act_site",
+      "catalytic_sites": [
+        {
+          "pos_0based": 260,
+          "aa": "S",
+          "source": "uniprot_act_site",
+          "role": "Charge relay system",
+          "in_pocket": false
+        }
+      ],
+      "catalytic_positions_0based": [
+        260
+      ]
+    },
+    {
+      "key": "7skk",
+      "modality": "multi_ligand",
+      "ec1": "2",
+      "is_post_lmpnn": false,
+      "uniprot_id": "P04977",
+      "length": 180,
+      "source": "uniprot_act_site",
+      "catalytic_sites": [
+        {
+          "pos_0based": 128,
+          "aa": "E",
+          "source": "uniprot_act_site",
+          "role": "",
+          "in_pocket": true
+        }
+      ],
+      "catalytic_positions_0based": [
+        128
+      ]
+    },
+    {
+      "key": "4kri",
+      "modality": "multi_ligand",
+      "ec1": "2",
+      "is_post_lmpnn": false,
+      "uniprot_id": "U5HK48",
+      "length": 429,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    },
+    {
+      "key": "4i9j",
+      "modality": "multi_ligand",
+      "ec1": "4",
+      "is_post_lmpnn": false,
+      "uniprot_id": "P45723",
+      "length": 302,
+      "source": "uniprot_act_site",
+      "catalytic_sites": [
+        {
+          "pos_0based": 28,
+          "aa": "H",
+          "source": "uniprot_act_site",
+          "role": "Proton acceptor",
+          "in_pocket": false
+        },
+        {
+          "pos_0based": 78,
+          "aa": "H",
+          "source": "uniprot_act_site",
+          "role": "Proton donor",
+          "in_pocket": false
+        }
+      ],
+      "catalytic_positions_0based": [
+        28,
+        78
+      ]
+    },
+    {
+      "key": "2ddx",
+      "modality": "catalytic_metal",
+      "ec1": "3",
+      "is_post_lmpnn": false,
+      "uniprot_id": "D5MP61",
+      "length": 324,
+      "source": "uniprot_act_site",
+      "catalytic_sites": [
+        {
+          "pos_0based": 115,
+          "aa": "E",
+          "source": "uniprot_act_site",
+          "role": "Proton donor",
+          "in_pocket": false
+        },
+        {
+          "pos_0based": 211,
+          "aa": "E",
+          "source": "uniprot_act_site",
+          "role": "Nucleophile",
+          "in_pocket": false
+        }
+      ],
+      "catalytic_positions_0based": [
+        115,
+        211
+      ]
+    },
+    {
+      "key": "1v4p",
+      "modality": "catalytic_metal",
+      "ec1": "6",
+      "is_post_lmpnn": false,
+      "uniprot_id": "O58307",
+      "length": 151,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    },
+    {
+      "key": "3b4n",
+      "modality": "catalytic_metal",
+      "ec1": "4",
+      "is_post_lmpnn": false,
+      "uniprot_id": "O50325",
+      "length": 314,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    },
+    {
+      "key": "2pbj",
+      "modality": "multi_ligand",
+      "ec1": "5",
+      "is_post_lmpnn": false,
+      "uniprot_id": "Q9N0A4",
+      "length": 274,
+      "source": "mcsa_uniprot",
+      "catalytic_sites": [
+        {
+          "pos_0based": 7,
+          "aa": "Y",
+          "source": "mcsa_uniprot",
+          "mcsa_id": "M0192",
+          "role": "hydrogen bond donor",
+          "in_pocket": true
+        },
+        {
+          "pos_0based": 10,
+          "aa": "C",
+          "source": "mcsa_uniprot",
+          "mcsa_id": "M0192",
+          "role": "hydrogen bond acceptor",
+          "in_pocket": true
+        },
+        {
+          "pos_0based": 12,
+          "aa": "F",
+          "source": "mcsa_uniprot",
+          "mcsa_id": "M0192",
+          "role": "hydrogen bond donor",
+          "in_pocket": true
+        },
+        {
+          "pos_0based": 13,
+          "aa": "C",
+          "source": "mcsa_uniprot",
+          "mcsa_id": "M0192",
+          "role": "hydrogen bond donor",
+          "in_pocket": false
+        }
+      ],
+      "catalytic_positions_0based": [
+        7,
+        10,
+        12,
+        13
+      ]
+    },
+    {
+      "key": "3gs2",
+      "modality": "catalytic_metal",
+      "ec1": "6",
+      "is_post_lmpnn": false,
+      "uniprot_id": "Q99496",
+      "length": 109,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    },
+    {
+      "key": "4jkn",
+      "modality": "catalytic_metal",
+      "ec1": "1",
+      "is_post_lmpnn": false,
+      "uniprot_id": "P00282",
+      "length": 128,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    },
+    {
+      "key": "4q0q",
+      "modality": "multi_ligand",
+      "ec1": "5",
+      "is_post_lmpnn": false,
+      "uniprot_id": "Q93UQ5",
+      "length": 249,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    },
+    {
+      "key": "3l9w",
+      "modality": "multi_ligand",
+      "ec1": "1",
+      "is_post_lmpnn": false,
+      "uniprot_id": "P03819",
+      "length": 338,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    },
+    {
+      "key": "7yr9",
+      "modality": "catalytic_metal",
+      "ec1": "7",
+      "is_post_lmpnn": true,
+      "uniprot_id": "D1MZ11",
+      "length": 146,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    },
+    {
+      "key": "8sbm",
+      "modality": "catalytic_metal",
+      "ec1": "2",
+      "is_post_lmpnn": true,
+      "uniprot_id": "P9WGK3",
+      "length": 121,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    },
+    {
+      "key": "3zqx",
+      "modality": "catalytic_metal",
+      "ec1": "3",
+      "is_post_lmpnn": false,
+      "uniprot_id": "Q59325",
+      "length": 146,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    },
+    {
+      "key": "1jgt",
+      "modality": "multi_ligand",
+      "ec1": "6",
+      "is_post_lmpnn": false,
+      "uniprot_id": "P0DJQ7",
+      "length": 490,
+      "source": "mcsa_uniprot",
+      "catalytic_sites": [
+        {
+          "pos_0based": 338,
+          "aa": "Y",
+          "source": "mcsa_uniprot",
+          "mcsa_id": "M0303",
+          "role": "hydrogen bond acceptor",
+          "in_pocket": true
+        },
+        {
+          "pos_0based": 372,
+          "aa": "E",
+          "source": "mcsa_uniprot",
+          "mcsa_id": "M0303",
+          "role": "hydrogen bond donor",
+          "in_pocket": true
+        }
+      ],
+      "catalytic_positions_0based": [
+        338,
+        372
+      ]
+    },
+    {
+      "key": "6jt5",
+      "modality": "catalytic_metal",
+      "ec1": "1",
+      "is_post_lmpnn": false,
+      "uniprot_id": "A8P0V4",
+      "length": 409,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    },
+    {
+      "key": "2nsf",
+      "modality": "catalytic_metal",
+      "ec1": "5",
+      "is_post_lmpnn": false,
+      "uniprot_id": "Q8NLC1",
+      "length": 240,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    },
+    {
+      "key": "2a0b",
+      "modality": "catalytic_metal",
+      "ec1": "2",
+      "is_post_lmpnn": false,
+      "uniprot_id": "P0AEC3",
+      "length": 118,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    },
+    {
+      "key": "5cxl",
+      "modality": "catalytic_metal",
+      "ec1": "4",
+      "is_post_lmpnn": false,
+      "uniprot_id": "P0DKX7",
+      "length": 148,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    },
+    {
+      "key": "8qcm",
+      "modality": "multi_ligand",
+      "ec1": "7",
+      "is_post_lmpnn": true,
+      "uniprot_id": "Q9UNQ0",
+      "length": 566,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    },
+    {
+      "key": "5c6x",
+      "modality": "catalytic_metal",
+      "ec1": "1",
+      "is_post_lmpnn": false,
+      "uniprot_id": "D1A230",
+      "length": 109,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    },
+    {
+      "key": "6p07",
+      "modality": "multi_ligand",
+      "ec1": "5",
+      "is_post_lmpnn": false,
+      "uniprot_id": "A0A0B4LHJ5",
+      "length": 301,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    },
+    {
+      "key": "7f02",
+      "modality": "catalytic_metal",
+      "ec1": "7",
+      "is_post_lmpnn": false,
+      "uniprot_id": "P0ABL8",
+      "length": 202,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    },
+    {
+      "key": "7coh",
+      "modality": "multi_ligand",
+      "ec1": "7",
+      "is_post_lmpnn": false,
+      "uniprot_id": "P00415",
+      "length": 258,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    },
+    {
+      "key": "3h70",
+      "modality": "catalytic_metal",
+      "ec1": "4",
+      "is_post_lmpnn": false,
+      "uniprot_id": "Q53635",
+      "length": 342,
+      "source": "uniprot_act_site",
+      "catalytic_sites": [
+        {
+          "pos_0based": 147,
+          "aa": "K",
+          "source": "uniprot_act_site",
+          "role": "Proton donor",
+          "in_pocket": false
+        },
+        {
+          "pos_0based": 243,
+          "aa": "K",
+          "source": "uniprot_act_site",
+          "role": "Proton acceptor",
+          "in_pocket": false
+        }
+      ],
+      "catalytic_positions_0based": [
+        147,
+        243
+      ]
+    },
+    {
+      "key": "2vsu",
+      "modality": "multi_ligand",
+      "ec1": "4",
+      "is_post_lmpnn": false,
+      "uniprot_id": "O69762",
+      "length": 247,
+      "source": "mcsa_uniprot",
+      "catalytic_sites": [
+        {
+          "pos_0based": 67,
+          "aa": "M",
+          "source": "mcsa_uniprot",
+          "mcsa_id": "M0347",
+          "role": "electrostatic stabiliser",
+          "in_pocket": true
+        },
+        {
+          "pos_0based": 72,
+          "aa": "Y",
+          "source": "mcsa_uniprot",
+          "mcsa_id": "M0347",
+          "role": "electrostatic stabiliser",
+          "in_pocket": true
+        },
+        {
+          "pos_0based": 140,
+          "aa": "E",
+          "source": "mcsa_uniprot",
+          "mcsa_id": "M0347",
+          "role": "proton donor",
+          "in_pocket": true
+        },
+        {
+          "pos_0based": 236,
+          "aa": "Y",
+          "source": "mcsa_uniprot",
+          "mcsa_id": "M0347",
+          "role": "electrostatic stabiliser",
+          "in_pocket": false
+        }
+      ],
+      "catalytic_positions_0based": [
+        67,
+        72,
+        140,
+        236
+      ]
+    },
+    {
+      "key": "3a32",
+      "modality": "catalytic_metal",
+      "ec1": "6",
+      "is_post_lmpnn": false,
+      "uniprot_id": "Q9YDW0",
+      "length": 465,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    },
+    {
+      "key": "2bdo",
+      "modality": "covalent",
+      "ec1": "6",
+      "is_post_lmpnn": false,
+      "uniprot_id": "P0ABD8",
+      "length": 80,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    },
+    {
+      "key": "2hvs",
+      "modality": "covalent",
+      "ec1": "6",
+      "is_post_lmpnn": false,
+      "uniprot_id": "P32277",
+      "length": 319,
+      "source": "uniprot_act_site",
+      "catalytic_sites": [
+        {
+          "pos_0based": 35,
+          "aa": "K",
+          "source": "uniprot_act_site",
+          "role": "N6-AMP-lysine intermediate",
+          "in_pocket": true
+        }
+      ],
+      "catalytic_positions_0based": [
+        35
+      ]
+    },
+    {
+      "key": "7dfs",
+      "modality": "covalent",
+      "ec1": "3",
+      "is_post_lmpnn": false,
+      "uniprot_id": "A0A7I8AV45",
+      "length": 457,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    },
+    {
+      "key": "3o5a",
+      "modality": "covalent",
+      "ec1": "1",
+      "is_post_lmpnn": false,
+      "uniprot_id": "P39186",
+      "length": 108,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    },
+    {
+      "key": "2fwl",
+      "modality": "covalent",
+      "ec1": "7",
+      "is_post_lmpnn": false,
+      "uniprot_id": "P98052",
+      "length": 129,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    },
+    {
+      "key": "8ezh",
+      "modality": "covalent",
+      "ec1": "5",
+      "is_post_lmpnn": true,
+      "uniprot_id": "F9USS9",
+      "length": 416,
+      "source": "uniprot_act_site",
+      "catalytic_sites": [
+        {
+          "pos_0based": 107,
+          "aa": "H",
+          "source": "uniprot_act_site",
+          "role": "Proton donor/acceptor",
+          "in_pocket": true
+        },
+        {
+          "pos_0based": 173,
+          "aa": "H",
+          "source": "uniprot_act_site",
+          "role": "Proton donor/acceptor",
+          "in_pocket": true
+        }
+      ],
+      "catalytic_positions_0based": [
+        107,
+        173
+      ]
+    },
+    {
+      "key": "7byt",
+      "modality": "covalent",
+      "ec1": "3",
+      "is_post_lmpnn": false,
+      "uniprot_id": "Q50KB2",
+      "length": 427,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    },
+    {
+      "key": "3vqg",
+      "modality": "short_peptide",
+      "ec1": "2",
+      "is_post_lmpnn": false,
+      "uniprot_id": "O70263",
+      "length": 85,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    },
+    {
+      "key": "3hds",
+      "modality": "short_peptide",
+      "ec1": "5",
+      "is_post_lmpnn": false,
+      "uniprot_id": "C5MR76",
+      "length": 109,
+      "source": "uniprot_act_site",
+      "catalytic_sites": [
+        {
+          "pos_0based": 27,
+          "aa": "H",
+          "source": "uniprot_act_site",
+          "role": "Proton donor/acceptor",
+          "in_pocket": false
+        }
+      ],
+      "catalytic_positions_0based": [
+        27
+      ]
+    },
+    {
+      "key": "2z8p",
+      "modality": "short_peptide",
+      "ec1": "4",
+      "is_post_lmpnn": false,
+      "uniprot_id": "P0A2M9",
+      "length": 217,
+      "source": "uniprot_act_site",
+      "catalytic_sites": [
+        {
+          "pos_0based": 81,
+          "aa": "H",
+          "source": "uniprot_act_site",
+          "role": "Proton donor",
+          "in_pocket": true
+        }
+      ],
+      "catalytic_positions_0based": [
+        81
+      ]
+    },
+    {
+      "key": "8cd8",
+      "modality": "short_peptide",
+      "ec1": "3",
+      "is_post_lmpnn": true,
+      "uniprot_id": "Q8TL28",
+      "length": 262,
+      "source": "uniprot_act_site",
+      "catalytic_sites": [
+        {
+          "pos_0based": 168,
+          "aa": "E",
+          "source": "uniprot_act_site",
+          "role": "Proton acceptor",
+          "in_pocket": true
+        }
+      ],
+      "catalytic_positions_0based": [
+        168
+      ]
+    },
+    {
+      "key": "4htp",
+      "modality": "short_peptide",
+      "ec1": "6",
+      "is_post_lmpnn": false,
+      "uniprot_id": "P49917",
+      "length": 221,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    },
+    {
+      "key": "4bt9",
+      "modality": "short_peptide",
+      "ec1": "1",
+      "is_post_lmpnn": false,
+      "uniprot_id": "P13674",
+      "length": 236,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    },
+    {
+      "key": "6stx",
+      "modality": "covalent",
+      "ec1": "1",
+      "is_post_lmpnn": false,
+      "uniprot_id": "E3Q9X3",
+      "length": 663,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    },
+    {
+      "key": "1se0",
+      "modality": "short_peptide",
+      "ec1": "2",
+      "is_post_lmpnn": false,
+      "uniprot_id": "Q24306",
+      "length": 97,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    },
+    {
+      "key": "6hbv",
+      "modality": "covalent",
+      "ec1": "2",
+      "is_post_lmpnn": false,
+      "uniprot_id": "D2D3B2",
+      "length": 411,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    },
+    {
+      "key": "6fig",
+      "modality": "covalent",
+      "ec1": "2",
+      "is_post_lmpnn": false,
+      "uniprot_id": "Q9SR05",
+      "length": 386,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    },
+    {
+      "key": "9bfg",
+      "modality": "covalent",
+      "ec1": "5",
+      "is_post_lmpnn": true,
+      "uniprot_id": "P09095",
+      "length": 533,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    },
+    {
+      "key": "9eq5",
+      "modality": "covalent",
+      "ec1": "4",
+      "is_post_lmpnn": true,
+      "uniprot_id": "F0SIS6",
+      "length": 511,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    },
+    {
+      "key": "8acw",
+      "modality": "covalent",
+      "ec1": "7",
+      "is_post_lmpnn": true,
+      "uniprot_id": "A5F5Y4",
+      "length": 407,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    },
+    {
+      "key": "5lb7",
+      "modality": "short_peptide",
+      "ec1": "5",
+      "is_post_lmpnn": false,
+      "uniprot_id": "Q8BG40",
+      "length": 166,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    },
+    {
+      "key": "9qtp",
+      "modality": "short_peptide",
+      "ec1": "7",
+      "is_post_lmpnn": false,
+      "uniprot_id": "P80650",
+      "length": 316,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    },
+    {
+      "key": "5w7y",
+      "modality": "short_peptide",
+      "ec1": "3",
+      "is_post_lmpnn": false,
+      "uniprot_id": "Q8IW19",
+      "length": 103,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    },
+    {
+      "key": "5y21",
+      "modality": "short_peptide",
+      "ec1": "2",
+      "is_post_lmpnn": false,
+      "uniprot_id": "Q9SRM4",
+      "length": 131,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    },
+    {
+      "key": "3gze",
+      "modality": "short_peptide",
+      "ec1": "1",
+      "is_post_lmpnn": false,
+      "uniprot_id": "A8J7D3",
+      "length": 213,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    },
+    {
+      "key": "5glf",
+      "modality": "short_peptide",
+      "ec1": "3",
+      "is_post_lmpnn": false,
+      "uniprot_id": "P55072",
+      "length": 170,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    },
+    {
+      "key": "3e0m",
+      "modality": "short_peptide",
+      "ec1": "1",
+      "is_post_lmpnn": false,
+      "uniprot_id": "P0A3Q9",
+      "length": 312,
+      "source": "uniprot_act_site",
+      "catalytic_sites": [
+        {
+          "pos_0based": 9,
+          "aa": "C",
+          "source": "uniprot_act_site",
+          "role": "",
+          "in_pocket": false
+        },
+        {
+          "pos_0based": 283,
+          "aa": "C",
+          "source": "uniprot_act_site",
+          "role": "Nucleophile",
+          "in_pocket": true
+        }
+      ],
+      "catalytic_positions_0based": [
+        9,
+        283
+      ]
+    },
+    {
+      "key": "8rxb",
+      "modality": "short_peptide",
+      "ec1": "5",
+      "is_post_lmpnn": true,
+      "uniprot_id": "Q92900",
+      "length": 147,
+      "source": null,
+      "catalytic_sites": [],
+      "catalytic_positions_0based": []
+    }
+  ]
+}

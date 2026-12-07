@@ -42,6 +42,11 @@ BUILTIN_PRESETS: dict[str, DecodingPreset] = {
         shell_bonus=-0.15, use_bf16=True,
         description="V3-M5 balanced BF16 mode (5.82x AR)",
     ),
+    "v3_m5_co_5p1": DecodingPreset(
+        name="v3_m5_co_5p1", inside=0.26, outside=0.34, rounds=5, refine_rounds=1,
+        shell_bonus=0.0, use_bf16=True,
+        description="V3-M5 co-generation 5+1 BF16 mode with >AR diversity (6.17x AR, post-LMPNN 56.51%, Protenix-ISM physStrict 52.42%)",
+    ),
     "v3_m5_prec_8p2": DecodingPreset(
         name="v3_m5_prec_8p2", inside=0.22, outside=0.32, rounds=8, refine_rounds=2,
         shell_bonus=-0.15, use_bf16=True,

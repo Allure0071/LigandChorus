@@ -29,7 +29,8 @@ LigandChorus/
 │   └── v3_m5_onpolicy.json     # Stage 3: M5 Pareto-Spatial EvoRL + OrbQM-DPO co-training
 ├── scripts/                    # Clean, path-agnostic CLI runners (zero hardcoded paths)
 │   ├── train_v3_m5.py          # Stage 3 M5 post-training entrypoint
-│   └── eval_panel.py           # Panel sequence recovery, diversity & latency evaluator
+│   ├── eval_panel.py           # Panel sequence recovery, diversity & latency evaluator
+│   └── eval_enzbench_dev_3d.py # Unified EnzBench-Dev seq/metal + Protenix-Mini-ISM evaluator
 ├── tests/                      # Deterministic offline pytest suite (CPU & optional CUDA)
 └── reproduction/               # Immutable historical paper & experiment archive
 ```
@@ -45,7 +46,7 @@ flowchart LR
     S2["Stage 2: CatalyticShellAdapter\nZero-init 48-atom shell-gated cross-attn (306K)\nPhase 2A (35k Enzyme V3) -> Phase 2B (15k Tier-1)"]
     S3["Stage 3: M5 Pareto-Spatial Post-Train\nFull-chain Mode-B EvoRL x ThermoMPNN hinge\n+ Pocket-masked 5-modality OrbQM-DPO"]
     INF["Unified Inference CLI\nligandchorus-infer / --preset\nBF16 parallel decoding (3+1 / 5+1 / 8+2)"]
-    EVAL["4-Axis Evaluation\n1. Seq Recovery & Diversity\n2. 5-Judge Evo+QM\n3. Apo ESMFold & Holo Boltz-2\n4. Same-GPU Latency"]
+    EVAL["4-Axis Evaluation\n1. EnzBench-Dev Seq & Metal H/C/D/E\n2. 5-Judge Evo+QM\n3. True-Holo Protenix-Mini-ISM (-e 5)\n4. Same-GPU BF16 Latency"]
 
     ENC --> S1 --> S2 --> S3 --> INF --> EVAL
 ```
@@ -83,6 +84,7 @@ flowchart LR
 | `v3_m5_fast_3p1` | `3+1` | `0.28 / 0.38` | `0.00` | BF16 | Best True-Holo Boltz-2 (`57.1%` HoloPass) & `8.18×` AR speed |
 | `v3_m5_strict_3p1` | `3+1` | `0.30 / 0.36` | `0.00` | BF16 | Strict 1:1 AR-diversity matched fast mode |
 | `v3_m5_balanced_5p1` | `5+1` | `0.24 / 0.34` | `-0.15` | BF16 | Balanced throughput (`5.82×` AR) & accuracy |
+| `v3_m5_co_5p1` | `5+1` | `0.26 / 0.34` | `0.00` | BF16 | Co-generation `5+1` `>AR` diversity (`17.57%/23.86%`, `6.17×` AR, `post-LMPNN 56.51%`, `physStrict 52.42%`) |
 | `v3_m5_prec_8p2` | `8+2` | `0.22 / 0.32` | `-0.15` | BF16 | Best Apo ESMFold (`2.202 Å` scRMSD / `65.60%` Strict) |
 | `v3_m5_strict_8p2` | `8+2` | `0.24 / 0.32` | `-0.15` | BF16 | Strict `val128` diversity-aligned (`max_gap 0.51 pp`, Apo `2.205 Å` / `pktL 1.026 Å`) |
 | `v3_m5_warm_8p2` | `8+2` | `0.26 / 0.32` | `-0.15` | BF16 | `>AR` diversity (`17.07%/22.88%`), best pocket/ligand (`pktG 1.344 Å`, `pktL 0.788 Å`, `ligC≤3Å 60.48%`, `physStrict 56.45%`, metal `88.33%`) |

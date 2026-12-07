@@ -1,6 +1,6 @@
 {
   "benchmark": "EnzBench-Dev 5-Judge Cross-Domain Audit (25 stratified enzymes: 5 per modality)",
-  "elapsed_s": 509.1,
+  "elapsed_s": 233.5,
   "panel_keys": [
     "1oxv",
     "2obm",
@@ -84,6 +84,51 @@
         "esm3_3d_win_vs_stage2": 88.0,
         "thermo_sum_nddg_win_vs_stage2": 84.0
       },
+      "proteinmpnn": {
+        "vespag_w": -1.7783,
+        "prosst_3d": -2.0919,
+        "esm3_3d": -1.2562,
+        "thermo_sum_nddg": -19.4557,
+        "pkt_rec_pct": 40.7488,
+        "vespag_w_win_vs_ar": 4.0,
+        "prosst_3d_win_vs_ar": 68.0,
+        "esm3_3d_win_vs_ar": 60.0,
+        "thermo_sum_nddg_win_vs_ar": 28.0,
+        "vespag_w_win_vs_stage2": 4.0,
+        "prosst_3d_win_vs_stage2": 88.0,
+        "esm3_3d_win_vs_stage2": 84.0,
+        "thermo_sum_nddg_win_vs_stage2": 48.0
+      },
+      "lasermpnn": {
+        "vespag_w": -1.7266,
+        "prosst_3d": -2.213,
+        "esm3_3d": -1.4311,
+        "thermo_sum_nddg": -22.3639,
+        "pkt_rec_pct": 55.4694,
+        "vespag_w_win_vs_ar": 36.0,
+        "prosst_3d_win_vs_ar": 28.0,
+        "esm3_3d_win_vs_ar": 8.0,
+        "thermo_sum_nddg_win_vs_ar": 4.0,
+        "vespag_w_win_vs_stage2": 40.0,
+        "prosst_3d_win_vs_stage2": 60.0,
+        "esm3_3d_win_vs_stage2": 44.0,
+        "thermo_sum_nddg_win_vs_stage2": 28.0
+      },
+      "adflip": {
+        "vespag_w": -1.7381,
+        "prosst_3d": -1.9646,
+        "esm3_3d": -1.1504,
+        "thermo_sum_nddg": -21.3254,
+        "pkt_rec_pct": 55.5763,
+        "vespag_w_win_vs_ar": 28.0,
+        "prosst_3d_win_vs_ar": 96.0,
+        "esm3_3d_win_vs_ar": 84.0,
+        "thermo_sum_nddg_win_vs_ar": 8.0,
+        "vespag_w_win_vs_stage2": 28.0,
+        "prosst_3d_win_vs_stage2": 96.0,
+        "esm3_3d_win_vs_stage2": 96.0,
+        "thermo_sum_nddg_win_vs_stage2": 20.0
+      },
       "v3_stage2_8p2": {
         "vespag_w": -1.7127,
         "prosst_3d": -2.2119,
@@ -153,17 +198,47 @@
       "official_ar": {
         "qc_pass": 42,
         "total": 50,
-        "median_dG_kcal": -57.777,
-        "mean_dG_kcal": -70.304,
+        "median_dG_kcal": -57.739,
+        "mean_dG_kcal": -70.303,
         "n_common_vs_ar": 22,
         "win_pct_vs_ar": 0.0,
         "n_common_vs_stage2": 21,
         "win_pct_vs_stage2": 52.4
       },
+      "proteinmpnn": {
+        "qc_pass": 44,
+        "total": 50,
+        "median_dG_kcal": -19.17,
+        "mean_dG_kcal": -49.636,
+        "n_common_vs_ar": 22,
+        "win_pct_vs_ar": 40.9,
+        "n_common_vs_stage2": 21,
+        "win_pct_vs_stage2": 38.1
+      },
+      "lasermpnn": {
+        "qc_pass": 42,
+        "total": 50,
+        "median_dG_kcal": -69.961,
+        "mean_dG_kcal": -78.782,
+        "n_common_vs_ar": 21,
+        "win_pct_vs_ar": 66.7,
+        "n_common_vs_stage2": 20,
+        "win_pct_vs_stage2": 65.0
+      },
+      "adflip": {
+        "qc_pass": 43,
+        "total": 50,
+        "median_dG_kcal": -43.997,
+        "mean_dG_kcal": -67.284,
+        "n_common_vs_ar": 22,
+        "win_pct_vs_ar": 54.5,
+        "n_common_vs_stage2": 21,
+        "win_pct_vs_stage2": 57.1
+      },
       "v3_stage2_8p2": {
         "qc_pass": 40,
         "total": 50,
-        "median_dG_kcal": -42.045,
+        "median_dG_kcal": -42.056,
         "mean_dG_kcal": -74.209,
         "n_common_vs_ar": 21,
         "win_pct_vs_ar": 47.6,
@@ -173,18 +248,18 @@
       "v3_m5_warm_8p2": {
         "qc_pass": 40,
         "total": 50,
-        "median_dG_kcal": -36.014,
-        "mean_dG_kcal": -66.316,
+        "median_dG_kcal": -35.992,
+        "mean_dG_kcal": -66.314,
         "n_common_vs_ar": 21,
         "win_pct_vs_ar": 52.4,
         "n_common_vs_stage2": 20,
-        "win_pct_vs_stage2": 45.0
+        "win_pct_vs_stage2": 40.0
       },
       "v3_m5_co_8p2": {
         "qc_pass": 42,
         "total": 50,
-        "median_dG_kcal": -36.459,
-        "mean_dG_kcal": -67.43,
+        "median_dG_kcal": -36.452,
+        "mean_dG_kcal": -67.429,
         "n_common_vs_ar": 21,
         "win_pct_vs_ar": 52.4,
         "n_common_vs_stage2": 20,
@@ -193,12 +268,12 @@
       "v3_m5_strict_3p1": {
         "qc_pass": 44,
         "total": 50,
-        "median_dG_kcal": -53.109,
-        "mean_dG_kcal": -69.743,
+        "median_dG_kcal": -53.078,
+        "mean_dG_kcal": -69.74,
         "n_common_vs_ar": 22,
         "win_pct_vs_ar": 59.1,
         "n_common_vs_stage2": 21,
-        "win_pct_vs_stage2": 52.4
+        "win_pct_vs_stage2": 47.6
       }
     }
   }

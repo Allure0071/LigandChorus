@@ -179,3 +179,69 @@ def test_v3_sampling_determinism_and_optional_cuda_bf16(synthetic_record):
         )
         assert out_bf16.shape == (4, synthetic_record["X"].shape[0])
         assert int(out_bf16.min()) >= 0 and int(out_bf16.max()) < 20
+
+
+def test_v3_fixed_tokens_inpainting_contract(synthetic_record):
+    from ligandchorus.infer import infer_record
+    from ligandchorus.models import DecodingPreset
+
+    device = torch.device("cpu")
+    model = build_tiny_v3_stage2(device).eval()
+    feat = structure_to_feature_dict(synthetic_record, device, include_ctx48=True)
+    enc = model.encode(feat)
+    full_design = feat["mask"].bool()
+
+    # 1. Backward compatibility: fixed_tokens=None must be bitwise identical to unconditional sampling
+    uncond_a = model.sample_v2(enc, feat["mask"], full_design, samples=4, rounds=4, refine_rounds=1, seed=77)
+    uncond_b = model.sample_v2(
+        enc, feat["mask"], full_design, samples=4, rounds=4, refine_rounds=1, seed=77, fixed_tokens=None
+    )
+    assert torch.equal(uncond_a, uncond_b)
+
+    # 2. Catalytic-site locking: fixed positions must remain 100% unchanged across all samples & refine rounds
+    fixed_pos = [0, 3, 7]
+    preset = DecodingPreset("test_inpaint", 0.25, 0.32, 4, 2, 0.25, -0.15, False)
+    out = infer_record(
+        model,
+        "v3_stage2",
+        synthetic_record,
+        device,
+        preset,
+        samples=6,
+        seed=123,
+        fixed_positions=fixed_pos,
+    )
+    assert out.shape == (6, synthetic_record["X"].shape[0])
+    assert int(out.min()) >= 0 and int(out.max()) < 20
+    nat_s = torch.as_tensor(synthetic_record["S"], dtype=torch.long)
+    for p in fixed_pos:
+        assert torch.all(out[:, p] == nat_s[p])
+
+    # 3. Changing fixed_tokens identity must change unlocked decoder logits (real conditioning, not post-hoc overwrite)
+    alt_s = nat_s.clone()
+    for p in fixed_pos:
+        alt_s[p] = (nat_s[p] + 5) % 20
+    state_nat = torch.full((1, len(nat_s)), model.mask_token, dtype=torch.long, device=device)
+    state_alt = state_nat.clone()
+    for p in fixed_pos:
+        state_nat[0, p] = nat_s[p]
+        state_alt[0, p] = alt_s[p]
+    clock = torch.tensor([len(fixed_pos) / float(len(nat_s))], device=device)
+    with torch.no_grad():
+        logits_nat = model.decode(enc, feat["mask"], state_nat, clock)
+        logits_alt = model.decode(enc, feat["mask"], state_alt, clock)
+    unlocked = [i for i in range(len(nat_s)) if i not in fixed_pos]
+    assert not torch.allclose(logits_nat[:, unlocked], logits_alt[:, unlocked])
+    out_alt = infer_record(
+        model,
+        "v3_stage2",
+        synthetic_record,
+        device,
+        preset,
+        samples=6,
+        seed=123,
+        fixed_positions=fixed_pos,
+        fixed_tokens=alt_s.unsqueeze(0),
+    )
+    for p in fixed_pos:
+        assert torch.all(out_alt[:, p] == alt_s[p])

@@ -74,6 +74,8 @@ def infer_record(
     samples: int = 10,
     steps: int = 20,
     seed: int = 0,
+    fixed_positions: list[int] | None = None,
+    fixed_tokens: torch.Tensor | None = None,
 ) -> torch.Tensor:
     """Sample `[samples, L]` amino-acid token sequences for one structural record."""
     features = structure_to_feature_dict(record, device, include_ctx48=(kind == "v3_stage2"))
@@ -89,7 +91,15 @@ def infer_record(
         )
 
     mask = features["mask"]
-    design = mask.bool() & features["chain_mask"].bool()
+    design = (mask.bool() & features["chain_mask"].bool()).clone()
+    ft = fixed_tokens
+    if fixed_positions:
+        L = design.shape[1]
+        valid_fixed = [int(p) for p in fixed_positions if 0 <= int(p) < L]
+        if valid_fixed:
+            design[:, valid_fixed] = False
+            if ft is None:
+                ft = features["S"]
     with torch.inference_mode():
         encoded = model.encode(features)
         kwargs = dict(
@@ -104,6 +114,8 @@ def infer_record(
         )
         if kind in ("v3_stage1", "v3_stage2"):
             kwargs["use_bf16"] = preset.use_bf16
+            if ft is not None:
+                kwargs["fixed_tokens"] = ft
         return model.sample_v2(encoded, mask, design, **kwargs)
 
 
@@ -144,6 +156,12 @@ def build_arg_parser() -> argparse.ArgumentParser:
     bf16_grp = parser.add_mutually_exclusive_group()
     bf16_grp.add_argument("--bf16", dest="bf16", action="store_true", default=None, help="Enable CUDA BF16 autocast (V3)")
     bf16_grp.add_argument("--no-bf16", dest="bf16", action="store_false", help="Disable CUDA BF16 autocast (FP32)")
+    parser.add_argument(
+        "--fixed-positions",
+        type=str,
+        default=None,
+        help="Comma-separated 0-based residue indices to lock during catalytic-site inpainting (V3)",
+    )
     return parser
 
 
@@ -177,8 +195,21 @@ def main(argv: list[str] | None = None) -> None:
         shell_bonus=args.shell_bonus,
         use_bf16=args.bf16,
     )
+    fixed_pos = (
+        [int(x.strip()) for x in args.fixed_positions.split(",") if x.strip()]
+        if args.fixed_positions
+        else None
+    )
     tokens = infer_record(
-        model, kind, record, device, preset, samples=args.samples, steps=args.steps, seed=args.seed
+        model,
+        kind,
+        record,
+        device,
+        preset,
+        samples=args.samples,
+        steps=args.steps,
+        seed=args.seed,
+        fixed_positions=fixed_pos,
     )
     tokens_np = tokens.cpu().numpy()
 

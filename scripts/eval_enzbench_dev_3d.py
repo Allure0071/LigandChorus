@@ -88,6 +88,23 @@ def target_chain_indices(row: dict, rec: dict) -> np.ndarray:
     return np.flatnonzero(np.asarray(rec["chain_labels"], dtype=np.int64) == cl)
 
 
+def load_official_proteinmpnn(weights_path: Path, device: torch.device) -> ProteinMPNN:
+    model = ProteinMPNN(
+        node_features=128,
+        edge_features=128,
+        hidden_dim=128,
+        num_encoder_layers=3,
+        num_decoder_layers=3,
+        k_neighbors=48,
+        device=device,
+        model_type="protein_mpnn",
+    ).to(device)
+    ckpt = torch.load(weights_path, map_location="cpu", weights_only=True)
+    state = ckpt["model_state_dict"] if "model_state_dict" in ckpt else ckpt
+    model.load_state_dict(state, strict=True)
+    return model.eval()
+
+
 def load_official_ar(weights_path: Path, device: torch.device) -> ProteinMPNN:
     model = ProteinMPNN(
         node_features=128,
@@ -176,6 +193,23 @@ def build_model_specs(args) -> list[dict]:
             "temperature": 0.10,
         },
         {
+            "name": "proteinmpnn",
+            "label": "Official ProteinMPNN (v_48_020, T=0.10)",
+            "kind": "proteinmpnn",
+            "weights": args.proteinmpnn_weights,
+            "temperature": 0.10,
+        },
+        {
+            "name": "lasermpnn",
+            "label": "LASErMPNN (0.1A split, T=0.10)",
+            "kind": "external",
+        },
+        {
+            "name": "adflip",
+            "label": "ADFLIP (ICML 2025, 8-step adaptive)",
+            "kind": "external",
+        },
+        {
             "name": "v3_stage1_8p2",
             "label": "V3 Stage 1 (8+2, 0.20/0.32, sb=-0.15)",
             "kind": "v3",
@@ -242,10 +276,14 @@ def run_stage_seq(args, specs: list[dict], rows: list[dict], refs: dict[str, dic
 
     loaded_v3: dict[Path, tuple] = {}
     ar_model = None
+    pmpnn_model = None
 
     for sp in specs:
         mname = sp["name"]
         out_p = seq_dir / f"{mname}.json"
+        if sp["kind"] == "external":
+            print(f"[Stage A: seq] Skipping external model {mname} (generate via scripts/eval_external_baselines_dev.py)", flush=True)
+            continue
         if out_p.is_file() and not args.overwrite:
             print(f"[Stage A: seq] Reusing cached {out_p.name}", flush=True)
             continue
@@ -255,6 +293,9 @@ def run_stage_seq(args, specs: list[dict], rows: list[dict], refs: dict[str, dic
         if sp["kind"] == "official_ar":
             if ar_model is None:
                 ar_model = load_official_ar(sp["weights"], device)
+        elif sp["kind"] == "proteinmpnn":
+            if pmpnn_model is None:
+                pmpnn_model = load_official_proteinmpnn(sp["weights"], device)
         else:
             wp = sp["weights"]
             if wp not in loaded_v3:
@@ -266,6 +307,10 @@ def run_stage_seq(args, specs: list[dict], rows: list[dict], refs: dict[str, dic
             if sp["kind"] == "official_ar":
                 tok_full = sample_official_ar(
                     ar_model, rec, device, samples=args.seq_samples, temperature=sp["temperature"], seed=seed
+                )
+            elif sp["kind"] == "proteinmpnn":
+                tok_full = sample_official_ar(
+                    pmpnn_model, rec, device, samples=args.seq_samples, temperature=sp["temperature"], seed=seed
                 )
             else:
                 model, kind = loaded_v3[sp["weights"]]
@@ -920,6 +965,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
     ap.add_argument("--panel", type=Path, required=True)
     ap.add_argument("--references", type=Path, required=True)
     ap.add_argument("--ar-weights", type=Path, required=True)
+    ap.add_argument("--proteinmpnn-weights", type=Path, default=None)
     ap.add_argument("--stage1-weights", type=Path, required=True)
     ap.add_argument("--stage2-weights", type=Path, required=True)
     ap.add_argument("--m5-weights", type=Path, required=True)

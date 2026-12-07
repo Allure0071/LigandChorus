@@ -1,0 +1,47 @@
+% Auto-generated standard academic 3-line tables (requires \usepackage{booktabs})
+% Benchmark: EnzBench-Dev (81 independent enzyme families + 60 non-enzymes = 141 structures)
+
+\begin{table*}[t]
+\centering
+\caption{Unified EnzBench-Dev sequence recovery, diversity, catalytic metal retention (141 structures, $K=10$), and True-Holo 3D refolding (62 WT-foldable enzymes, Protenix-Mini-ISM v0.5.0, $-e\ 5$, $n=124$).}
+\label{tab:enzbench_dev_main}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccccc}
+\toprule
+Model & Div. (Pkt/Ch) & Enz81 Pkt (Med/Mean) & Post-12 (Med/Mean) & Metal H/C/D/E & scTM $\uparrow$ & pktG (\AA) $\downarrow$ & ligC$\le$3\AA $\uparrow$ & physStrict $\uparrow$ & ipTM $\uparrow$ & Speedup \\
+\midrule
+Official ProteinMPNN ($v\_48\_020$, $T=0.10$) & 30.7/27.1\% & 35.71/37.69\% & 32.45/36.99\% & 48.85\% & 0.9182 & 1.733 & 45.16\% & 39.52\% & 0.6937 & 1.04$\times$ \\
+Official LigandMPNN (AR, $T=0.10$) & 16.9/21.8\% & 58.33/56.48\% & 45.58/53.43\% & 82.75\% & 0.9160 & 1.528 & 57.26\% & 52.42\% & 0.7508 & 1.00$\times$ \\
+LASErMPNN (0.1\AA{} split, $T=0.10$) & 22.0/25.8\% & 51.18/53.13\% & 47.75/48.17\% & 88.63\% & 0.9006 & 2.085 & 54.84\% & 51.61\% & 0.7328 & 0.12$\times$ \\
+ADFLIP (ICML'25, 8-step, $T=0.10$) & 23.7/24.5\% & 53.33/51.45\% & 48.89/48.61\% & 83.65\% & 0.9236 & 1.371 & 53.23\% & 47.58\% & 0.7290 & 0.37$\times$ \\
+\midrule
+LigandChorus V3 Stage 1 (8+2) & 16.6/23.2\% & 55.50/54.63\% & 53.31/52.72\% & 85.20\% & 0.9170 & 1.637 & 55.65\% & 54.03\% & 0.7369 & 3.84$\times$ \\
+LigandChorus V3 Stage 2 (8+2) & 15.6/23.1\% & 56.56/56.90\% & 53.69/56.05\% & 86.90\% & 0.9231 & 1.490 & 54.84\% & 52.42\% & 0.7403 & 3.85$\times$ \\
+\textbf{LigandChorus V3-M5 (warm 8+2)} & 17.1/22.9\% & 57.14/56.90\% & 54.62/57.08\% & 88.33\% & 0.9250 & 1.344 & 60.48\% & 56.45\% & 0.7480 & 3.84$\times$ \\
+\textbf{LigandChorus V3-M5 (co 8+2)} & 17.2/22.8\% & 57.86/56.42\% & 57.44/56.90\% & 86.26\% & 0.9267 & 1.478 & 57.26\% & 55.65\% & 0.7544 & 3.86$\times$ \\
+LigandChorus V3-M5 (co 5+1) & 17.6/23.9\% & 56.25/56.02\% & 56.51/56.22\% & 86.26\% & 0.9157 & 1.532 & 55.65\% & 52.42\% & 0.7434 & 6.17$\times$ \\
+\textbf{LigandChorus V3-M5 (strict 3+1)} & 17.0/22.0\% & 57.86/56.55\% & 53.45/55.61\% & 88.25\% & 0.9154 & 1.530 & 57.26\% & 53.23\% & 0.7371 & 8.83$\times$ \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{EnzBench-Dev 5-Modality Stratified 25-Enzyme 5-Judge Cross-Domain Audit (Evolutionary Fitness, Structural LM, Thermostability, and 0\%-ESM OrbMol v3 + GFN2-ALPB Quantum Binding).}
+\label{tab:enzbench_dev_5judge}
+\begin{tabular}{lccccccc}
+\toprule
+Model & VespaG v2 $\uparrow$ & ProSST-3D $\uparrow$ & ESM3-3D $\uparrow$ & ThermoMPNN $\uparrow$ & QM QC & Med. $\Delta G_{\text{bind}}$ (kcal/mol) $\downarrow$ & QM Win vs. AR $\uparrow$ \\
+\midrule
+Official ProteinMPNN & -1.7783 & -2.0919 & -1.2562 & -19.46 & 44/50 & -19.17 & 40.9\% \\
+Official LigandMPNN (AR) & -1.7166 & -2.1421 & -1.2793 & -16.04 & 42/50 & -57.74 & --- \\
+LASErMPNN & -1.7266 & -2.2130 & -1.4311 & -22.36 & 42/50 & -69.96 & 66.7\% \\
+ADFLIP (ICML'25) & -1.7381 & -1.9646 & -1.1504 & -21.33 & 43/50 & -44.00 & 54.5\% \\
+\midrule
+LigandChorus V3 Stage 2 (8+2) & -1.7127 & -2.2119 & -1.4053 & -18.82 & 40/50 & -42.06 & 47.6\% \\
+\textbf{LigandChorus V3-M5 (warm 8+2)} & -1.7122 & -2.1937 & -1.4028 & -18.66 & 40/50 & -35.99 & 52.4\% \\
+\textbf{LigandChorus V3-M5 (co 8+2)} & -1.7132 & -2.2107 & -1.4020 & -18.53 & 42/50 & -36.45 & 52.4\% \\
+\textbf{LigandChorus V3-M5 (strict 3+1)} & -1.7171 & -2.2039 & -1.4116 & -18.03 & 44/50 & -53.08 & 59.1\% \\
+\bottomrule
+\end{tabular}
+\end{table*}

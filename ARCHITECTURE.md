@@ -31,7 +31,9 @@ LigandChorus/
 │   ├── train_v3_m5.py          # Stage 3 M5 post-training entrypoint
 │   ├── eval_panel.py           # Panel sequence recovery, diversity & latency evaluator
 │   ├── eval_enzbench_dev_3d.py # Unified EnzBench-Dev seq/metal + Protenix-Mini-ISM evaluator
-│   └── eval_enzbench_dev_5judge.py # EnzBench-Dev 25-enzyme 5-judge Evo+Thermo+OrbMol audit
+│   ├── eval_enzbench_dev_5judge.py # EnzBench-Dev 25-enzyme 5-judge Evo+Thermo+OrbMol audit
+│   ├── eval_external_baselines_dev.py # External baselines (LASErMPNN & ADFLIP) on EnzBench-Dev
+│   └── eval_pareto_temp_sweep.py # Multi-temperature diversity-vs-quality Pareto sweep
 ├── docs/                       # Evaluation protocol (Road A) and Road B inpainting/RFD3 plan
 │   ├── EVALUATION_PROTOCOL.md  # Road A Eval v3.0 tightened Tier-A/B/C rules & dual-road bridge
 │   └── ROAD_B_CATALYTIC_INPAINTING_PLAN.md # Road B catalytic-site inpainting & RFD3 deaminase MD/QM plan

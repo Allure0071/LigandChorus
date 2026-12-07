@@ -229,8 +229,9 @@ class LigandChorusV3Base(nn.Module):
         shell_bonus: float = -0.15,
         seed: int = 0,
         use_bf16: bool = False,
+        fixed_tokens: torch.Tensor | None = None,
     ) -> torch.Tensor:
-        """Iterative parallel unmasking + confidence-guided remask polish (optional CUDA BF16)."""
+        """Iterative parallel unmasking + confidence-guided remask polish (optional CUDA BF16 & Inpainting)."""
         h_V, h_E, E_idx, vcb_emb, shell = encoded
         device = h_V.device
         gen = torch.Generator(device=device).manual_seed(seed)
@@ -245,6 +246,7 @@ class LigandChorusV3Base(nn.Module):
         mask_exp = mask.expand(samples, -1)
         design_exp = design.expand(samples, -1)
         L_des = design_exp.sum(-1)
+        L_mask = mask_exp.bool().sum(-1).clamp_min(1).float()
 
         temp = torch.where(shell[0], inside, outside)[None, :, None]
         priority_bonus = shell.float() * shell_bonus
@@ -256,18 +258,29 @@ class LigandChorusV3Base(nn.Module):
         )
 
         state = torch.full_like(design_exp, self.mask_token, dtype=torch.long)
+        fixed_mask = mask_exp.bool() & ~design_exp
+        has_fixed = fixed_tokens is not None and bool(fixed_mask.any())
+        if has_fixed:
+            ft = fixed_tokens.to(device=device, dtype=torch.long)
+            if ft.dim() == 1:
+                ft = ft.unsqueeze(0)
+            state = torch.where(fixed_mask, ft.expand(samples, -1), state)
+
         last_probs = None
         for r in range(1, rounds + 1):
-            known = design_exp & state.ne(self.mask_token)
-            clock = known.sum(-1).float() / L_des.clamp_min(1).float()
+            known_des = design_exp & state.ne(self.mask_token)
+            if has_fixed:
+                clock = (mask_exp.bool() & state.ne(self.mask_token)).sum(-1).float() / L_mask
+            else:
+                clock = known_des.sum(-1).float() / L_des.clamp_min(1).float()
             with amp_ctx:
                 logits = self.decode(enc_exp, mask_exp, state, clock).float()
             probs = logits.softmax(-1)
             conf = probs.amax(-1) + priority_bonus
-            pending = design_exp & ~known
+            pending = design_exp & ~known_des
             ranks = conf.masked_fill(~pending, -1e9).argsort(dim=-1, descending=True, stable=True).argsort(dim=-1)
             target_known = (r * L_des + rounds - 1) // rounds
-            quota = (target_known - known.sum(-1)).clamp_min(0)
+            quota = (target_known - known_des.sum(-1)).clamp_min(0)
             fill = pending & (ranks < quota[:, None])
             if fill.any():
                 weights = (logits / temp).softmax(-1)
@@ -281,7 +294,10 @@ class LigandChorusV3Base(nn.Module):
             ranks = chosen_p.masked_fill(~design_exp, 2.0).argsort(dim=-1, descending=False, stable=True).argsort(dim=-1)
             to_remask = design_exp & (ranks < k_remask[:, None])
             masked_state = state.masked_fill(to_remask, self.mask_token)
-            known_frac = (design_exp & ~to_remask).sum(-1).float() / L_des.clamp_min(1).float()
+            if has_fixed:
+                known_frac = (mask_exp.bool() & masked_state.ne(self.mask_token)).sum(-1).float() / L_mask
+            else:
+                known_frac = (design_exp & ~to_remask).sum(-1).float() / L_des.clamp_min(1).float()
             with amp_ctx:
                 logits1 = self.decode(enc_exp, mask_exp, masked_state, known_frac).float()
             weights = (logits1 / temp).softmax(-1)

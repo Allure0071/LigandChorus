@@ -1,6 +1,6 @@
 # LigandChorus (v3.0.0)
 
-[**工程架构与契约**](ARCHITECTURE.md) · [**评审标准规范 (Eval v3.0)**](docs/EVALUATION_PROTOCOL.md) · [**EnzBench-Dev 统一基准终榜**](reproduction/enzbench_dev/README.md) · [**V3-M5 后训练四轴报告**](reproduction/2026-12-06/README.md) · [**推理预设配置**](configs/decoding_presets.json) · [**历史评测归档 (Legacy)**](reproduction/LEGACY_BENCHMARK_ARCHIVE.md)
+[**工程架构与契约**](ARCHITECTURE.md) · [**评审标准规范 (Road A / Eval v3.0)**](docs/EVALUATION_PROTOCOL.md) · [**Road B 催化位点锁定与 RFD3 脱氨酶方案**](docs/ROAD_B_CATALYTIC_INPAINTING_PLAN.md) · [**EnzBench-Dev 统一基准终榜**](reproduction/enzbench_dev/README.md) · [**V3-M5 后训练四轴报告**](reproduction/2026-12-06/README.md) · [**推理预设配置**](configs/decoding_presets.json) · [**历史评测归档 (Legacy)**](reproduction/LEGACY_BENCHMARK_ARCHIVE.md)
 
 **LigandChorus** 是面向配体条件固定骨架酶序列设计的**三阶段解耦并行解码与进化–量子联合对齐框架**（`v3.0.0`）。模型全程 **100% 比特级冻结**官方 `ctx=25` LigandMPNN 编码器，一次编码复用结构表征，通过扩容并行解码器（`192d × 6L`）、零初始化壳层门控 48 原子催化适配器（`CatalyticShellAdapter`）以及全五模态 `OrbMol+ALPB` 量子–进化空间解耦后训练（`V3-M5`），在口袋与全链多样性**双超官方自回归 LigandMPNN** 的前提下，兼得 **`3.6×–8.8×` RTX 5090 推理加速**、更优零记忆外推、更高催化金属配位保持率与全息三维配体归位精度。
 

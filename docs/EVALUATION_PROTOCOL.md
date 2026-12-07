@@ -1,6 +1,6 @@
 # LigandChorus 评审标准与双轨验证规范（Eval v3.0 · 收紧锁定版）
 
-本文件定义 **LigandChorus v3.0.0** 及后续迭代的正式评审标准、3D 折叠裁判去留规则、酶催化能力物理映射，以及后续接入 **RFdiffusion3（RFD3）** 端到端 *de novo* 酶设计工作流的双轨兼容协议。历史阶段数据（`val128` 109 例 `ESMFold`、`val_v3` 14 酶无 MSA `Boltz-2` 与旧 25 酶 5 裁判、`test140`）统一归档于 [reproduction/LEGACY_BENCHMARK_ARCHIVE.md](../reproduction/LEGACY_BENCHMARK_ARCHIVE.md)。
+本文件定义 **LigandChorus v3.0.0** 及后续迭代的双轨验证规范：**Road A（真实酶/蛋白数据集基准）**的正式评审标准、3D 折叠裁判去留规则与酶催化物理映射，以及 **Road B（催化位点锁定重设计 / Catalytic-Site Scaffolding & RFD3 土壤氨基酸脱氨酶闭环，详案见 [ROAD_B_CATALYTIC_INPAINTING_PLAN.md](ROAD_B_CATALYTIC_INPAINTING_PLAN.md)）** 的兼容协议。历史阶段数据（`val128` 109 例 `ESMFold`、`val_v3` 14 酶无 MSA `Boltz-2` 与旧 25 酶 5 裁判、`test140`）统一归档于 [reproduction/LEGACY_BENCHMARK_ARCHIVE.md](../reproduction/LEGACY_BENCHMARK_ARCHIVE.md)。
 
 ---
 
@@ -38,7 +38,7 @@
 | :--- | :--- | :---: | :--- |
 | **Tier-A：日常开发快筛** | 每次修改架构、损失、数据配比或后训练超参 | **~5–8 分钟** | 1. **Gate-0**：`verify_encoder_frozen` + `pytest -v`（22/22）<br>2. **Fairness**：`val128` 温度锁定 `(T_in, T_out)`<br>3. **Axis 1 & 催化位点 & 吞吐**：`val_v3`（294 酶含 `oracle_loo`）+ `scripts/eval_enzbench_dev_3d.py --stage seq`（141 例恢复率/多样性/BF16 耗时、`post-LMPNN 12`、`NonEnz-60` 7 族宏均值、最内层催化壳 `inner_45`、金属配位 `metal_hcde`） |
 | **Tier-B：大版本晋级全检** | 通过 Tier-A，拟替代当前 SOTA | **~15–25 分钟** | 全部 Tier-A +<br>4. **唯一主 3D Holo 裁判**：`scripts/eval_enzbench_dev_3d.py --stage protenix,summary`（`EnzBench-Dev` 62 酶 `Protenix-Mini-ISM -e 5` + 10,000 次 Paired Bootstrap 95% CI）<br>5. **Axis 2（跨目标泛化与量子物理）**：`scripts/eval_enzbench_dev_5judge.py`（`EnzBench-Dev` 五模态分层 25 酶：`VespaG v2` / `ProSST-2048 3D` / `ESM3-open 3D` / `ThermoMPNN-2025` / `OrbMol+ALPB`） |
-| **Tier-C：论文/结题一次性终审** | 全方案定稿、所有代码与超参冻结后 | 一次性执行 | 1. 启封 **`EnzBench-Blind`（65 个 `≥2025-08` 零记忆家族）**：跑齐决赛预设 + `Official LigandMPNN` + `LASErMPNN` + `ADFLIP` 的全套序列、催化位点、5 裁判与 **`Protenix-Mini-ISM (-e 5)`**；<br>2. **0%-ESM 防身位**：在 **Track 2 RFD3 *de novo* 闭环** 或 **含 `VespaG` 最终定版模型** 上调用一次 **`Boltz-2`**（可选配 `g-xTB v2.0.1` 量子抽检）。 |
+| **Tier-C：论文/结题一次性终审** | 全方案定稿、所有代码与超参冻结后 | 一次性执行 | 1. 启封 **`EnzBench-Blind`（65 个 `≥2025-08` 零记忆家族）**：跑齐决赛预设 + `Official LigandMPNN` + `LASErMPNN` + `ADFLIP` 的全套序列、催化位点、5 裁判与 **`Protenix-Mini-ISM (-e 5)`**；<br>2. **0%-ESM 防身位**：在 **Road B RFD3 *de novo* 闭环** 或 **含 `VespaG` 最终定版模型** 上调用一次 **`Boltz-2`**（可选配 `g-xTB v2.0.1` 量子抽检）。 |
 
 ---
 
@@ -50,17 +50,17 @@
 | **2. 口袋预组织与底物结合**（$K_M$ / $\Delta G_{\text{bind}}$） | `pkt_global`、`pkt_local`、`ligC ≤ 3.0 Å`、`ipTM`、`pass_phys_strict`、`OrbMol + GFN2-ALPB` 五模态水相结合能 | 已通过 `PocketBroken` 负对照验证；Eval v3.1 将补充重原子 `ligand_RMSD` 与 `clash_score` |
 | **3. 催化核心身份与配位**（决定 $k_{\text{cat}}$ 归零风险） | 金属配位 `H/C/D/E`（`≤ 5.0 Å`）精准/化学保持率、最内层催化壳 `≤ 4.5 Å`（`inner_45`）、五大催化模态分拆 | 金属酶实现零 DL 偏差直测；非金属催化三联体待补 M-CSA 湿实验位点注释 |
 | **4. 进化适应度与隐式催化微环境** | `VespaG v2` + `ProSST-2048 3D` + `ESM3-open 3D`、零记忆 `post-LMPNN 12` 酶恢复率 | 天然家族上的强代理，并受“多样性 ≥ AR”锁约束 |
-| **5. 过渡态稳定与催化周转**（$\Delta G^\ddagger = G_{\text{TS}} - G_{\text{ES}}$） | 当前天然晶体主榜仅测基态配体结合 | 通过下方 **Track 2（RFD3 Theozyme / TSA 闭环）** 补齐催化原子亚埃预组织与 $\Delta G_{\text{TSA}} - \Delta G_{\text{sub}}$ 选择性检验 |
+| **5. 过渡态稳定与催化周转**（$\Delta G^\ddagger = G_{\text{TS}} - G_{\text{ES}}$） | 当前天然晶体主榜仅测基态配体结合 | 通过下方 **Road B（催化位点锁定重设计 + RFD3 脱氨酶 + GROMACS MD `NAC%` + `OrbMol/g-xTB` 反应势垒）** 补齐催化原子亚埃预组织、动态近攻击构象与反应能垒检验 |
 
 ---
 
-## 五、双轨扩展规划：RFD3 端到端 *De Novo* 酶设计工作流（Track 2）
+## 五、双轨扩展规划：Road B（催化位点锁定重设计 & RFD3 脱氨酶闭环）
 
-**RFdiffusion3（RFD3）** 属逆向全原子结构扩散模型，不替代前向折叠裁判，而是作为上游骨架生成器构成 **`RFD3 → LigandChorus（固定催化基序）→ Protenix-Mini-ISM / 0%-ESM Boltz-2 / OrbMol`** 端到端闭环，与天然晶体基准（Track 1）双轨兼容：
+与 **Road A（真实天然酶与蛋白基准）** 平行，**Road B** 聚焦 **Catalytic-Site Scaffolding / Inpainting（催化位点锁定重设计）**，直接检验离散掩码扩散相对自回归（AR）的架构优势并接入 **RFdiffusion3（RFD3）**，完整方案见 [ROAD_B_CATALYTIC_INPAINTING_PLAN.md](ROAD_B_CATALYTIC_INPAINTING_PLAN.md)：
 
-- **100% 直接复用 Eval v3.0 模块**：`Protenix-Mini-ISM`、0%-ESM `Boltz-2`（在规整 *de novo* 骨架上恢复高折叠率，成为无 ESM 争议的终审主验证）、`OrbMol + GFN2-ALPB`、`ProSST-2048 3D` / `ESM3-open 3D`、多样性、RTX 5090 BF16 吞吐（Hits / GPU-hour）与 Paired Bootstrap；
-- **因无全链天然序列 $S_{\text{nat}}$ 停用/转化**：停用全链序列恢复率、`VespaG v2` 与相对 WT 的 `ThermoMPNN sum(-ddG)`；
-- **Track 2 专属新增指标**：催化基序全原子预组织偏差 **`motif_allatom_RMSD ≤ 1.0–1.5 Å`**、催化几何门控（亲核进攻距离 / 金属配位键长 / 氧阴离子洞氢键）及面向过渡态类似物的选择性结合能差（$\Delta G_{\text{TSA}} - \Delta G_{\text{sub}}$）。
+- **Road B-1（真实酶催化位点锁定对照）**：在 `EnzBench-Dev` 上仅固定催化核心（金属 `H/C/D/E` 与 M-CSA 催化核，占全链 `1–3%`），平行重设计二壳层、口袋与骨架，对比 `V3-M5` vs `Official AR` vs `ProteinMPNN` vs 外部基线的锚点净增益 $\Delta_{\text{inpaint}}$、二壳层恢复与 `motif_allatom_RMSD`；
+- **Road B-2（RFD3 土壤氨基酸脱氨酶端到端闭环）**：以 RFD3 统一生成/重塑脱氨酶骨架，多模型固定催化核心平行设计，执行 **L1（`Protenix-Mini-ISM` + `0%-ESM Boltz-2`）→ L2（GROMACS 显式水 MD：底物滞留 + `NAC%` / $\Delta G_{\text{NAC}}^\circ$）→ L3（NAC 簇 `OrbMol / g-xTB` 反应能垒 $\Delta E^\ddagger$）** 三级纯计算物理评测，排除不可外推的监督式 $k_{\text{cat}}$ 回归模型；
+- **与 Road A 的兼容规则**：100% 复用 `Protenix-Mini-ISM`、`0%-ESM Boltz-2`、`OrbMol + GFN2-ALPB`、`ProSST/ESM3`、多样性、RTX 5090 吞吐与 Paired Bootstrap；在 RFD3 *de novo* 子轨停用依赖天然全链序列 $S_{\text{nat}}$ 的全链恢复率、`VespaG v2` 与相对 WT 的 `ThermoMPNN sum(-ddG)`。
 
 ---
 

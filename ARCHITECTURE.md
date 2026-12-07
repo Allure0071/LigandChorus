@@ -32,8 +32,9 @@ LigandChorus/
 │   ├── eval_panel.py           # Panel sequence recovery, diversity & latency evaluator
 │   ├── eval_enzbench_dev_3d.py # Unified EnzBench-Dev seq/metal + Protenix-Mini-ISM evaluator
 │   └── eval_enzbench_dev_5judge.py # EnzBench-Dev 25-enzyme 5-judge Evo+Thermo+OrbMol audit
-├── docs/                       # Evaluation protocol (Eval v3.0) and design plans
-│   └── EVALUATION_PROTOCOL.md  # Tightened Tier-A/B/C rules & RFD3 Track 2 spec
+├── docs/                       # Evaluation protocol (Road A) and Road B inpainting/RFD3 plan
+│   ├── EVALUATION_PROTOCOL.md  # Road A Eval v3.0 tightened Tier-A/B/C rules & dual-road bridge
+│   └── ROAD_B_CATALYTIC_INPAINTING_PLAN.md # Road B catalytic-site inpainting & RFD3 deaminase MD/QM plan
 ├── tests/                      # Deterministic offline pytest suite (CPU & optional CUDA)
 └── reproduction/               # Immutable historical paper & experiment archive
 ```

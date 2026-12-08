@@ -51,8 +51,74 @@ MODEL_ORDER = [
 ]
 
 
+_COV_RADII = {
+    "C": 0.76, "N": 0.71, "O": 0.66, "F": 0.57, "P": 1.07, "S": 1.05,
+    "CL": 1.02, "BR": 1.20, "I": 1.39, "B": 0.84, "SI": 1.11, "SE": 1.20, "AS": 1.19,
+}
+_FREE_ION_METALS = {
+    "MG", "CA", "MN", "ZN", "NA", "K", "NI", "CU", "CO",
+    "CD", "HG", "SR", "BA", "LI", "RB", "CS",
+}
+_COORD_CLUSTER_METALS = {"FE", "MO", "W", "V", "CR"}
+
+
+def _split_covalent_components(elems: list[str], coords: np.ndarray, resname: str, base_key: tuple) -> list[dict]:
+    """Split a merged HETATM group into physical molecular/ionic entities via covalent connectivity.
+
+    `EnzBench-Dev` `backbone.pdb` merges all native ligand/ion atoms under a single dummy residue
+    label (`L 1`). Free monoatomic metal ions stay singleton entities, while covalently bonded
+    ligands, peptides, porphyrins (Fe-N), Fe-S clusters, and oxo-anions (V/Mo/W/Cr-O) stay intact.
+    """
+    n = len(elems)
+    if n == 0:
+        return []
+    parent = list(range(n))
+
+    def _find(x: int) -> int:
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    dmat = np.linalg.norm(coords[:, None, :] - coords[None, :, :], axis=-1)
+    for i in range(n):
+        ei = elems[i]
+        if ei in _FREE_ION_METALS:
+            continue
+        for j in range(i + 1, n):
+            ej = elems[j]
+            if ej in _FREE_ION_METALS:
+                continue
+            if ei in _COORD_CLUSTER_METALS or ej in _COORD_CLUSTER_METALS:
+                other = ej if ei in _COORD_CLUSTER_METALS else ei
+                thr = 2.55 if other == "S" else (2.35 if other in ("N", "C") else (2.15 if other == "O" else 0.0))
+            else:
+                thr = _COV_RADII.get(ei, 0.85) + _COV_RADII.get(ej, 0.85) + 0.42
+            if dmat[i, j] <= thr:
+                ra, rb = _find(i), _find(j)
+                if ra != rb:
+                    parent[ra] = rb
+
+    groups: dict[int, list[int]] = defaultdict(list)
+    for i in range(n):
+        groups[_find(i)].append(i)
+
+    out = []
+    for c_idx, idxs in enumerate(sorted(groups.values(), key=lambda g: (-len(g), g[0]))):
+        sub_elems = [elems[i] for i in idxs]
+        sub_coords = coords[idxs]
+        out.append({
+            "key": (*base_key, c_idx),
+            "resname": resname,
+            "elems": sub_elems,
+            "coords": sub_coords,
+            "centroid": sub_coords.mean(0),
+        })
+    return out
+
+
 def parse_native_hetatm_entities(pdb_path: Path) -> list[dict]:
-    """Extract separate HETATM ligand/ion entities from sequence-blinded backbone.pdb."""
+    """Extract physically separated HETATM ligand/ion/peptide entities from backbone.pdb."""
     entities: dict[tuple, list[tuple[str, np.ndarray]]] = defaultdict(list)
     order: list[tuple] = []
     with pdb_path.open("r", encoding="utf-8", errors="ignore") as fh:
@@ -84,12 +150,12 @@ def parse_native_hetatm_entities(pdb_path: Path) -> list[dict]:
         atoms = entities[k]
         elems = [e for e, _ in atoms]
         coords = np.stack([c for _, c in atoms], axis=0)
-        out.append({"key": k, "resname": k[3], "elems": elems, "coords": coords, "centroid": coords.mean(0)})
+        out.extend(_split_covalent_components(elems, coords, k[3], k))
     return out
 
 
 def parse_cif_full(cif_path: Path):
-    """Parse protein CA, all protein heavy atoms, and per-entity ligand heavy atoms from Protenix CIF."""
+    """Parse protein CA, all protein heavy atoms, and per-chain ligand/peptide entities from Protenix CIF."""
     import gemmi
 
     st = gemmi.read_structure(str(cif_path))
@@ -107,22 +173,25 @@ def parse_cif_full(cif_path: Path):
                     if atom.element.name not in ("H", "D"):
                         prot_heavy.append([atom.pos.x, atom.pos.y, atom.pos.z])
         else:
+            # Each non-receptor chain in Protenix CIF is one entity (small ligand, ion, or short peptide)
+            elems, coords = [], []
+            res_names = []
             for res in ch:
-                elems, coords = [], []
+                res_names.append(res.name.strip().upper())
                 for atom in res:
                     el = atom.element.name.upper()
                     if el in ("H", "D"):
                         continue
                     elems.append(el)
                     coords.append([atom.pos.x, atom.pos.y, atom.pos.z])
-                if coords:
-                    arr = np.asarray(coords, dtype=np.float64)
-                    lig_entities.append({
-                        "resname": res.name.strip().upper(),
-                        "elems": elems,
-                        "coords": arr,
-                        "centroid": arr.mean(0),
-                    })
+            if coords:
+                arr = np.asarray(coords, dtype=np.float64)
+                lig_entities.append({
+                    "resname": "+".join(res_names[:3]) if len(res_names) > 1 else res_names[0],
+                    "elems": elems,
+                    "coords": arr,
+                    "centroid": arr.mean(0),
+                })
     return (
         np.asarray(ca_xyz, dtype=np.float64),
         np.asarray(prot_heavy, dtype=np.float64),
@@ -440,6 +509,7 @@ def audit_stage_a_and_mcsa(args, refs: dict, out_dir: Path) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--out-dir", type=Path, required=True)
+    ap.add_argument("--report-out", type=Path, default=None, help="Optional output JSON path (keeps --out-dir read-only)")
     ap.add_argument("--panel", type=Path, required=True)
     ap.add_argument("--references", type=Path, required=True)
     ap.add_argument("--ism-wt-summary", type=Path, required=True)
@@ -462,7 +532,8 @@ def main() -> None:
         "protenix_v31_3d": d3,
         "stage_a_v31": sa,
     }
-    out_p = args.out_dir / "enzbench_dev_road_a_v31_audit.json"
+    out_p = args.report_out if args.report_out is not None else (args.out_dir / "enzbench_dev_road_a_v31_audit.json")
+    out_p.parent.mkdir(parents=True, exist_ok=True)
     out_p.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(f"\nDONE Road A Eval v3.1 Audit in {report['elapsed_s']}s -> {out_p}", flush=True)
 

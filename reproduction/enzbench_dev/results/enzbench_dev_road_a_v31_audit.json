@@ -1,19 +1,19 @@
 {
   "benchmark": "EnzBench-Dev Road A Eval v3.1 Physical & Statistical Audit",
-  "elapsed_s": 20.7,
+  "elapsed_s": 22.0,
   "protenix_v31_3d": {
     "models": {
       "proteinmpnn": {
         "all62": {
           "n_enzymes": 62,
-          "lig_rmsd_pkt_mean": 9.08,
-          "lig_rmsd_pkt_median": 4.477,
-          "pass_lig_rmsd2_pct": 41.13,
+          "lig_rmsd_pkt_mean": 9.499,
+          "lig_rmsd_pkt_median": 4.295,
+          "pass_lig_rmsd2_pct": 37.9,
           "pass_lig_rmsd3_pct": 45.97,
-          "pass_strict_v31_pct": 36.29,
-          "ent_shift_mean_A": 9.827,
-          "ent_shift_max_A": 9.827,
-          "pass_all_ents_3A_pct": 41.13,
+          "pass_strict_v31_pct": 37.1,
+          "ent_shift_mean_A": 9.528,
+          "ent_shift_max_A": 9.783,
+          "pass_all_ents_3A_pct": 45.97,
           "mean_raw_clashes_2A": 0.911,
           "mean_noncov_clashes_2A": 0.855,
           "clash_free_raw_pct": 70.16,
@@ -21,14 +21,14 @@
         },
         "multi_ligand_13": {
           "n_enzymes": 13,
-          "lig_rmsd_pkt_mean": 10.08,
-          "lig_rmsd_pkt_median": 4.775,
-          "pass_lig_rmsd2_pct": 34.62,
-          "pass_lig_rmsd3_pct": 42.31,
-          "pass_strict_v31_pct": 11.54,
-          "ent_shift_mean_A": 10.852,
-          "ent_shift_max_A": 10.852,
-          "pass_all_ents_3A_pct": 19.23,
+          "lig_rmsd_pkt_mean": 10.099,
+          "lig_rmsd_pkt_median": 4.152,
+          "pass_lig_rmsd2_pct": 30.77,
+          "pass_lig_rmsd3_pct": 46.15,
+          "pass_strict_v31_pct": 15.38,
+          "ent_shift_mean_A": 9.824,
+          "ent_shift_max_A": 10.434,
+          "pass_all_ents_3A_pct": 34.62,
           "mean_raw_clashes_2A": 0.731,
           "mean_noncov_clashes_2A": 0.731,
           "clash_free_raw_pct": 65.38,
@@ -38,14 +38,14 @@
       "official_ar": {
         "all62": {
           "n_enzymes": 62,
-          "lig_rmsd_pkt_mean": 6.212,
-          "lig_rmsd_pkt_median": 1.427,
-          "pass_lig_rmsd2_pct": 55.65,
-          "pass_lig_rmsd3_pct": 61.29,
-          "pass_strict_v31_pct": 45.16,
-          "ent_shift_mean_A": 6.916,
-          "ent_shift_max_A": 6.916,
-          "pass_all_ents_3A_pct": 59.68,
+          "lig_rmsd_pkt_mean": 6.69,
+          "lig_rmsd_pkt_median": 1.555,
+          "pass_lig_rmsd2_pct": 54.03,
+          "pass_lig_rmsd3_pct": 59.68,
+          "pass_strict_v31_pct": 44.35,
+          "ent_shift_mean_A": 6.734,
+          "ent_shift_max_A": 6.957,
+          "pass_all_ents_3A_pct": 60.48,
           "mean_raw_clashes_2A": 2.032,
           "mean_noncov_clashes_2A": 1.984,
           "clash_free_raw_pct": 66.94,
@@ -53,14 +53,14 @@
         },
         "multi_ligand_13": {
           "n_enzymes": 13,
-          "lig_rmsd_pkt_mean": 7.539,
-          "lig_rmsd_pkt_median": 2.183,
-          "pass_lig_rmsd2_pct": 38.46,
-          "pass_lig_rmsd3_pct": 50.0,
-          "pass_strict_v31_pct": 15.38,
-          "ent_shift_mean_A": 8.937,
-          "ent_shift_max_A": 8.937,
-          "pass_all_ents_3A_pct": 42.31,
+          "lig_rmsd_pkt_mean": 8.411,
+          "lig_rmsd_pkt_median": 1.897,
+          "pass_lig_rmsd2_pct": 42.31,
+          "pass_lig_rmsd3_pct": 57.69,
+          "pass_strict_v31_pct": 19.23,
+          "ent_shift_mean_A": 8.627,
+          "ent_shift_max_A": 9.483,
+          "pass_all_ents_3A_pct": 50.0,
           "mean_raw_clashes_2A": 1.423,
           "mean_noncov_clashes_2A": 1.423,
           "clash_free_raw_pct": 61.54,
@@ -70,14 +70,14 @@
       "lasermpnn": {
         "all62": {
           "n_enzymes": 62,
-          "lig_rmsd_pkt_mean": 7.599,
-          "lig_rmsd_pkt_median": 1.669,
-          "pass_lig_rmsd2_pct": 52.42,
-          "pass_lig_rmsd3_pct": 59.68,
-          "pass_strict_v31_pct": 41.94,
-          "ent_shift_mean_A": 8.278,
-          "ent_shift_max_A": 8.278,
-          "pass_all_ents_3A_pct": 53.23,
+          "lig_rmsd_pkt_mean": 8.141,
+          "lig_rmsd_pkt_median": 1.683,
+          "pass_lig_rmsd2_pct": 50.0,
+          "pass_lig_rmsd3_pct": 58.06,
+          "pass_strict_v31_pct": 42.74,
+          "ent_shift_mean_A": 8.098,
+          "ent_shift_max_A": 8.388,
+          "pass_all_ents_3A_pct": 56.45,
           "mean_raw_clashes_2A": 1.903,
           "mean_noncov_clashes_2A": 1.855,
           "clash_free_raw_pct": 68.55,
@@ -85,14 +85,14 @@
         },
         "multi_ligand_13": {
           "n_enzymes": 13,
-          "lig_rmsd_pkt_mean": 8.386,
-          "lig_rmsd_pkt_median": 2.731,
+          "lig_rmsd_pkt_mean": 8.79,
+          "lig_rmsd_pkt_median": 2.617,
           "pass_lig_rmsd2_pct": 30.77,
-          "pass_lig_rmsd3_pct": 42.31,
-          "pass_strict_v31_pct": 19.23,
-          "ent_shift_mean_A": 9.194,
-          "ent_shift_max_A": 9.194,
-          "pass_all_ents_3A_pct": 30.77,
+          "pass_lig_rmsd3_pct": 57.69,
+          "pass_strict_v31_pct": 30.77,
+          "ent_shift_mean_A": 8.647,
+          "ent_shift_max_A": 9.43,
+          "pass_all_ents_3A_pct": 46.15,
           "mean_raw_clashes_2A": 2.885,
           "mean_noncov_clashes_2A": 2.885,
           "clash_free_raw_pct": 73.08,
@@ -102,14 +102,14 @@
       "adflip": {
         "all62": {
           "n_enzymes": 62,
-          "lig_rmsd_pkt_mean": 7.185,
-          "lig_rmsd_pkt_median": 1.996,
-          "pass_lig_rmsd2_pct": 50.0,
-          "pass_lig_rmsd3_pct": 58.06,
-          "pass_strict_v31_pct": 41.94,
-          "ent_shift_mean_A": 7.63,
-          "ent_shift_max_A": 7.63,
-          "pass_all_ents_3A_pct": 50.81,
+          "lig_rmsd_pkt_mean": 7.401,
+          "lig_rmsd_pkt_median": 2.534,
+          "pass_lig_rmsd2_pct": 45.97,
+          "pass_lig_rmsd3_pct": 53.23,
+          "pass_strict_v31_pct": 39.52,
+          "ent_shift_mean_A": 7.27,
+          "ent_shift_max_A": 7.439,
+          "pass_all_ents_3A_pct": 54.84,
           "mean_raw_clashes_2A": 1.597,
           "mean_noncov_clashes_2A": 1.54,
           "clash_free_raw_pct": 69.35,
@@ -117,14 +117,14 @@
         },
         "multi_ligand_13": {
           "n_enzymes": 13,
-          "lig_rmsd_pkt_mean": 9.138,
-          "lig_rmsd_pkt_median": 2.56,
-          "pass_lig_rmsd2_pct": 46.15,
-          "pass_lig_rmsd3_pct": 53.85,
+          "lig_rmsd_pkt_mean": 8.842,
+          "lig_rmsd_pkt_median": 2.451,
+          "pass_lig_rmsd2_pct": 34.62,
+          "pass_lig_rmsd3_pct": 50.0,
           "pass_strict_v31_pct": 23.08,
-          "ent_shift_mean_A": 9.368,
-          "ent_shift_max_A": 9.368,
-          "pass_all_ents_3A_pct": 34.62,
+          "ent_shift_mean_A": 8.673,
+          "ent_shift_max_A": 9.236,
+          "pass_all_ents_3A_pct": 38.46,
           "mean_raw_clashes_2A": 2.769,
           "mean_noncov_clashes_2A": 2.769,
           "clash_free_raw_pct": 65.38,
@@ -134,14 +134,14 @@
       "v3_stage1_8p2": {
         "all62": {
           "n_enzymes": 62,
-          "lig_rmsd_pkt_mean": 6.951,
-          "lig_rmsd_pkt_median": 1.27,
-          "pass_lig_rmsd2_pct": 55.65,
-          "pass_lig_rmsd3_pct": 59.68,
+          "lig_rmsd_pkt_mean": 7.578,
+          "lig_rmsd_pkt_median": 1.412,
+          "pass_lig_rmsd2_pct": 54.03,
+          "pass_lig_rmsd3_pct": 58.06,
           "pass_strict_v31_pct": 47.58,
-          "ent_shift_mean_A": 8.012,
-          "ent_shift_max_A": 8.012,
-          "pass_all_ents_3A_pct": 58.87,
+          "ent_shift_mean_A": 7.897,
+          "ent_shift_max_A": 8.044,
+          "pass_all_ents_3A_pct": 59.68,
           "mean_raw_clashes_2A": 1.879,
           "mean_noncov_clashes_2A": 1.839,
           "clash_free_raw_pct": 74.19,
@@ -149,14 +149,14 @@
         },
         "multi_ligand_13": {
           "n_enzymes": 13,
-          "lig_rmsd_pkt_mean": 8.122,
-          "lig_rmsd_pkt_median": 3.036,
+          "lig_rmsd_pkt_mean": 9.148,
+          "lig_rmsd_pkt_median": 2.2,
           "pass_lig_rmsd2_pct": 38.46,
-          "pass_lig_rmsd3_pct": 50.0,
-          "pass_strict_v31_pct": 34.62,
-          "ent_shift_mean_A": 9.672,
-          "ent_shift_max_A": 9.672,
-          "pass_all_ents_3A_pct": 46.15,
+          "pass_lig_rmsd3_pct": 53.85,
+          "pass_strict_v31_pct": 38.46,
+          "ent_shift_mean_A": 9.288,
+          "ent_shift_max_A": 9.926,
+          "pass_all_ents_3A_pct": 50.0,
           "mean_raw_clashes_2A": 1.846,
           "mean_noncov_clashes_2A": 1.846,
           "clash_free_raw_pct": 69.23,
@@ -166,14 +166,14 @@
       "v3_stage2_8p2": {
         "all62": {
           "n_enzymes": 62,
-          "lig_rmsd_pkt_mean": 6.813,
-          "lig_rmsd_pkt_median": 1.396,
-          "pass_lig_rmsd2_pct": 54.03,
-          "pass_lig_rmsd3_pct": 59.68,
-          "pass_strict_v31_pct": 44.35,
-          "ent_shift_mean_A": 7.729,
-          "ent_shift_max_A": 7.729,
-          "pass_all_ents_3A_pct": 56.45,
+          "lig_rmsd_pkt_mean": 7.467,
+          "lig_rmsd_pkt_median": 1.79,
+          "pass_lig_rmsd2_pct": 50.81,
+          "pass_lig_rmsd3_pct": 55.65,
+          "pass_strict_v31_pct": 42.74,
+          "ent_shift_mean_A": 7.662,
+          "ent_shift_max_A": 7.903,
+          "pass_all_ents_3A_pct": 55.65,
           "mean_raw_clashes_2A": 1.218,
           "mean_noncov_clashes_2A": 1.185,
           "clash_free_raw_pct": 75.0,
@@ -181,14 +181,14 @@
         },
         "multi_ligand_13": {
           "n_enzymes": 13,
-          "lig_rmsd_pkt_mean": 7.754,
-          "lig_rmsd_pkt_median": 2.111,
+          "lig_rmsd_pkt_mean": 8.859,
+          "lig_rmsd_pkt_median": 2.909,
           "pass_lig_rmsd2_pct": 42.31,
           "pass_lig_rmsd3_pct": 53.85,
-          "pass_strict_v31_pct": 26.92,
-          "ent_shift_mean_A": 9.115,
-          "ent_shift_max_A": 9.115,
-          "pass_all_ents_3A_pct": 42.31,
+          "pass_strict_v31_pct": 30.77,
+          "ent_shift_mean_A": 8.821,
+          "ent_shift_max_A": 9.792,
+          "pass_all_ents_3A_pct": 50.0,
           "mean_raw_clashes_2A": 3.308,
           "mean_noncov_clashes_2A": 3.308,
           "clash_free_raw_pct": 69.23,
@@ -198,14 +198,14 @@
       "v3_m5_warm_8p2": {
         "all62": {
           "n_enzymes": 62,
-          "lig_rmsd_pkt_mean": 6.998,
-          "lig_rmsd_pkt_median": 2.0,
-          "pass_lig_rmsd2_pct": 51.61,
-          "pass_lig_rmsd3_pct": 60.48,
-          "pass_strict_v31_pct": 51.61,
-          "ent_shift_mean_A": 7.884,
-          "ent_shift_max_A": 7.884,
-          "pass_all_ents_3A_pct": 62.1,
+          "lig_rmsd_pkt_mean": 7.535,
+          "lig_rmsd_pkt_median": 1.875,
+          "pass_lig_rmsd2_pct": 52.42,
+          "pass_lig_rmsd3_pct": 58.06,
+          "pass_strict_v31_pct": 50.81,
+          "ent_shift_mean_A": 7.718,
+          "ent_shift_max_A": 7.941,
+          "pass_all_ents_3A_pct": 61.29,
           "mean_raw_clashes_2A": 1.54,
           "mean_noncov_clashes_2A": 1.484,
           "clash_free_raw_pct": 75.81,
@@ -213,13 +213,13 @@
         },
         "multi_ligand_13": {
           "n_enzymes": 13,
-          "lig_rmsd_pkt_mean": 9.009,
-          "lig_rmsd_pkt_median": 3.322,
-          "pass_lig_rmsd2_pct": 34.62,
-          "pass_lig_rmsd3_pct": 50.0,
-          "pass_strict_v31_pct": 34.62,
-          "ent_shift_mean_A": 9.974,
-          "ent_shift_max_A": 9.974,
+          "lig_rmsd_pkt_mean": 9.59,
+          "lig_rmsd_pkt_median": 2.367,
+          "pass_lig_rmsd2_pct": 42.31,
+          "pass_lig_rmsd3_pct": 57.69,
+          "pass_strict_v31_pct": 42.31,
+          "ent_shift_mean_A": 9.312,
+          "ent_shift_max_A": 9.911,
           "pass_all_ents_3A_pct": 57.69,
           "mean_raw_clashes_2A": 1.692,
           "mean_noncov_clashes_2A": 1.692,
@@ -230,14 +230,14 @@
       "v3_m5_co_8p2": {
         "all62": {
           "n_enzymes": 62,
-          "lig_rmsd_pkt_mean": 7.003,
-          "lig_rmsd_pkt_median": 1.273,
-          "pass_lig_rmsd2_pct": 55.65,
-          "pass_lig_rmsd3_pct": 61.29,
-          "pass_strict_v31_pct": 46.77,
-          "ent_shift_mean_A": 7.744,
-          "ent_shift_max_A": 7.744,
-          "pass_all_ents_3A_pct": 57.26,
+          "lig_rmsd_pkt_mean": 7.505,
+          "lig_rmsd_pkt_median": 1.288,
+          "pass_lig_rmsd2_pct": 54.84,
+          "pass_lig_rmsd3_pct": 62.1,
+          "pass_strict_v31_pct": 50.0,
+          "ent_shift_mean_A": 7.727,
+          "ent_shift_max_A": 7.931,
+          "pass_all_ents_3A_pct": 59.68,
           "mean_raw_clashes_2A": 0.54,
           "mean_noncov_clashes_2A": 0.5,
           "clash_free_raw_pct": 77.42,
@@ -245,14 +245,14 @@
         },
         "multi_ligand_13": {
           "n_enzymes": 13,
-          "lig_rmsd_pkt_mean": 8.586,
-          "lig_rmsd_pkt_median": 3.718,
+          "lig_rmsd_pkt_mean": 9.031,
+          "lig_rmsd_pkt_median": 2.307,
           "pass_lig_rmsd2_pct": 34.62,
-          "pass_lig_rmsd3_pct": 50.0,
-          "pass_strict_v31_pct": 34.62,
-          "ent_shift_mean_A": 8.83,
-          "ent_shift_max_A": 8.83,
-          "pass_all_ents_3A_pct": 42.31,
+          "pass_lig_rmsd3_pct": 57.69,
+          "pass_strict_v31_pct": 42.31,
+          "ent_shift_mean_A": 8.496,
+          "ent_shift_max_A": 9.404,
+          "pass_all_ents_3A_pct": 50.0,
           "mean_raw_clashes_2A": 0.615,
           "mean_noncov_clashes_2A": 0.615,
           "clash_free_raw_pct": 80.77,
@@ -262,13 +262,13 @@
       "v3_m5_co_5p1": {
         "all62": {
           "n_enzymes": 62,
-          "lig_rmsd_pkt_mean": 6.519,
-          "lig_rmsd_pkt_median": 1.224,
-          "pass_lig_rmsd2_pct": 55.65,
-          "pass_lig_rmsd3_pct": 64.52,
+          "lig_rmsd_pkt_mean": 7.146,
+          "lig_rmsd_pkt_median": 1.899,
+          "pass_lig_rmsd2_pct": 52.42,
+          "pass_lig_rmsd3_pct": 61.29,
           "pass_strict_v31_pct": 49.19,
-          "ent_shift_mean_A": 7.529,
-          "ent_shift_max_A": 7.529,
+          "ent_shift_mean_A": 7.384,
+          "ent_shift_max_A": 7.567,
           "pass_all_ents_3A_pct": 58.06,
           "mean_raw_clashes_2A": 1.234,
           "mean_noncov_clashes_2A": 1.161,
@@ -277,14 +277,14 @@
         },
         "multi_ligand_13": {
           "n_enzymes": 13,
-          "lig_rmsd_pkt_mean": 8.129,
-          "lig_rmsd_pkt_median": 2.217,
-          "pass_lig_rmsd2_pct": 34.62,
-          "pass_lig_rmsd3_pct": 57.69,
+          "lig_rmsd_pkt_mean": 9.198,
+          "lig_rmsd_pkt_median": 2.327,
+          "pass_lig_rmsd2_pct": 38.46,
+          "pass_lig_rmsd3_pct": 53.85,
           "pass_strict_v31_pct": 34.62,
-          "ent_shift_mean_A": 9.695,
-          "ent_shift_max_A": 9.695,
-          "pass_all_ents_3A_pct": 50.0,
+          "ent_shift_mean_A": 9.311,
+          "ent_shift_max_A": 10.024,
+          "pass_all_ents_3A_pct": 57.69,
           "mean_raw_clashes_2A": 1.231,
           "mean_noncov_clashes_2A": 1.231,
           "clash_free_raw_pct": 80.77,
@@ -294,14 +294,14 @@
       "v3_m5_strict_3p1": {
         "all62": {
           "n_enzymes": 62,
-          "lig_rmsd_pkt_mean": 6.6,
-          "lig_rmsd_pkt_median": 1.289,
-          "pass_lig_rmsd2_pct": 56.45,
-          "pass_lig_rmsd3_pct": 62.1,
+          "lig_rmsd_pkt_mean": 7.193,
+          "lig_rmsd_pkt_median": 1.371,
+          "pass_lig_rmsd2_pct": 54.03,
+          "pass_lig_rmsd3_pct": 58.87,
           "pass_strict_v31_pct": 44.35,
-          "ent_shift_mean_A": 7.567,
-          "ent_shift_max_A": 7.567,
-          "pass_all_ents_3A_pct": 57.26,
+          "ent_shift_mean_A": 7.52,
+          "ent_shift_max_A": 7.725,
+          "pass_all_ents_3A_pct": 58.87,
           "mean_raw_clashes_2A": 1.266,
           "mean_noncov_clashes_2A": 1.226,
           "clash_free_raw_pct": 69.35,
@@ -309,14 +309,14 @@
         },
         "multi_ligand_13": {
           "n_enzymes": 13,
-          "lig_rmsd_pkt_mean": 8.208,
-          "lig_rmsd_pkt_median": 2.385,
+          "lig_rmsd_pkt_mean": 9.221,
+          "lig_rmsd_pkt_median": 2.589,
           "pass_lig_rmsd2_pct": 38.46,
           "pass_lig_rmsd3_pct": 50.0,
           "pass_strict_v31_pct": 19.23,
-          "ent_shift_mean_A": 9.662,
-          "ent_shift_max_A": 9.662,
-          "pass_all_ents_3A_pct": 38.46,
+          "ent_shift_mean_A": 9.261,
+          "ent_shift_max_A": 10.147,
+          "pass_all_ents_3A_pct": 42.31,
           "mean_raw_clashes_2A": 0.731,
           "mean_noncov_clashes_2A": 0.731,
           "clash_free_raw_pct": 73.08,
@@ -329,22 +329,22 @@
         "proteinmpnn": {
           "lig_rmsd_pkt": {
             "n": 62,
-            "mean_delta": 2.8679,
+            "mean_delta": 2.809,
             "ci95": [
-              1.5806,
-              4.2689
+              1.6106,
+              4.1234
             ],
             "sig_p05": true,
-            "wins": 48,
+            "wins": 49,
             "ties": 0,
-            "losses": 14
+            "losses": 13
           },
           "pass_lig_rmsd2": {
             "n": 62,
-            "mean_delta": -14.5161,
+            "mean_delta": -16.129,
             "ci95": [
-              -23.3871,
-              -6.4516
+              -25.8065,
+              -7.2581
             ],
             "sig_p05": true,
             "wins": 2,
@@ -353,27 +353,27 @@
           },
           "pass_lig_rmsd3": {
             "n": 62,
-            "mean_delta": -15.3226,
+            "mean_delta": -13.7097,
             "ci95": [
-              -24.1935,
-              -6.4516
+              -22.5806,
+              -5.6452
             ],
             "sig_p05": true,
             "wins": 2,
-            "ties": 46,
-            "losses": 14
+            "ties": 48,
+            "losses": 12
           },
           "pass_strict_v31": {
             "n": 62,
-            "mean_delta": -8.871,
+            "mean_delta": -7.2581,
             "ci95": [
-              -18.5484,
-              0.0
+              -16.129,
+              1.6129
             ],
             "sig_p05": false,
             "wins": 6,
-            "ties": 43,
-            "losses": 13
+            "ties": 44,
+            "losses": 12
           },
           "clash_free_noncov": {
             "n": 62,
@@ -389,36 +389,36 @@
           },
           "pass_all_ents_3A": {
             "n": 62,
-            "mean_delta": -18.5484,
+            "mean_delta": -14.5161,
             "ci95": [
-              -28.2258,
-              -10.4637
+              -24.1935,
+              -5.6452
             ],
             "sig_p05": true,
-            "wins": 1,
-            "ties": 45,
-            "losses": 16
+            "wins": 2,
+            "ties": 46,
+            "losses": 14
           }
         },
         "lasermpnn": {
           "lig_rmsd_pkt": {
             "n": 62,
-            "mean_delta": 1.3868,
+            "mean_delta": 1.4514,
             "ci95": [
-              0.2222,
-              2.818
+              0.329,
+              2.8339
             ],
             "sig_p05": true,
-            "wins": 39,
+            "wins": 43,
             "ties": 0,
-            "losses": 23
+            "losses": 19
           },
           "pass_lig_rmsd2": {
             "n": 62,
-            "mean_delta": -3.2258,
+            "mean_delta": -4.0323,
             "ci95": [
-              -9.6774,
-              2.4194
+              -11.2903,
+              1.6129
             ],
             "sig_p05": false,
             "wins": 4,
@@ -429,25 +429,25 @@
             "n": 62,
             "mean_delta": -1.6129,
             "ci95": [
-              -6.4516,
-              2.4194
+              -4.8387,
+              1.6129
             ],
             "sig_p05": false,
-            "wins": 3,
-            "ties": 54,
-            "losses": 5
+            "wins": 1,
+            "ties": 58,
+            "losses": 3
           },
           "pass_strict_v31": {
             "n": 62,
-            "mean_delta": -3.2258,
+            "mean_delta": -1.6129,
             "ci95": [
-              -10.4839,
-              4.0323
+              -8.0645,
+              5.6452
             ],
             "sig_p05": false,
             "wins": 7,
-            "ties": 43,
-            "losses": 12
+            "ties": 45,
+            "losses": 10
           },
           "clash_free_noncov": {
             "n": 62,
@@ -463,64 +463,64 @@
           },
           "pass_all_ents_3A": {
             "n": 62,
-            "mean_delta": -6.4516,
+            "mean_delta": -4.0323,
             "ci95": [
-              -12.9032,
-              -0.8065
+              -9.6774,
+              0.8065
             ],
-            "sig_p05": true,
-            "wins": 2,
+            "sig_p05": false,
+            "wins": 3,
             "ties": 52,
-            "losses": 8
+            "losses": 7
           }
         },
         "adflip": {
           "lig_rmsd_pkt": {
             "n": 62,
-            "mean_delta": 0.9727,
+            "mean_delta": 0.7112,
             "ci95": [
-              -0.0413,
-              2.0657
+              -0.1384,
+              1.6222
             ],
             "sig_p05": false,
-            "wins": 40,
+            "wins": 37,
             "ties": 0,
-            "losses": 22
+            "losses": 25
           },
           "pass_lig_rmsd2": {
             "n": 62,
-            "mean_delta": -5.6452,
+            "mean_delta": -8.0645,
             "ci95": [
-              -12.0968,
-              0.0
+              -15.3226,
+              -1.6129
             ],
-            "sig_p05": false,
+            "sig_p05": true,
             "wins": 3,
-            "ties": 50,
-            "losses": 9
+            "ties": 48,
+            "losses": 11
           },
           "pass_lig_rmsd3": {
             "n": 62,
-            "mean_delta": -3.2258,
+            "mean_delta": -6.4516,
             "ci95": [
-              -8.871,
-              2.4194
+              -12.0968,
+              -0.8065
             ],
-            "sig_p05": false,
-            "wins": 5,
-            "ties": 48,
+            "sig_p05": true,
+            "wins": 2,
+            "ties": 51,
             "losses": 9
           },
           "pass_strict_v31": {
             "n": 62,
-            "mean_delta": -3.2258,
+            "mean_delta": -4.8387,
             "ci95": [
-              -12.0968,
-              5.6452
+              -14.5161,
+              4.8387
             ],
             "sig_p05": false,
-            "wins": 9,
-            "ties": 40,
+            "wins": 8,
+            "ties": 41,
             "losses": 13
           },
           "clash_free_noncov": {
@@ -537,41 +537,41 @@
           },
           "pass_all_ents_3A": {
             "n": 62,
-            "mean_delta": -8.871,
+            "mean_delta": -5.6452,
             "ci95": [
-              -16.9355,
-              -1.6129
+              -12.9032,
+              0.8065
             ],
-            "sig_p05": true,
-            "wins": 3,
-            "ties": 50,
+            "sig_p05": false,
+            "wins": 4,
+            "ties": 49,
             "losses": 9
           }
         },
         "v3_stage1_8p2": {
           "lig_rmsd_pkt": {
             "n": 62,
-            "mean_delta": 0.7389,
+            "mean_delta": 0.8882,
             "ci95": [
-              -0.3484,
-              1.9926
+              -0.2209,
+              2.1589
             ],
             "sig_p05": false,
-            "wins": 33,
+            "wins": 32,
             "ties": 0,
-            "losses": 29
+            "losses": 30
           },
           "pass_lig_rmsd2": {
             "n": 62,
             "mean_delta": 0.0,
             "ci95": [
-              -4.8387,
-              4.8387
+              -5.6452,
+              6.4516
             ],
             "sig_p05": false,
             "wins": 5,
-            "ties": 52,
-            "losses": 5
+            "ties": 51,
+            "losses": 6
           },
           "pass_lig_rmsd3": {
             "n": 62,
@@ -587,14 +587,14 @@
           },
           "pass_strict_v31": {
             "n": 62,
-            "mean_delta": 2.4194,
+            "mean_delta": 3.2258,
             "ci95": [
               -5.6452,
-              11.2903
+              12.0968
             ],
             "sig_p05": false,
-            "wins": 9,
-            "ties": 45,
+            "wins": 10,
+            "ties": 44,
             "losses": 8
           },
           "clash_free_noncov": {
@@ -613,62 +613,62 @@
             "n": 62,
             "mean_delta": -0.8065,
             "ci95": [
-              -6.4516,
-              4.0323
+              -7.2581,
+              5.6452
             ],
             "sig_p05": false,
-            "wins": 4,
+            "wins": 3,
             "ties": 54,
-            "losses": 4
+            "losses": 5
           }
         },
         "v3_stage2_8p2": {
           "lig_rmsd_pkt": {
             "n": 62,
-            "mean_delta": 0.601,
+            "mean_delta": 0.7768,
             "ci95": [
-              -0.4076,
-              1.8135
+              -0.2356,
+              1.9725
             ],
             "sig_p05": false,
-            "wins": 33,
+            "wins": 30,
             "ties": 0,
-            "losses": 29
+            "losses": 32
           },
           "pass_lig_rmsd2": {
             "n": 62,
-            "mean_delta": -1.6129,
+            "mean_delta": -3.2258,
             "ci95": [
-              -6.4516,
-              3.2258
+              -8.0645,
+              0.8065
             ],
             "sig_p05": false,
-            "wins": 4,
-            "ties": 52,
+            "wins": 2,
+            "ties": 54,
             "losses": 6
           },
           "pass_lig_rmsd3": {
             "n": 62,
-            "mean_delta": -1.6129,
+            "mean_delta": -4.0323,
             "ci95": [
-              -6.4516,
-              3.2258
+              -8.0645,
+              0.0
             ],
             "sig_p05": false,
-            "wins": 4,
-            "ties": 52,
+            "wins": 1,
+            "ties": 55,
             "losses": 6
           },
           "pass_strict_v31": {
             "n": 62,
-            "mean_delta": -0.8065,
+            "mean_delta": -1.6129,
             "ci95": [
-              -8.0645,
-              6.4516
+              -8.871,
+              5.6452
             ],
             "sig_p05": false,
-            "wins": 8,
-            "ties": 44,
+            "wins": 7,
+            "ties": 45,
             "losses": 10
           },
           "clash_free_noncov": {
@@ -685,53 +685,53 @@
           },
           "pass_all_ents_3A": {
             "n": 62,
-            "mean_delta": -3.2258,
+            "mean_delta": -4.8387,
             "ci95": [
-              -9.6774,
+              -12.9032,
               3.2258
             ],
             "sig_p05": false,
             "wins": 3,
-            "ties": 53,
-            "losses": 6
+            "ties": 51,
+            "losses": 8
           }
         },
         "v3_m5_warm_8p2": {
           "lig_rmsd_pkt": {
             "n": 62,
-            "mean_delta": 0.7865,
+            "mean_delta": 0.8454,
             "ci95": [
-              -0.2011,
-              1.9663
+              -0.0625,
+              1.9721
             ],
             "sig_p05": false,
-            "wins": 35,
+            "wins": 33,
             "ties": 0,
-            "losses": 27
+            "losses": 29
           },
           "pass_lig_rmsd2": {
             "n": 62,
-            "mean_delta": -4.0323,
+            "mean_delta": -1.6129,
             "ci95": [
-              -9.6774,
-              1.6129
+              -7.2581,
+              4.0323
             ],
             "sig_p05": false,
-            "wins": 3,
-            "ties": 52,
-            "losses": 7
+            "wins": 4,
+            "ties": 53,
+            "losses": 5
           },
           "pass_lig_rmsd3": {
             "n": 62,
-            "mean_delta": -0.8065,
+            "mean_delta": -1.6129,
             "ci95": [
               -4.8387,
-              3.2258
+              1.6129
             ],
             "sig_p05": false,
-            "wins": 3,
-            "ties": 55,
-            "losses": 4
+            "wins": 1,
+            "ties": 58,
+            "losses": 3
           },
           "pass_strict_v31": {
             "n": 62,
@@ -759,65 +759,65 @@
           },
           "pass_all_ents_3A": {
             "n": 62,
-            "mean_delta": 2.4194,
+            "mean_delta": 0.8065,
             "ci95": [
-              -4.0323,
-              9.6774
+              -5.6452,
+              8.0645
             ],
             "sig_p05": false,
-            "wins": 6,
+            "wins": 5,
             "ties": 52,
-            "losses": 4
+            "losses": 5
           }
         },
         "v3_m5_co_8p2": {
           "lig_rmsd_pkt": {
             "n": 62,
-            "mean_delta": 0.7908,
+            "mean_delta": 0.8152,
             "ci95": [
-              -0.2266,
-              2.1199
+              -0.0873,
+              2.049
             ],
             "sig_p05": false,
-            "wins": 30,
+            "wins": 29,
             "ties": 0,
-            "losses": 32
+            "losses": 33
           },
           "pass_lig_rmsd2": {
             "n": 62,
-            "mean_delta": 0.0,
+            "mean_delta": 0.8065,
             "ci95": [
               -5.6452,
-              5.6452
+              7.2581
             ],
             "sig_p05": false,
-            "wins": 4,
-            "ties": 53,
-            "losses": 5
+            "wins": 5,
+            "ties": 51,
+            "losses": 6
           },
           "pass_lig_rmsd3": {
             "n": 62,
-            "mean_delta": 0.0,
+            "mean_delta": 2.4194,
             "ci95": [
-              -5.6452,
-              5.6452
+              -2.4194,
+              8.0645
             ],
             "sig_p05": false,
             "wins": 4,
-            "ties": 53,
-            "losses": 5
+            "ties": 55,
+            "losses": 3
           },
           "pass_strict_v31": {
             "n": 62,
-            "mean_delta": 1.6129,
+            "mean_delta": 5.6452,
             "ci95": [
-              -5.6452,
-              9.6774
+              -2.4194,
+              14.5161
             ],
             "sig_p05": false,
-            "wins": 9,
-            "ties": 44,
-            "losses": 9
+            "wins": 12,
+            "ties": 42,
+            "losses": 8
           },
           "clash_free_noncov": {
             "n": 62,
@@ -833,65 +833,65 @@
           },
           "pass_all_ents_3A": {
             "n": 62,
-            "mean_delta": -2.4194,
+            "mean_delta": -0.8065,
             "ci95": [
-              -9.6774,
-              4.8387
+              -8.871,
+              7.2581
             ],
             "sig_p05": false,
-            "wins": 5,
-            "ties": 50,
-            "losses": 7
+            "wins": 4,
+            "ties": 52,
+            "losses": 6
           }
         },
         "v3_m5_co_5p1": {
           "lig_rmsd_pkt": {
             "n": 62,
-            "mean_delta": 0.3071,
+            "mean_delta": 0.4562,
             "ci95": [
-              -0.3708,
-              1.0861
+              -0.1414,
+              1.1873
             ],
             "sig_p05": false,
-            "wins": 30,
+            "wins": 28,
             "ties": 0,
-            "losses": 32
+            "losses": 34
           },
           "pass_lig_rmsd2": {
             "n": 62,
-            "mean_delta": 0.0,
+            "mean_delta": -1.6129,
             "ci95": [
-              -6.4516,
-              6.4516
+              -7.2581,
+              4.0323
             ],
             "sig_p05": false,
-            "wins": 6,
-            "ties": 49,
+            "wins": 5,
+            "ties": 50,
             "losses": 7
           },
           "pass_lig_rmsd3": {
             "n": 62,
-            "mean_delta": 3.2258,
+            "mean_delta": 1.6129,
             "ci95": [
-              -0.8065,
-              7.2782
+              -3.2258,
+              7.2581
             ],
             "sig_p05": false,
-            "wins": 6,
-            "ties": 54,
-            "losses": 2
+            "wins": 5,
+            "ties": 53,
+            "losses": 4
           },
           "pass_strict_v31": {
             "n": 62,
-            "mean_delta": 4.0323,
+            "mean_delta": 4.8387,
             "ci95": [
-              -3.2258,
-              11.2903
+              -2.4194,
+              12.0968
             ],
             "sig_p05": false,
-            "wins": 10,
-            "ties": 47,
-            "losses": 5
+            "wins": 12,
+            "ties": 44,
+            "losses": 6
           },
           "clash_free_noncov": {
             "n": 62,
@@ -907,64 +907,64 @@
           },
           "pass_all_ents_3A": {
             "n": 62,
-            "mean_delta": -1.6129,
+            "mean_delta": -2.4194,
             "ci95": [
-              -8.0645,
+              -9.6774,
               4.8387
             ],
             "sig_p05": false,
-            "wins": 5,
-            "ties": 50,
+            "wins": 4,
+            "ties": 51,
             "losses": 7
           }
         },
         "v3_m5_strict_3p1": {
           "lig_rmsd_pkt": {
             "n": 62,
-            "mean_delta": 0.388,
+            "mean_delta": 0.5026,
             "ci95": [
-              -0.3029,
-              1.1732
+              -0.1257,
+              1.2479
             ],
             "sig_p05": false,
-            "wins": 36,
+            "wins": 31,
             "ties": 0,
-            "losses": 26
+            "losses": 31
           },
           "pass_lig_rmsd2": {
             "n": 62,
-            "mean_delta": 0.8065,
+            "mean_delta": 0.0,
             "ci95": [
-              -4.0323,
-              5.6452
+              -4.8387,
+              4.0323
             ],
             "sig_p05": false,
-            "wins": 5,
-            "ties": 53,
+            "wins": 4,
+            "ties": 54,
             "losses": 4
           },
           "pass_lig_rmsd3": {
             "n": 62,
-            "mean_delta": 0.8065,
+            "mean_delta": -0.8065,
             "ci95": [
-              -4.8387,
-              7.2581
+              -6.4516,
+              4.0323
             ],
             "sig_p05": false,
-            "wins": 6,
-            "ties": 50,
-            "losses": 6
+            "wins": 4,
+            "ties": 54,
+            "losses": 4
           },
           "pass_strict_v31": {
             "n": 62,
-            "mean_delta": -0.8065,
+            "mean_delta": 0.0,
             "ci95": [
-              -9.6774,
-              8.0645
+              -8.871,
+              8.871
             ],
             "sig_p05": false,
-            "wins": 8,
-            "ties": 43,
+            "wins": 9,
+            "ties": 42,
             "losses": 11
           },
           "clash_free_noncov": {
@@ -981,15 +981,15 @@
           },
           "pass_all_ents_3A": {
             "n": 62,
-            "mean_delta": -2.4194,
+            "mean_delta": -1.6129,
             "ci95": [
               -8.871,
-              2.4194
+              4.8387
             ],
             "sig_p05": false,
-            "wins": 3,
-            "ties": 55,
-            "losses": 4
+            "wins": 4,
+            "ties": 53,
+            "losses": 5
           }
         }
       },
@@ -997,51 +997,51 @@
         "proteinmpnn": {
           "lig_rmsd_pkt": {
             "n": 62,
-            "mean_delta": 2.2669,
+            "mean_delta": 2.0322,
             "ci95": [
-              0.689,
-              3.8435
+              0.5581,
+              3.5267
             ],
             "sig_p05": true,
-            "wins": 45,
+            "wins": 44,
             "ties": 0,
-            "losses": 17
+            "losses": 18
           },
           "pass_lig_rmsd2": {
             "n": 62,
             "mean_delta": -12.9032,
             "ci95": [
               -22.5806,
-              -4.0323
-            ],
-            "sig_p05": true,
-            "wins": 3,
-            "ties": 49,
-            "losses": 10
-          },
-          "pass_lig_rmsd3": {
-            "n": 62,
-            "mean_delta": -13.7097,
-            "ci95": [
-              -24.1935,
-              -4.0323
+              -3.2258
             ],
             "sig_p05": true,
             "wins": 4,
-            "ties": 44,
-            "losses": 14
+            "ties": 47,
+            "losses": 11
+          },
+          "pass_lig_rmsd3": {
+            "n": 62,
+            "mean_delta": -9.6774,
+            "ci95": [
+              -19.3548,
+              -0.8065
+            ],
+            "sig_p05": true,
+            "wins": 4,
+            "ties": 47,
+            "losses": 11
           },
           "pass_strict_v31": {
             "n": 62,
-            "mean_delta": -8.0645,
+            "mean_delta": -5.6452,
             "ci95": [
-              -17.7419,
-              1.6129
+              -14.5161,
+              3.2258
             ],
             "sig_p05": false,
             "wins": 7,
-            "ties": 42,
-            "losses": 13
+            "ties": 43,
+            "losses": 12
           },
           "clash_free_noncov": {
             "n": 62,
@@ -1057,65 +1057,65 @@
           },
           "pass_all_ents_3A": {
             "n": 62,
-            "mean_delta": -15.3226,
+            "mean_delta": -9.6774,
             "ci95": [
-              -25.0,
-              -5.6452
+              -20.9677,
+              0.8065
             ],
-            "sig_p05": true,
-            "wins": 2,
-            "ties": 46,
-            "losses": 14
+            "sig_p05": false,
+            "wins": 5,
+            "ties": 44,
+            "losses": 13
           }
         },
         "official_ar": {
           "lig_rmsd_pkt": {
             "n": 62,
-            "mean_delta": -0.601,
+            "mean_delta": -0.7768,
             "ci95": [
-              -1.8135,
-              0.4076
+              -1.9725,
+              0.2356
             ],
             "sig_p05": false,
-            "wins": 29,
+            "wins": 32,
             "ties": 0,
-            "losses": 33
+            "losses": 30
           },
           "pass_lig_rmsd2": {
             "n": 62,
-            "mean_delta": 1.6129,
+            "mean_delta": 3.2258,
             "ci95": [
-              -3.2258,
-              6.4516
-            ],
-            "sig_p05": false,
-            "wins": 6,
-            "ties": 52,
-            "losses": 4
-          },
-          "pass_lig_rmsd3": {
-            "n": 62,
-            "mean_delta": 1.6129,
-            "ci95": [
-              -3.2258,
-              6.4516
-            ],
-            "sig_p05": false,
-            "wins": 6,
-            "ties": 52,
-            "losses": 4
-          },
-          "pass_strict_v31": {
-            "n": 62,
-            "mean_delta": 0.8065,
-            "ci95": [
-              -6.4516,
+              -0.8065,
               8.0645
             ],
             "sig_p05": false,
+            "wins": 6,
+            "ties": 54,
+            "losses": 2
+          },
+          "pass_lig_rmsd3": {
+            "n": 62,
+            "mean_delta": 4.0323,
+            "ci95": [
+              0.0,
+              8.0645
+            ],
+            "sig_p05": false,
+            "wins": 6,
+            "ties": 55,
+            "losses": 1
+          },
+          "pass_strict_v31": {
+            "n": 62,
+            "mean_delta": 1.6129,
+            "ci95": [
+              -5.6452,
+              8.871
+            ],
+            "sig_p05": false,
             "wins": 10,
-            "ties": 44,
-            "losses": 8
+            "ties": 45,
+            "losses": 7
           },
           "clash_free_noncov": {
             "n": 62,
@@ -1131,24 +1131,24 @@
           },
           "pass_all_ents_3A": {
             "n": 62,
-            "mean_delta": 3.2258,
+            "mean_delta": 4.8387,
             "ci95": [
               -3.2258,
-              9.6774
+              12.9032
             ],
             "sig_p05": false,
-            "wins": 6,
-            "ties": 53,
+            "wins": 8,
+            "ties": 51,
             "losses": 3
           }
         },
         "lasermpnn": {
           "lig_rmsd_pkt": {
             "n": 62,
-            "mean_delta": 0.7858,
+            "mean_delta": 0.6745,
             "ci95": [
-              -0.2159,
-              1.995
+              -0.2823,
+              1.8385
             ],
             "sig_p05": false,
             "wins": 37,
@@ -1157,39 +1157,39 @@
           },
           "pass_lig_rmsd2": {
             "n": 62,
-            "mean_delta": -1.6129,
+            "mean_delta": -0.8065,
             "ci95": [
               -8.0645,
-              4.8387
-            ],
-            "sig_p05": false,
-            "wins": 4,
-            "ties": 52,
-            "losses": 6
-          },
-          "pass_lig_rmsd3": {
-            "n": 62,
-            "mean_delta": 0.0,
-            "ci95": [
-              -4.8387,
-              4.8387
+              5.6452
             ],
             "sig_p05": false,
             "wins": 5,
             "ties": 52,
             "losses": 5
           },
+          "pass_lig_rmsd3": {
+            "n": 62,
+            "mean_delta": 2.4194,
+            "ci95": [
+              -1.6129,
+              6.4516
+            ],
+            "sig_p05": false,
+            "wins": 5,
+            "ties": 55,
+            "losses": 2
+          },
           "pass_strict_v31": {
             "n": 62,
-            "mean_delta": -2.4194,
+            "mean_delta": 0.0,
             "ci95": [
-              -9.6774,
-              4.8387
+              -6.4516,
+              6.4516
             ],
             "sig_p05": false,
             "wins": 9,
-            "ties": 42,
-            "losses": 11
+            "ties": 44,
+            "losses": 9
           },
           "clash_free_noncov": {
             "n": 62,
@@ -1205,65 +1205,65 @@
           },
           "pass_all_ents_3A": {
             "n": 62,
-            "mean_delta": -3.2258,
+            "mean_delta": 0.8065,
             "ci95": [
-              -8.871,
-              1.6129
+              -5.6452,
+              7.2581
             ],
             "sig_p05": false,
-            "wins": 3,
-            "ties": 53,
-            "losses": 6
+            "wins": 6,
+            "ties": 51,
+            "losses": 5
           }
         },
         "adflip": {
           "lig_rmsd_pkt": {
             "n": 62,
-            "mean_delta": 0.3717,
+            "mean_delta": -0.0656,
             "ci95": [
-              -1.19,
-              1.9057
+              -1.5188,
+              1.284
             ],
             "sig_p05": false,
-            "wins": 38,
+            "wins": 37,
             "ties": 0,
-            "losses": 24
+            "losses": 25
           },
           "pass_lig_rmsd2": {
             "n": 62,
-            "mean_delta": -4.0323,
+            "mean_delta": -4.8387,
             "ci95": [
-              -9.6774,
-              0.8065
-            ],
-            "sig_p05": false,
-            "wins": 2,
-            "ties": 54,
-            "losses": 6
-          },
-          "pass_lig_rmsd3": {
-            "n": 62,
-            "mean_delta": -1.6129,
-            "ci95": [
-              -7.2581,
-              4.0323
+              -12.0968,
+              1.6129
             ],
             "sig_p05": false,
             "wins": 4,
-            "ties": 51,
+            "ties": 50,
+            "losses": 8
+          },
+          "pass_lig_rmsd3": {
+            "n": 62,
+            "mean_delta": -2.4194,
+            "ci95": [
+              -8.0645,
+              3.2258
+            ],
+            "sig_p05": false,
+            "wins": 3,
+            "ties": 52,
             "losses": 7
           },
           "pass_strict_v31": {
             "n": 62,
-            "mean_delta": -2.4194,
+            "mean_delta": -3.2258,
             "ci95": [
-              -9.6774,
-              5.6452
+              -10.4839,
+              4.8387
             ],
             "sig_p05": false,
-            "wins": 6,
-            "ties": 45,
-            "losses": 11
+            "wins": 5,
+            "ties": 47,
+            "losses": 10
           },
           "clash_free_noncov": {
             "n": 62,
@@ -1279,64 +1279,64 @@
           },
           "pass_all_ents_3A": {
             "n": 62,
-            "mean_delta": -5.6452,
+            "mean_delta": -0.8065,
             "ci95": [
-              -13.7097,
-              2.4194
+              -8.871,
+              7.2581
             ],
             "sig_p05": false,
-            "wins": 5,
-            "ties": 47,
-            "losses": 10
+            "wins": 7,
+            "ties": 46,
+            "losses": 9
           }
         },
         "v3_stage1_8p2": {
           "lig_rmsd_pkt": {
             "n": 62,
-            "mean_delta": 0.1379,
+            "mean_delta": 0.1114,
             "ci95": [
-              -0.5897,
-              0.8672
+              -0.624,
+              0.8558
             ],
             "sig_p05": false,
-            "wins": 33,
+            "wins": 32,
             "ties": 0,
-            "losses": 29
+            "losses": 30
           },
           "pass_lig_rmsd2": {
             "n": 62,
-            "mean_delta": 1.6129,
-            "ci95": [
-              -1.6129,
-              4.8387
-            ],
-            "sig_p05": false,
-            "wins": 3,
-            "ties": 58,
-            "losses": 1
-          },
-          "pass_lig_rmsd3": {
-            "n": 62,
-            "mean_delta": 0.0,
-            "ci95": [
-              -4.0323,
-              4.0323
-            ],
-            "sig_p05": false,
-            "wins": 3,
-            "ties": 56,
-            "losses": 3
-          },
-          "pass_strict_v31": {
-            "n": 62,
             "mean_delta": 3.2258,
             "ci95": [
-              -2.4194,
+              -1.6129,
               8.871
             ],
             "sig_p05": false,
-            "wins": 7,
-            "ties": 51,
+            "wins": 5,
+            "ties": 55,
+            "losses": 2
+          },
+          "pass_lig_rmsd3": {
+            "n": 62,
+            "mean_delta": 2.4194,
+            "ci95": [
+              -1.6129,
+              6.4516
+            ],
+            "sig_p05": false,
+            "wins": 5,
+            "ties": 55,
+            "losses": 2
+          },
+          "pass_strict_v31": {
+            "n": 62,
+            "mean_delta": 4.8387,
+            "ci95": [
+              -0.8065,
+              11.2903
+            ],
+            "sig_p05": false,
+            "wins": 9,
+            "ties": 49,
             "losses": 4
           },
           "clash_free_noncov": {
@@ -1353,65 +1353,65 @@
           },
           "pass_all_ents_3A": {
             "n": 62,
-            "mean_delta": 2.4194,
+            "mean_delta": 4.0323,
             "ci95": [
-              -3.2258,
-              8.0645
+              -2.4194,
+              10.4839
             ],
             "sig_p05": false,
-            "wins": 5,
-            "ties": 55,
+            "wins": 6,
+            "ties": 54,
             "losses": 2
           }
         },
         "v3_m5_warm_8p2": {
           "lig_rmsd_pkt": {
             "n": 62,
-            "mean_delta": 0.1855,
+            "mean_delta": 0.0685,
             "ci95": [
-              -0.5029,
-              0.9141
+              -0.5791,
+              0.7667
             ],
             "sig_p05": false,
-            "wins": 29,
+            "wins": 31,
             "ties": 0,
-            "losses": 33
+            "losses": 31
           },
           "pass_lig_rmsd2": {
             "n": 62,
-            "mean_delta": -2.4194,
+            "mean_delta": 1.6129,
             "ci95": [
-              -8.871,
-              3.2258
+              -4.0323,
+              7.2581
             ],
             "sig_p05": false,
-            "wins": 4,
+            "wins": 6,
             "ties": 53,
-            "losses": 5
+            "losses": 3
           },
           "pass_lig_rmsd3": {
             "n": 62,
-            "mean_delta": 0.8065,
+            "mean_delta": 2.4194,
             "ci95": [
-              -2.4194,
-              4.0323
+              0.0,
+              5.6452
             ],
             "sig_p05": false,
             "wins": 3,
-            "ties": 57,
-            "losses": 2
+            "ties": 59,
+            "losses": 0
           },
           "pass_strict_v31": {
             "n": 62,
-            "mean_delta": 7.2581,
+            "mean_delta": 8.0645,
             "ci95": [
-              1.6129,
-              12.9032
+              2.4194,
+              13.7097
             ],
             "sig_p05": true,
             "wins": 10,
-            "ties": 50,
-            "losses": 2
+            "ties": 51,
+            "losses": 1
           },
           "clash_free_noncov": {
             "n": 62,
@@ -1430,62 +1430,62 @@
             "mean_delta": 5.6452,
             "ci95": [
               0.0,
-              12.0968
+              11.2903
             ],
             "sig_p05": false,
-            "wins": 7,
-            "ties": 53,
+            "wins": 8,
+            "ties": 52,
             "losses": 2
           }
         },
         "v3_m5_co_8p2": {
           "lig_rmsd_pkt": {
             "n": 62,
-            "mean_delta": 0.1897,
+            "mean_delta": 0.0384,
             "ci95": [
-              -0.8132,
-              1.2309
+              -0.9181,
+              1.0041
             ],
             "sig_p05": false,
-            "wins": 31,
+            "wins": 32,
             "ties": 0,
-            "losses": 31
+            "losses": 30
           },
           "pass_lig_rmsd2": {
             "n": 62,
-            "mean_delta": 1.6129,
+            "mean_delta": 4.0323,
             "ci95": [
-              -2.4194,
-              6.4516
+              -0.8065,
+              9.6774
             ],
             "sig_p05": false,
-            "wins": 3,
-            "ties": 57,
+            "wins": 5,
+            "ties": 55,
             "losses": 2
           },
           "pass_lig_rmsd3": {
             "n": 62,
-            "mean_delta": 1.6129,
+            "mean_delta": 6.4516,
             "ci95": [
-              -2.4194,
-              5.6452
+              2.4194,
+              11.2903
             ],
-            "sig_p05": false,
-            "wins": 4,
-            "ties": 56,
-            "losses": 2
+            "sig_p05": true,
+            "wins": 7,
+            "ties": 55,
+            "losses": 0
           },
           "pass_strict_v31": {
             "n": 62,
-            "mean_delta": 2.4194,
+            "mean_delta": 7.2581,
             "ci95": [
-              -4.0323,
-              8.0645
+              0.8065,
+              13.7097
             ],
-            "sig_p05": false,
-            "wins": 9,
-            "ties": 47,
-            "losses": 6
+            "sig_p05": true,
+            "wins": 12,
+            "ties": 46,
+            "losses": 4
           },
           "clash_free_noncov": {
             "n": 62,
@@ -1501,29 +1501,29 @@
           },
           "pass_all_ents_3A": {
             "n": 62,
-            "mean_delta": 0.8065,
+            "mean_delta": 4.0323,
             "ci95": [
-              -3.2258,
-              4.8387
+              -0.8065,
+              9.6774
             ],
             "sig_p05": false,
-            "wins": 4,
-            "ties": 55,
-            "losses": 3
+            "wins": 6,
+            "ties": 54,
+            "losses": 2
           }
         },
         "v3_m5_co_5p1": {
           "lig_rmsd_pkt": {
             "n": 62,
-            "mean_delta": -0.294,
+            "mean_delta": -0.3207,
             "ci95": [
-              -1.1576,
-              0.4894
+              -1.1836,
+              0.4594
             ],
             "sig_p05": false,
-            "wins": 30,
+            "wins": 29,
             "ties": 0,
-            "losses": 32
+            "losses": 33
           },
           "pass_lig_rmsd2": {
             "n": 62,
@@ -1533,16 +1533,16 @@
               6.4516
             ],
             "sig_p05": false,
-            "wins": 4,
-            "ties": 55,
-            "losses": 3
+            "wins": 6,
+            "ties": 52,
+            "losses": 4
           },
           "pass_lig_rmsd3": {
             "n": 62,
-            "mean_delta": 4.8387,
+            "mean_delta": 5.6452,
             "ci95": [
               0.8065,
-              9.6774
+              11.2903
             ],
             "sig_p05": true,
             "wins": 7,
@@ -1551,14 +1551,14 @@
           },
           "pass_strict_v31": {
             "n": 62,
-            "mean_delta": 4.8387,
+            "mean_delta": 6.4516,
             "ci95": [
-              -0.8065,
-              10.4839
+              0.0,
+              12.0968
             ],
             "sig_p05": false,
-            "wins": 10,
-            "ties": 48,
+            "wins": 12,
+            "ties": 46,
             "losses": 4
           },
           "clash_free_noncov": {
@@ -1575,65 +1575,65 @@
           },
           "pass_all_ents_3A": {
             "n": 62,
-            "mean_delta": 1.6129,
+            "mean_delta": 2.4194,
             "ci95": [
-              -3.2258,
-              6.4516
+              -1.6129,
+              7.2581
             ],
             "sig_p05": false,
             "wins": 4,
-            "ties": 55,
-            "losses": 3
+            "ties": 56,
+            "losses": 2
           }
         },
         "v3_m5_strict_3p1": {
           "lig_rmsd_pkt": {
             "n": 62,
-            "mean_delta": -0.213,
+            "mean_delta": -0.2742,
             "ci95": [
-              -0.9967,
-              0.492
+              -1.0396,
+              0.4373
             ],
             "sig_p05": false,
-            "wins": 38,
+            "wins": 34,
             "ties": 0,
-            "losses": 24
+            "losses": 28
           },
           "pass_lig_rmsd2": {
             "n": 62,
-            "mean_delta": 2.4194,
+            "mean_delta": 3.2258,
             "ci95": [
               -0.8065,
-              6.4516
-            ],
-            "sig_p05": false,
-            "wins": 4,
-            "ties": 57,
-            "losses": 1
-          },
-          "pass_lig_rmsd3": {
-            "n": 62,
-            "mean_delta": 2.4194,
-            "ci95": [
-              -2.4194,
               8.0645
             ],
             "sig_p05": false,
-            "wins": 5,
+            "wins": 6,
             "ties": 54,
-            "losses": 3
+            "losses": 2
           },
-          "pass_strict_v31": {
+          "pass_lig_rmsd3": {
             "n": 62,
-            "mean_delta": 0.0,
+            "mean_delta": 3.2258,
             "ci95": [
-              -7.2581,
+              0.0,
               7.2581
             ],
             "sig_p05": false,
-            "wins": 8,
+            "wins": 5,
+            "ties": 56,
+            "losses": 1
+          },
+          "pass_strict_v31": {
+            "n": 62,
+            "mean_delta": 1.6129,
+            "ci95": [
+              -5.6452,
+              8.871
+            ],
+            "sig_p05": false,
+            "wins": 9,
             "ties": 46,
-            "losses": 8
+            "losses": 7
           },
           "clash_free_noncov": {
             "n": 62,
@@ -1649,15 +1649,15 @@
           },
           "pass_all_ents_3A": {
             "n": 62,
-            "mean_delta": 0.8065,
+            "mean_delta": 3.2258,
             "ci95": [
-              -2.4194,
-              4.0323
+              -1.6129,
+              8.0645
             ],
             "sig_p05": false,
-            "wins": 3,
-            "ties": 57,
-            "losses": 2
+            "wins": 7,
+            "ties": 52,
+            "losses": 3
           }
         }
       }

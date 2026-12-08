@@ -252,3 +252,26 @@ def test_legacy_reproduction_import_shims():
     for name in legacy_modules:
         mod = importlib.import_module(name)
         assert mod is not None
+
+
+def test_v31_audit_covalent_component_splitting():
+    sys.path.insert(0, str(REPO_ROOT / "scripts"))
+    from eval_road_a_v31_audit import _split_covalent_components
+
+    # Two disconnected organic molecules + 1 coordinated Mg2+ + 1 intact VO4 oxo-anion merged under one HETATM key
+    elems = ["C", "C", "O", "N", "C", "MG", "V", "O", "O", "O", "O"]
+    coords = np.array(
+        [
+            [0.0, 0.0, 0.0], [1.5, 0.0, 0.0], [2.7, 0.0, 0.0],          # mol A (3 atoms)
+            [10.0, 0.0, 0.0], [11.4, 0.0, 0.0],                          # mol B (2 atoms)
+            [2.7, 2.0, 0.0],                                             # Mg2+ 2.0A from O (must stay singleton)
+            [20.0, 0.0, 0.0], [21.7, 0.0, 0.0], [18.3, 0.0, 0.0],        # VO4 oxo-anion (5 atoms, V-O=1.7A)
+            [20.0, 1.7, 0.0], [20.0, -1.7, 0.0],
+        ],
+        dtype=np.float64,
+    )
+    ents = _split_covalent_components(elems, coords, "LIG", ("L", "1", "", "LIG"))
+    sizes = sorted(len(e["elems"]) for e in ents)
+    assert sizes == [1, 2, 3, 5], f"Unexpected split sizes: {sizes}"
+    assert any(e["elems"] == ["MG"] for e in ents)
+    assert any(sorted(e["elems"]) == ["O", "O", "O", "O", "V"] for e in ents)

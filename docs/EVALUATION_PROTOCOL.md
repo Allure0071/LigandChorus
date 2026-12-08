@@ -64,10 +64,10 @@
 
 ---
 
-## 六、Eval v3.1 待补工程清单（Backlog）
+## 六、Eval v3.1 工程清单完成状态（2026-12-08 更新）
 
-1. 在 `scripts/eval_enzbench_dev_3d.py` 中补充口袋对齐后的重原子 **`ligand_RMSD`** 与蛋白–配体 **`clash_score`**（`< 2.0 Å`）。
-2. 将 `parse_cif_coords` 对 `multi_ligand` 的单质心合并改为按配体实体逐一匹配并报告均值/最大偏移。
-3. 为 Stage A 序列与催化指标（`enz81`、`post12`、`nonenz60`、`inner_45`、`metal_hcde`）补齐 10,000 次 Paired Bootstrap 95% CI。
-4. 补充 **M-CSA 非金属催化关键残基**保留率与 **`g-xTB v2.0.1 (CPCM-X)`** 终审独立量子抽检。
-5. 补齐外部基线（`LASErMPNN` / `ADFLIP`）在 `EnzBench-Dev` 的对齐打榜，并让 `eval_enzbench_dev_3d.py` 直接读取 `BUILTIN_PRESETS` / `configs/decoding_presets.json`。
+1. [x] 在 `scripts/eval_road_a_v31_audit.py` 中补齐口袋对齐重原子 **`ligand_RMSD`** 与蛋白–配体 **`clash_score`**（`< 2.0 Å`）及四重严格全息通过率。
+2. [x] 修正 `multi_ligand` 原生配体共价连通分量分实体解析与 `short_peptide` 整链实体聚合，汇报每实体均值/最大偏移与全实体同时 `≤ 3.0 Å` 通过率。
+3. [x] 为 Stage A 序列与催化指标（`enz81`、`post12`、`nonenz60`、`inner_45`、`metal_hcde`、`mcsa`）补齐 10,000 次 Paired Bootstrap 95% CI。
+4. [x] 补齐 **EMBL-EBI M-CSA + UniProt `ACT_SITE` 非金属催化关键残基**保留率（`23` 酶 / `21` 非金属酶）；**`g-xTB v2.0.1 (CPCM-X)`** 独立量子抽检保留为 Tier-C 终审选配项。
+5. [x] 补齐外部基线（`ProteinMPNN` / `LASErMPNN` / `ADFLIP`）在 `EnzBench-Dev` 的同口径打榜，并重构 `eval_enzbench_dev_3d.py` 直接读取 `BUILTIN_PRESETS` / `configs/decoding_presets.json`。

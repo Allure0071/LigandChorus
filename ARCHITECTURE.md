@@ -36,7 +36,8 @@ LigandChorus/
 │   ├── eval_pareto_temp_sweep.py # Multi-temperature diversity-vs-quality Pareto sweep
 │   ├── build_mcsa_motifs.py    # EMBL-EBI M-CSA + UniProt ACT_SITE catalytic residue mapper
 │   ├── eval_road_a_v31_audit.py # Road A Eval v3.1 heavy-atom ligRMSD, clash, multi-ligand & M-CSA audit
-│   └── eval_road_b1_inpainting.py # Road B-1 catalytic-site inpainting benchmark (7 models, Protenix 3D & delta_inpaint)
+│   ├── eval_road_b1_inpainting.py # Road B-1 catalytic-site inpainting benchmark (7 models, Protenix 3D & delta_inpaint)
+│   └── eval_road_b1_attribution.py # Controlled 2x(AR/Stage1/Stage2/M5) K=4 DiD, adapter & M5 attribution suite
 ├── docs/                       # Evaluation protocol (Road A) and Road B inpainting/RFD3 plan
 │   ├── EVALUATION_PROTOCOL.md  # Road A Eval v3.0 tightened Tier-A/B/C rules & dual-road bridge
 │   └── ROAD_B_CATALYTIC_INPAINTING_PLAN.md # Road B catalytic-site inpainting & RFD3 deaminase MD/QM plan

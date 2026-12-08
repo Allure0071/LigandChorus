@@ -277,3 +277,23 @@ def test_motif_geometry_metrics_se3_invariant(synthetic_record):
     _, R2, t_p2, t_q2, _, _ = kabsch_full(pred_bb_pert[:, 1, :], nat_bb[:, 1, :])
     g2 = compute_motif_geometry_metrics(pred_bb_pert, nat_bb, pred_y, nat_y, [3, 4, 5], R2, t_p2, t_q2)
     assert g2["motif_bb_global_rmsd"] > 0.5
+
+
+def test_attribution_did_and_paired_diff_bootstrap():
+    from eval_road_b1_attribution import _did_boot, _paired_diff_boot
+
+    # Construct 20 enzymes where model A improves by -0.20 under locking while model B worsens by +0.05
+    a_free = {f"e{i}": {"pkt_global": 1.20 + 0.01 * i} for i in range(20)}
+    a_lock = {f"e{i}": {"pkt_global": 1.00 + 0.01 * i} for i in range(20)}
+    b_free = {f"e{i}": {"pkt_global": 1.10 + 0.01 * i} for i in range(20)}
+    b_lock = {f"e{i}": {"pkt_global": 1.15 + 0.01 * i} for i in range(20)}
+
+    diff_a = _paired_diff_boot(a_lock, a_free, ["pkt_global"])["pkt_global"]
+    assert diff_a["mean_delta"] == pytest.approx(-0.20, abs=1e-4)
+    assert diff_a["sig_p05"] is True
+
+    did = _did_boot(a_lock, a_free, b_lock, b_free, ["pkt_global"])["pkt_global"]
+    assert did["mean_delta"] == pytest.approx(-0.25, abs=1e-4)
+    assert did["sig_p05"] is True
+    assert did["losses"] == 20
+

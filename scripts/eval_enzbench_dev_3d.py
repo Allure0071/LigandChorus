@@ -33,7 +33,7 @@ from ligandchorus._vendor.model_utils import ProteinMPNN
 from ligandchorus.data import load_record, structure_to_feature_dict
 from ligandchorus.evaluation import kabsch_rmsd_and_tm, paired_bootstrap_ci, sequence_recovery_and_diversity
 from ligandchorus.infer import infer_record
-from ligandchorus.models import DecodingPreset, load_checkpoint
+from ligandchorus.models import DecodingPreset, load_checkpoint, load_decoding_presets
 from ligandchorus.rl_rewards import AA_TO_IDX, tokens_to_sequence
 
 AA20 = "ACDEFGHIKLMNPQRSTVWY"
@@ -184,6 +184,31 @@ def compute_catalytic_metal_sites(rec: dict, ch_idx: np.ndarray, native_tok: np.
 
 
 def build_model_specs(args) -> list[dict]:
+    preset_cfg = getattr(args, "preset_config", None)
+    if preset_cfg is None:
+        default_cfg = Path(__file__).resolve().parents[1] / "configs" / "decoding_presets.json"
+        if default_cfg.is_file():
+            preset_cfg = default_cfg
+    presets = load_decoding_presets(preset_cfg)
+
+    def _fmt_label(prefix: str, p: DecodingPreset) -> str:
+        return (
+            f"{prefix} ({p.rounds}+{p.refine_rounds}, "
+            f"{p.inside:.2f}/{p.outside:.2f}, sb={p.shell_bonus:+.2f})"
+        )
+
+    p_s2 = presets["v3_m5_prec_8p2"]
+    p_s1 = DecodingPreset(
+        name="v3_stage1_8p2",
+        inside=0.20,
+        outside=p_s2.outside,
+        rounds=p_s2.rounds,
+        refine_rounds=p_s2.refine_rounds,
+        remask_frac=p_s2.remask_frac,
+        shell_bonus=p_s2.shell_bonus,
+        use_bf16=p_s2.use_bf16,
+    )
+
     specs = [
         {
             "name": "official_ar",
@@ -206,50 +231,50 @@ def build_model_specs(args) -> list[dict]:
         },
         {
             "name": "adflip",
-            "label": "ADFLIP (ICML 2025, 8-step adaptive)",
+            "label": "ADFLIP (ICML 2025, fixed 8-step, T=0.10)",
             "kind": "external",
         },
         {
             "name": "v3_stage1_8p2",
-            "label": "V3 Stage 1 (8+2, 0.20/0.32, sb=-0.15)",
+            "label": _fmt_label("V3 Stage 1", p_s1),
             "kind": "v3",
             "weights": args.stage1_weights,
-            "preset": DecodingPreset("v3_stage1_8p2", 0.20, 0.32, 8, 2, 0.20, -0.15, True),
+            "preset": p_s1,
         },
         {
             "name": "v3_stage2_8p2",
-            "label": "V3 Stage 2 (8+2, 0.22/0.32, sb=-0.15)",
+            "label": _fmt_label("V3 Stage 2", p_s2),
             "kind": "v3",
             "weights": args.stage2_weights,
-            "preset": DecodingPreset("v3_stage2_8p2", 0.22, 0.32, 8, 2, 0.20, -0.15, True),
+            "preset": p_s2,
         },
         {
             "name": "v3_m5_warm_8p2",
-            "label": "V3-M5 On-Policy (8+2, 0.26/0.32, sb=-0.15)",
+            "label": _fmt_label("V3-M5 On-Policy", presets["v3_m5_warm_8p2"]),
             "kind": "v3",
             "weights": args.m5_weights,
-            "preset": DecodingPreset("v3_m5_warm_8p2", 0.26, 0.32, 8, 2, 0.20, -0.15, True),
+            "preset": presets["v3_m5_warm_8p2"],
         },
         {
             "name": "v3_m5_strict_3p1",
-            "label": "V3-M5 On-Policy (3+1, 0.30/0.36, sb=0.00)",
+            "label": _fmt_label("V3-M5 On-Policy", presets["v3_m5_strict_3p1"]),
             "kind": "v3",
             "weights": args.m5_weights,
-            "preset": DecodingPreset("v3_m5_strict_3p1", 0.30, 0.36, 3, 1, 0.20, 0.00, True),
+            "preset": presets["v3_m5_strict_3p1"],
         },
         {
             "name": "v3_m5_co_8p2",
-            "label": "V3-M5 On-Policy (8+2, 0.26/0.32, sb=0.00)",
+            "label": _fmt_label("V3-M5 On-Policy", presets["v3_m5_co_8p2"]),
             "kind": "v3",
             "weights": args.m5_weights,
-            "preset": DecodingPreset("v3_m5_co_8p2", 0.26, 0.32, 8, 2, 0.20, 0.00, True),
+            "preset": presets["v3_m5_co_8p2"],
         },
         {
             "name": "v3_m5_co_5p1",
-            "label": "V3-M5 On-Policy (5+1, 0.26/0.34, sb=0.00)",
+            "label": _fmt_label("V3-M5 On-Policy", presets["v3_m5_co_5p1"]),
             "kind": "v3",
             "weights": args.m5_weights,
-            "preset": DecodingPreset("v3_m5_co_5p1", 0.26, 0.34, 5, 1, 0.20, 0.00, True),
+            "preset": presets["v3_m5_co_5p1"],
         },
     ]
     if args.models:
@@ -979,6 +1004,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
     ap.add_argument("--fold-k", type=int, default=2)
     ap.add_argument("--protenix-samples", type=int, default=5)
     ap.add_argument("--seed", type=int, default=20261207)
+    ap.add_argument("--preset-config", type=Path, default=None, help="Optional decoding_presets.json override")
     ap.add_argument("--overwrite", action="store_true")
     return ap
 

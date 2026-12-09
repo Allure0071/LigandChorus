@@ -29,6 +29,8 @@ from ligandchorus.post_training import (
     GRPOConfig,
     QMDPOConfig,
     compute_pocket_qm_dpo_loss,
+    compute_spatial_token_advantages,
+    compute_spatial_zones,
     compute_thermompnn_hinge_gates,
     grpo_loss_for_group,
     pareto_accepts_pair,
@@ -198,10 +200,13 @@ def main(argv: list[str] | None = None) -> None:
     planned_updates = max(1, total_steps // grad_accum)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=planned_updates, eta_min=1e-7)
 
+    spatial_decouple = bool(grpo_raw.get("spatial_decouple", False))
     grpo_cfg = GRPOConfig(
         group_size=int(grpo_raw["group_size"]),
         clip_eps=float(grpo_raw["clip_eps"]),
         kl_beta=float(grpo_raw["kl_beta"]),
+        catalytic_kl_mult=float(grpo_raw.get("catalytic_kl_mult", 2.0)),
+        token_adv_weight=float(grpo_raw.get("token_adv_weight", 0.0)),
         sft_anchor_weight=0.0,
         v2_rounds=int(grpo_raw["v2_rounds"]),
         v2_refine_rounds=int(grpo_raw["v2_refine_rounds"]),
@@ -264,6 +269,41 @@ def main(argv: list[str] | None = None) -> None:
         wt_np = wt_S.clamp(0, 19).cpu().numpy()
         pos_arange = np.arange(L)
         vg_scores = np.array([float(vg_tab[pos_arange, cands_np[g]].mean()) for g in range(grpo_cfg.group_size)])
+
+        core_positions = None
+        zero_pg_pos = None
+        tok_adv = None
+        hinge_mask = None
+        if spatial_decouple:
+            core_mask, pocket_mask, scaffold_mask = compute_spatial_zones(
+                feat["X"][0].detach().cpu().numpy(),
+                feat["Y"][0].detach().cpu().numpy(),
+                feat["Y_m"][0].detach().cpu().numpy(),
+                valid_mask=valid[0].detach().cpu().numpy(),
+                core_cutoff=float(grpo_raw.get("core_cutoff", 5.0)),
+                pocket_cutoff=float(grpo_raw.get("pocket_cutoff", 8.0)),
+            )
+            core_positions = np.flatnonzero(core_mask).tolist()
+            if bool(grpo_raw.get("zero_pg_on_core", True)):
+                zero_pg_pos = core_positions
+            if bool(grpo_raw.get("scaffold_only_hinge", True)) and scaffold_mask.any():
+                hinge_mask = scaffold_mask
+            if grpo_cfg.token_adv_weight > 0.0:
+                tok_adv = compute_spatial_token_advantages(
+                    cands_np,
+                    th_tab,
+                    vg_tab,
+                    core_mask,
+                    pocket_mask,
+                    w_scaffold_thermo=float(grpo_raw.get("w_scaffold_thermo", 0.65)),
+                    w_scaffold_vespag=float(grpo_raw.get("w_scaffold_vespag", 0.35)),
+                    w_pocket_vespag=float(grpo_raw.get("w_pocket_vespag", 0.50)),
+                    w_core_vespag=float(grpo_raw.get("w_core_vespag", 0.0)),
+                    thermo_scale_floor=float(grpo_raw.get("thermo_scale_floor", 0.35)),
+                    vespag_scale_floor=float(grpo_raw.get("vespag_scale_floor", 0.50)),
+                    clip_val=float(grpo_raw.get("tok_adv_clip", 2.0)),
+                )
+
         gates = compute_thermompnn_hinge_gates(
             cands_np,
             wt_np,
@@ -271,6 +311,7 @@ def main(argv: list[str] | None = None) -> None:
             floor=float(evo_cfg["thermompnn_hinge_floor"]),
             scale=float(evo_cfg["thermompnn_hinge_scale"]),
             min_gate=float(evo_cfg["thermompnn_hinge_min_gate"]),
+            active_mask=hinge_mask,
         )
 
         if online_scorer is not None:
@@ -292,7 +333,18 @@ def main(argv: list[str] | None = None) -> None:
         rewards = (r_fit * gates).astype(np.float32)
 
         loss_rl, grpo_stats = grpo_loss_for_group(
-            policy, ref_policy, feat, wt_S, valid[0], cands, rewards, grpo_cfg, generator=gen
+            policy,
+            ref_policy,
+            feat,
+            wt_S,
+            valid[0],
+            cands,
+            rewards,
+            grpo_cfg,
+            generator=gen,
+            catalytic_positions=core_positions,
+            zero_pg_positions=zero_pg_pos,
+            token_advantages=tok_adv,
         )
         loss_sft = _general_sft_step(policy, general_pool, device, rng, gen, label_smoothing=sft_ls)
         loss_evo = loss_rl + (sft_weight * loss_sft if loss_sft is not None else 0.0)

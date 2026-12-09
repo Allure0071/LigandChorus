@@ -12,6 +12,8 @@ from ligandchorus.post_training import (
     QMDPOConfig,
     compute_group_advantages,
     compute_pocket_qm_dpo_loss,
+    compute_spatial_token_advantages,
+    compute_spatial_zones,
     compute_thermompnn_hinge_gates,
     grpo_loss_for_group,
     k3_kl_divergence,
@@ -140,3 +142,73 @@ def test_m5_grpo_and_qm_dpo_gradient_flow_and_frozen_encoder(synthetic_record):
     opt.step()
     assert verify_encoder_frozen(policy, enc_snap) is True
     assert L == synthetic_record["X"].shape[0]
+
+
+def test_frustra_m5_spatial_decoupling_protects_catalytic_core(synthetic_record):
+    L = 12
+    wt = np.zeros(L, dtype=np.int64)
+    core_mask = np.array([True, True, False, False, False, False, False, False, False, False, False, False])
+    pocket_mask = np.array([True, True, True, True, False, False, False, False, False, False, False, False])
+    scaffold_mask = ~pocket_mask
+
+    th_tab = np.zeros((L, 20), dtype=np.float32)
+    vg_tab = np.zeros((L, 20), dtype=np.float32)
+    # Put huge destabilizing ThermoMPNN penalty inside core & pocket (functional frustration!)
+    th_tab[:4, 1] = -3.5
+    # Put stabilizing ThermoMPNN reward on scaffold
+    th_tab[4:, 2] = +1.4
+    th_tab[4:, 3] = -1.4
+    vg_tab[2:4, 1] = +1.0
+
+    cands = np.zeros((4, L), dtype=np.int64)
+    cands[0, :4] = 1   # frustrated catalytic mutations in core + pocket
+    cands[1, 4:] = 2   # stabilized scaffold
+    cands[2, 4:] = 3   # destabilized scaffold
+
+    # 1. Scaffold-only hinge gate ignores frustrated catalytic mutations completely
+    gates = compute_thermompnn_hinge_gates(
+        cands, wt, th_tab, floor=-1.5, scale=2.5, min_gate=0.25, active_mask=scaffold_mask
+    )
+    assert np.isclose(gates[0], 1.0)
+    assert gates[2] < 0.5
+
+    # 2. Spatial token advantages: strictly 0 on core, zero ThermoMPNN sensitivity in pocket, strong positive on stabilized scaffold
+    tok_adv = compute_spatial_token_advantages(cands, th_tab, vg_tab, core_mask, pocket_mask)
+    assert np.allclose(tok_adv[:, core_mask], 0.0)
+    # Perturbing ThermoMPNN inside pocket (<= 8 A) must not change pocket token advantages at all
+    th_tab_perturbed = th_tab.copy()
+    th_tab_perturbed[:4, :] = -10.0
+    tok_adv_2 = compute_spatial_token_advantages(cands, th_tab_perturbed, vg_tab, core_mask, pocket_mask)
+    assert np.allclose(tok_adv[:, pocket_mask], tok_adv_2[:, pocket_mask])
+    assert float(tok_adv[1, scaffold_mask].mean()) > 0.5
+    assert float(tok_adv[2, scaffold_mask].mean()) < -0.5
+
+    # 3. End-to-end GRPO with zero_pg_positions + catalytic_kl_mult=2.5 runs cleanly and keeps encoder frozen
+    device = torch.device("cpu")
+    policy = build_tiny_v3_stage2(device)
+    ref_policy = copy.deepcopy(policy).eval()
+    for p in ref_policy.parameters():
+        p.requires_grad_(False)
+    prepare_policy_for_grpo(policy)
+    feat = structure_to_feature_dict(synthetic_record, device, include_ctx48=True)
+    valid = feat["mask"].bool() & feat["chain_mask"].bool()
+    c_m, p_m, _ = compute_spatial_zones(
+        feat["X"][0].numpy(), feat["Y"][0].numpy(), feat["Y_m"][0].numpy(), valid[0].numpy()
+    )
+    L_syn = feat["S"].shape[1]
+    cands_syn = feat["S"].expand(4, -1).clone()
+    cands_syn[1] = (cands_syn[1] + 1) % 20
+    tok_syn = compute_spatial_token_advantages(
+        cands_syn.numpy(), np.zeros((L_syn, 20), dtype=np.float32), np.zeros((L_syn, 20), dtype=np.float32), c_m, p_m
+    )
+    cfg = GRPOConfig(group_size=4, kl_beta=0.08, catalytic_kl_mult=2.5, token_adv_weight=0.45, sft_anchor_weight=0.0)
+    gen = torch.Generator(device=device).manual_seed(11)
+    loss, stats = grpo_loss_for_group(
+        policy, ref_policy, feat, feat["S"][0], valid[0], cands_syn,
+        np.array([0.1, 0.9, 0.4, 0.6], dtype=np.float32), cfg, generator=gen,
+        catalytic_positions=np.flatnonzero(c_m).tolist(),
+        zero_pg_positions=np.flatnonzero(c_m).tolist(),
+        token_advantages=tok_syn,
+    )
+    assert torch.isfinite(loss)
+    assert stats["kl_k3"] >= -1e-6

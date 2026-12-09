@@ -1,0 +1,51 @@
+[
+  {
+    "name": "v3_m5_warm_8p2 (0.26/0.32)",
+    "pkt_rec": 61.49,
+    "chain_rec": 57.78,
+    "pkt_div": 15.86,
+    "chain_div": 20.52
+  },
+  {
+    "name": "frustra_warm_8p2 (0.26/0.32)",
+    "pkt_rec": 61.27,
+    "chain_rec": 57.71,
+    "pkt_div": 16.25,
+    "chain_div": 20.66
+  },
+  {
+    "name": "frustra_co_8p2   (0.26/0.32)",
+    "pkt_rec": 61.4,
+    "chain_rec": 57.69,
+    "pkt_div": 16.07,
+    "chain_div": 20.54
+  },
+  {
+    "name": "frustra_warm_8p2 (0.28/0.34)",
+    "pkt_rec": 61.27,
+    "chain_rec": 57.59,
+    "pkt_div": 17.31,
+    "chain_div": 21.75
+  },
+  {
+    "name": "frustra_co_8p2   (0.28/0.34)",
+    "pkt_rec": 61.23,
+    "chain_rec": 57.5,
+    "pkt_div": 17.24,
+    "chain_div": 21.66
+  },
+  {
+    "name": "frustra_warm_8p2 (0.28/0.36)",
+    "pkt_rec": 61.38,
+    "chain_rec": 57.39,
+    "pkt_div": 17.49,
+    "chain_div": 22.72
+  },
+  {
+    "name": "frustra_co_8p2   (0.28/0.36)",
+    "pkt_rec": 61.21,
+    "chain_rec": 57.41,
+    "pkt_div": 17.92,
+    "chain_div": 22.84
+  }
+]

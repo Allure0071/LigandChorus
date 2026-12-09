@@ -1,0 +1,44 @@
+{
+  "official_ar": {
+    "pocket_sum_nddg": -1.101,
+    "pocket_per_mut": -0.2154,
+    "scaffold_sum_nddg": -14.939,
+    "scaffold_per_mut": -0.1467,
+    "total_sum_nddg": -16.04
+  },
+  "v3_stage2_8p2": {
+    "pocket_sum_nddg": -1.481,
+    "pocket_per_mut": -0.2899,
+    "scaffold_sum_nddg": -17.335,
+    "scaffold_per_mut": -0.1748,
+    "total_sum_nddg": -18.817
+  },
+  "v3_m5_warm_8p2": {
+    "pocket_sum_nddg": -1.509,
+    "pocket_per_mut": -0.2987,
+    "scaffold_sum_nddg": -17.15,
+    "scaffold_per_mut": -0.1733,
+    "total_sum_nddg": -18.659
+  },
+  "v3_m5_co_8p2": {
+    "pocket_sum_nddg": -1.458,
+    "pocket_per_mut": -0.2782,
+    "scaffold_sum_nddg": -17.072,
+    "scaffold_per_mut": -0.1723,
+    "total_sum_nddg": -18.529
+  },
+  "v3_frustra_m5_warm_8p2": {
+    "pocket_sum_nddg": -1.478,
+    "pocket_per_mut": -0.286,
+    "scaffold_sum_nddg": -16.857,
+    "scaffold_per_mut": -0.1693,
+    "total_sum_nddg": -18.335
+  },
+  "v3_frustra_m5_co_8p2": {
+    "pocket_sum_nddg": -1.41,
+    "pocket_per_mut": -0.2733,
+    "scaffold_sum_nddg": -17.073,
+    "scaffold_per_mut": -0.1725,
+    "total_sum_nddg": -18.483
+  }
+}

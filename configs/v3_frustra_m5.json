@@ -1,0 +1,61 @@
+{
+  "stage": "v3_stage3_frustra_m5_spatial_stability_catalysis",
+  "optimization": {
+    "total_steps": 800,
+    "grad_accum": 8,
+    "lr_adapter": 2e-05,
+    "lr_decoder": 5e-06,
+    "weight_decay": 0.01,
+    "max_grad_norm": 1.0,
+    "seed": 20261206
+  },
+  "grpo": {
+    "group_size": 8,
+    "clip_eps": 0.2,
+    "kl_beta": 0.08,
+    "catalytic_kl_mult": 2.5,
+    "token_adv_weight": 0.45,
+    "spatial_decouple": true,
+    "core_cutoff": 5.0,
+    "pocket_cutoff": 8.0,
+    "zero_pg_on_core": true,
+    "scaffold_only_hinge": true,
+    "w_scaffold_thermo": 0.65,
+    "w_scaffold_vespag": 0.35,
+    "w_pocket_vespag": 0.50,
+    "thermo_scale_floor": 0.35,
+    "vespag_scale_floor": 0.50,
+    "tok_adv_clip": 2.0,
+    "sft_replay_weight": 0.25,
+    "sft_label_smoothing": 0.05,
+    "rollout_inside_temp": 0.26,
+    "rollout_outside_temp": 0.36,
+    "v2_rounds": 4,
+    "v2_refine_rounds": 1,
+    "v2_remask_frac": 0.2,
+    "v2_shell_bonus": -0.15,
+    "eval_mask_fraction": 0.5
+  },
+  "evo_rewards": {
+    "w_vespag": 0.35,
+    "w_prosst": 0.50,
+    "w_esm3": 0.15,
+    "thermompnn_hinge_floor": -1.5,
+    "thermompnn_hinge_scale": 2.5,
+    "thermompnn_hinge_min_gate": 0.25
+  },
+  "qm_dpo": {
+    "lambda_qm": 0.80,
+    "interleave_every": 2,
+    "beta": 2.0,
+    "kl_weight": 0.20,
+    "pocket_only": true,
+    "max_context_keep": 0.85,
+    "margin_norm": 20.0,
+    "min_margin_weight": 0.5,
+    "max_margin_weight": 2.0,
+    "pareto_min_dg_gain": 2.0,
+    "pareto_min_dth_sum": -1.5,
+    "pareto_min_dvg": -0.25
+  }
+}

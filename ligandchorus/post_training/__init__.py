@@ -21,6 +21,8 @@ from ..rl_rewards import (
 from .qm_dpo import (
     QMDPOConfig,
     compute_pocket_qm_dpo_loss,
+    compute_spatial_token_advantages,
+    compute_spatial_zones,
     compute_thermompnn_hinge_gates,
     pareto_accepts_pair,
 )
@@ -36,6 +38,8 @@ __all__ = [
     "candidate_token_logprobs",
     "compute_group_advantages",
     "compute_pocket_qm_dpo_loss",
+    "compute_spatial_token_advantages",
+    "compute_spatial_zones",
     "compute_thermompnn_hinge_gates",
     "draw_group_candidates",
     "grpo_loss_for_group",

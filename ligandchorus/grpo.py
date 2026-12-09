@@ -241,6 +241,7 @@ def grpo_loss_for_group(
     eval_mask: torch.Tensor | None = None,
     context_keep: torch.Tensor | None = None,
     catalytic_positions: Sequence[int] | None = None,
+    zero_pg_positions: Sequence[int] | None = None,
     token_advantages: np.ndarray | torch.Tensor | None = None,
     sft_replay_batch: tuple[Mapping[str, torch.Tensor], torch.Tensor, torch.Tensor] | None = None,
     sft_replay_ratio: float = 0.5,
@@ -281,13 +282,24 @@ def grpo_loss_for_group(
         unclipped = tok_ratio * eff_adv
         clipped = tok_ratio.clamp(1.0 - cfg.clip_eps, 1.0 + cfg.clip_eps) * eff_adv
         mask_f = eval_mask.float()
+        if zero_pg_positions:
+            z_idx = torch.as_tensor([int(p) for p in zero_pg_positions if 0 <= int(p) < length], dtype=torch.long, device=device)
+            if z_idx.numel() > 0:
+                mask_f = mask_f.clone()
+                mask_f[:, z_idx] = 0.0
         pg_loss = -(torch.minimum(unclipped, clipped) * mask_f).sum() / mask_f.sum().clamp_min(1.0)
         ratio_mean = float((tok_ratio * mask_f).sum().item() / mask_f.sum().clamp_min(1.0).item())
         adv_abs_mean = float((eff_adv.abs() * mask_f).sum().item() / mask_f.sum().clamp_min(1.0).item())
     else:
         # Pure sequence-level mean log-prob ratio over evaluated tokens
-        tok_counts = eval_mask.sum(dim=-1).clamp_min(1).float()
-        seq_log_ratio = ((pol_lp - base_lp) * eval_mask.float()).sum(dim=-1) / tok_counts
+        pg_mask = eval_mask.float()
+        if zero_pg_positions:
+            z_idx = torch.as_tensor([int(p) for p in zero_pg_positions if 0 <= int(p) < length], dtype=torch.long, device=device)
+            if z_idx.numel() > 0:
+                pg_mask = pg_mask.clone()
+                pg_mask[:, z_idx] = 0.0
+        tok_counts = pg_mask.sum(dim=-1).clamp_min(1).float()
+        seq_log_ratio = ((pol_lp - base_lp) * pg_mask).sum(dim=-1) / tok_counts
         ratio = torch.exp(seq_log_ratio.clamp(-10.0, 10.0))
         unclipped = ratio * advantages
         clipped = ratio.clamp(1.0 - cfg.clip_eps, 1.0 + cfg.clip_eps) * advantages

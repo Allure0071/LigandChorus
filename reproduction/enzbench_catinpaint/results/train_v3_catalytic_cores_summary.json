@@ -1,0 +1,61 @@
+{
+  "elapsed_sec": 36.6,
+  "total_enzymes": 31634,
+  "verified_covered_enzymes": 14004,
+  "verified_coverage_pct": 44.27,
+  "total_catalytic_residues_marked": 34177,
+  "fixed_count_mean": 2.44,
+  "fixed_count_median": 2.0,
+  "fixed_count_p90": 5.0,
+  "by_tier": {
+    "tier_1": {
+      "total": 12423,
+      "covered": 6362,
+      "pct": 51.21
+    },
+    "tier_2": {
+      "total": 19211,
+      "covered": 7642,
+      "pct": 39.78
+    }
+  },
+  "by_modality": {
+    "catalytic_metal": {
+      "total": 3325,
+      "covered": 2719,
+      "pct": 81.77
+    },
+    "covalent": {
+      "total": 1450,
+      "covered": 1225,
+      "pct": 84.48
+    },
+    "multi_ligand": {
+      "total": 1567,
+      "covered": 775,
+      "pct": 49.46
+    },
+    "organic_small_mol": {
+      "total": 25048,
+      "covered": 9210,
+      "pct": 36.77
+    },
+    "short_peptide": {
+      "total": 244,
+      "covered": 75,
+      "pct": 30.74
+    }
+  },
+  "by_source_hits": {
+    "biolip_csa": 3356,
+    "crystal_covalent_anchor": 1179,
+    "crystal_metal_coord": 2903,
+    "uniprot_actsite": 9155
+  },
+  "dropped_dist_gt_8p5A": 18486,
+  "capped_entries": 41,
+  "catalytic_mask_bin": "/data_raid2/yxhuang/catalytic_db_20261209/train_v3_catalytic_cores/catalytic_mask.bin",
+  "catalytic_mask_bytes": 15983619,
+  "catalytic_mask_sha256": "f0a3fa9b2c2a00cb68653e317c8fe44caae9be03bab080c23488666210be8430",
+  "jsonl_path": "/data_raid2/yxhuang/catalytic_db_20261209/train_v3_catalytic_cores/train_v3_catalytic_cores.jsonl"
+}

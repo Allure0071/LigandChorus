@@ -1,0 +1,40 @@
+{
+  "tag": "stage2_v31_100k_last",
+  "ckpt": "/data_raid2/yxhuang/v3_two_stage_20261204/stage2_v31_100k_192d6L/stage2_v31_last.pt",
+  "enzbench_dev_35": {
+    "unlocked": {
+      "n": 35,
+      "elapsed_s": 5.1,
+      "second_shell_rec": 55.05,
+      "second_shell_polar": 80.16,
+      "unfixed_pocket_rec": 58.44,
+      "unfixed_chain_rec": 56.58
+    },
+    "locked": {
+      "n": 35,
+      "elapsed_s": 4.2,
+      "second_shell_rec": 55.28,
+      "second_shell_polar": 80.69,
+      "unfixed_pocket_rec": 59.02,
+      "unfixed_chain_rec": 56.47
+    }
+  },
+  "enzbench_catinpaint_48": {
+    "unlocked": {
+      "n": 48,
+      "elapsed_s": 6.9,
+      "second_shell_rec": 64.02,
+      "second_shell_polar": 84.99,
+      "unfixed_pocket_rec": 57.88,
+      "unfixed_chain_rec": 54.83
+    },
+    "locked": {
+      "n": 48,
+      "elapsed_s": 6.9,
+      "second_shell_rec": 63.9,
+      "second_shell_polar": 84.79,
+      "unfixed_pocket_rec": 56.52,
+      "unfixed_chain_rec": 54.89
+    }
+  }
+}

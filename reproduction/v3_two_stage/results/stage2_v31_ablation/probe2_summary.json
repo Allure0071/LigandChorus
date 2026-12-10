@@ -1,0 +1,40 @@
+{
+  "tag": "probe2_catpin_real",
+  "steps": 20000,
+  "elapsed_hours": 1.41,
+  "encoder_bitwise_unchanged": true,
+  "final_gate_abs_mean": 0.02457,
+  "final_gate_abs_max": 0.07808,
+  "last_weights": "/data_raid2/yxhuang/v3_two_stage_20261204/probe2_catpin_real_20k/stage2_v31_last.pt",
+  "last_weights_sha256": "acad3957f82f9128ff27091a0fd09cc0c6d7e77d7e2b5182f28c1e6bf025ef07",
+  "val_v3_final": {
+    "step": 20000,
+    "phase": "2A-V3",
+    "n": 294,
+    "mean": {
+      "pocket_recovery": 0.59817,
+      "chain_recovery": 0.57412,
+      "pocket_diversity": 0.15326,
+      "chain_diversity": 0.2063
+    },
+    "median": {
+      "pocket_recovery": 0.60801,
+      "chain_recovery": 0.58685,
+      "pocket_diversity": 0.14575,
+      "chain_diversity": 0.19483
+    },
+    "gate_abs_mean": 0.02457,
+    "oracle_loo_mean": 0.64128,
+    "oracle_loo_novel_mean": 0.60851,
+    "in_family_pkt_mean": 0.60554,
+    "novel_fam_pkt_mean": 0.58247,
+    "by_modality_pkt_mean": {
+      "catalytic_metal": 0.69877,
+      "covalent": 0.60884,
+      "multi_ligand": 0.56832,
+      "organic_small_mol": 0.60023,
+      "short_peptide": 0.46397
+    },
+    "gate_abs_max": 0.07808
+  }
+}

@@ -175,7 +175,11 @@ def build_anchor_entry(
     mcsa_pos = sorted(
         {
             int(p)
-            for p in (mcsa_entry.get("catalytic_positions_0based", []) if mcsa_entry else [])
+            for p in (
+                mcsa_entry.get("catalytic_positions_0based", mcsa_entry.get("mcsa_positions_0based", []))
+                if mcsa_entry
+                else []
+            )
             if 0 <= int(p) < L
         }
     )
@@ -517,7 +521,7 @@ def build_road_b1_cache(
     cache = []
     manifest_entries = []
     for row in rows:
-        if row["group"] != "enzyme_dev":
+        if not str(row.get("group", "")).startswith("enzyme"):
             continue
         rec = load_record(Path(row["e18_input_path"]))
         ch_idx = target_chain_indices(row, rec)

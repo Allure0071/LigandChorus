@@ -1,0 +1,40 @@
+{
+  "tag": "probe2_catpin_20k",
+  "ckpt": "/data_raid2/yxhuang/v3_two_stage_20261204/probe2_catpin_real_20k/stage2_v31_last.pt",
+  "enzbench_dev_35": {
+    "unlocked": {
+      "n": 35,
+      "elapsed_s": 4.9,
+      "second_shell_rec": 53.75,
+      "second_shell_polar": 79.56,
+      "unfixed_pocket_rec": 58.03,
+      "unfixed_chain_rec": 55.66
+    },
+    "locked": {
+      "n": 35,
+      "elapsed_s": 4.3,
+      "second_shell_rec": 54.89,
+      "second_shell_polar": 80.09,
+      "unfixed_pocket_rec": 58.39,
+      "unfixed_chain_rec": 55.82
+    }
+  },
+  "enzbench_catinpaint_48": {
+    "unlocked": {
+      "n": 48,
+      "elapsed_s": 6.9,
+      "second_shell_rec": 62.98,
+      "second_shell_polar": 82.76,
+      "unfixed_pocket_rec": 56.99,
+      "unfixed_chain_rec": 54.31
+    },
+    "locked": {
+      "n": 48,
+      "elapsed_s": 6.9,
+      "second_shell_rec": 62.37,
+      "second_shell_polar": 82.98,
+      "unfixed_pocket_rec": 58.08,
+      "unfixed_chain_rec": 54.45
+    }
+  }
+}

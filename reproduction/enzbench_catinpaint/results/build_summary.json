@@ -1,0 +1,35 @@
+{
+  "elapsed_sec": 80.7,
+  "n_broad_input": 109,
+  "n_pre_202508": 109,
+  "n_tier1_built_ok": 64,
+  "n_posthoc_allchain_clean": 58,
+  "n_posthoc_purged_leaks": 6,
+  "n_independent_30pct_families": 57,
+  "n_final_with_verified_anchors": 48,
+  "n_dropped_no_anchor": 9,
+  "n_protenix_wt_ready": 48,
+  "by_anchor_type": {
+    "both": 9,
+    "mcsa_uniprot": 8,
+    "metal": 31
+  },
+  "by_modality": {
+    "organic_small_mol": 8,
+    "catalytic_metal": 40
+  },
+  "by_ec1": {
+    "1": 7,
+    "2": 11,
+    "3": 25,
+    "4": 2,
+    "5": 2,
+    "6": 1
+  },
+  "sha256": {
+    "panel": "09616b0884aafd33049cc242d2cfadd4778b5ef591aa3fa21d8c59b743281cf4",
+    "references": "d7ac6bdc3c71199db2654119aac8169098881836f2d6f48d2101f2e7cc8b08de",
+    "anchors_manifest": "8506bc24d841edb2115893e48a40c62d2b37d5a65b2fd34d704ccf79bad48754",
+    "protenix_wt_inputs": "af64016a98793a2d6c799a4ec3e27cba31ab03e8e259f36ff98403b9fa1b382e"
+  }
+}

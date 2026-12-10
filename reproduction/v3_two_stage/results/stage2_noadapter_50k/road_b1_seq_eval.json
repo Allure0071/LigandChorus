@@ -1,0 +1,40 @@
+{
+  "tag": "stage2_noadapter_50k",
+  "ckpt": "/data_raid2/yxhuang/v3_two_stage_20261204/stage2_noadapter_ablation_192d6L/stage2_noadapter_last.pt",
+  "enzbench_dev_35": {
+    "unlocked": {
+      "n": 35,
+      "elapsed_s": 4.9,
+      "second_shell_rec": 53.91,
+      "second_shell_polar": 80.94,
+      "unfixed_pocket_rec": 57.46,
+      "unfixed_chain_rec": 56.05
+    },
+    "locked": {
+      "n": 35,
+      "elapsed_s": 4.2,
+      "second_shell_rec": 54.9,
+      "second_shell_polar": 80.59,
+      "unfixed_pocket_rec": 59.11,
+      "unfixed_chain_rec": 56.09
+    }
+  },
+  "enzbench_catinpaint_48": {
+    "unlocked": {
+      "n": 48,
+      "elapsed_s": 6.9,
+      "second_shell_rec": 63.52,
+      "second_shell_polar": 83.67,
+      "unfixed_pocket_rec": 57.76,
+      "unfixed_chain_rec": 54.58
+    },
+    "locked": {
+      "n": 48,
+      "elapsed_s": 6.9,
+      "second_shell_rec": 63.57,
+      "second_shell_polar": 83.45,
+      "unfixed_pocket_rec": 57.82,
+      "unfixed_chain_rec": 54.7
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "tag": "stage2_50k",
+  "ckpt": "/data_raid2/yxhuang/v3_two_stage_20261204/stage2_enzyme_spec_192d6L/stage2_last.pt",
+  "enzbench_dev_35": {
+    "unlocked": {
+      "n": 35,
+      "elapsed_s": 5.3,
+      "second_shell_rec": 54.4,
+      "second_shell_polar": 81.04,
+      "unfixed_pocket_rec": 59.02,
+      "unfixed_chain_rec": 56.11
+    },
+    "locked": {
+      "n": 35,
+      "elapsed_s": 4.3,
+      "second_shell_rec": 55.09,
+      "second_shell_polar": 81.6,
+      "unfixed_pocket_rec": 58.43,
+      "unfixed_chain_rec": 56.18
+    }
+  },
+  "enzbench_catinpaint_48": {
+    "unlocked": {
+      "n": 48,
+      "elapsed_s": 6.9,
+      "second_shell_rec": 63.14,
+      "second_shell_polar": 84.14,
+      "unfixed_pocket_rec": 58.37,
+      "unfixed_chain_rec": 54.58
+    },
+    "locked": {
+      "n": 48,
+      "elapsed_s": 6.9,
+      "second_shell_rec": 63.14,
+      "second_shell_polar": 84.14,
+      "unfixed_pocket_rec": 57.77,
+      "unfixed_chain_rec": 54.76
+    }
+  }
+}

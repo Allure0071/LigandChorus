@@ -1,0 +1,40 @@
+{
+  "tag": "stage2_v31_100k_best_overall",
+  "ckpt": "/data_raid2/yxhuang/v3_two_stage_20261204/stage2_v31_100k_192d6L/best_valv3_overall.pt",
+  "enzbench_dev_35": {
+    "unlocked": {
+      "n": 35,
+      "elapsed_s": 5.1,
+      "second_shell_rec": 54.67,
+      "second_shell_polar": 80.89,
+      "unfixed_pocket_rec": 58.96,
+      "unfixed_chain_rec": 56.53
+    },
+    "locked": {
+      "n": 35,
+      "elapsed_s": 4.3,
+      "second_shell_rec": 55.48,
+      "second_shell_polar": 81.18,
+      "unfixed_pocket_rec": 60.31,
+      "unfixed_chain_rec": 56.58
+    }
+  },
+  "enzbench_catinpaint_48": {
+    "unlocked": {
+      "n": 48,
+      "elapsed_s": 6.9,
+      "second_shell_rec": 64.38,
+      "second_shell_polar": 85.26,
+      "unfixed_pocket_rec": 57.12,
+      "unfixed_chain_rec": 54.87
+    },
+    "locked": {
+      "n": 48,
+      "elapsed_s": 6.9,
+      "second_shell_rec": 63.75,
+      "second_shell_polar": 86.12,
+      "unfixed_pocket_rec": 57.32,
+      "unfixed_chain_rec": 54.83
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "base_warm_8p2_val_v3": {
+    "pkt_rec": 61.33,
+    "nov_pkt_rec": 58.11,
+    "chn_rec": 57.91,
+    "pkt_div": 15.51,
+    "chn_div": 20.5
+  },
+  "sg_8p4_val_v3": {
+    "pkt_rec": 61.01,
+    "nov_pkt_rec": 58.06,
+    "chn_rec": 57.99,
+    "pkt_div": 16.6,
+    "chn_div": 20.28
+  },
+  "grid": [
+    {
+      "inside": 0.26,
+      "outside": 0.35,
+      "pkt_rec": 61.17,
+      "nov_pkt_rec": 58.07,
+      "chn_rec": 58.05,
+      "pkt_div": 15.01,
+      "chn_div": 19.46
+    },
+    {
+      "inside": 0.26,
+      "outside": 0.36,
+      "pkt_rec": 61.08,
+      "nov_pkt_rec": 58.02,
+      "chn_rec": 58.02,
+      "pkt_div": 15.11,
+      "chn_div": 19.87
+    },
+    {
+      "inside": 0.26,
+      "outside": 0.37,
+      "pkt_rec": 61.06,
+      "nov_pkt_rec": 57.92,
+      "chn_rec": 57.96,
+      "pkt_div": 15.62,
+      "chn_div": 20.33
+    },
+    {
+      "inside": 0.26,
+      "outside": 0.38,
+      "pkt_rec": 61.04,
+      "nov_pkt_rec": 57.9,
+      "chn_rec": 57.95,
+      "pkt_div": 15.63,
+      "chn_div": 20.73
+    },
+    {
+      "inside": 0.27,
+      "outside": 0.35,
+      "pkt_rec": 61.14,
+      "nov_pkt_rec": 58.06,
+      "chn_rec": 58.05,
+      "pkt_div": 15.12,
+      "chn_div": 19.47
+    },
+    {
+      "inside": 0.27,
+      "outside": 0.36,
+      "pkt_rec": 61.04,
+      "nov_pkt_rec": 58.04,
+      "chn_rec": 58.01,
+      "pkt_div": 15.33,
+      "chn_div": 19.88
+    },
+    {
+      "inside": 0.27,
+      "outside": 0.37,
+      "pkt_rec": 60.99,
+      "nov_pkt_rec": 57.89,
+      "chn_rec": 57.95,
+      "pkt_div": 15.76,
+      "chn_div": 20.33
+    },
+    {
+      "inside": 0.27,
+      "outside": 0.38,
+      "pkt_rec": 61.02,
+      "nov_pkt_rec": 57.86,
+      "chn_rec": 57.94,
+      "pkt_div": 15.83,
+      "chn_div": 20.75
+    }
+  ],
+  "selected_sg_8p2_cal": {
+    "inside": 0.26,
+    "outside": 0.37,
+    "rounds": 8,
+    "refine_rounds": 2,
+    "remask_frac": 0.2,
+    "shell_bonus": -0.15,
+    "conf_mode": "margin",
+    "schedule": "ramp15",
+    "spatial_r_cut": 7.0,
+    "remask_mode": "early_first",
+    "remask_no_repeat": true,
+    "remask_spatial": true
+  }
+}

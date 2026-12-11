@@ -154,6 +154,12 @@ def test_decoding_presets_json_matches_builtins():
         assert loaded[name].refine_rounds == preset.refine_rounds
         assert loaded[name].shell_bonus == preset.shell_bonus
         assert loaded[name].use_bf16 == preset.use_bf16
+        assert loaded[name].conf_mode == preset.conf_mode
+        assert loaded[name].schedule == preset.schedule
+        assert loaded[name].spatial_r_cut == preset.spatial_r_cut
+        assert loaded[name].remask_mode == preset.remask_mode
+        assert loaded[name].remask_no_repeat == preset.remask_no_repeat
+        assert loaded[name].remask_spatial == preset.remask_spatial
 
 
 def test_v3_sampling_determinism_and_optional_cuda_bf16(synthetic_record):
@@ -245,3 +251,59 @@ def test_v3_fixed_tokens_inpainting_contract(synthetic_record):
     )
     for p in fixed_pos:
         assert torch.all(out_alt[:, p] == alt_s[p])
+
+
+def test_v3_spatial_gibbs_remdm_decoding_and_inpainting(synthetic_record):
+    from ligandchorus.infer import infer_record
+
+    device = torch.device("cpu")
+    model = build_tiny_v3_stage2(device).eval()
+    feat = structure_to_feature_dict(synthetic_record, device, include_ctx48=True)
+    enc = model.encode(feat)
+    design = feat["mask"].bool()
+    ca = feat["X"][:, :, 1, :]
+
+    # 1. Default kwargs remain strictly backward-compatible and deterministic
+    base_a = model.sample_v2(enc, feat["mask"], design, samples=4, rounds=4, refine_rounds=2, seed=55)
+    base_b = model.sample_v2(
+        enc, feat["mask"], design, samples=4, rounds=4, refine_rounds=2, seed=55,
+        conf_mode="max_p", schedule="linear", spatial_r_cut=0.0,
+        remask_mode="stale", remask_no_repeat=False, remask_spatial=False, ca_coords=ca,
+    )
+    assert torch.equal(base_a, base_b)
+
+    # 2. Spatial-NMS unit invariant: touching residues (< 7A) are repelled when independent set fits quota
+    score = torch.tensor([[1.0, 0.99, 0.50, 0.40]])
+    eligible = torch.tensor([[True, True, True, True]])
+    adj = torch.tensor([
+        [0.0, 1.0, 0.0, 0.0],
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+    ])
+    picked = model.base._select_spatial_nms(score, eligible, adj, quota=2, penalty=10.0)
+    assert picked[0].tolist() == [True, False, True, False]
+
+    # 3. Registered `v3_m5_sg_8p2` preset works end-to-end (unconditional + fixed-anchor inpainting)
+    assert "v3_m5_sg_8p2" in BUILTIN_PRESETS
+    sg_preset = BUILTIN_PRESETS["v3_m5_sg_8p2"]
+    assert sg_preset.conf_mode == "margin"
+    assert sg_preset.schedule == "ramp15"
+    assert sg_preset.spatial_r_cut == 7.0
+    assert sg_preset.remask_mode == "early_first"
+    assert sg_preset.remask_no_repeat is True
+    assert sg_preset.remask_spatial is True
+
+    out_a = infer_record(model, "v3_stage2", synthetic_record, device, sg_preset, samples=4, seed=99)
+    out_b = infer_record(model, "v3_stage2", synthetic_record, device, sg_preset, samples=4, seed=99)
+    assert torch.equal(out_a, out_b)
+    assert out_a.shape == (4, synthetic_record["X"].shape[0])
+    assert int(out_a.min()) >= 0 and int(out_a.max()) < 20
+
+    fixed_pos = [0, 4, 8]
+    out_fix = infer_record(
+        model, "v3_stage2", synthetic_record, device, sg_preset, samples=4, seed=99, fixed_positions=fixed_pos
+    )
+    nat_s = torch.as_tensor(synthetic_record["S"], dtype=torch.long)
+    for p in fixed_pos:
+        assert torch.all(out_fix[:, p] == nat_s[p])

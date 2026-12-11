@@ -61,6 +61,12 @@ def resolve_decoding_config(
         shell_bonus=base.shell_bonus if shell_bonus is None else shell_bonus,
         use_bf16=base.use_bf16 if use_bf16 is None else use_bf16,
         description=base.description,
+        conf_mode=base.conf_mode,
+        schedule=base.schedule,
+        spatial_r_cut=base.spatial_r_cut,
+        remask_mode=base.remask_mode,
+        remask_no_repeat=base.remask_no_repeat,
+        remask_spatial=base.remask_spatial,
     )
 
 
@@ -114,6 +120,14 @@ def infer_record(
         )
         if kind in ("v3_stage1", "v3_stage2"):
             kwargs["use_bf16"] = preset.use_bf16
+            kwargs["conf_mode"] = preset.conf_mode
+            kwargs["schedule"] = preset.schedule
+            kwargs["spatial_r_cut"] = preset.spatial_r_cut
+            kwargs["remask_mode"] = preset.remask_mode
+            kwargs["remask_no_repeat"] = preset.remask_no_repeat
+            kwargs["remask_spatial"] = preset.remask_spatial
+            if preset.spatial_r_cut > 0.0 or preset.remask_spatial:
+                kwargs["ca_coords"] = features["X"][:, :, 1, :]
             if ft is not None:
                 kwargs["fixed_tokens"] = ft
         return model.sample_v2(encoded, mask, design, **kwargs)

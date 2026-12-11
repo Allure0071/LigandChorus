@@ -1,0 +1,250 @@
+{
+  "checkpoint": "/data_raid2/lyzhao/v3_m5_posttrain_20261206/v3_stage2_m5_onpolicy/v3_stage2_m5_last.pt",
+  "self_loop_diagnostic": {
+    "stale_p_rounds_1_to_7": 0.8614,
+    "stale_p_round_last": 0.2105,
+    "birth_p_rounds_1_to_4": 0.8524,
+    "birth_p_round_last": 0.2105,
+    "ref1_from_last_round_pct": 61.483,
+    "ref1_from_early_half_pct": 5.1525,
+    "ref1_ref2_overlap_pct": 99.4225
+  },
+  "stage_a_141": {
+    "01_base_warm_8p2": {
+      "elapsed_s": 38.7,
+      "pkt_div": 17.07,
+      "chn_div": 22.88,
+      "enz81_pkt": 56.9,
+      "enz81_chn": 54.02,
+      "post12_pkt": 57.08,
+      "nonenz60_pkt": 59.07,
+      "mcsa_nm21": 68.45
+    },
+    "02_base_co_8p2": {
+      "elapsed_s": 38.7,
+      "pkt_div": 17.24,
+      "chn_div": 22.78,
+      "enz81_pkt": 56.42,
+      "enz81_chn": 54.03,
+      "post12_pkt": 56.9,
+      "nonenz60_pkt": 59.26,
+      "mcsa_nm21": 67.14
+    },
+    "03_margin_warm_8p2": {
+      "elapsed_s": 38.8,
+      "pkt_div": 16.34,
+      "chn_div": 21.44,
+      "enz81_pkt": 56.39,
+      "enz81_chn": 54.14,
+      "post12_pkt": 57.09,
+      "nonenz60_pkt": 59.54,
+      "mcsa_nm21": 63.45
+    },
+    "04_entropy_warm_8p2": {
+      "elapsed_s": 38.7,
+      "pkt_div": 19.56,
+      "chn_div": 24.53,
+      "enz81_pkt": 56.59,
+      "enz81_chn": 54.03,
+      "post12_pkt": 56.16,
+      "nonenz60_pkt": 58.96,
+      "mcsa_nm21": 61.9
+    },
+    "05_birthp_norep_8p2": {
+      "elapsed_s": 38.7,
+      "pkt_div": 16.03,
+      "chn_div": 20.32,
+      "enz81_pkt": 56.77,
+      "enz81_chn": 54.48,
+      "post12_pkt": 57.51,
+      "nonenz60_pkt": 59.95,
+      "mcsa_nm21": 66.43
+    },
+    "06_early_ref_8p2": {
+      "elapsed_s": 38.7,
+      "pkt_div": 14.31,
+      "chn_div": 19.97,
+      "enz81_pkt": 57.13,
+      "enz81_chn": 54.48,
+      "post12_pkt": 56.86,
+      "nonenz60_pkt": 59.88,
+      "mcsa_nm21": 65.71
+    },
+    "07_spnms_birthp_8p2": {
+      "elapsed_s": 46.0,
+      "pkt_div": 16.69,
+      "chn_div": 20.6,
+      "enz81_pkt": 55.91,
+      "enz81_chn": 54.31,
+      "post12_pkt": 56.21,
+      "nonenz60_pkt": 59.72,
+      "mcsa_nm21": 63.93
+    },
+    "08_mrg_spnms_gb_8p2": {
+      "elapsed_s": 46.0,
+      "pkt_div": 16.27,
+      "chn_div": 19.58,
+      "enz81_pkt": 56.4,
+      "enz81_chn": 54.43,
+      "post12_pkt": 54.98,
+      "nonenz60_pkt": 59.79,
+      "mcsa_nm21": 66.43
+    },
+    "09_ramp_mrg_sp_8p2": {
+      "elapsed_s": 45.7,
+      "pkt_div": 16.91,
+      "chn_div": 19.86,
+      "enz81_pkt": 56.5,
+      "enz81_chn": 54.43,
+      "post12_pkt": 56.64,
+      "nonenz60_pkt": 59.92,
+      "mcsa_nm21": 66.07
+    },
+    "10_mrg_sp_gb_8p4": {
+      "elapsed_s": 56.2,
+      "pkt_div": 18.91,
+      "chn_div": 22.19,
+      "enz81_pkt": 55.85,
+      "enz81_chn": 54.2,
+      "post12_pkt": 55.93,
+      "nonenz60_pkt": 59.32,
+      "mcsa_nm21": 65.12
+    },
+    "11_base_strict_3p1": {
+      "elapsed_s": 16.9,
+      "pkt_div": 16.97,
+      "chn_div": 21.96,
+      "enz81_pkt": 56.55,
+      "enz81_chn": 54.03,
+      "post12_pkt": 55.61,
+      "nonenz60_pkt": 59.94,
+      "mcsa_nm21": 65.83
+    },
+    "12_mrg_sp_gb_3p1": {
+      "elapsed_s": 21.8,
+      "pkt_div": 17.56,
+      "chn_div": 23.16,
+      "enz81_pkt": 55.72,
+      "enz81_chn": 53.89,
+      "post12_pkt": 54.51,
+      "nonenz60_pkt": 59.07,
+      "mcsa_nm21": 59.88
+    },
+    "13_ramp_mrg_sp_3p2": {
+      "elapsed_s": 26.5,
+      "pkt_div": 19.25,
+      "chn_div": 24.05,
+      "enz81_pkt": 56.51,
+      "enz81_chn": 53.87,
+      "post12_pkt": 54.19,
+      "nonenz60_pkt": 59.6,
+      "mcsa_nm21": 62.86
+    }
+  },
+  "evo4_25": {
+    "01_base_warm_8p2": {
+      "vespag_w": -1.7122,
+      "prosst_3d": -2.1937,
+      "esm3_3d": -1.4028,
+      "thermo_total": -18.66,
+      "thermo_pocket": -1.51,
+      "thermo_scaffold": -17.15
+    },
+    "02_base_co_8p2": {
+      "vespag_w": -1.7132,
+      "prosst_3d": -2.2107,
+      "esm3_3d": -1.402,
+      "thermo_total": -18.53,
+      "thermo_pocket": -1.46,
+      "thermo_scaffold": -17.07
+    },
+    "03_margin_warm_8p2": {
+      "vespag_w": -1.7132,
+      "prosst_3d": -2.1984,
+      "esm3_3d": -1.3845,
+      "thermo_total": -18.41,
+      "thermo_pocket": -1.42,
+      "thermo_scaffold": -16.99
+    },
+    "04_entropy_warm_8p2": {
+      "vespag_w": -1.7133,
+      "prosst_3d": -2.2208,
+      "esm3_3d": -1.4212,
+      "thermo_total": -18.63,
+      "thermo_pocket": -1.46,
+      "thermo_scaffold": -17.16
+    },
+    "05_birthp_norep_8p2": {
+      "vespag_w": -1.7171,
+      "prosst_3d": -2.1947,
+      "esm3_3d": -1.3963,
+      "thermo_total": -17.87,
+      "thermo_pocket": -1.54,
+      "thermo_scaffold": -16.33
+    },
+    "06_early_ref_8p2": {
+      "vespag_w": -1.7183,
+      "prosst_3d": -2.1803,
+      "esm3_3d": -1.3751,
+      "thermo_total": -17.85,
+      "thermo_pocket": -1.47,
+      "thermo_scaffold": -16.37
+    },
+    "07_spnms_birthp_8p2": {
+      "vespag_w": -1.7166,
+      "prosst_3d": -2.1813,
+      "esm3_3d": -1.3566,
+      "thermo_total": -18.26,
+      "thermo_pocket": -1.41,
+      "thermo_scaffold": -16.85
+    },
+    "08_mrg_spnms_gb_8p2": {
+      "vespag_w": -1.7145,
+      "prosst_3d": -2.1745,
+      "esm3_3d": -1.3475,
+      "thermo_total": -17.81,
+      "thermo_pocket": -1.47,
+      "thermo_scaffold": -16.33
+    },
+    "09_ramp_mrg_sp_8p2": {
+      "vespag_w": -1.7124,
+      "prosst_3d": -2.1612,
+      "esm3_3d": -1.3473,
+      "thermo_total": -17.65,
+      "thermo_pocket": -1.48,
+      "thermo_scaffold": -16.17
+    },
+    "10_mrg_sp_gb_8p4": {
+      "vespag_w": -1.7139,
+      "prosst_3d": -2.1655,
+      "esm3_3d": -1.3462,
+      "thermo_total": -17.95,
+      "thermo_pocket": -1.41,
+      "thermo_scaffold": -16.54
+    },
+    "11_base_strict_3p1": {
+      "vespag_w": -1.7171,
+      "prosst_3d": -2.2039,
+      "esm3_3d": -1.4116,
+      "thermo_total": -18.03,
+      "thermo_pocket": -1.55,
+      "thermo_scaffold": -16.48
+    },
+    "12_mrg_sp_gb_3p1": {
+      "vespag_w": -1.7151,
+      "prosst_3d": -2.189,
+      "esm3_3d": -1.3801,
+      "thermo_total": -18.44,
+      "thermo_pocket": -1.44,
+      "thermo_scaffold": -17.0
+    },
+    "13_ramp_mrg_sp_3p2": {
+      "vespag_w": -1.7146,
+      "prosst_3d": -2.1807,
+      "esm3_3d": -1.3744,
+      "thermo_total": -17.91,
+      "thermo_pocket": -1.59,
+      "thermo_scaffold": -16.32
+    }
+  }
+}

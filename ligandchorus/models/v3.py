@@ -213,6 +213,31 @@ class LigandChorusV3Base(nn.Module):
                     h_E = eu(h_V, h_E, E_idx, mask)
         return self.W_out(h_V)
 
+    @staticmethod
+    def _select_spatial_nms(
+        score: torch.Tensor,
+        eligible: torch.Tensor,
+        adj_f: torch.Tensor,
+        quota: int,
+        penalty: float = 10.0,
+    ) -> torch.Tensor:
+        """Vectorized greedy 3D Spatial-NMS selection repelling contacting neighbors within a round."""
+        S = score.shape[0]
+        if quota <= 0:
+            return torch.zeros_like(eligible)
+        elig_cnt = int(eligible[0].sum().item())
+        if quota >= elig_cnt:
+            return eligible.clone()
+        chosen = torch.zeros_like(eligible)
+        cur = score.masked_fill(~eligible, -1e9).clone()
+        s_idx = torch.arange(S, device=score.device)
+        for _ in range(quota):
+            idx = cur.argmax(dim=-1)
+            chosen[s_idx, idx] = True
+            cur[s_idx, idx] = -1e9
+            cur.sub_(adj_f[idx] * penalty)
+        return chosen & eligible
+
     @torch.inference_mode()
     def sample_v2(
         self,
@@ -230,8 +255,20 @@ class LigandChorusV3Base(nn.Module):
         seed: int = 0,
         use_bf16: bool = False,
         fixed_tokens: torch.Tensor | None = None,
+        conf_mode: str = "max_p",
+        schedule: str = "linear",
+        spatial_r_cut: float = 0.0,
+        remask_mode: str = "stale",
+        remask_no_repeat: bool = False,
+        remask_spatial: bool = False,
+        ca_coords: torch.Tensor | None = None,
     ) -> torch.Tensor:
-        """Iterative parallel unmasking + confidence-guided remask polish (optional CUDA BF16 & Inpainting)."""
+        """Iterative parallel unmasking + confidence-guided / Spatial-Gibbs ReMDM polish.
+
+        With default kwargs (`conf_mode="max_p"`, `schedule="linear"`, `spatial_r_cut=0.0`,
+        `remask_mode="stale"`, `remask_no_repeat=False`, `remask_spatial=False`), executes the
+        exact original `sample_v2` decoding trajectory bit-for-bit.
+        """
         h_V, h_E, E_idx, vcb_emb, shell = encoded
         device = h_V.device
         gen = torch.Generator(device=device).manual_seed(seed)
@@ -246,10 +283,18 @@ class LigandChorusV3Base(nn.Module):
         mask_exp = mask.expand(samples, -1)
         design_exp = design.expand(samples, -1)
         L_des = design_exp.sum(-1)
+        L_des_int = int(L_des[0].item())
         L_mask = mask_exp.bool().sum(-1).clamp_min(1).float()
 
         temp = torch.where(shell[0], inside, outside)[None, :, None]
         priority_bonus = shell.float() * shell_bonus
+
+        adj_f = None
+        if (spatial_r_cut > 0.0 or remask_spatial) and ca_coords is not None:
+            rc = spatial_r_cut if spatial_r_cut > 0.0 else 7.0
+            ca = ca_coords[0].to(device=device, dtype=torch.float32) if ca_coords.dim() == 3 else ca_coords.to(device=device, dtype=torch.float32)
+            dmat = torch.cdist(ca, ca)
+            adj_f = ((dmat < rc) & (dmat > 1e-4)).float()
 
         amp_ctx = (
             torch.autocast(device_type=device.type, dtype=torch.bfloat16)
@@ -266,6 +311,10 @@ class LigandChorusV3Base(nn.Module):
                 ft = ft.unsqueeze(0)
             state = torch.where(fixed_mask, ft.expand(samples, -1), state)
 
+        track_birth = remask_mode != "stale"
+        birth_p = torch.ones((samples, mask.shape[1]), device=device, dtype=torch.float32) if track_birth else None
+        birth_round = torch.zeros((samples, mask.shape[1]), device=device, dtype=torch.long) if track_birth else None
+
         last_probs = None
         for r in range(1, rounds + 1):
             known_des = design_exp & state.ne(self.mask_token)
@@ -276,23 +325,70 @@ class LigandChorusV3Base(nn.Module):
             with amp_ctx:
                 logits = self.decode(enc_exp, mask_exp, state, clock).float()
             probs = logits.softmax(-1)
-            conf = probs.amax(-1) + priority_bonus
+            if conf_mode == "margin":
+                top2 = probs.topk(2, dim=-1).values
+                raw_conf = top2[..., 0] - top2[..., 1]
+            elif conf_mode == "neg_entropy":
+                ent = -(probs * probs.clamp_min(1e-9).log()).sum(-1)
+                raw_conf = -ent / math.log(20.0)
+            else:
+                raw_conf = probs.amax(-1)
+            conf = raw_conf + priority_bonus
             pending = design_exp & ~known_des
-            ranks = conf.masked_fill(~pending, -1e9).argsort(dim=-1, descending=True, stable=True).argsort(dim=-1)
-            target_known = (r * L_des + rounds - 1) // rounds
-            quota = (target_known - known_des.sum(-1)).clamp_min(0)
-            fill = pending & (ranks < quota[:, None])
+
+            if schedule == "ramp15" and r < rounds:
+                target_known_int = max(r, int(round(((float(r) / float(rounds)) ** 1.5) * L_des_int)))
+                quota_int = max(0, target_known_int - int(known_des[0].sum().item()))
+                quota = torch.full_like(L_des, quota_int)
+            else:
+                target_known = (r * L_des + rounds - 1) // rounds
+                quota = (target_known - known_des.sum(-1)).clamp_min(0)
+                quota_int = int(quota[0].item())
+
+            if spatial_r_cut > 0.0 and adj_f is not None and r < rounds:
+                fill = self._select_spatial_nms(conf, pending, adj_f, quota_int, penalty=10.0)
+            else:
+                ranks = conf.masked_fill(~pending, -1e9).argsort(dim=-1, descending=True, stable=True).argsort(dim=-1)
+                fill = pending & (ranks < quota[:, None])
+
             if fill.any():
                 weights = (logits / temp).softmax(-1)
                 state = state.clone()
                 state[fill] = torch.multinomial(weights[fill], 1, generator=gen).flatten()
+                if track_birth:
+                    samp_p = probs.gather(-1, state.clamp_max(19).unsqueeze(-1)).squeeze(-1)
+                    birth_p = torch.where(fill, samp_p, birth_p)
+                    birth_round = torch.where(fill, torch.full_like(birth_round, r), birth_round)
             last_probs = probs
 
+        already_refined = torch.zeros_like(design_exp) if remask_no_repeat else None
         for _ in range(refine_rounds):
-            chosen_p = last_probs.gather(-1, state.clamp_max(19).unsqueeze(-1)).squeeze(-1)
             k_remask = (L_des.float() * remask_frac).round().long().clamp_min(1)
-            ranks = chosen_p.masked_fill(~design_exp, 2.0).argsort(dim=-1, descending=False, stable=True).argsort(dim=-1)
-            to_remask = design_exp & (ranks < k_remask[:, None])
+            k_remask_int = int(k_remask[0].item())
+            if remask_mode == "stale" and not remask_no_repeat and not remask_spatial:
+                chosen_p = last_probs.gather(-1, state.clamp_max(19).unsqueeze(-1)).squeeze(-1)
+                ranks = chosen_p.masked_fill(~design_exp, 2.0).argsort(dim=-1, descending=False, stable=True).argsort(dim=-1)
+                to_remask = design_exp & (ranks < k_remask[:, None])
+            else:
+                if remask_mode == "stale":
+                    chosen_p = last_probs.gather(-1, state.clamp_max(19).unsqueeze(-1)).squeeze(-1)
+                    remask_score = -chosen_p
+                else:
+                    remask_score = -birth_p
+                    if remask_mode == "early_first":
+                        remask_score = remask_score - 0.40 * (birth_round.float() / float(max(rounds, 1)))
+                eligible = (design_exp & ~already_refined) if already_refined is not None else design_exp
+                if already_refined is not None and int(eligible[0].sum().item()) < k_remask_int:
+                    already_refined.zero_()
+                    eligible = design_exp
+                if remask_spatial and adj_f is not None:
+                    to_remask = self._select_spatial_nms(remask_score, eligible, adj_f, k_remask_int, penalty=10.0)
+                else:
+                    ranks = remask_score.masked_fill(~eligible, -1e9).argsort(dim=-1, descending=True, stable=True).argsort(dim=-1)
+                    to_remask = eligible & (ranks < k_remask[:, None])
+                if already_refined is not None:
+                    already_refined = already_refined | to_remask
+
             masked_state = state.masked_fill(to_remask, self.mask_token)
             if has_fixed:
                 known_frac = (mask_exp.bool() & masked_state.ne(self.mask_token)).sum(-1).float() / L_mask
@@ -300,10 +396,14 @@ class LigandChorusV3Base(nn.Module):
                 known_frac = (design_exp & ~to_remask).sum(-1).float() / L_des.clamp_min(1).float()
             with amp_ctx:
                 logits1 = self.decode(enc_exp, mask_exp, masked_state, known_frac).float()
+            probs1 = logits1.softmax(-1)
             weights = (logits1 / temp).softmax(-1)
             state = state.clone()
             state[to_remask] = torch.multinomial(weights[to_remask], 1, generator=gen).flatten()
-            last_probs = logits1.softmax(-1)
+            if track_birth:
+                new_p = probs1.gather(-1, state.clamp_max(19).unsqueeze(-1)).squeeze(-1)
+                birth_p = torch.where(to_remask, new_p, birth_p)
+            last_probs = probs1
         return state
 
 

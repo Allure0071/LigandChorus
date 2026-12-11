@@ -24,6 +24,12 @@ class DecodingPreset:
     shell_bonus: float = 0.0
     use_bf16: bool = False
     description: str = ""
+    conf_mode: str = "max_p"
+    schedule: str = "linear"
+    spatial_r_cut: float = 0.0
+    remask_mode: str = "stale"
+    remask_no_repeat: bool = False
+    remask_spatial: bool = False
 
 
 BUILTIN_PRESETS: dict[str, DecodingPreset] = {
@@ -66,6 +72,13 @@ BUILTIN_PRESETS: dict[str, DecodingPreset] = {
         name="v3_m5_co_8p2", inside=0.26, outside=0.32, rounds=8, refine_rounds=2,
         shell_bonus=0.0, use_bf16=True,
         description="V3-M5 co-generation 8+2 mode with >AR diversity (Protenix-ISM scTM 0.9267 / scRMSD 1.999A / ipTM 0.7544 / post-LMPNN 57.44%)",
+    ),
+    "v3_m5_sg_8p2": DecodingPreset(
+        name="v3_m5_sg_8p2", inside=0.26, outside=0.37, rounds=8, refine_rounds=2,
+        shell_bonus=-0.15, use_bf16=True,
+        conf_mode="margin", schedule="ramp15", spatial_r_cut=7.0,
+        remask_mode="early_first", remask_no_repeat=True, remask_spatial=True,
+        description="V3-M5 zero-retrain Self-Loop-Free 3D Spatial-NMS Block-Gibbs ReMDM 8+2 (val_v3 calibrated, >AR diversity; Road A scTM 0.9291 / scRMSD 1.893A / pktG 1.307A / pktL 0.739A; 70-fam Road B-1 8/8 win over base 8+2)",
     ),
     "v23_m5_8p2": DecodingPreset(
         name="v23_m5_8p2", inside=0.31, outside=0.46, rounds=8, refine_rounds=2,

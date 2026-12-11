@@ -1,0 +1,43 @@
+{
+  "n_total_pockets": 1145,
+  "n_qc_pass": 1058,
+  "qc_pass_rate": 0.924,
+  "n_raw_pairs": 839,
+  "n_pareto_pairs": 773,
+  "pareto_keep_pct": 92.13,
+  "n_unique_enzymes_pareto": 181,
+  "median_dG_gain": 14.89,
+  "per_modality": {
+    "catalytic_metal": {
+      "total": 251,
+      "qc_pass": 228,
+      "pairs_raw": 215,
+      "pairs_pareto": 199
+    },
+    "covalent": {
+      "total": 279,
+      "qc_pass": 269,
+      "pairs_raw": 152,
+      "pairs_pareto": 136
+    },
+    "multi_ligand": {
+      "total": 43,
+      "qc_pass": 27,
+      "pairs_raw": 27,
+      "pairs_pareto": 26
+    },
+    "organic_small_mol": {
+      "total": 488,
+      "qc_pass": 451,
+      "pairs_raw": 373,
+      "pairs_pareto": 340
+    },
+    "short_peptide": {
+      "total": 84,
+      "qc_pass": 83,
+      "pairs_raw": 72,
+      "pairs_pareto": 72
+    }
+  },
+  "total_wall_s": 846.7
+}

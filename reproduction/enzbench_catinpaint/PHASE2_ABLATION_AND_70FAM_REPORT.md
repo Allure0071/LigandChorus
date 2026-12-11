@@ -9,7 +9,7 @@
 
 1. **正式锁定论文主模型 = `V3-M5 (3+1)`**：在 **70 个完全独立酶家族**（`EnzBench-Dev 30` + 新建外部 `EnzBench-CatInpaint-v1 40`，每条件 `K=4` 共 280 个 True-Holo Protenix-Mini-ISM 复合物）上，`V3-M5 (3+1 Locked)` 的催化严格通过率 **`pass_catalytic_strict = 55.0%`**，显著胜过 `Official LigandMPNN (AR 0.10)`（`47.9%`，**`+7.14 pp*`**, 95% CI `[+2.14, +12.50]`）与原版 `Stage 2 (50k)`（`48.6%`，**`+6.43 pp*`**），锁核增益 `L − U` 四项同时 `p < 0.05` 显著（`mBB -0.080 Å*`, `mCB -0.116 Å*`, `ligR -0.326 Å*`, `catS +6.79 pp*`），直接 DiD 胜过官方 **`+7.86 pp*`**，且速度仍快 **~8.7 倍**。
 2. **48 原子 `CatalyticShellAdapter` 消融证实有效**：同起点 50k 严格控制消融（`Stage 2` vs `Stage 2-NoAdapter`）证明适配器在干净晶体阶段（Phase 2B）净贡献 `val_v3` 总口袋 **`+0.63 pp`**、新家族 **`+0.57 pp`**、金属 **`+1.39 pp`**、短肽 **`+1.45 pp`**、多配体 **`+1.32~+1.70 pp`**。
-3. **`Stage 2-V3.1 (100k)` 明确界定纯 SFT 边界**：加入 100% 真实催化核锚定训练并温和放大门控至 `0.0742`（3.4 倍）后，序列侧（Dev-35 锁核非锚点口袋 `60.27%`，`+2.80 pp` vs 旧 Stage 2；CatInpaint-48 二壳极性 `86.12%`，`+1.98 pp`）与纯 SFT 锁核通过率（`48.6% → 51.4%`）均有提升，但 70 家族 3D 回折显示 `scTM` 显著下滑（`-0.0091*`），且 `pktG / mBB / mCB` 三项均显著落后于 `V3-M5`。这证明 **“温和门控局部适配 + On-Policy 结构感知后训练（`V3-M5`）”** 才是突破纯 SFT 天花板的关键。
+3. **`Stage 2-V3.1 (100k)` 与正宗 On-Policy `V3.1-M5` 完整 2×2 消融**：加入 100% 真实催化核锚定训练并温和放大门控至 `0.0742`（3.4 倍）后，序列侧与纯 SFT 锁核通过率（`48.6% → 51.4%`）均有提升，但 `scTM` 显著下滑（`-0.0091*`）。即使为 `V3.1` 补跑完全对等的正宗 On-Policy M5（`773` 对全新 OrbMol+ALPB+Pareto 偏好对 + 800 步 GRPO/QM-DPO），`V3.1-M5` 虽修回了部分 `scTM`（`0.9168 → 0.9228`）并将无碰撞率抬到 `77.5%`，但在 70 独立家族上仍全面落后于原版 **`V3-M5`**（`pktG +0.126 Å*`, `mCB +0.187 Å*`, `ligR +0.339 Å*`, `catS 48.6% vs 55.0%`）。这证明 **“温和门控 50k 局部适配（保留充足探索熵）+ On-Policy 结构感知后训练（`V3-M5`）”** 才是突破纯 SFT 天花板的最优组合。
 
 ---
 
@@ -42,8 +42,10 @@
 | 原版 Stage 2 (50k) `[locked]` | 0.9259 | 1.265 | 1.049 | 1.137 | 3.280 | 75.4% | 68.9% | 48.6% |
 | Stage 2-V3.1 (95k) `[unlocked]` | 0.9187 | 1.244 | 1.104 | 1.217 | 3.717 | 76.4% | 68.2% | 50.4% |
 | Stage 2-V3.1 (95k) `[locked]` | 0.9168 | 1.359 | 1.132 | 1.218 | 3.338 | 74.6% | 69.3% | 51.4% |
+| V3.1-M5 (On-Policy, 3+1) `[unlocked]` | 0.9172 | 1.418 | 1.280 | 1.389 | 3.486 | 76.8% | 66.8% | 48.6% |
+| V3.1-M5 (On-Policy, 3+1) `[locked]` | 0.9228 | 1.344 | 1.163 | 1.259 | 3.561 | **77.5%** | 68.9% | 48.6% |
 | V3-M5 (3+1) `[unlocked]` | 0.9209 | 1.267 | 1.082 | 1.187 | 3.549 | 75.0% | 68.6% | 48.2% |
-| **V3-M5 (3+1) `[locked]`** | 0.9255 | **1.218** | **1.001** | **1.071** | 3.222 | **75.4%** | **71.8%** | **55.0%** |
+| **V3-M5 (3+1) `[locked]`** | 0.9255 | **1.218** | **1.001** | **1.071** | 3.222 | 75.4% | **71.8%** | **55.0%** |
 
 - **核心配对检验（`n=70`, Bootstrap 95% CI, `*` 表示 `p < 0.05`）**：
   - `V3-M5 [locked]` vs `Official AR [locked]`：`catS` **`+7.14 pp*`** `[+2.14, +12.50]`
@@ -52,7 +54,9 @@
   - 直接 DiD `(V3-M5_L − V3-M5_U) − (AR_L − AR_U)`：`catS` **`+7.86 pp*`** `[+1.43, +14.29]`
   - `Stage 2-V3.1 [locked]` vs `V3-M5 [locked]`：`pktG +0.141 Å*`, `mBB +0.131 Å*`, `mCB +0.147 Å*`, `catS -3.57 pp`
   - `Stage 2-V3.1 [locked]` vs `Stage 2 (50k) [locked]`：`scTM -0.0091*`, `catS +2.86 pp`
-- **原始报告与脚本**：[`catinpaint_40fam_attribution_report.json`](results/catinpaint_40fam_attribution_report.json)、[`pooled_70fam_v31_report.json`](results/pooled_70fam_v31_report.json)、[`pooled_70fam_v31_stats.py`](../../scripts/pooled_70fam_v31_stats.py)
+  - `V3.1-M5 [locked]` vs `V3-M5 [locked]`（同享正宗 On-Policy M5 1:1 决战）：`pktG +0.126 Å*`, `mCB +0.187 Å*`, `ligR +0.339 Å*`, `mBB +0.162 Å`, `catS -6.43 pp` `[-12.86, +0.00]`
+  - `V3.1-M5 [locked]` vs `Stage 2-V3.1 [locked]`：`scTM +0.0060`, `clash_free +2.86 pp`, `catS -2.86 pp`（锁核增益 `mBB -0.117 Å*`, `mCB -0.131 Å*`）
+- **原始报告与脚本**：[`catinpaint_40fam_attribution_report.json`](results/catinpaint_40fam_attribution_report.json)、[`pooled_70fam_v31_report.json`](results/pooled_70fam_v31_report.json)、[`pooled_70fam_v31_m5_report.json`](results/pooled_70fam_v31_m5_report.json)、[`pooled_70fam_v31_stats.py`](../../scripts/pooled_70fam_v31_stats.py)、[`pooled_70fam_v31_m5_stats.py`](../../scripts/pooled_70fam_v31_m5_stats.py)
 
 ---
 
@@ -89,4 +93,8 @@
   - `val_v3`：`pkt=61.08%`, `chain=58.22%`, `covalent=63.36%`, `multi_ligand=58.14%`, `gate=0.0742`（`last 100k`: `chain=58.25%`, `multi_ligand=58.40%`, `LOO=65.59%`, `gate=0.0761`）；
   - Road B-1 锁核（`3+1`, `seed=20261208`）：Dev-35 非锚点口袋 **`60.27%`**（`+2.80 pp` vs 旧 Stage 2，`div=13.73%`）；CatInpaint-48 二壳极性 **`86.12%`**（`+1.98 pp` vs 旧 Stage 2）。
 - **70 家族 3D 边界结论**：见第 3.2 节，证实纯 SFT 大开度门控+长步数会引入局部过拟合导致 `scTM` 显著下降（`-0.0091*`），不如 `V3-M5`。
-- **脚本与结果**：[`train_v3_stage2_v31.py`](../v3_two_stage/scripts/train_v3_stage2_v31.py)、[`eval_probe_b1_seq.py`](../../scripts/eval_probe_b1_seq.py)、[`stage2_v31_ablation/`](../v3_two_stage/results/stage2_v31_ablation/)
+### 5.3 正宗 On-Policy `V3.1-M5`（1:1 匹配旧 `V3-M5` 协议）
+- **On-Policy 偏好对构建**：从 `V3.1 (95k best_overall)` 自身采样 `1,145` 个 5 模态装填口袋（236 酶），经 24 核 GFN-FF + GFN2-ALPB + GPU OrbMol (OMol25) + VespaG/ThermoMPNN Pareto 门控筛出 **`773`** 对无冲突 On-Policy 偏好对（与旧 `V3-M5` 的 `788` 对完全同量级）。
+- **M5 联合训练**：800 步 / 100 次更新，`lr_ad=2e-5`, `lr_dec=5e-6`, `kl_beta=0.06`, `lambda_qm=0.80`, `sft=0.25`，官方 Encoder 比特级冻结（`kl=0.00222`, `gate=0.0742` 稳定）。
+- **70 家族 3D 终审结论**：见第 3.2 节，证实即使补齐正宗 On-Policy M5，`V3.1-M5` 仍全面落后于原版 **`V3-M5`**，从而彻底锁定 **`V3-M5 (3+1)`** 为最终主模型。
+- **脚本与结果**：[`train_v3_stage2_v31.py`](../v3_two_stage/scripts/train_v3_stage2_v31.py)、[`eval_probe_b1_seq.py`](../../scripts/eval_probe_b1_seq.py)、[`v31_m5_onpolicy_pareto_summary.json`](../v3_two_stage/results/stage2_v31_ablation/v31_m5_onpolicy_pareto_summary.json)、[`v31_m5_protocol.json`](../v3_two_stage/results/stage2_v31_ablation/v31_m5_protocol.json)、[`stage2_v31_ablation/`](../v3_two_stage/results/stage2_v31_ablation/)

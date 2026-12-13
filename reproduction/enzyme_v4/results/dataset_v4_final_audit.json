@@ -1,0 +1,64 @@
+{
+  "elapsed_sec": 247.2,
+  "train_mmap_dir": "/data_raid2/lyzhao/v23_mmap_datasets/train_enzyme_v4_pre202508",
+  "train_count": 39952,
+  "tier1_count": 15733,
+  "tier2_count": 24219,
+  "unified_c30_families": 12021,
+  "modalities": {
+    "catalytic_metal": 3482,
+    "organic_small_mol": 30024,
+    "multi_ligand": 3525,
+    "covalent": 1588,
+    "short_peptide": 1333
+  },
+  "ec1": {
+    "1": 7066,
+    "2": 14410,
+    "3": 12218,
+    "4": 2841,
+    "5": 1672,
+    "6": 1568,
+    "7": 177
+  },
+  "observed_chains_checked": 55569,
+  "strict7_30pct_observed_leaks": 0,
+  "val_infam_95pct_observed_leaks": 0,
+  "t1_post_20250731_count": 0,
+  "t1_missing_date_count": 0,
+  "t2_post_20250731_donor_count": 0,
+  "t2_protected_donor_count": 0,
+  "catalytic_mask_byte_aligned": true,
+  "catalytic_summary": {
+    "covered_entries": 15463,
+    "coverage_rate": 0.387,
+    "catalytic_residues_masked": 39144,
+    "mean_fixed_per_covered": 2.53
+  },
+  "v3_baseline_count_unchanged": 31634,
+  "test_v4_general_93": {
+    "count": 93,
+    "subsets": {
+      "T1-Holdout-V3": 81,
+      "T1-RareSupplement-V4": 12
+    },
+    "modalities": {
+      "organic_small_mol": 20,
+      "multi_ligand": 20,
+      "catalytic_metal": 16,
+      "covalent": 17,
+      "short_peptide": 20
+    },
+    "ec1": {
+      "1": 14,
+      "2": 15,
+      "3": 14,
+      "4": 11,
+      "5": 11,
+      "6": 10,
+      "7": 18
+    },
+    "all_input_files_verified": true
+  },
+  "leak_examples_if_any": []
+}

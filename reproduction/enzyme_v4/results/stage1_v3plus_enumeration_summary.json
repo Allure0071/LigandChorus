@@ -1,0 +1,70 @@
+{
+  "elapsed_sec": 483.3,
+  "existing_v3": {
+    "total": 31634,
+    "tier1": 12423,
+    "tier2": 19211,
+    "c30_families_unified_cluster": 8915,
+    "modalities": {
+      "catalytic_metal": 3325,
+      "organic_small_mol": 25048,
+      "multi_ligand": 1567,
+      "covalent": 1450,
+      "short_peptide": 244
+    },
+    "ec1": {
+      "1": 5685,
+      "2": 11284,
+      "3": 9451,
+      "4": 2355,
+      "5": 1297,
+      "6": 1347,
+      "7": 215
+    }
+  },
+  "raw_after_6set_isolation": {
+    "new_t1_isolated": 56267,
+    "new_t2_a_grade_isolated": 30754,
+    "removed_by_6set": 16269
+  },
+  "selected_under_cap10_and_95_le_2": {
+    "new_t1_selected": 6432,
+    "new_t1_modalities": {
+      "short_peptide": 1631,
+      "multi_ligand": 2012,
+      "organic_small_mol": 2445,
+      "covalent": 343,
+      "catalytic_metal": 1
+    },
+    "new_t1_ec1": {
+      "1": 995,
+      "2": 2279,
+      "3": 2289,
+      "4": 320,
+      "5": 193,
+      "6": 192,
+      "7": 164
+    },
+    "new_t1_hq_crown": 2156,
+    "new_t2_a_selected_before_donor": 12995,
+    "new_t2_a_with_25pct_donor_hit": 9505,
+    "new_t2_a_donor_hit_ec1": {
+      "1": 1454,
+      "2": 3550,
+      "3": 3122,
+      "4": 570,
+      "5": 433,
+      "6": 333,
+      "7": 43
+    },
+    "total_c30_families_before_qc": 16610,
+    "brand_new_c30_families_from_new_t1": 1841,
+    "brand_new_rare_t1_c30_families": {
+      "R_union": 1216,
+      "short_peptide": 658,
+      "covalent": 86,
+      "multi_ligand": 522,
+      "ec7": 61
+    }
+  }
+}

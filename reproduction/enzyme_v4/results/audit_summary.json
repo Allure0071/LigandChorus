@@ -1,0 +1,278 @@
+{
+  "baseline": {
+    "v3_train_pdbs": 12425,
+    "planA_pdbs": 47950,
+    "protected_pdbs_union_incl_catinpaint": 1343,
+    "catinpaint_pdbs": 48,
+    "sifts_total_enzyme_pdbs": 142641
+  },
+  "v3_tier1_sifts_ec_relabel_to_ec7": {
+    "count": 5,
+    "old_ec1_breakdown": {
+      "3": 5
+    },
+    "sample_pdbs": [
+      "3i73",
+      "3ug7",
+      "7x0z",
+      "7x0t",
+      "6zrn"
+    ]
+  },
+  "biolip2_peptide_sifts": {
+    "unique_pdbs": 5391,
+    "sifts_enzyme_pdbs": 5373,
+    "non_protected_enzyme_pdbs": 5312,
+    "net_new_enzyme_pdbs_vs_v3": 4952,
+    "net_new_excluding_planA": 4171,
+    "net_new_ec7_pdbs": 95,
+    "net_new_primary_ec1": {
+      "1": 339,
+      "2": 2178,
+      "3": 2117,
+      "4": 115,
+      "5": 118,
+      "6": 20,
+      "7": 65
+    },
+    "raw_stats": {
+      "total_pep_rows": 47518,
+      "unique_pep_pdbs": 18313,
+      "ec_pep_rows": 12041,
+      "unique_ec_pep_pdbs": 5391,
+      "ec1_row_counts": {
+        "3": 5865,
+        "2": 4227,
+        "6": 249,
+        "4": 296,
+        "5": 456,
+        "1": 799,
+        "7": 149
+      }
+    }
+  },
+  "propedia26_all_sifts": {
+    "unique_pdbs": 20183,
+    "sifts_enzyme_pdbs": 10400,
+    "non_protected_enzyme_pdbs": 10176,
+    "net_new_enzyme_pdbs_vs_v3": 9708,
+    "net_new_excluding_planA": 8668,
+    "net_new_ec7_pdbs": 612,
+    "net_new_primary_ec1": {
+      "1": 684,
+      "2": 4606,
+      "3": 3538,
+      "4": 181,
+      "5": 154,
+      "6": 25,
+      "7": 520
+    },
+    "ec_rows": 41455
+  },
+  "propedia26_pep3_30_pre202508_sifts": {
+    "unique_pdbs": 15360,
+    "sifts_enzyme_pdbs": 7506,
+    "non_protected_enzyme_pdbs": 7442,
+    "net_new_enzyme_pdbs_vs_v3": 7058,
+    "net_new_excluding_planA": 6167,
+    "net_new_ec7_pdbs": 198,
+    "net_new_primary_ec1": {
+      "1": 529,
+      "2": 3289,
+      "3": 2780,
+      "4": 138,
+      "5": 137,
+      "6": 20,
+      "7": 165
+    },
+    "ec_rows_3_30": 19148,
+    "raw_len3_30_pdbs": 15360
+  },
+  "short_peptide_union_net_new_pdbs": {
+    "union_count": 7646,
+    "biolip2_only": 588,
+    "propedia26_only": 2694,
+    "both": 4364
+  },
+  "covpdb2_experimental_covalent": {
+    "unique_pdbs": 5830,
+    "sifts_enzyme_pdbs": 4993,
+    "non_protected_enzyme_pdbs": 4966,
+    "net_new_enzyme_pdbs_vs_v3": 4505,
+    "net_new_excluding_planA": 4103,
+    "net_new_ec7_pdbs": 11,
+    "net_new_primary_ec1": {
+      "1": 131,
+      "2": 1716,
+      "3": 2443,
+      "4": 114,
+      "5": 71,
+      "6": 20,
+      "7": 10
+    },
+    "total_rows": 6230,
+    "enzyme_rows": 5310
+  },
+  "covpdb2_noncovalent_near_cys": {
+    "unique_pdbs": 7008,
+    "sifts_enzyme_pdbs": 4832,
+    "non_protected_enzyme_pdbs": 4797,
+    "net_new_enzyme_pdbs_vs_v3": 4380,
+    "net_new_excluding_planA": 3936,
+    "net_new_ec7_pdbs": 35,
+    "net_new_primary_ec1": {
+      "1": 771,
+      "2": 2461,
+      "3": 871,
+      "4": 110,
+      "5": 65,
+      "6": 72,
+      "7": 30
+    }
+  },
+  "covpdb2_af3": {
+    "total_rows": 6783,
+    "unique_uniprots": 3109,
+    "uniprots_resolved": 2855,
+    "enzyme_uniprots": 1032,
+    "reviewed_enzyme_uniprots": 1029,
+    "enzyme_rows": 2390,
+    "high_conf_enzyme_rows_plddt80_min70_iptm75_cys85": 175,
+    "high_conf_enzyme_uniprots": 152,
+    "enzyme_uniprots_no_pdb_anywhere": 246
+  },
+  "hiqbind_sm": {
+    "unique_pdbs": 17941,
+    "sifts_enzyme_pdbs": 13969,
+    "non_protected_enzyme_pdbs": 13872,
+    "net_new_enzyme_pdbs_vs_v3": 13022,
+    "net_new_excluding_planA": 12117,
+    "net_new_ec7_pdbs": 33,
+    "net_new_primary_ec1": {
+      "1": 2058,
+      "2": 5600,
+      "3": 4070,
+      "4": 871,
+      "5": 243,
+      "6": 148,
+      "7": 32
+    }
+  },
+  "hiqbind_poly_peptide": {
+    "unique_pdbs": 438,
+    "sifts_enzyme_pdbs": 176,
+    "non_protected_enzyme_pdbs": 175,
+    "net_new_enzyme_pdbs_vs_v3": 159,
+    "net_new_excluding_planA": 137,
+    "net_new_ec7_pdbs": 0,
+    "net_new_primary_ec1": {
+      "1": 2,
+      "2": 74,
+      "3": 80,
+      "4": 1,
+      "5": 2
+    }
+  },
+  "openplbind_all": {
+    "unique_pdbs": 4039,
+    "sifts_enzyme_pdbs": 2715,
+    "non_protected_enzyme_pdbs": 2698,
+    "net_new_enzyme_pdbs_vs_v3": 2454,
+    "net_new_excluding_planA": 2348,
+    "net_new_ec7_pdbs": 46,
+    "net_new_primary_ec1": {
+      "1": 293,
+      "2": 1183,
+      "3": 695,
+      "4": 112,
+      "5": 86,
+      "6": 45,
+      "7": 40
+    }
+  },
+  "crown_all": {
+    "unique_pdbs": 81606,
+    "sifts_enzyme_pdbs": 57702,
+    "non_protected_enzyme_pdbs": 57063,
+    "net_new_enzyme_pdbs_vs_v3": 50129,
+    "net_new_excluding_planA": 43748,
+    "net_new_ec7_pdbs": 621,
+    "net_new_primary_ec1": {
+      "1": 10230,
+      "2": 20236,
+      "3": 14199,
+      "4": 2489,
+      "5": 1267,
+      "6": 1193,
+      "7": 515
+    }
+  },
+  "crown_hq_res25_rscc85_pbraw_pass": {
+    "unique_pdbs": 52683,
+    "sifts_enzyme_pdbs": 38111,
+    "non_protected_enzyme_pdbs": 37677,
+    "net_new_enzyme_pdbs_vs_v3": 32674,
+    "net_new_excluding_planA": 28480,
+    "net_new_ec7_pdbs": 95,
+    "net_new_primary_ec1": {
+      "1": 6574,
+      "2": 13506,
+      "3": 8992,
+      "4": 1914,
+      "5": 847,
+      "6": 762,
+      "7": 79
+    }
+  },
+  "spindr_via_crown_plinder": {
+    "unique_pdbs": 17456,
+    "sifts_enzyme_pdbs": 12276,
+    "non_protected_enzyme_pdbs": 12159,
+    "net_new_enzyme_pdbs_vs_v3": 11292,
+    "net_new_excluding_planA": 10397,
+    "net_new_ec7_pdbs": 123,
+    "net_new_primary_ec1": {
+      "1": 499,
+      "2": 6320,
+      "3": 3666,
+      "4": 274,
+      "5": 314,
+      "6": 113,
+      "7": 106
+    }
+  },
+  "plinder_mapped_covalent": {
+    "unique_pdbs": 21113,
+    "sifts_enzyme_pdbs": 11677,
+    "non_protected_enzyme_pdbs": 11585,
+    "net_new_enzyme_pdbs_vs_v3": 10195,
+    "net_new_excluding_planA": 8706,
+    "net_new_ec7_pdbs": 279,
+    "net_new_primary_ec1": {
+      "1": 1229,
+      "2": 2905,
+      "3": 5160,
+      "4": 440,
+      "5": 135,
+      "6": 79,
+      "7": 247
+    }
+  },
+  "plinder_mapped_clean": {
+    "unique_pdbs": 94646,
+    "sifts_enzyme_pdbs": 66634,
+    "non_protected_enzyme_pdbs": 65909,
+    "net_new_enzyme_pdbs_vs_v3": 58299,
+    "net_new_excluding_planA": 49907,
+    "net_new_ec7_pdbs": 1223,
+    "net_new_primary_ec1": {
+      "1": 11259,
+      "2": 23307,
+      "3": 16893,
+      "4": 2853,
+      "5": 1591,
+      "6": 1352,
+      "7": 1044
+    }
+  }
+}

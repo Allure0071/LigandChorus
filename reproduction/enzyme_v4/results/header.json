@@ -1,0 +1,60 @@
+{
+  "count": 39952,
+  "total_residues": 19923116,
+  "total_atoms": 993271,
+  "total_bytes": 1069477047,
+  "file_bytes": {
+    "X.bin": 956309568,
+    "S.bin": 19923116,
+    "residue_mask.bin": 19923116,
+    "chain_labels.bin": 39846232,
+    "loss_mask.bin": 19923116,
+    "Y.bin": 11919252,
+    "Y_t.bin": 993271,
+    "offsets.npy": 639376
+  },
+  "file_sha256": {
+    "X.bin": "f2c17635c8fe4533d8f49001e10c555230ac23610e9f6899a4f87626e6da8934",
+    "S.bin": "512351385a59378b2a18139fd712e7ab5f656e60e0ea24eaec16f353893d26fa",
+    "residue_mask.bin": "cc6b03cb8c60e2a7b8a83e55e8485646f018fe2d6c945deb09da3a7705d2963d",
+    "chain_labels.bin": "eb17bfe3261d36516c0161504517c08b14f57e8c8d32728a2325e2326c99a855",
+    "loss_mask.bin": "0af6c2eecff8c6e2b06ccd07a1a93fc485914aa9d8664974287f42b4b619cda5",
+    "Y.bin": "18bb6188e2c7e0d406328ed5c64c22a3e1867baa628497c8eee3cc963dc978fe",
+    "Y_t.bin": "1787ac445a83cc666b6c7c2960576229056c42d54508c94036b333708d22afc6",
+    "offsets.npy": "2e530cbef4f8bd896a040e64a161c9f909fccd1f16a32f27b3c90ce5e70f2248"
+  },
+  "source": "Enzyme Dataset V4 (pre-2025-08 strict, -CatInpaint190, -Rare12)",
+  "tier1_count": 15733,
+  "tier2_count": 24219,
+  "unified_c30_families": 12021,
+  "post202508_count": 0,
+  "modalities": {
+    "catalytic_metal": 3482,
+    "organic_small_mol": 30024,
+    "multi_ligand": 3525,
+    "covalent": 1588,
+    "short_peptide": 1333
+  },
+  "ec1": {
+    "1": 7066,
+    "2": 14410,
+    "3": 12218,
+    "4": 2841,
+    "5": 1672,
+    "6": 1568,
+    "7": 177
+  },
+  "v3_kept": 29473,
+  "v4_new_kept": 10479,
+  "removed_v3": {
+    "post_20250731_or_nodate_t1": 928,
+    "cat190": 17,
+    "hit_prot7": 60,
+    "v3_t2_bad_donor_cascade": 1175
+  },
+  "removed_new": {
+    "post_20250731_or_nodate_t1": 96,
+    "rare12_fam_or_hit": 27,
+    "new_t2_bad_donor_cascade": 436
+  }
+}

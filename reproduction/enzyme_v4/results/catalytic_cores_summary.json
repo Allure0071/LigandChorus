@@ -1,0 +1,41 @@
+{
+  "elapsed_sec": 46.1,
+  "total_entries": 39952,
+  "covered_entries": 15463,
+  "coverage_rate": 0.387,
+  "total_residues": 19923116,
+  "catalytic_residues_masked": 39144,
+  "mask_bytes": 19923116,
+  "mask_sha256": "c7a0bc11ccc57b2799c41145352b6ee762127c085654ab44624f09d7c9b32aad",
+  "by_tier": {
+    "tier_1": 15733,
+    "tier_2": 24219
+  },
+  "covered_by_tier": {
+    "tier_1": 7805,
+    "tier_2": 7658
+  },
+  "by_modality": {
+    "catalytic_metal": 3482,
+    "organic_small_mol": 30024,
+    "multi_ligand": 3525,
+    "covalent": 1588,
+    "short_peptide": 1333
+  },
+  "covered_by_modality": {
+    "catalytic_metal": 2866,
+    "multi_ligand": 1730,
+    "organic_small_mol": 9328,
+    "covalent": 1362,
+    "short_peptide": 177
+  },
+  "source_counts": {
+    "crystal_metal_coord": 3715,
+    "uniprot_actsite": 9338,
+    "crystal_covalent_anchor": 1310,
+    "biolip_csa": 4243
+  },
+  "mean_fixed_per_covered": 2.53,
+  "dropped_dist_outliers": 21646,
+  "dropped_cap_trimmed": 56
+}

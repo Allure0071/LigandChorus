@@ -27,9 +27,11 @@ class DecodingPreset:
     conf_mode: str = "max_p"
     schedule: str = "linear"
     spatial_r_cut: float = 0.0
+    spatial_scope: str = "all"
     remask_mode: str = "stale"
     remask_no_repeat: bool = False
     remask_spatial: bool = False
+    pocket_remask_bias: float = 0.0
 
 
 BUILTIN_PRESETS: dict[str, DecodingPreset] = {
@@ -79,6 +81,14 @@ BUILTIN_PRESETS: dict[str, DecodingPreset] = {
         conf_mode="margin", schedule="ramp15", spatial_r_cut=7.0,
         remask_mode="early_first", remask_no_repeat=True, remask_spatial=True,
         description="V3-M5 zero-retrain Self-Loop-Free 3D Spatial-NMS Block-Gibbs ReMDM 8+2 (val_v3 calibrated, >AR diversity; Road A scTM 0.9291 / scRMSD 1.893A / pktG 1.307A / pktL 0.739A; 70-fam Road B-1 8/8 win over base 8+2)",
+    ),
+    "v3_m5_psg_8p2": DecodingPreset(
+        name="v3_m5_psg_8p2", inside=0.25, outside=0.37, rounds=8, refine_rounds=2,
+        shell_bonus=-0.15, use_bf16=True,
+        conf_mode="hybrid_margin", schedule="ramp15", spatial_r_cut=7.0,
+        spatial_scope="scaffold_only", remask_mode="early_first",
+        remask_no_repeat=True, remask_spatial=True, pocket_remask_bias=-0.25,
+        description="V3-M5 zero-retrain Pocket-Protected Spatial-Gibbs ReMDM 8+2 (val_v3 calibrated, >AR diversity; Road A Quad-Strict 51.61% #1 / M-CSA 68.45% / mLig 53.85%; 70-fam Road B-1 clashFree 80.7%* #1 / catS 54.3%* vs AR)",
     ),
     "v23_m5_8p2": DecodingPreset(
         name="v23_m5_8p2", inside=0.31, outside=0.46, rounds=8, refine_rounds=2,

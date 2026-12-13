@@ -258,16 +258,19 @@ class LigandChorusV3Base(nn.Module):
         conf_mode: str = "max_p",
         schedule: str = "linear",
         spatial_r_cut: float = 0.0,
+        spatial_scope: str = "all",
         remask_mode: str = "stale",
         remask_no_repeat: bool = False,
         remask_spatial: bool = False,
+        pocket_remask_bias: float = 0.0,
         ca_coords: torch.Tensor | None = None,
     ) -> torch.Tensor:
         """Iterative parallel unmasking + confidence-guided / Spatial-Gibbs ReMDM polish.
 
         With default kwargs (`conf_mode="max_p"`, `schedule="linear"`, `spatial_r_cut=0.0`,
-        `remask_mode="stale"`, `remask_no_repeat=False`, `remask_spatial=False`), executes the
-        exact original `sample_v2` decoding trajectory bit-for-bit.
+        `spatial_scope="all"`, `remask_mode="stale"`, `remask_no_repeat=False`,
+        `remask_spatial=False`, `pocket_remask_bias=0.0`), executes the exact original
+        `sample_v2` decoding trajectory bit-for-bit.
         """
         h_V, h_E, E_idx, vcb_emb, shell = encoded
         device = h_V.device
@@ -286,7 +289,8 @@ class LigandChorusV3Base(nn.Module):
         L_des_int = int(L_des[0].item())
         L_mask = mask_exp.bool().sum(-1).clamp_min(1).float()
 
-        temp = torch.where(shell[0], inside, outside)[None, :, None]
+        shell_b = shell[0].bool()
+        temp = torch.where(shell_b, inside, outside)[None, :, None]
         priority_bonus = shell.float() * shell_bonus
 
         adj_f = None
@@ -294,7 +298,13 @@ class LigandChorusV3Base(nn.Module):
             rc = spatial_r_cut if spatial_r_cut > 0.0 else 7.0
             ca = ca_coords[0].to(device=device, dtype=torch.float32) if ca_coords.dim() == 3 else ca_coords.to(device=device, dtype=torch.float32)
             dmat = torch.cdist(ca, ca)
-            adj_f = ((dmat < rc) & (dmat > 1e-4)).float()
+            adj_mask = (dmat < rc) & (dmat > 1e-4)
+            if spatial_scope == "scaffold_only":
+                non_sh = ~shell_b
+                adj_mask = adj_mask & (non_sh[:, None] & non_sh[None, :])
+            elif spatial_scope == "no_pocket_pair":
+                adj_mask = adj_mask & ~(shell_b[:, None] & shell_b[None, :])
+            adj_f = adj_mask.float()
 
         amp_ctx = (
             torch.autocast(device_type=device.type, dtype=torch.bfloat16)
@@ -328,6 +338,10 @@ class LigandChorusV3Base(nn.Module):
             if conf_mode == "margin":
                 top2 = probs.topk(2, dim=-1).values
                 raw_conf = top2[..., 0] - top2[..., 1]
+            elif conf_mode == "hybrid_margin":
+                top2 = probs.topk(2, dim=-1).values
+                margin = top2[..., 0] - top2[..., 1]
+                raw_conf = torch.where(shell_b[None, :], top2[..., 0], margin)
             elif conf_mode == "neg_entropy":
                 ent = -(probs * probs.clamp_min(1e-9).log()).sum(-1)
                 raw_conf = -ent / math.log(20.0)
@@ -377,6 +391,8 @@ class LigandChorusV3Base(nn.Module):
                     remask_score = -birth_p
                     if remask_mode == "early_first":
                         remask_score = remask_score - 0.40 * (birth_round.float() / float(max(rounds, 1)))
+                    if pocket_remask_bias != 0.0:
+                        remask_score = remask_score + shell.float() * pocket_remask_bias
                 eligible = (design_exp & ~already_refined) if already_refined is not None else design_exp
                 if already_refined is not None and int(eligible[0].sum().item()) < k_remask_int:
                     already_refined.zero_()

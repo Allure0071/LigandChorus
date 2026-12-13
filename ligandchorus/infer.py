@@ -64,9 +64,11 @@ def resolve_decoding_config(
         conf_mode=base.conf_mode,
         schedule=base.schedule,
         spatial_r_cut=base.spatial_r_cut,
+        spatial_scope=base.spatial_scope,
         remask_mode=base.remask_mode,
         remask_no_repeat=base.remask_no_repeat,
         remask_spatial=base.remask_spatial,
+        pocket_remask_bias=base.pocket_remask_bias,
     )
 
 
@@ -123,9 +125,11 @@ def infer_record(
             kwargs["conf_mode"] = preset.conf_mode
             kwargs["schedule"] = preset.schedule
             kwargs["spatial_r_cut"] = preset.spatial_r_cut
+            kwargs["spatial_scope"] = preset.spatial_scope
             kwargs["remask_mode"] = preset.remask_mode
             kwargs["remask_no_repeat"] = preset.remask_no_repeat
             kwargs["remask_spatial"] = preset.remask_spatial
+            kwargs["pocket_remask_bias"] = preset.pocket_remask_bias
             if preset.spatial_r_cut > 0.0 or preset.remask_spatial:
                 kwargs["ca_coords"] = features["X"][:, :, 1, :]
             if ft is not None:

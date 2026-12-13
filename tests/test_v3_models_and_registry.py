@@ -157,9 +157,11 @@ def test_decoding_presets_json_matches_builtins():
         assert loaded[name].conf_mode == preset.conf_mode
         assert loaded[name].schedule == preset.schedule
         assert loaded[name].spatial_r_cut == preset.spatial_r_cut
+        assert loaded[name].spatial_scope == preset.spatial_scope
         assert loaded[name].remask_mode == preset.remask_mode
         assert loaded[name].remask_no_repeat == preset.remask_no_repeat
         assert loaded[name].remask_spatial == preset.remask_spatial
+        assert loaded[name].pocket_remask_bias == preset.pocket_remask_bias
 
 
 def test_v3_sampling_determinism_and_optional_cuda_bf16(synthetic_record):
@@ -307,3 +309,23 @@ def test_v3_spatial_gibbs_remdm_decoding_and_inpainting(synthetic_record):
     nat_s = torch.as_tensor(synthetic_record["S"], dtype=torch.long)
     for p in fixed_pos:
         assert torch.all(out_fix[:, p] == nat_s[p])
+
+    # 4. Registered `v3_m5_psg_8p2` (Pocket-Protected Spatial-Gibbs) works end-to-end & deterministically
+    assert "v3_m5_psg_8p2" in BUILTIN_PRESETS
+    psg_preset = BUILTIN_PRESETS["v3_m5_psg_8p2"]
+    assert psg_preset.conf_mode == "hybrid_margin"
+    assert psg_preset.spatial_scope == "scaffold_only"
+    assert psg_preset.pocket_remask_bias == -0.25
+    assert psg_preset.shell_bonus == -0.15
+
+    psg_a = infer_record(model, "v3_stage2", synthetic_record, device, psg_preset, samples=4, seed=99)
+    psg_b = infer_record(model, "v3_stage2", synthetic_record, device, psg_preset, samples=4, seed=99)
+    assert torch.equal(psg_a, psg_b)
+    assert psg_a.shape == (4, synthetic_record["X"].shape[0])
+    assert int(psg_a.min()) >= 0 and int(psg_a.max()) < 20
+
+    psg_fix = infer_record(
+        model, "v3_stage2", synthetic_record, device, psg_preset, samples=4, seed=99, fixed_positions=fixed_pos
+    )
+    for p in fixed_pos:
+        assert torch.all(psg_fix[:, p] == nat_s[p])

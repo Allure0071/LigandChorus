@@ -1,6 +1,6 @@
-# Self-Loop-Free 3D Spatial-NMS Block-Gibbs ReMDM (`v3_m5_sg_8p2`) 零重训解码报告
+# Self-Loop-Free 3D Spatial-NMS Block-Gibbs ReMDM (`v3_m5_sg_8p2` / `v3_m5_psg_8p2`) 零重训解码报告
 
-> **日期**：2026-12-11
+> **日期**：2026-12-11 ~ 2026-12-13
 > **模型权重**：100% 锁死同一份 `V3-M5 (On-Policy)` 权重（零重训、零新增参数、官方 Encoder 比特级冻结）
 > **盲测纪律**：65 个 `>= 2025-08` 独立家族 `EnzBench-Blind` 全程 **100% 封存未触碰**；温度校准严格在验证集 `val_v3`（294 个真实晶体）上完成，零测试集泄露。
 
@@ -70,7 +70,44 @@
 
 ---
 
-## 四、脚本与原始数据索引
+## 四、口袋保护型 Spatial-Gibbs (`v3_m5_psg_8p2`) 补强与 `sb=0.00` 反证（2026-12-13）
+
+### 4.1 动机与核心开关
+针对初版 `v3_m5_sg_8p2` 暴露出的三项权衡代价（`M-CSA` 非金属 `-4.05 pp`、Road A 多配体 `multiLig_all3A 42.31%` 拖累 `Quad-Strict v3.1` 至 `49.19%`、Road B-1 `catS 51.8%` 略低于 `3+1` 的 `55.0%`），我们锁死同一份 `V3-M5` 权重，在 `val_v3` 上零泄露校准并系统评估了 8 组口袋保护解码变体与 `sb=0.00` 单变量反证，最终合入 2 个向后 100% 兼容的可选参数（`spatial_scope`、`pocket_remask_bias`）与 `conf_mode="hybrid_margin"`，正式注册互补预设 **`v3_m5_psg_8p2`**（`0.25/0.37, sb=-0.15, hybrid_margin, spatial_scope="scaffold_only", pocket_remask_bias=-0.25`）。
+
+### 4.2 Road A 完整对照（141 序列 + 25 酶 4 裁判 + 62 酶 True-Holo Protenix 3D + Eval v3.1）
+
+| 8+2 方案（锁死 `V3-M5`） | `div` (`pkt/chn`) | `enz81_pkt` | **`M-CSA`** | `ProSST / ESM3 / Thermo` ↑ | `scTM / scRMSD` | `pktG / pktL` | `clashFree` ↑ | **`QuadV31`** ↑ | **`mLig`** ↑ |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `Official AR (0.10)` | `16.90 / 21.83%` | `56.48%` | `56.31%` | `-2.142 / -1.279 / -16.04` | `0.9160 / 2.123` | `1.528 / 0.914` | `70.16%` | `44.35%` | `50.00%` |
+| 原版 `warm_8p2` | `17.07 / 22.88%` | **`56.90%`** | **`68.45%`** | `-2.194 / -1.403 / -18.66` | `0.9250 / 2.045` | `1.344 / 0.788` | `79.03%` | `50.81%` | **`57.69%`** |
+| **`v3_m5_sg_8p2`** *(几何精修档)* | `17.95 / 22.13%` | `56.25%` | `64.40%` | `-2.176 / -1.360 / -18.20` | `0.9291` / **`1.893`** | **`1.307 / 0.739`** | `78.23%` | `49.19%` | `42.31%` |
+| `v8_sg_protrem` *(仅加 `remask_bias=-0.25`)* | `17.53 / 22.15%` | `56.55%` | `64.76%` | **`-2.174 / -1.356 / -18.09`** | `0.9240 / 2.000` | `1.493 / 0.871` | **`80.65%`** | `50.00%` | `50.00%` |
+| **`v3_m5_psg_8p2`** *(`v4` 口袋保护档)* | `17.36 / 22.30%` | `55.92%` | **`68.45%`** | `-2.199 / -1.393 / -18.14` | `0.9222 / 2.029` | `1.420 / 0.813` | `78.23%` | **`51.61%`** | `53.85%` |
+| `v6_maxp_scfnms_prot` | `17.48 / 22.59%` | `56.63%` | `62.74%` | `-2.188 / -1.391 / -18.27` | **`0.9304`** / `1.946` | `1.483 / 0.927` | `79.03%` | `45.97%` | `46.15%` |
+
+### 4.3 Road B-1 70 独立家族终审（每组 280 复合物，`Locked`, `K=4`）
+
+| 模型（`Locked`, `n=70`） | `scTM` ↑ | `pktG` (Å) ↓ | `mBB` (Å) ↓ | `mCB` (Å) ↓ | `ligR` (Å) ↓ | **`clashFree`** ↑ | `phys` ↑ | **`catS`** ↑ |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `Official AR (0.10)` | **`0.9311`** | `1.278` | `1.087` | `1.184` | **`3.078`** | `73.2%` | `70.7%` | `47.9%` |
+| **`v3_m5_strict_3p1`** *(8.8× 极速)* | `0.9255` | **`1.218`** | **`1.001`** | **`1.071`** | `3.222` | `75.4%` | **`71.8%`** | **`55.0%`** *(+7.14\* vs AR)* |
+| 原版 `Base_8p2` | *`0.9188`* | `1.328` | `1.164` | `1.263` | `3.444` | `76.4%` | `68.2%` | `51.4%` |
+| **`v3_m5_sg_8p2`** *(`sb=-0.15`)* | **`0.9301`** | `1.229` | `1.052` | `1.150` | **`3.192`** | `78.9%` | **`71.8%`** | `51.8%` |
+| `sg_8p2_sb0` *(单变量 `sb=0.00`)* | `0.9256` | `1.247` | `1.123` | `1.233` | `3.493` | `71.1%` *(-7.86\* vs sg)* | `70.4%` | `47.5%` |
+| `v8_sg_protrem` *(`sb=-0.15`)* | `0.9282` | `1.224` | `1.073` | `1.171` | `3.348` | `78.9%` | `70.7%` | `51.8%` |
+| **`v3_m5_psg_8p2`** *(`v4`, `sb=-0.15`)* | `0.9240` | `1.285` | `1.117` | `1.194` | `3.456` | **`80.7%`** *(+7.50\* vs AR)* | `71.4%` | **`54.3%`** *(+6.43\* vs AR)* |
+
+### 4.4 机理定型与单权重三档分工
+1. **证伪 `8+2` 下 `sb = 0.00`**：在 8 轮 `Spatial-Gibbs` + `early_first` 重掩码下，将 `sb` 从 `-0.15` 改为 `0.00` 会让口袋在早期缺上下文时抢跑解锁并被反复改写，导致 70 家族无碰撞率显著暴跌 **`-7.86 pp*`**（`78.9% → 71.1%`）、`catS` 降至 `47.5%`。
+2. **明确单权重（`V3-M5 On-Policy`）三档零重训解码分工**：
+   - **`v3_m5_psg_8p2`**：双轨严格通过率与催化保真总冠军（Road A `Quad-Strict 51.61% #1` / `M-CSA 68.45%` / `mLig 53.85%`；Road B-1 70 家族 `clashFree 80.7%* #1` / `catS 54.3%*` 显著胜 AR）；
+   - **`v3_m5_sg_8p2`**：3D 绝对骨架/口袋几何精修冠军（Road A `scRMSD 1.893 Å` / `pktG 1.307 Å` / `pktL 0.739 Å`；Road B-1 `scTM 0.9301` / `ligR 3.192 Å`）；
+   - **`v3_m5_strict_3p1`**：8.8× 极速高通量与催化核几何冠军（Road B-1 `catS 55.0%*` / `mBB 1.001 Å` / `mCB 1.071 Å`）。
+
+---
+
+## 五、脚本与原始数据索引
 - 核心实现：[`ligandchorus/models/v3.py`](../../ligandchorus/models/v3.py)、[`ligandchorus/models/registry.py`](../../ligandchorus/models/registry.py)、[`configs/decoding_presets.json`](../../configs/decoding_presets.json)、[`ligandchorus/infer.py`](../../ligandchorus/infer.py)
-- 评测脚本：[`scripts/eval_zero_retrain_decoding.py`](../../scripts/eval_zero_retrain_decoding.py)、[`scripts/eval_spatial_gibbs_3d.py`](../../scripts/eval_spatial_gibbs_3d.py)
-- 原始 JSON：[`results/zero_retrain_decoding_report.json`](results/zero_retrain_decoding_report.json)、[`results/val_v3_calibration.json`](results/val_v3_calibration.json)、[`results/stage1_cal_evo_summary.json`](results/stage1_cal_evo_summary.json)、[`results/spatial_gibbs_3d_final_report.json`](results/spatial_gibbs_3d_final_report.json)
+- 评测脚本：[`scripts/eval_zero_retrain_decoding.py`](../../scripts/eval_zero_retrain_decoding.py)、[`scripts/eval_spatial_gibbs_3d.py`](../../scripts/eval_spatial_gibbs_3d.py)、[`scripts/eval_pocket_protected_sg.py`](../../scripts/eval_pocket_protected_sg.py)、[`scripts/eval_psg_round2.py`](../../scripts/eval_psg_round2.py)
+- 原始 JSON：[`results/zero_retrain_decoding_report.json`](results/zero_retrain_decoding_report.json)、[`results/val_v3_calibration.json`](results/val_v3_calibration.json)、[`results/stage1_cal_evo_summary.json`](results/stage1_cal_evo_summary.json)、[`results/spatial_gibbs_3d_final_report.json`](results/spatial_gibbs_3d_final_report.json)、[`results/pocket_protected_stage1_screen.json`](results/pocket_protected_stage1_screen.json)、[`results/pocket_protected_round2_screen.json`](results/pocket_protected_round2_screen.json)、[`results/pocket_protected_3d_final_report.json`](results/pocket_protected_3d_final_report.json)

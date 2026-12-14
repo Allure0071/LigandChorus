@@ -79,12 +79,24 @@ def compute_pocket_qm_dpo_loss(
     *,
     X: torch.Tensor | None = None,
     ctx48=None,
+    pinned_positions: Sequence[int] | None = None,
 ) -> torch.Tensor | None:
-    """Compute margin-weighted pocket-masked QM-DPO + forward KL loss for V2 or V3 policies."""
+    """Compute margin-weighted pocket-masked QM-DPO + forward KL loss for V2 or V3 policies.
+
+    When `pinned_positions` is provided, those catalytic anchor residues are always kept
+    unmasked as conditioning context and excluded from both `diff_mask` and masked KL.
+    """
     device = valid.device
-    diff_mask = valid & (y_winner != y_loser)
+    L = int(valid.shape[-1])
+    pin_mask = torch.zeros_like(valid)
+    if pinned_positions:
+        p_idx = [int(p) for p in pinned_positions if 0 <= int(p) < L]
+        if p_idx:
+            pin_mask[0, p_idx] = True
+            pin_mask = pin_mask & valid
+
+    diff_mask = valid & (~pin_mask) & (y_winner != y_loser)
     if cfg.pocket_only:
-        L = int(valid.shape[-1])
         pkt_mask = torch.zeros_like(valid)
         idx = [int(p) for p in shell_positions if 0 <= int(p) < L]
         if idx:
@@ -97,7 +109,7 @@ def compute_pocket_qm_dpo_loss(
 
     t_frac = cfg.max_context_keep * float(torch.rand((), device=device, generator=generator).item())
     u = torch.rand(valid.shape, device=device, generator=generator)
-    keep = valid & (~diff_mask) & (u < t_frac)
+    keep = (valid & (~diff_mask) & (u < t_frac)) | pin_mask
     masked = valid & (~keep)
     noisy = y_winner.masked_fill(~keep, policy.mask_token)
     clock = keep.sum(-1).float() / valid.sum(-1).clamp_min(1).float()

@@ -211,16 +211,38 @@ def build_grpo_eval_masks(
     group_size: int,
     mask_fraction: float,
     generator: torch.Generator,
+    *,
+    pinned_positions: Sequence[int] | None = None,
 ) -> tuple[torch.Tensor, torch.Tensor]:
-    """Sample shared-structure masked evaluation positions for parallel-decoder log-prob."""
+    """Sample shared-structure masked evaluation positions for parallel-decoder log-prob.
+
+    When `pinned_positions` is supplied, those residues are forced into `context_keep`
+    and excluded from `eval_mask` so policy log-probs are evaluated conditioned on the
+    unmasked catalytic core.
+    """
     device = target_mask.device
-    valid = target_mask.bool().unsqueeze(0).expand(group_size, -1)
-    u = torch.rand((group_size, target_mask.shape[0]), device=device, generator=generator)
-    eval_mask = valid & (u < mask_fraction)
+    L = int(target_mask.shape[0])
+    valid_1d = target_mask.bool()
+    pin_1d = torch.zeros_like(valid_1d)
+    if pinned_positions:
+        p_idx = [int(p) for p in pinned_positions if 0 <= int(p) < L]
+        if p_idx:
+            pin_1d[p_idx] = True
+            pin_1d = pin_1d & valid_1d
+
+    eval_eligible_1d = valid_1d & (~pin_1d)
+    if not bool(eval_eligible_1d.any()):
+        eval_eligible_1d = valid_1d
+        pin_1d = torch.zeros_like(valid_1d)
+
+    valid = valid_1d.unsqueeze(0).expand(group_size, -1)
+    eligible = eval_eligible_1d.unsqueeze(0).expand(group_size, -1)
+    u = torch.rand((group_size, L), device=device, generator=generator)
+    eval_mask = eligible & (u < mask_fraction)
     # Guarantee at least one evaluated position per candidate
     empty_rows = ~eval_mask.any(dim=-1)
     if empty_rows.any():
-        first_valid = torch.nonzero(target_mask.bool(), as_tuple=False)[0, 0]
+        first_valid = torch.nonzero(eval_eligible_1d, as_tuple=False)[0, 0]
         eval_mask[empty_rows, first_valid] = True
     context_keep = valid & ~eval_mask
     return eval_mask, context_keep
@@ -241,6 +263,7 @@ def grpo_loss_for_group(
     eval_mask: torch.Tensor | None = None,
     context_keep: torch.Tensor | None = None,
     catalytic_positions: Sequence[int] | None = None,
+    pinned_positions: Sequence[int] | None = None,
     token_advantages: np.ndarray | torch.Tensor | None = None,
     sft_replay_batch: tuple[Mapping[str, torch.Tensor], torch.Tensor, torch.Tensor] | None = None,
     sft_replay_ratio: float = 0.5,
@@ -257,7 +280,7 @@ def grpo_loss_for_group(
 
     if eval_mask is None or context_keep is None:
         eval_mask, context_keep = build_grpo_eval_masks(
-            target_mask, g, cfg.eval_mask_fraction, generator
+            target_mask, g, cfg.eval_mask_fraction, generator, pinned_positions=pinned_positions
         )
 
     pol_enc = _encode_structure(policy_model, feature_dict)

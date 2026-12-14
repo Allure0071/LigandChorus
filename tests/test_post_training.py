@@ -140,3 +140,75 @@ def test_m5_grpo_and_qm_dpo_gradient_flow_and_frozen_encoder(synthetic_record):
     opt.step()
     assert verify_encoder_frozen(policy, enc_snap) is True
     assert L == synthetic_record["X"].shape[0]
+
+
+def test_pinned_catalytic_core_in_grpo_and_qm_dpo(synthetic_record):
+    from ligandchorus.post_training import build_grpo_eval_masks
+
+    device = torch.device("cpu")
+    policy = build_tiny_v3_stage2(device)
+    with torch.no_grad():
+        policy.adapter.gate.fill_(0.10)
+    enc_snap = {k: v.detach().cpu().clone() for k, v in policy.ligandmpnn.state_dict().items()}
+    ref_policy = copy.deepcopy(policy).eval()
+    for p in ref_policy.parameters():
+        p.requires_grad_(False)
+    prepare_policy_for_grpo(policy)
+
+    feat = structure_to_feature_dict(synthetic_record, device, include_ctx48=True)
+    mask = feat["mask"]
+    valid = mask.bool() & feat["chain_mask"].bool()
+    wt_S = feat["S"][0]
+    pinned = [0, 1, 2]
+
+    gen = torch.Generator(device=device).manual_seed(99)
+    eval_mask, ctx_keep = build_grpo_eval_masks(valid[0], 4, 0.5, gen, pinned_positions=pinned)
+    assert not bool(eval_mask[:, pinned].any())
+    assert bool(ctx_keep[:, pinned].all())
+
+    with torch.no_grad():
+        pin_mask = torch.zeros_like(valid)
+        pin_mask[0, pinned] = True
+        cands = policy.sample_v2(
+            policy.encode(feat),
+            mask,
+            valid & (~pin_mask),
+            samples=4,
+            rounds=2,
+            refine_rounds=1,
+            seed=99,
+            fixed_tokens=wt_S.clamp(0, 19).unsqueeze(0),
+        )
+    assert torch.equal(cands[:, pinned], wt_S.clamp(0, 19)[pinned].unsqueeze(0).expand(4, -1))
+
+    rewards = np.array([0.1, 0.3, 0.7, 0.9], dtype=np.float32)
+    loss_rl, _ = grpo_loss_for_group(
+        policy, ref_policy, feat, wt_S, valid[0], cands, rewards,
+        GRPOConfig(group_size=4, kl_beta=0.06, sft_anchor_weight=0.0, eval_mask_fraction=0.5),
+        generator=gen,
+        pinned_positions=pinned,
+    )
+    assert torch.isfinite(loss_rl)
+
+    static_enc = policy.encode_static(feat)
+    shell_positions = static_enc[4][0].nonzero(as_tuple=False).flatten().tolist()
+    # If winner/loser only differ at pinned positions, QM-DPO must return None
+    y_w = wt_S.unsqueeze(0).clone()
+    y_l_pin_only = y_w.clone()
+    y_l_pin_only[0, pinned[0]] = (y_l_pin_only[0, pinned[0]] + 1) % 20
+    assert compute_pocket_qm_dpo_loss(
+        policy, ref_policy, static_enc, mask, valid, y_w, y_l_pin_only,
+        shell_positions, dg_gain=10.0, cfg=QMDPOConfig(), generator=gen,
+        X=feat["X"], ctx48=feat["_ctx48"], pinned_positions=pinned,
+    ) is None
+
+    # With unpinned pocket differences, QM-DPO returns finite loss and keeps encoder frozen
+    y_l = (wt_S.unsqueeze(0) + 1) % 20
+    loss_qm = compute_pocket_qm_dpo_loss(
+        policy, ref_policy, static_enc, mask, valid, y_w, y_l,
+        shell_positions, dg_gain=10.0, cfg=QMDPOConfig(), generator=gen,
+        X=feat["X"], ctx48=feat["_ctx48"], pinned_positions=pinned,
+    )
+    assert loss_qm is not None and torch.isfinite(loss_qm)
+    (loss_rl + 0.8 * loss_qm).backward()
+    assert verify_encoder_frozen(policy, enc_snap) is True

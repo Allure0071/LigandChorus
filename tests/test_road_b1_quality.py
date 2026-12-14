@@ -143,3 +143,27 @@ def test_impossible_votes(tmp_path):
     (tmp_path / "unlocked_votes.csv").write_text("id,model,sample,passes,top1\nA,S2,0,0,1\n")
     with pytest.raises(ValueError, match="Inconsistent unlocked votes"):
         paired_data(tmp_path, ["A"])
+
+
+def test_wt_archive_separation():
+    folder = Path(__file__).resolve().parents[1] / "reproduction/enzbench_catinpaint/quality_20261214/p0table"
+    result = replay(folder, 4, 5)
+    rows = result["wt_family_review"]
+    assert result["wt_observations_per_family"] == {1: 30, 5: 40}
+    assert len(result["wt_zero_observed_passes"]) == 27
+    assert sum(r["supplement_passes"] is not None for r in rows.values()) == 8
+    assert rows["D18"]["primary_passes"] == 0 and rows["D18"]["supplement_passes"] == 4
+    assert rows["C34"]["supplement_passes"] is None
+    assert rows["D29"]["supplement_passes"] == 0
+    aligned = {k for k, v in rows.items() if v["zero_design_and_wt"] and v["design_coverage"] == "aligned"}
+    assert aligned == {"C34", "D29"}
+
+
+def test_bad_wt_supplement(tmp_path):
+    from scripts.replay_road_b1_quality import wt_review
+
+    header = "id,fail_0,fail_1,fail_2,fail_3,fail_4\n"
+    for body in ("D01,L,X,,,\n", "D01,,,,,\nD01,,,,,\n", "D02,,,,,\n"):
+        (tmp_path / "wt_supplement.csv").write_text(header + body)
+        with pytest.raises(ValueError):
+            wt_review(tmp_path, {"D01": {0: "L"}}, {})

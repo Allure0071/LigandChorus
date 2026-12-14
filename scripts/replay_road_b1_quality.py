@@ -148,6 +148,34 @@ def preference_counts(folder):
     return totals
 
 
+def wt_review(folder, primary, report):
+    """Keep the supplemental replay separate from the primary denominator."""
+    extra = {}
+    path = folder / "wt_supplement.csv"
+    if path.exists():
+        for row in read_csv(path):
+            key = row["id"]
+            failures = [row[f"fail_{i}"] for i in range(5)]
+            if None in row or key in extra or len(primary.get(key, {})) != 1:
+                raise ValueError(f"Unknown, duplicate or non-singleton WT family: {key}")
+            if any(f is None or f != "".join(c for c in "TMLC" if c in f) for f in failures):
+                raise ValueError(f"Invalid supplemental WT flags: {key}")
+            extra[key] = failures
+    zero = set(report["zero_design_and_wt_passes"])
+    result = {}
+    for key, records in sorted(primary.items()):
+        rows = [records[i] for i in range(len(records))]
+        result[key] = {
+            "primary_failures": rows,
+            "primary_passes": rows.count(""),
+            "supplement_failures": extra.get(key),
+            "supplement_passes": extra[key].count("") if key in extra else None,
+            "design_coverage": next(g for g, ids in report["family_keys"].items() if key in ids),
+            "zero_design_and_wt": key in zero,
+        }
+    return result
+
+
 def replay(folder, k, trajectories):
     references = {}
     for row in read_csv(folder / "reference.csv"):
@@ -158,6 +186,7 @@ def replay(folder, k, trajectories):
 
     designs = defaultdict(list)
     wild_type = defaultdict(Counter)
+    primary = defaultdict(dict)
     seen = set()
     for row in read_csv(folder / "trajectory.csv"):
         key = row["id"]
@@ -166,6 +195,9 @@ def replay(folder, k, trajectories):
             raise ValueError(f"Duplicate or unknown trajectory: {identity}")
         seen.add(identity)
         if row["model"] == "WT":
+            if identity[2] != 0 or identity[3] < 0:
+                raise ValueError(f"Invalid WT index: {identity}")
+            primary[key][identity[3]] = row["fail"]
             wild_type[key].update(observed=1, passed=int(not row["fail"]))
         else:
             designs[identity[:3]].append(row)
@@ -212,6 +244,10 @@ def replay(folder, k, trajectories):
     if selected_failures:
         raise ValueError("Missing flags for one or more designs")
     report = quality_report(conditions, k, trajectories, references)
+    for key in references:
+        expected = 5 if key.startswith("C") else 1
+        if set(primary[key]) != set(range(expected)):
+            raise ValueError(f"Incomplete WT archive: {key}")
     report["wt_observations_per_family"] = Counter(wild_type[key]["observed"] for key in references)
     report["wt_zero_observed_passes"] = sorted(
         key for key in references if wild_type[key]["observed"] and not wild_type[key]["passed"]
@@ -224,6 +260,7 @@ def replay(folder, k, trajectories):
             for sample in records[key]["samples"] for row in sample["trajectory_audit"]
         )
     ]
+    report["wt_family_review"] = wt_review(folder, primary, report)
     report["metal_flags_before_review"] = pending
     mismatches = set(report["family_keys"]["mismatch"])
     evidence = defaultdict(Counter)

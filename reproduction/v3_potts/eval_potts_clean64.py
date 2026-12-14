@@ -169,11 +169,10 @@ def run_stage0_calibration(out_dir: Path, device: torch.device, *, val_n: int = 
         return cal
 
     print("=== Stage 0: Gate-0 Verify + val_v3 Diversity Calibration ===", flush=True)
-    ref_enc = torch.load(ENCODER_WEIGHTS, map_location="cpu", weights_only=True)
     gate0 = {}
     for ck_name, ck_path in CHECKPOINTS.items():
         model, _ = load_checkpoint(ck_path, device)
-        frozen_ok = verify_encoder_frozen(model, ref_enc)
+        frozen_ok = verify_encoder_frozen(model, ENCODER_WEIGHTS)
         gate0[ck_name] = bool(frozen_ok)
         print(f"  [Gate-0] {ck_name:20s}: encoder_bitwise_unchanged={frozen_ok}", flush=True)
         if not frozen_ok:

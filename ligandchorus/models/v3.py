@@ -23,6 +23,7 @@ from torch.utils.checkpoint import checkpoint
 from .._vendor.model_utils import DecLayer, ProteinMPNN, cat_neighbors_nodes, gather_nodes
 from ..data.features import ADAPTER_CTX_ATOMS, extract_48_ligand_context
 from ..v2_model import EdgeUpdateLayer, virtual_cb_geometry
+from .pairwise import PairHead
 
 # Periodic-table atomic number -> 9 catalytic chemical classes (0..8)
 _ELEM_GROUP_LUT = [8] * 128
@@ -230,8 +231,12 @@ class LigandChorusV3Base(nn.Module):
         seed: int = 0,
         use_bf16: bool = False,
         fixed_tokens: torch.Tensor | None = None,
+        pair_head: PairHead | None = None,
+        pair_mode: str = "joint",
     ) -> torch.Tensor:
         """Iterative parallel unmasking + confidence-guided remask polish (optional CUDA BF16 & Inpainting)."""
+        if pair_mode not in ("joint", "marginal"):
+            raise ValueError("pair_mode must be joint or marginal")
         h_V, h_E, E_idx, vcb_emb, shell = encoded
         device = h_V.device
         gen = torch.Generator(device=device).manual_seed(seed)
@@ -283,9 +288,12 @@ class LigandChorusV3Base(nn.Module):
             quota = (target_known - known_des.sum(-1)).clamp_min(0)
             fill = pending & (ranks < quota[:, None])
             if fill.any():
-                weights = (logits / temp).softmax(-1)
                 state = state.clone()
-                state[fill] = torch.multinomial(weights[fill], 1, generator=gen).flatten()
+                if pair_head is None:
+                    weights = (logits / temp).softmax(-1)
+                    state[fill] = torch.multinomial(weights[fill], 1, generator=gen).flatten()
+                else:
+                    state[fill] = pair_head.draw(logits / temp, fill, encoded, gen, pair_mode)
             last_probs = probs
 
         for _ in range(refine_rounds):
@@ -300,9 +308,12 @@ class LigandChorusV3Base(nn.Module):
                 known_frac = (design_exp & ~to_remask).sum(-1).float() / L_des.clamp_min(1).float()
             with amp_ctx:
                 logits1 = self.decode(enc_exp, mask_exp, masked_state, known_frac).float()
-            weights = (logits1 / temp).softmax(-1)
             state = state.clone()
-            state[to_remask] = torch.multinomial(weights[to_remask], 1, generator=gen).flatten()
+            if pair_head is None:
+                weights = (logits1 / temp).softmax(-1)
+                state[to_remask] = torch.multinomial(weights[to_remask], 1, generator=gen).flatten()
+            else:
+                state[to_remask] = pair_head.draw(logits1 / temp, to_remask, encoded, gen, pair_mode)
             last_probs = logits1.softmax(-1)
         return state
 

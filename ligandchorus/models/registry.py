@@ -96,6 +96,8 @@ def detect_checkpoint_kind(payload: Mapping) -> str:
     """Inspect a loaded checkpoint dictionary once at the boundary to identify model generation."""
     if "model" in payload and "adapter" in payload:
         return "v3_stage2"
+    if "model" in payload and "potts_cfg" in payload:
+        return "v3_stage1"
     sd = payload["model_state_dict"] if "model_state_dict" in payload else payload
     keys = set(sd.keys())
     if "enc_v_proj.0.weight" in keys:
@@ -118,10 +120,30 @@ def load_checkpoint(
         adapter_sd = payload["adapter"]
         hidden_dim = int(model_sd["W_out.weight"].shape[1])
         n_layers = sum(1 for k in model_sd if k.startswith("decoder_layers.") and k.endswith(".W1.weight"))
+        potts_cfg = payload.get("potts_cfg")
+        use_potts = potts_cfg is not None or "potts_head.log_scale" in model_sd
+        potts_kw = {}
+        if use_potts:
+            if potts_cfg is not None:
+                potts_kw = {
+                    "use_potts": True,
+                    "k_potts": int(potts_cfg["k_potts"]),
+                    "potts_factors": int(potts_cfg["num_factors"]),
+                    "potts_edge_dim": int(potts_cfg["edge_dim"]),
+                }
+            else:
+                num_classes = int(model_sd["W_out.weight"].shape[0])
+                potts_kw = {
+                    "use_potts": True,
+                    "k_potts": 24,
+                    "potts_factors": int(model_sd["potts_head.W_J_left.weight"].shape[0]) // num_classes,
+                    "potts_edge_dim": int(model_sd["potts_head.edge_proj.0.weight"].shape[0]),
+                }
         base = build_v3_stage1_model(
             device, None, enc_dim=128, hidden_dim=hidden_dim, num_decoder_layers=n_layers,
             use_vcb=("vcb_mlp.0.weight" in model_sd),
             use_edge_update=any(k.startswith("edge_updates.") for k in model_sd),
+            **potts_kw,
         )
         base.load_state_dict(model_sd, strict=True)
         adapter = CatalyticShellAdapter(hidden_dim=hidden_dim, n_heads=4).to(device)
@@ -129,14 +151,34 @@ def load_checkpoint(
         model = LigandChorusV3(base, adapter).to(device).eval()
         return model, kind
 
-    sd = payload["model_state_dict"] if "model_state_dict" in payload else payload
+    sd = payload["model"] if ("model" in payload and "potts_cfg" in payload) else (payload["model_state_dict"] if "model_state_dict" in payload else payload)
     if kind == "v3_stage1":
         hidden_dim = int(sd["W_out.weight"].shape[1])
         n_layers = sum(1 for k in sd if k.startswith("decoder_layers.") and k.endswith(".W1.weight"))
+        potts_cfg = payload.get("potts_cfg")
+        use_potts = potts_cfg is not None or "potts_head.log_scale" in sd
+        potts_kw = {}
+        if use_potts:
+            if potts_cfg is not None:
+                potts_kw = {
+                    "use_potts": True,
+                    "k_potts": int(potts_cfg["k_potts"]),
+                    "potts_factors": int(potts_cfg["num_factors"]),
+                    "potts_edge_dim": int(potts_cfg["edge_dim"]),
+                }
+            else:
+                num_classes = int(sd["W_out.weight"].shape[0])
+                potts_kw = {
+                    "use_potts": True,
+                    "k_potts": 24,
+                    "potts_factors": int(sd["potts_head.W_J_left.weight"].shape[0]) // num_classes,
+                    "potts_edge_dim": int(sd["potts_head.edge_proj.0.weight"].shape[0]),
+                }
         base = build_v3_stage1_model(
             device, None, enc_dim=128, hidden_dim=hidden_dim, num_decoder_layers=n_layers,
             use_vcb=("vcb_mlp.0.weight" in sd),
             use_edge_update=any(k.startswith("edge_updates.") for k in sd),
+            **potts_kw,
         )
         base.load_state_dict(sd, strict=True)
         return LigandChorusV3(base, None).to(device).eval(), kind

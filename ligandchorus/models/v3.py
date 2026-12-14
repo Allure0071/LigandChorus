@@ -24,6 +24,7 @@ from .._vendor.model_utils import DecLayer, ProteinMPNN, cat_neighbors_nodes, ga
 from ..data.features import ADAPTER_CTX_ATOMS, extract_48_ligand_context
 from ..v2_model import EdgeUpdateLayer, virtual_cb_geometry
 from .pairwise import PairHead
+from .potts import GraphPottsHead, sample_potts_dlmc
 
 # Periodic-table atomic number -> 9 catalytic chemical classes (0..8)
 _ELEM_GROUP_LUT = [8] * 128
@@ -57,6 +58,10 @@ class LigandChorusV3Base(nn.Module):
         shell_cos_min: float = -0.1,
         shell_ca_cutoff: float = 5.0,
         grad_checkpoint_len: int = 900,
+        use_potts: bool = False,
+        k_potts: int = 24,
+        potts_factors: int = 20,
+        potts_edge_dim: int = 128,
     ):
         super().__init__()
         self.ligandmpnn = ligandmpnn
@@ -105,6 +110,18 @@ class LigandChorusV3Base(nn.Module):
             else None
         )
         self.W_out = nn.Linear(hidden_dim, self.num_classes, bias=True)
+        self.potts_head = (
+            GraphPottsHead(
+                hidden_dim=hidden_dim,
+                edge_dim=potts_edge_dim,
+                num_states=self.num_classes,
+                k_potts=k_potts,
+                num_factors=potts_factors,
+                dropout=decoder_dropout,
+            )
+            if use_potts
+            else None
+        )
 
     def train(self, mode: bool = True):
         super().train(mode)
@@ -113,7 +130,20 @@ class LigandChorusV3Base(nn.Module):
 
     def decoder_parameters(self):
         enc_ids = {id(p) for p in self.ligandmpnn.parameters()}
-        return [p for p in self.parameters() if p.requires_grad and id(p) not in enc_ids]
+        potts_ids = {id(p) for p in self.potts_head.parameters()} if self.potts_head is not None else set()
+        return [p for p in self.parameters() if p.requires_grad and id(p) not in enc_ids and id(p) not in potts_ids]
+
+    def potts_parameters(self):
+        return list(self.potts_head.parameters()) if self.potts_head is not None else []
+
+    def potts_config(self) -> dict[str, int] | None:
+        if self.potts_head is None:
+            return None
+        return {
+            "k_potts": self.potts_head.k_potts,
+            "num_factors": self.potts_head.num_factors,
+            "edge_dim": self.potts_head.edge_dim,
+        }
 
     @torch.no_grad()
     def encode_static(self, feature_dict: dict):
@@ -183,7 +213,15 @@ class LigandChorusV3Base(nn.Module):
     def encode(self, feature_dict: dict):
         return self.apply_vcb(self.encode_static(feature_dict))
 
-    def decode(self, encoded, mask: torch.Tensor, noisy_sequence: torch.Tensor, t: torch.Tensor) -> torch.Tensor:
+    def decode(
+        self,
+        encoded,
+        mask: torch.Tensor,
+        noisy_sequence: torch.Tensor,
+        t: torch.Tensor,
+        *,
+        return_potts: bool = False,
+    ):
         h_V, h_E, E_idx, vcb_emb, shell = encoded
         B, L = noisy_sequence.shape
         t_emb = self.time_embedding(t.unsqueeze(-1)).unsqueeze(1).expand(B, L, -1)
@@ -212,7 +250,12 @@ class LigandChorusV3Base(nn.Module):
                     )
                 else:
                     h_E = eu(h_V, h_E, E_idx, mask)
-        return self.W_out(h_V)
+        logits = self.W_out(h_V)
+        if not return_potts:
+            return logits
+        if self.potts_head is None:
+            raise RuntimeError("return_potts=True requires use_potts=True on LigandChorusV3Base")
+        return logits, self.potts_head(h_V, h_E, E_idx, mask)
 
     @torch.inference_mode()
     def sample_v2(
@@ -233,10 +276,18 @@ class LigandChorusV3Base(nn.Module):
         fixed_tokens: torch.Tensor | None = None,
         pair_head: PairHead | None = None,
         pair_mode: str = "joint",
+        use_potts: bool = False,
+        potts_sweeps: int = 20,
+        potts_dt: float = 0.1,
+        potts_temp_init: float = 1.0,
     ) -> torch.Tensor:
-        """Iterative parallel unmasking + confidence-guided remask polish (optional CUDA BF16 & Inpainting)."""
+        """Iterative parallel unmasking + confidence-guided remask polish (optional BF16, Inpainting, and Scheme E Potts)."""
         if pair_mode not in ("joint", "marginal"):
             raise ValueError("pair_mode must be joint or marginal")
+        if use_potts and pair_head is not None:
+            raise ValueError("Cannot combine pair_head and use_potts in sample_v2")
+        if use_potts and self.potts_head is None:
+            raise ValueError("use_potts=True requires a model initialized with potts_head")
         h_V, h_E, E_idx, vcb_emb, shell = encoded
         device = h_V.device
         gen = torch.Generator(device=device).manual_seed(seed)
@@ -279,7 +330,11 @@ class LigandChorusV3Base(nn.Module):
             else:
                 clock = known_des.sum(-1).float() / L_des.clamp_min(1).float()
             with amp_ctx:
-                logits = self.decode(enc_exp, mask_exp, state, clock).float()
+                if use_potts:
+                    logits_raw, potts_aux = self.decode(enc_exp, mask_exp, state, clock, return_potts=True)
+                    logits = logits_raw.float()
+                else:
+                    logits = self.decode(enc_exp, mask_exp, state, clock).float()
             probs = logits.softmax(-1)
             conf = probs.amax(-1) + priority_bonus
             pending = design_exp & ~known_des
@@ -289,7 +344,24 @@ class LigandChorusV3Base(nn.Module):
             fill = pending & (ranks < quota[:, None])
             if fill.any():
                 state = state.clone()
-                if pair_head is None:
+                if use_potts:
+                    weights = (logits / temp).softmax(-1)
+                    s_cur = state.clone()
+                    s_cur[fill] = torch.multinomial(weights[fill], 1, generator=gen).flatten()
+                    known_all = mask_exp.bool() & state.ne(self.mask_token)
+                    s_cur, _ = sample_potts_dlmc(
+                        potts_aux,
+                        s_cur,
+                        fill,
+                        temperature=temp,
+                        num_sweeps=potts_sweeps,
+                        temperature_init=potts_temp_init,
+                        dt=potts_dt,
+                        generator=gen,
+                        active_nodes=known_all | fill,
+                    )
+                    state[fill] = s_cur[fill]
+                elif pair_head is None:
                     weights = (logits / temp).softmax(-1)
                     state[fill] = torch.multinomial(weights[fill], 1, generator=gen).flatten()
                 else:
@@ -307,15 +379,102 @@ class LigandChorusV3Base(nn.Module):
             else:
                 known_frac = (design_exp & ~to_remask).sum(-1).float() / L_des.clamp_min(1).float()
             with amp_ctx:
-                logits1 = self.decode(enc_exp, mask_exp, masked_state, known_frac).float()
+                if use_potts:
+                    logits1_raw, potts_aux1 = self.decode(enc_exp, mask_exp, masked_state, known_frac, return_potts=True)
+                    logits1 = logits1_raw.float()
+                else:
+                    logits1 = self.decode(enc_exp, mask_exp, masked_state, known_frac).float()
             state = state.clone()
-            if pair_head is None:
+            if use_potts:
+                weights = (logits1 / temp).softmax(-1)
+                s_cur = masked_state.clone()
+                s_cur[to_remask] = torch.multinomial(weights[to_remask], 1, generator=gen).flatten()
+                s_cur, _ = sample_potts_dlmc(
+                    potts_aux1,
+                    s_cur,
+                    to_remask,
+                    temperature=temp,
+                    num_sweeps=potts_sweeps,
+                    temperature_init=potts_temp_init,
+                    dt=potts_dt,
+                    generator=gen,
+                    active_nodes=mask_exp.bool(),
+                )
+                state[to_remask] = s_cur[to_remask]
+            elif pair_head is None:
                 weights = (logits1 / temp).softmax(-1)
                 state[to_remask] = torch.multinomial(weights[to_remask], 1, generator=gen).flatten()
             else:
                 state[to_remask] = pair_head.draw(logits1 / temp, to_remask, encoded, gen, pair_mode)
             last_probs = logits1.softmax(-1)
         return state
+
+    @torch.inference_mode()
+    def sample_potts_1shot(
+        self,
+        encoded,
+        mask: torch.Tensor,
+        design: torch.Tensor,
+        *,
+        samples: int = 10,
+        inside: float = 0.10,
+        outside: float = 0.15,
+        num_sweeps: int = 200,
+        temperature_init: float = 1.0,
+        dt: float = 0.1,
+        seed: int = 0,
+        use_bf16: bool = False,
+        fixed_tokens: torch.Tensor | None = None,
+    ) -> torch.Tensor:
+        """Scheme D (Caliby-v5 1-shot): one NN pass producing `(h, J)`, followed by DLMC sweeps."""
+        if self.potts_head is None:
+            raise ValueError("sample_potts_1shot requires a model initialized with use_potts=True")
+        h_V, _, _, _, shell = encoded
+        device = h_V.device
+        gen = torch.Generator(device=device).manual_seed(seed)
+
+        mask_1 = mask[:1].bool()
+        design_1 = design[:1].bool()
+        state_1 = torch.full_like(design_1, self.mask_token, dtype=torch.long)
+        fixed_1 = mask_1 & ~design_1
+        if fixed_tokens is not None and bool(fixed_1.any()):
+            ft = fixed_tokens.to(device=device, dtype=torch.long)
+            if ft.dim() == 1:
+                ft = ft.unsqueeze(0)
+            state_1 = torch.where(fixed_1, ft[:1], state_1)
+            clock_1 = fixed_1.sum(-1).float() / mask_1.sum(-1).clamp_min(1).float()
+        else:
+            clock_1 = torch.zeros(1, device=device, dtype=torch.float32)
+
+        amp_ctx = (
+            torch.autocast(device_type=device.type, dtype=torch.bfloat16)
+            if (use_bf16 and device.type == "cuda")
+            else nullcontext()
+        )
+        with amp_ctx:
+            logits_1, potts_aux_1 = self.decode(encoded, mask[:1], state_1, clock_1, return_potts=True)
+        logits_1 = logits_1.float()
+
+        temp = torch.where(shell[0], inside, outside)[None, :, None]
+        design_exp = design_1.expand(samples, -1)
+        mask_exp = mask_1.expand(samples, -1)
+        s_init = state_1.expand(samples, -1).clone()
+        weights = (logits_1.expand(samples, -1, -1) / temp).softmax(-1)
+        if bool(design_exp.any()):
+            s_init[design_exp] = torch.multinomial(weights[design_exp], 1, generator=gen).flatten()
+
+        s_out, _ = sample_potts_dlmc(
+            potts_aux_1,
+            s_init,
+            design_exp,
+            temperature=temp,
+            num_sweeps=num_sweeps,
+            temperature_init=temperature_init,
+            dt=dt,
+            generator=gen,
+            active_nodes=mask_exp,
+        )
+        return s_out
 
 
 class CatalyticShellAdapter(nn.Module):
@@ -476,6 +635,13 @@ class LigandChorusV3(nn.Module):
     def decoder_parameters(self):
         return self.base.decoder_parameters()
 
+    def potts_parameters(self):
+        return self.base.potts_parameters()
+
+    @property
+    def has_potts(self) -> bool:
+        return self.base.potts_head is not None
+
     def adapter_parameters(self):
         return list(self.adapter.parameters()) if self.adapter is not None else []
 
@@ -506,22 +672,41 @@ class LigandChorusV3(nn.Module):
                 c48 = (Y_25[:, :, :ADAPTER_CTX_ATOMS], Yt_25[:, :, :ADAPTER_CTX_ATOMS], Ym_25[:, :, :ADAPTER_CTX_ATOMS])
         return encode_stage2(self.base, self.adapter, st, feature_dict["X"], c48)
 
-    def decode(self, encoded, mask: torch.Tensor, noisy_sequence: torch.Tensor, t: torch.Tensor) -> torch.Tensor:
-        return self.base.decode(encoded, mask, noisy_sequence, t)
+    def decode(
+        self,
+        encoded,
+        mask: torch.Tensor,
+        noisy_sequence: torch.Tensor,
+        t: torch.Tensor,
+        *,
+        return_potts: bool = False,
+    ):
+        return self.base.decode(encoded, mask, noisy_sequence, t, return_potts=return_potts)
 
     @torch.inference_mode()
     def sample_v2(self, encoded, mask: torch.Tensor, design: torch.Tensor, **kwargs) -> torch.Tensor:
         return self.base.sample_v2(encoded, mask, design, **kwargs)
 
+    @torch.inference_mode()
+    def sample_potts_1shot(self, encoded, mask: torch.Tensor, design: torch.Tensor, **kwargs) -> torch.Tensor:
+        return self.base.sample_potts_1shot(encoded, mask, design, **kwargs)
+
     def save_checkpoint(self, path: str | Path) -> Path:
         out = Path(path)
         out.parent.mkdir(parents=True, exist_ok=True)
         model_sd = {k: v.detach().cpu() for k, v in self.base.state_dict().items()}
+        potts_cfg = self.base.potts_config()
         if self.adapter is None:
-            torch.save(model_sd, out)
+            if potts_cfg is None:
+                torch.save(model_sd, out)
+            else:
+                torch.save({"model": model_sd, "potts_cfg": potts_cfg}, out)
         else:
             ad_sd = {k: v.detach().cpu() for k, v in self.adapter.state_dict().items()}
-            torch.save({"model": model_sd, "adapter": ad_sd}, out)
+            payload = {"model": model_sd, "adapter": ad_sd}
+            if potts_cfg is not None:
+                payload["potts_cfg"] = potts_cfg
+            torch.save(payload, out)
         return out
 
 
@@ -558,6 +743,10 @@ def build_v3_stage2_model(
     hidden_dim: int = 192,
     num_decoder_layers: int = 6,
     n_heads: int = 4,
+    use_potts: bool = False,
+    k_potts: int = 24,
+    potts_factors: int = 20,
+    potts_edge_dim: int = 128,
 ) -> LigandChorusV3:
     """Build a unified Stage-2 / M5 `LigandChorusV3` model (optionally initialized from Stage-1)."""
     base = build_v3_stage1_model(
@@ -569,10 +758,22 @@ def build_v3_stage2_model(
         use_vcb=True,
         use_edge_update=True,
         decoder_dropout=0.0,
+        use_potts=use_potts,
+        k_potts=k_potts,
+        potts_factors=potts_factors,
+        potts_edge_dim=potts_edge_dim,
     )
     if stage1_ckpt_path is not None:
         sd = torch.load(stage1_ckpt_path, map_location="cpu", weights_only=True)
-        base.load_state_dict(sd, strict=True)
+        if use_potts:
+            res = base.load_state_dict(sd, strict=False)
+            if res.unexpected_keys or any(not k.startswith("potts_head.") for k in res.missing_keys):
+                raise RuntimeError(
+                    f"Stage-1 checkpoint mismatch under use_potts=True: "
+                    f"unexpected={res.unexpected_keys}, missing={res.missing_keys}"
+                )
+        else:
+            base.load_state_dict(sd, strict=True)
         for p in base.ligandmpnn.parameters():
             p.requires_grad = False
         base.ligandmpnn.eval()

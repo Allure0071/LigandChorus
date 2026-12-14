@@ -2,6 +2,13 @@
 
 from ..model import StructAwareFlowModel, build_model
 from ..v2_model import EdgeUpdateLayer, LigandChorusV2, build_v2_model, virtual_cb_geometry
+from .potts import (
+    GraphPottsHead,
+    compute_potts_energy,
+    potts_composite_loss,
+    potts_pseudolikelihood,
+    sample_potts_dlmc,
+)
 from .registry import (
     BUILTIN_PRESETS,
     DecodingPreset,
@@ -25,6 +32,7 @@ __all__ = [
     "CatalyticShellAdapter",
     "DecodingPreset",
     "EdgeUpdateLayer",
+    "GraphPottsHead",
     "LigandChorusV2",
     "LigandChorusV3",
     "LigandChorusV3Base",
@@ -33,10 +41,14 @@ __all__ = [
     "build_v2_model",
     "build_v3_stage1_model",
     "build_v3_stage2_model",
+    "compute_potts_energy",
     "detect_checkpoint_kind",
     "encode_stage2",
     "load_checkpoint",
     "load_decoding_presets",
+    "potts_composite_loss",
+    "potts_pseudolikelihood",
+    "sample_potts_dlmc",
     "sha256_file",
     "verify_encoder_frozen",
     "virtual_cb_geometry",

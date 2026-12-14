@@ -396,6 +396,7 @@ def process_one(rec: dict, role: str, mmcif_dir: pathlib.Path, v2_root: pathlib.
 
         Y = Y_t = Y_elems = Y_names = None
         lig_label = ""
+        component_instances = []
         contacting_chains = []
         actual_modality = modality
 
@@ -511,6 +512,11 @@ def process_one(rec: dict, role: str, mmcif_dir: pathlib.Path, v2_root: pathlib.
                 Y = np.concatenate(Y_coords, axis=0).astype(np.float32)
                 Y_t = np.concatenate(Y_znums, axis=0).astype(np.int64)
                 lig_label = "+".join(sorted(set(used_ccds)))
+                # The display label deduplicates CCDs. Preserve row boundaries separately.
+                component_instances = [
+                    {"ccd": code, "atoms": len(coords)}
+                    for code, coords in zip(used_ccds, Y_coords, strict=True)
+                ]
                 if len(set(used_ccds)) == 1 and lig["ccd"] in COCATALYTIC_METALS and lig["n_atoms"] == 1:
                     actual_modality = "catalytic_metal"
 
@@ -664,6 +670,7 @@ def process_one(rec: dict, role: str, mmcif_dir: pathlib.Path, v2_root: pathlib.
                 "target_positions": int(prot_chains[primary_ch_idx]["length"]),
                 "pocket_positions": int(len(primary_p5)),
                 "ligand_component": lig_label,
+                "ligand_instances": component_instances,
                 "ligand_heavy_atoms": int(Y.shape[0]),
                 "ligand_has_carbon": bool(np.any(Y_t == 6)),
                 "modality": actual_modality,

@@ -44,6 +44,8 @@ from ligandchorus.rl_rewards import tokens_to_sequence
 
 from eval_enzbench_dev_3d import sample_official_ar, thermal_guard
 from eval_road_a_v31_audit import parse_native_hetatm_entities
+from road_b1_quality import entity_count, summary_with_quality
+from ligand_inventory import check_cached_context, save_context
 from eval_road_b1_inpainting import (
     build_road_b1_cache,
     eval_b1_protenix_best_sample,
@@ -300,6 +302,7 @@ def run_stage_protenix(args, specs: list[dict], modes: list[str], cache: list[di
 
     for cond in conds:
         res_json = ptx_dir / f"{cond}.json"
+        check_cached_context(ptx_dir / cond, base_inputs)
         if res_json.is_file() and not args.overwrite:
             print(f"[Attr | protenix] Reusing cached {res_json.name}", flush=True)
             continue
@@ -331,6 +334,7 @@ def run_stage_protenix(args, specs: list[dict], modes: list[str], cache: list[di
                 if args.overwrite or not done_cifs:
                     todo_jobs.append(entry)
 
+        save_context(model_work, base_inputs, all_jobs)
         if todo_jobs:
             in_json = model_work / "protenix_inputs.json"
             in_json.write_text(json.dumps(todo_jobs, indent=2), encoding="utf-8")
@@ -364,6 +368,7 @@ def run_stage_protenix(args, specs: list[dict], modes: list[str], cache: list[di
                 nat_ents_map[k],
                 args.protenix_samples,
                 wt_res_heavy=wt_heavy_map.get(k),
+                expected_entities=entity_count(base_inputs[k]),
             )
             if rec is not None:
                 rec["sample_idx"] = si
@@ -413,7 +418,10 @@ def run_stage_protenix(args, specs: list[dict], modes: list[str], cache: list[di
                 }
             )
 
-        summary = summarize_b1_protenix(per_enzyme, cond, args.fold_k, args.protenix_samples, round(time.monotonic() - t0, 1))
+        summary = summarize_b1_protenix(
+            per_enzyme, cond, args.fold_k, args.protenix_samples, round(time.monotonic() - t0, 1),
+            expected_keys=[item["anchor"]["key"] for item in b1_foldable],
+        )
         res_json.write_text(json.dumps({"summary": summary, "per_enzyme": per_enzyme}, indent=2) + "\n", encoding="utf-8")
         a = summary["all_foldable"]
         print(
@@ -481,7 +489,7 @@ def run_stage_summary(specs: list[dict], out_dir: Path) -> None:
             pp_p = ptx_dir / f"{cond}.json"
             if pp_p.is_file():
                 d = json.loads(pp_p.read_text(encoding="utf-8"))
-                ptx_sum[cond] = d["summary"]
+                ptx_sum[cond] = summary_with_quality(d)
                 ptx_maps[cond] = {e["key"]: e["mean"] for e in d["per_enzyme"]}
 
     seq_metrics = ["second_shell_recovery", "second_shell_polar_retention", "unfixed_pocket_recovery", "unfixed_chain_recovery"]

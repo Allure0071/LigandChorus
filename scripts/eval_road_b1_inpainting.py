@@ -59,6 +59,8 @@ from ligandchorus.infer import infer_record
 from ligandchorus.models import DecodingPreset, load_checkpoint, load_decoding_presets
 from ligandchorus.rl_rewards import AA_TO_IDX, tokens_to_sequence
 
+from road_b1_quality import coverage, entity_count, index_families, inventory, quality_report, summary_with_quality
+from ligand_inventory import check_cached_context, save_context
 from eval_enzbench_dev_3d import (
     compute_catalytic_metal_sites,
     kabsch_full,
@@ -1251,6 +1253,7 @@ def eval_b1_protenix_best_sample(
     n_samples: int,
     *,
     wt_res_heavy: list[dict[str, np.ndarray]] | None = None,
+    expected_entities: int | None = None,
 ) -> dict | None:
     nat_bb = item["nat_x"]
     nat_ca = item["nat_ca"]
@@ -1263,12 +1266,15 @@ def eval_b1_protenix_best_sample(
 
     best = None
     best_rank = -1e9
+    reference = inventory(nat_ents)
+    audit = []
     for s in range(n_samples):
         cifs = sorted((pred_dir / job_name).rglob(f"*_sample_{s}.cif"))
         if not cifs:
             continue
         cif_p = cifs[0]
         cjs = sorted(cif_p.parent.glob(f"*summary_confidence*sample_{s}.json"))
+        cj = {}
         rank, iptm, ptm, plddt = 0.0, 0.0, 0.0, 0.0
         if cjs:
             cj = json.loads(cjs[0].read_text(encoding="utf-8"))
@@ -1354,9 +1360,22 @@ def eval_b1_protenix_best_sample(
                 and noncov_cl == 0
             ),
         }
+        audit.append({
+            "index": s,
+            "rank_available": bool(len(cifs) == 1 and len(cjs) == 1 and "ranking_score" in cj and np.isfinite(rank)),
+            "passed": rec["pass_catalytic_strict"],
+            "coverage": coverage(reference, inventory(pred_ents), expected_entities),
+            "predicted_entities": len(pred_ents),
+            "predicted_atoms": len(lig_p),
+        })
         if rank > best_rank:
             best_rank = rank
             best = rec
+    if best is not None:
+        best["trajectory_audit"] = audit
+        best["expected_entities"] = expected_entities
+        best["reference_entities"] = len(reference)
+        best["reference_atoms"] = sum(map(len, reference))
     return best
 
 
@@ -1402,6 +1421,7 @@ def run_stage_protenix(args, specs: list[dict], cache: list[dict], out_dir: Path
     for sp in specs:
         mname = sp["name"]
         res_json = ptx_dir / f"{mname}.json"
+        check_cached_context(ptx_dir / mname, base_inputs)
         if res_json.is_file() and not args.overwrite:
             print(f"[Road B-1 | protenix] Reusing cached {res_json.name}", flush=True)
             continue
@@ -1433,6 +1453,7 @@ def run_stage_protenix(args, specs: list[dict], cache: list[dict], out_dir: Path
                 if args.overwrite or not done_cifs:
                     todo_jobs.append(entry)
 
+        save_context(model_work, base_inputs, all_jobs)
         if todo_jobs:
             in_json = model_work / "protenix_inputs.json"
             in_json.write_text(json.dumps(todo_jobs, indent=2), encoding="utf-8")
@@ -1466,6 +1487,7 @@ def run_stage_protenix(args, specs: list[dict], cache: list[dict], out_dir: Path
                 nat_ents_map[k],
                 args.protenix_samples,
                 wt_res_heavy=wt_heavy_map.get(k),
+                expected_entities=entity_count(base_inputs[k]),
             )
             if rec is not None:
                 rec["sample_idx"] = si
@@ -1516,7 +1538,10 @@ def run_stage_protenix(args, specs: list[dict], cache: list[dict], out_dir: Path
                 }
             )
 
-        summary = summarize_b1_protenix(per_enzyme, mname, args.fold_k, args.protenix_samples, round(time.monotonic() - t0, 1))
+        summary = summarize_b1_protenix(
+            per_enzyme, mname, args.fold_k, args.protenix_samples, round(time.monotonic() - t0, 1),
+            expected_keys=[item["anchor"]["key"] for item in b1_foldable],
+        )
         res_json.write_text(json.dumps({"summary": summary, "per_enzyme": per_enzyme}, indent=2) + "\n", encoding="utf-8")
         a = summary["all_foldable"]
         print(
@@ -1528,7 +1553,9 @@ def run_stage_protenix(args, specs: list[dict], cache: list[dict], out_dir: Path
         )
 
 
-def summarize_b1_protenix(per_enzyme: list[dict], name: str, k_fold: int, n_ode: int, elapsed_s: float) -> dict:
+def summarize_b1_protenix(
+    per_enzyme: list[dict], name: str, k_fold: int, n_ode: int, elapsed_s: float, *, expected_keys=()
+) -> dict:
     def _agg(xs: list[dict]) -> dict:
         if not xs:
             return {"n_enzymes": 0}
@@ -1553,6 +1580,7 @@ def summarize_b1_protenix(per_enzyme: list[dict], name: str, k_fold: int, n_ode:
         "ode_samples": n_ode,
         "elapsed_s": elapsed_s,
         "all_foldable": _agg(per_enzyme),
+        "quality": quality_report({name: index_families(per_enzyme)}, k_fold, n_ode, expected_keys),
         "metal_anchors": _agg(metal_xs),
         "mcsa_nonmetal_anchors": _agg(mcsa_nm),
     }
@@ -1598,7 +1626,7 @@ def run_stage_summary(args, specs: list[dict], cache: list[dict], out_dir: Path)
         pp_path = ptx_dir / f"{m}.json"
         if pp_path.is_file():
             d = json.loads(pp_path.read_text(encoding="utf-8"))
-            report["protenix_3d"][m] = d["summary"]
+            report["protenix_3d"][m] = summary_with_quality(d)
             ptx_maps[m] = {e["key"]: e["mean"] for e in d["per_enzyme"]}
 
             if args.road_a_dir is not None:

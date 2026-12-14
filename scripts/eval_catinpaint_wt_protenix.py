@@ -19,6 +19,11 @@ from pathlib import Path
 
 import numpy as np
 
+if __package__:
+    from .ligand_inventory import check_cached_inputs
+else:
+    from ligand_inventory import check_cached_inputs
+
 REPO_ROOT = Path("/data_raid2/yxhuang/LigandChorus_v3")
 for _p in (str(REPO_ROOT), str(REPO_ROOT / "scripts")):
     if _p not in sys.path:
@@ -30,8 +35,8 @@ from eval_road_b1_inpainting import parse_cif_backbone_and_heavy
 from ligandchorus.data import load_record
 from ligandchorus.evaluation import kabsch_rmsd_and_tm
 
-OUT_ROOT = Path("/data_raid2/yxhuang/enzbench_catinpaint_v1")
-WT_DIR = OUT_ROOT / "protenix_wt_audit"
+OUT_ROOT = Path(os.environ.get("LC_CAT_PANEL", "/data_raid2/yxhuang/enzbench_catinpaint_v1"))
+WT_DIR = Path(os.environ.get("LC_CAT_WT_OUTPUT", OUT_ROOT / "protenix_wt_audit"))
 PROTENIX_BIN = Path("/data_raid2/lyzhao/envs/protenix/bin/protenix")
 PROTENIX_ROOT = Path("/data_raid2/lyzhao/cache/protenix")
 TORCH_CACHE = Path("/data_raid2/lyzhao/cache/torch")
@@ -117,6 +122,8 @@ def main():
     anchors = json.loads((OUT_ROOT / "enzbench_catinpaint_anchors_manifest.json").read_text(encoding="utf-8"))
     anchor_by_key = {e["key"]: e for e in anchors["entries"]}
     wt_inputs = json.loads((OUT_ROOT / "protenix_wt_inputs.json").read_text(encoding="utf-8"))
+    check_cached_inputs(WT_DIR / "protenix_inputs.json", wt_inputs)
+    check_cached_inputs(WT_DIR / "protenix_inputs_todo.json", wt_inputs)
 
     # Resume-friendly: only run missing jobs
     todo = [j for j in wt_inputs if not list((pred_out / j["name"]).rglob("*_sample_4.cif"))]

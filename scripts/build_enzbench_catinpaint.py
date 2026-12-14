@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import subprocess
 import sys
 import time
@@ -28,11 +29,18 @@ from pathlib import Path
 
 import numpy as np
 
+if __package__:
+    from .ligand_inventory import component_counts
+else:
+    from ligand_inventory import component_counts
+
 DB_DIR = Path("/data_raid2/yxhuang/catalytic_db_20261209")
 V3_ROOT = Path("/data_raid2/lyzhao/enzyme_dataset_v3_20261203")
 V2_ROOT = Path("/data_raid2/lyzhao/enzyme_dataset_v2_20261130")
-STAGE2_BUILDER = V3_ROOT / "scripts/stage2_build_tier1_v3.py"
-OUT_ROOT = Path("/data_raid2/yxhuang/enzbench_catinpaint_v1")
+STAGE2_BUILDER = Path(__file__).resolve().parents[1] / "reproduction/enzyme_v3/stage2_build_tier1_v3.py"
+if not STAGE2_BUILDER.is_file():
+    STAGE2_BUILDER = V3_ROOT / "scripts/stage2_build_tier1_v3.py"
+OUT_ROOT = Path(os.environ.get("LC_CAT_PANEL", "/data_raid2/yxhuang/enzbench_catinpaint_v1"))
 MMSEQS_BIN = "/data_raid2/lyzhao/tools/mmseqs/bin/mmseqs"
 PYTHON_BIN = "/data_raid2/lyzhao/envs/rlpt/bin/python"
 
@@ -94,24 +102,14 @@ def fetch_rcsb_release_dates(pdb_ids: list[str]) -> dict[str, dict]:
     return out
 
 
-def parse_pdb_ligand_entities_for_protenix(pdb_path: Path, lig_component: str) -> list[dict]:
+def parse_pdb_ligand_entities_for_protenix(pdb_path: Path, lig_component: str, instances=None) -> list[dict]:
     """Build Protenix ligand/ion entity list from lig_component string (e.g. 'ADP+MG' or 'ZN')."""
     ccds = [c.strip().upper() for c in lig_component.split("+") if c.strip()]
     if not ccds:
         return []
-    # Count distinct residue instances per CCD in backbone.pdb chain L (HETATM)
-    res_inst = defaultdict(set)
-    with pdb_path.open("r", encoding="utf-8", errors="replace") as f:
-        for line in f:
-            if line.startswith("HETATM"):
-                resn = line[17:20].strip().upper()
-                ch = line[21:22]
-                resseq = line[22:27].strip()
-                res_inst[resn].add((ch, resseq))
+    counts = component_counts(pdb_path, ccds, instances, ION_CCDS)
     entities = []
-    for ccd in ccds:
-        # fallback count=1 if lig_component used multi-CCD merged into single ccd3
-        cnt = max(1, len(res_inst.get(ccd[:3], set())))
+    for ccd, cnt in counts.items():
         if ccd in ION_CCDS:
             entities.append({"ion": {"ion": ccd, "count": cnt}})
         else:
@@ -366,6 +364,7 @@ def main():
             "ec1": str(r["ec1"]),
             "modality": str(r["modality"]),
             "lig_sig": str(r["ligand_component"]),
+            "ligand_instances": r.get("ligand_instances"),
             "release_date": str(r["release_date"]),
             "is_post_lmpnn": bool(str(r["release_date"]) >= "2023-01-01"),
             "resolution": float(r["resolution"]),
@@ -399,8 +398,12 @@ def main():
         })
 
         # Protenix WT input (only standard non-peptide or clean CCD ligands)
-        lig_ents = parse_pdb_ligand_entities_for_protenix(bb_p, str(r["ligand_component"]))
-        if str(r["modality"]) != "short_peptide" and lig_ents:
+        if str(r["modality"]) != "short_peptide":
+            lig_ents = parse_pdb_ligand_entities_for_protenix(
+                bb_p, str(r["ligand_component"]), r.get("ligand_instances")
+            )
+            if not lig_ents:
+                raise ValueError(f"Missing ligand inventory for {pid}")
             protenix_inputs.append({
                 "name": pid,
                 "sequences": [{"proteinChain": {"sequence": native_seq, "count": 1}}] + lig_ents,

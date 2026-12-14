@@ -71,3 +71,28 @@
 3. [x] 为 Stage A 序列与催化指标（`enz81`、`post12`、`nonenz60`、`inner_45`、`metal_hcde`、`mcsa`）补齐 10,000 次 Paired Bootstrap 95% CI。
 4. [x] 补齐 **EMBL-EBI M-CSA + UniProt `ACT_SITE` 非金属催化关键残基**保留率（`23` 酶 / `21` 非金属酶）；**`g-xTB v2.0.1 (CPCM-X)`** 独立量子抽检保留为 Tier-C 终审选配项。
 5. [x] 补齐外部基线（`ProteinMPNN` / `LASErMPNN` / `ADFLIP`）在 `EnzBench-Dev` 的同口径打榜，并重构 `eval_enzbench_dev_3d.py` 直接读取 `BUILTIN_PRESETS` / `configs/decoding_presets.json`。
+
+## 七、Road B-1 覆盖与选轨复核（2026-12-14）
+
+新生成的单条件报告在 `summary.quality` 中记录覆盖情况。两份 70 家族汇总脚本在顶层 `quality` 中按所有条件共同分组。历史 Top-1 仍保留在原字段。引用严格通过率时同时报告各组家族数和 `quality.strata` 的三种百分比。
+
+- `aligned` 要求各轨迹的实体数和逐实体元素计数与参考一致。化学身份及接触合理性需另行判断。
+- `mismatch` 汇总任一条件存在计数差异的家族。`all_observed` 合并这两组。
+- `incomplete` 表示家族、设计、轨迹或排序记录不完整。`unknown` 表示历史结果缺少逐轨迹数据。两组单列，均不计入三种百分比。
+- `top1_pct` 按首选计分，`equal_pct` 对轨迹等权，`majority_pct` 要求超过半数轨迹通过。先对同一家族的设计取平均，再对家族等权。
+
+对 12 月 13 日匿名导出目录运行 `python scripts/replay_road_b1_quality.py WORK` 可输出 JSON。目录需包含 `p0table` 和 `stat_tables`。复算沿用导出表中的配对覆盖字段，并按池内来源核对偏好对数。两个池的匿名编号分别生成，不能跨池直接关联。
+
+### 复算与缓存
+
+从仓库根目录执行以下命令，可用标准库复算 12 月 13 日锁核结果和来源重叠统计。
+
+```shell
+python scripts/replay_road_b1_quality.py reproduction/enzbench_catinpaint/quality_20261214
+```
+
+快照保留了 11,200 条设计轨迹、230 条 WT 轨迹和每条偏好对的匿名池内来源。偏好对表中同一来源出现多行表示多条记录。联合匿名表 `paired_sources.csv` 按原始来源键关联，空值表示该池未评分，零表示评分后无保留对。两池共同评分 232 个来源，共同保留 148 个，其中多配体分别为 9 个和 3 个。
+
+原始 70 家族里有 48 个计数对齐。22 个待审家族包含 12 个副本数差异、6 个成分冲突、2 个短肽和 2 个重复原子块。新记录通过 `ligand_instances` 保留副本信息。旧输入的副本修正只用于核对数量。历史成绩来自旧预测。WT 的同位点记录只表示预测重复出现，43 个 M5 金属接触标记均保留原判。六个全败家族保留在主表分母中。
+
+新面板目录由 `LC_CAT_PANEL` 指定，WT 输出可由 `LC_CAT_WT_OUTPUT` 独立指定。输入变化时应使用独立目录。已存档的 WT 输入和逐条件 `contexts.json` 用于检测缓存冲突。仅有 Top-1 的旧缓存无法恢复五条轨迹，应使用逐轨迹归档复算。

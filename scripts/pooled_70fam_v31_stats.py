@@ -5,6 +5,11 @@ import json
 from pathlib import Path
 import numpy as np
 
+if __package__:
+    from .road_b1_quality import index_families, quality_report
+else:
+    from road_b1_quality import index_families, quality_report
+
 DEV_BASE = Path("/data_raid2/yxhuang/road_b1_attribution_20261208/protenix_k4")
 CAT_BASE = Path("/data_raid2/yxhuang/catinpaint_v1_eval_20261209/protenix_k4")
 DEV_V31 = Path("/data_raid2/yxhuang/stage2_v31_70fam_eval_20261210/dev30/protenix_k4")
@@ -57,8 +62,8 @@ def boot_ci(xs, ys, n_boot=10000, seed=42):
 def load_cond_map(dev_p: Path, cat_p: Path, fname: str):
     d1 = json.loads((dev_p / fname).read_text())["per_enzyme"]
     d2 = json.loads((cat_p / fname).read_text())["per_enzyme"]
-    m = {f"dev_{e['key']}": e for e in d1}
-    m.update({f"cat_{e['key']}": e for e in d2})
+    m = index_families(d1, "dev_")
+    m.update(index_families(d2, "cat_"))
     return m
 
 
@@ -132,6 +137,7 @@ def main():
     cat_keys = [k for k in all_keys if k.startswith("cat_")]
 
     report = {
+        "quality": quality_report(data, k=4, trajectories=5),
         "dev30": eval_subset("EnzBench-Dev 30", data, dev_keys),
         "catinpaint40": eval_subset("EnzBench-CatInpaint 40", data, cat_keys),
         "pooled70": eval_subset("POOLED 70 INDEPENDENT FAMILIES", data, all_keys),

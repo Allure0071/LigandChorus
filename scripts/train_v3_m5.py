@@ -25,9 +25,12 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
+_REPO_ROOT = str(Path(__file__).resolve().parents[1])
 _SCRIPTS_DIR = str(Path(__file__).resolve().parent)
-if _SCRIPTS_DIR not in sys.path:
-    sys.path.insert(0, _SCRIPTS_DIR)
+for _p in (_SCRIPTS_DIR, _REPO_ROOT):
+    if _p in sys.path:
+        sys.path.remove(_p)
+    sys.path.insert(0, _p)
 
 from ligandchorus.data import MmapPool, load_record, structure_to_feature_dict
 from ligandchorus.models import load_checkpoint, sha256_file, verify_encoder_frozen

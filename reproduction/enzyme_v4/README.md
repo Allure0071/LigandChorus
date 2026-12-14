@@ -1,5 +1,7 @@
 # Enzyme Dataset V4 · 数据库总览与最终构建验收报告
 
+**2026-12-14 更新**　[联合配额修订版 quota_v1](QUOTA_V1.md) 已单独验收，保留 38,299 条及全部 12,021 个 C30 家族，C30 和全局 C95 均无超限。以下为 12 月 13 日原版的数据与路径，复现实验请区分版本。
+
 - **版本与定稿日期**：`Enzyme Dataset V4`（`2026-12-13`；严格时间截断 `<= 2025-07-31`）
 - **主力训练集（`10` 文件 `MmapPool`，服务器 `/data_raid2`）**：`/data_raid2/lyzhao/v23_mmap_datasets/train_enzyme_v4_pre202508/`（总占盘约 **`1.07 GB`**，[`results/header.json`](results/header.json) 含全部二进制字节数与 `SHA-256`）
 - **催化核心真实数据库掩码**：`/data_raid2/lyzhao/v23_mmap_datasets/train_enzyme_v4_pre202508/catalytic_cores/catalytic_mask.bin`（`uint8`，`19,923,116` 字节，与 `S.bin` `1:1` 字节对齐；定量统计见 [`results/catalytic_cores_summary.json`](results/catalytic_cores_summary.json)）
@@ -75,7 +77,17 @@ V4 在保持 **V3 原版目录（`train_enzyme_v3_31634` 与 `enzyme_dataset_v3_
 
 - **总计 `93` 个独立 `30%` 家族分布**：
   - **五大模态**：`organic_small_mol = 20`、`multi_ligand = 20`、`short_peptide = 20`、`covalent = 17`、`catalytic_metal = 16`；
-  - **EC 1–7**：`EC 1 = 14`、`EC 2 = 15`、`EC 3 = 14`、`EC 4 = 11`、`EC 5 = 11`、`EC 6 = 10`、`EC 7 = 18`。
+  - **EC 1–7**：`EC 1 = 14`、`EC 2 = 14`、`EC 3 = 15`、`EC 4 = 11`、`EC 5 = 11`、`EC 6 = 10`、`EC 7 = 18`。
+
+**2026-12-14 评测字段勘误。** General-93 统一用字符串 `primary_ec1` 统计。为兼容旧读取器，`ec1` 在 Dev-81 仍为字符串，在 Rare-12 仍为单元素列表。Rare-12 的 `ec_numbers` 只列 RCSB 条目级四段编号，可能涉及多个实体。4NTD、2W9R、3RL4 缺少四段编号，记为 `[]`，保留原主类。
+
+[4QBB](https://www.rcsb.org/structure/4QBB) 的主类由 2 更正为 3。[3GS2](https://www.rcsb.org/structure/3GS2) 和 [5W7Y](https://www.rcsb.org/structure/5W7Y) 的 PDB 与 UniProt 注释分别支持不同大类，沿用 Dev-81 的 6 和 3。未改变样本、顺序或训练集。下表按主类计数，Dev-81 与 Rare-12 分开报告。
+
+| 评测集 | EC 1 | EC 2 | EC 3 | EC 4 | EC 5 | EC 6 | EC 7 | 合计 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Dev-81 | 12 | 12 | 11 | 10 | 11 | 10 | 15 | 81 |
+| Rare-12 | 2 | 2 | 4 | 1 | 0 | 0 | 3 | 12 |
+| General-93 | 14 | 14 | 15 | 11 | 11 | 10 | 18 | 93 |
 
 ### 新增 `12` 个 `T1-RareSupplement-V4` 测试案例明细
 
@@ -84,7 +96,7 @@ V4 在保持 **V3 原版目录（`train_enzyme_v3_31634` 与 `enzyme_dataset_v3_
 | **EC 7** | `1w2l` | `covalent` | `7` (`1.9.3.1, 7.1.1.9`) | `HEC` | `1.30` | `2005-01-19` | X-ray |
 | **EC 7** | `8wkd` | `short_peptide` | `7` (`2.1.1.86, 7.2.1.4`) | `PEP_6aa` | `1.98` | `2025-01-15` | X-ray |
 | **EC 7** | `8bee` | `short_peptide` | `7` (`7.1.1.2`) | `PEP_7aa` | `2.04` | `2023-01-11` | EM |
-| **共价** | `4qbb` | `covalent` | `2` (`3.4.22.46`) | `E69` | `1.60` | `2014-11-05` | X-ray |
+| **共价** | `4qbb` | `covalent` | `3` (`3.4.22.46`) | `E69` | `1.60` | `2014-11-05` | X-ray |
 | **共价** | `4ntd` | `covalent` | `1` | `FAD` | `1.60` | `2014-03-05` | X-ray |
 | **共价** | `1cv8` | `covalent` | `3` (`3.4.22.48`) | `E64` | `1.75` | `1998-10-14` | X-ray |
 | **短肽** | `1mfg` | `short_peptide` | `2` (`2.7.10.1`) | `PEP_9aa` | `1.25` | `2003-01-21` | X-ray |

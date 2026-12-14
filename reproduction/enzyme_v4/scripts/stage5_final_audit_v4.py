@@ -16,8 +16,21 @@ V3_INFAM_FA = V3_ROOT / "audit_stage4/audit_val_infam_observed.fasta"
 MMSEQS = "/data_raid2/lyzhao/tools/mmseqs/bin/mmseqs"
 
 TMP = ROOT / "tmp/final_audit_tmp"
-TMP.mkdir(parents=True, exist_ok=True)
 AA_LIST = "ACDEFGHIKLMNPQRSTVWY"
+
+
+def count_panel_ec(panel: list[dict]) -> dict[str, int]:
+    counts = collections.Counter()
+    for row in panel:
+        primary = row["primary_ec1"]
+        if primary not in set("1234567") or row["ec1"] not in (primary, [primary]):
+            raise ValueError(f"{row['key']}: inconsistent ec1 and primary_ec1")
+        numbers = row.get("ec_numbers", [])
+        if numbers and (any(ec.count(".") != 3 for ec in numbers)
+                        or not any(ec.startswith(primary + ".") for ec in numbers)):
+            raise ValueError(f"{row['key']}: check ec_numbers against primary_ec1")
+        counts[primary] += 1
+    return dict(sorted(counts.items()))
 
 
 def decode_seq(arr: np.ndarray) -> str:
@@ -43,6 +56,7 @@ def count_3mode_hits(q_fa: pathlib.Path, t_fa: pathlib.Path, tag: str, min_id: f
 
 
 def main():
+    TMP.mkdir(parents=True, exist_ok=True)
     t0 = time.monotonic()
     header = json.loads((MMAP_DIR / "header.json").read_text(encoding="utf-8"))
     meta = [json.loads(l) for l in (MMAP_DIR / "meta.jsonl").open(encoding="utf-8") if l.strip()]
@@ -115,10 +129,7 @@ def main():
     # 4. General-93 test set verification
     g93_panel = [json.loads(l) for l in (ROOT / "manifests/test_v4_general_93_panel.jsonl").open(encoding="utf-8") if l.strip()]
     g93_mods = collections.Counter(r.get("modality", "") for r in g93_panel)
-    g93_ecs = collections.Counter(
-        str(r.get("primary_ec1") or (r["ec1"][0] if isinstance(r.get("ec1"), list) and r["ec1"] else r.get("ec1")) or "")
-        for r in g93_panel
-    )
+    g93_ecs = count_panel_ec(g93_panel)
     g93_files_ok = all(
         pathlib.Path(r["input_path"]).is_file() and pathlib.Path(r["e18_input_path"]).is_file()
         for r in g93_panel
@@ -152,7 +163,7 @@ def main():
             "count": len(g93_panel),
             "subsets": dict(collections.Counter(r["test_subset"] for r in g93_panel)),
             "modalities": dict(g93_mods),
-            "ec1": dict(sorted(g93_ecs.items())),
+            "ec1": g93_ecs,
             "all_input_files_verified": g93_files_ok,
         },
         "leak_examples_if_any": sorted(leaks_strict7)[:10] + sorted(leaks_infam95)[:10],

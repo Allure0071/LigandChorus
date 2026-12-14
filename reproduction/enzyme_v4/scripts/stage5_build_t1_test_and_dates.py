@@ -17,11 +17,22 @@ TC_DIR = ROOT / "test_cases/rare_v4"
 MMCIF_DIR = ROOT / "mmcif_tmp"
 V2_ROOT = pathlib.Path("/data_raid2/lyzhao/enzyme_dataset_v2_20261130")
 
-for d in (ST5, MAN, TC_DIR, MMCIF_DIR):
-    d.mkdir(parents=True, exist_ok=True)
 
-sys.path.insert(0, str(ROOT / "scripts"))
-import stage2_build_tier1_v4 as t1b  # noqa: E402
+def annotate_panel_ec(holdout_panel: list[dict], rare12_panel: list[dict], entry_ecs: dict[str, list[str]]):
+    """Keep historical ec1 types, expose a scalar grouping key on every General-93 row."""
+    for row in holdout_panel:
+        row["primary_ec1"] = row["ec1"]
+
+    for row in rare12_panel:
+        pdb = row["pdb_id"].lower()
+        # Reviewed entity-level correction. Entry-wide EC lists may span several chains.
+        primary = "3" if pdb == "4qbb" else row["primary_ec1"]
+        numbers = entry_ecs[pdb]
+        if numbers and not any(ec.startswith(primary + ".") for ec in numbers):
+            raise ValueError(f"{pdb}: review EC class {primary} against {numbers}")
+        row["primary_ec1"] = primary
+        row["ec1"] = [primary]
+        row["ec_numbers"] = numbers
 
 
 def fetch_rcsb_meta(pdb_ids: list[str]) -> dict[str, dict]:
@@ -80,6 +91,11 @@ def fetch_ec_numbers(pdb_ids: list[str]) -> dict[str, list[str]]:
 
 
 def main():
+    for d in (ST5, MAN, TC_DIR, MMCIF_DIR):
+        d.mkdir(parents=True, exist_ok=True)
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import stage2_build_tier1_v4 as t1b
+
     v3_mmap_meta = [json.loads(l) for l in (V3_MMAP / "meta.jsonl").open(encoding="utf-8") if l.strip()]
     v3_rich = {}
     for l in V3_RICH_META.open(encoding="utf-8"):
@@ -190,9 +206,7 @@ def main():
             out["test_group"] = "enzyme_rare_v4"
             out["test_subset"] = "T1-RareSupplement-V4"
             out["method"] = rm.get("method", "")
-            out["ec_numbers"] = rm.get("ec_numbers") or [str(rep["ec1"])]
             out["primary_ec1"] = str(rep["ec1"])
-            out["ec1"] = [str(rep["ec1"])]
             out["cluster_rep"] = cid
             out["family_size"] = fam_cnt
             ref["key"] = pdb
@@ -200,20 +214,18 @@ def main():
             rare12_refs.append(ref)
             used_c30s.add(cid)
             picked_here += 1
-            print(f"  [test/{bucket}] BUILT {pdb} (fam={cid}, mod={out['modality']}, ec1={out['primary_ec1']}, res={rep_res}, date={out['release_date']})", flush=True)
+            print(f"  [test/{bucket}] BUILT {pdb} (fam={cid}, mod={out['modality']}, res={rep_res}, date={out['release_date']})", flush=True)
         if picked_here < 3:
             raise RuntimeError(f"Only built {picked_here}/3 strict test cases for bucket={bucket}")
 
     rare12_ecs = fetch_ec_numbers([r["pdb_id"] for r in rare12_panel])
-    for r in rare12_panel:
-        if rare12_ecs.get(r["pdb_id"]):
-            r["ec_numbers"] = rare12_ecs[r["pdb_id"]]
 
     # Load existing test_v3_struct_panel + references
     v3_panel = [json.loads(l) for l in (V3_ROOT / "manifests/test_v3_struct_panel.jsonl").open(encoding="utf-8") if l.strip()]
     v3_refs_by_key = {r["key"]: r for r in (json.loads(l) for l in (V3_ROOT / "manifests/test_v3_struct_references.jsonl").open(encoding="utf-8") if l.strip())}
 
     holdout_panel = [r for r in v3_panel if r.get("test_subset") == "T1-Holdout-V3"]
+    annotate_panel_ec(holdout_panel, rare12_panel, rare12_ecs)
     holdout_refs = [v3_refs_by_key[r["key"]] for r in holdout_panel]
     blind_panel = [r for r in v3_panel if r.get("test_subset") in ("T1-Anchor-Post202508", "T1-Modal-Post202508")]
     blind_refs = [v3_refs_by_key[r["key"]] for r in blind_panel]

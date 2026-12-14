@@ -1,0 +1,16 @@
+{
+  "rows": 38299,
+  "matched_binary_slices": 306392,
+  "core_rows": 14611,
+  "checked_donor_references": 23347,
+  "family_coverage_unchanged": true,
+  "original_order": true,
+  "all_weights_unchanged": true,
+  "mmap_readback": true,
+  "removed_by_binding_quota": {
+    "C30": 1563,
+    "C95": 77,
+    "C30+C95": 13
+  },
+  "verification_script_sha256": "c513d6d26d6f84e37694b922f3a1637615df684d72c55db88316128b78031df5"
+}

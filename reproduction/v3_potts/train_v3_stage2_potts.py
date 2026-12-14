@@ -241,7 +241,11 @@ def compute_stage2_potts_loss(
     clock0 = keep0.sum(-1).float() / valid.sum(-1).clamp_min(1).float()
 
     with torch.no_grad():
-        enc_det = tuple(x.detach() if torch.is_tensor(x) else x for x in encoded)
+        enc_det = tuple(
+            x.detach() if torch.is_tensor(x)
+            else ({k: v.detach() for k, v in x.items()} if isinstance(x, dict) else x)
+            for x in encoded
+        )
         logits0 = model.decode(enc_det, mask, noisy0, clock0).float()
         probs0 = logits0.softmax(dim=-1)
         sampled0 = torch.multinomial((logits0 / 0.28).softmax(dim=-1)[masked0], 1, generator=generator).flatten()
@@ -462,6 +466,7 @@ def main():
     ap.add_argument("--k-potts", type=int, default=24)
     ap.add_argument("--potts-factors", type=int, default=20)
     ap.add_argument("--potts-edge-dim", type=int, default=128)
+    ap.add_argument("--adapter-reuse-layers", type=str, default="", help="Comma-separated decoder layer indices for in-decoder adapter reuse, e.g. '1,3,5'")
     ap.add_argument("--lr-adapter", type=float, default=2.0e-4)
     ap.add_argument("--lr-potts", type=float, default=3.0e-4)
     ap.add_argument("--lr-dec", type=float, default=4.0e-5)
@@ -519,6 +524,7 @@ def main():
     deck_2b = WeightedDeck(idx_t1, w_t1, args.seed + 2)
     deck_gen = WeightedDeck(list(range(len(gen_pool))), [1.0] * len(gen_pool), args.seed + 3)
 
+    reuse_layers = tuple(int(s.strip()) for s in args.adapter_reuse_layers.split(",") if s.strip())
     model = build_v3_stage2_model(
         device,
         ENCODER_WEIGHTS,
@@ -529,6 +535,7 @@ def main():
         k_potts=args.k_potts,
         potts_factors=args.potts_factors,
         potts_edge_dim=args.potts_edge_dim,
+        adapter_reuse_layers=reuse_layers,
     )
     ref_model = copy.deepcopy(model.base).to(device).eval()
     for p in ref_model.parameters():
@@ -548,6 +555,7 @@ def main():
         "enz_tier1": len(idx_t1),
         "gen_entries": len(gen_pool),
         "adapter_params": sum(p.numel() for p in ad_params),
+        "adapter_reuse_layers": list(reuse_layers),
         "potts_params": sum(p.numel() for p in potts_params),
         "decoder_params": sum(p.numel() for p in dec_params),
         "config": {k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()},
@@ -555,7 +563,7 @@ def main():
     (out_dir / "protocol.json").write_text(json.dumps(proto, indent=2) + "\n", encoding="utf-8")
     print(
         f"=== V3-Potts Stage 2 (Scheme A/D/E) | enz={len(idx_all)} T1={len(idx_t1)} gen={len(gen_pool)} "
-        f"| adapter={proto['adapter_params']:,} potts={proto['potts_params']:,} dec={proto['decoder_params']:,} ===",
+        f"| adapter={proto['adapter_params']:,} (reuse={list(reuse_layers)}) potts={proto['potts_params']:,} dec={proto['decoder_params']:,} ===",
         flush=True,
     )
 
@@ -694,6 +702,7 @@ def main():
                 "model": {k: v.cpu() for k, v in model.base.state_dict().items()},
                 "adapter": {k: v.cpu() for k, v in model.adapter.state_dict().items()},
                 "potts_cfg": model.base.potts_config(),
+                "adapter_cfg": model.adapter.config(),
                 "optimizer": optimizer.state_dict(),
                 "scheduler": scheduler.state_dict(),
                 "best_e_nov": best_e_nov,

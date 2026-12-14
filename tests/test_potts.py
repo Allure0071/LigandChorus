@@ -224,3 +224,78 @@ def test_v3_scheme_a_d_e_modes_and_checkpoint_roundtrip(synthetic_record, tmp_pa
     plain_ckpt = plain.save_checkpoint(tmp_path / "v3_plain_stage2.pt")
     loaded_plain, kind_plain = load_checkpoint(plain_ckpt, "cpu")
     assert kind_plain == "v3_stage2" and not loaded_plain.has_potts
+
+
+def test_adapter_reuse_zero_init_batch_gradients_and_roundtrip(synthetic_record, empty_ligand_record, tmp_path):
+    torch.manual_seed(13)
+    base_plain = build_v3_stage1_model(
+        "cpu", encoder_weights_path=None, enc_dim=128, hidden_dim=64, num_decoder_layers=2, use_vcb=True, use_edge_update=True, use_potts=True, k_potts=8, potts_factors=6, potts_edge_dim=32
+    )
+    ad_plain = CatalyticShellAdapter(hidden_dim=64, n_heads=4, reuse_layers=())
+    m_plain = LigandChorusV3(base_plain, ad_plain).eval()
+
+    torch.manual_seed(13)
+    base_reuse = build_v3_stage1_model(
+        "cpu", encoder_weights_path=None, enc_dim=128, hidden_dim=64, num_decoder_layers=2, use_vcb=True, use_edge_update=True, use_potts=True, k_potts=8, potts_factors=6, potts_edge_dim=32
+    )
+    ad_reuse = CatalyticShellAdapter(hidden_dim=64, n_heads=4, reuse_layers=(0, 1))
+    m_reuse = LigandChorusV3(base_reuse, ad_reuse).eval()
+
+    feat = structure_to_feature_dict(synthetic_record, "cpu", include_ctx48=True)
+    enc_p = m_plain.encode(feat)
+    enc_r = m_reuse.encode(feat)
+    assert len(enc_p) == 5 and len(enc_r) == 6
+    mask = feat["mask"]
+    design = mask.bool().clone()
+    design[:, ::4] = False
+
+    # Step-0 zero-init reuse gates must match plain model bit-for-bit across batch and sample_v2.
+    seq_b = feat["S"].expand(3, -1).clone()
+    seq_b[:, :5] = m_reuse.mask_token
+    enc_p_b = tuple(x.expand(3, *x.shape[1:]) if torch.is_tensor(x) else x for x in enc_p)
+    enc_r_b = (*tuple(x.expand(3, *x.shape[1:]) if torch.is_tensor(x) else x for x in enc_r[:5]), enc_r[5])
+    torch.testing.assert_close(
+        m_reuse.decode(enc_r_b, mask.expand(3, -1), seq_b, torch.zeros(3)),
+        m_plain.decode(enc_p_b, mask.expand(3, -1), seq_b, torch.zeros(3)),
+    )
+    kw = dict(rounds=3, refine_rounds=1, samples=3, seed=17, fixed_tokens=feat["S"])
+    torch.testing.assert_close(m_reuse.sample_v2(enc_r, mask, design, use_potts=True, potts_sweeps=6, **kw), m_plain.sample_v2(enc_p, mask, design, use_potts=True, potts_sweeps=6, **kw))
+
+    # Empty ligand safety with reuse_layers=(0, 1)
+    feat_empty = structure_to_feature_dict(empty_ligand_record, "cpu", include_ctx48=True)
+    enc_empty = m_reuse.encode(feat_empty)
+    out_empty = m_reuse.sample_v2(enc_empty, feat_empty["mask"], feat_empty["mask"].bool(), samples=2, rounds=2, refine_rounds=1, seed=5)
+    assert out_empty.shape == (2, feat_empty["S"].shape[1])
+
+    # Non-zero reuse gate mutates only shell inside apply_from_cache and passes gradients through cache + norms
+    with torch.no_grad():
+        for g in ad_reuse.reuse_gates:
+            g.fill_(0.5)
+    m_reuse.train()
+    enc_r_grad = m_reuse.encode(feat)
+    cache = enc_r_grad[5]
+    shell = enc_r_grad[4][0]
+    hv_in = torch.randn(3, feat["S"].shape[1], 64)
+    hv_tap = ad_reuse.apply_from_cache(hv_in, cache, tap_idx=1)
+    torch.testing.assert_close(hv_tap[:, ~shell], hv_in[:, ~shell])
+    assert (hv_tap[:, shell] - hv_in[:, shell]).abs().sum() > 0
+
+    enc_r_grad_b = (*tuple(x.expand(3, *x.shape[1:]) if torch.is_tensor(x) else x for x in enc_r_grad[:5]), cache)
+    logits, potts_aux = m_reuse.decode(enc_r_grad_b, mask.expand(3, -1), seq_b, torch.zeros(3), return_potts=True)
+    loss = logits.pow(2).mean() + potts_aux["h"].pow(2).mean() + potts_aux["J"].pow(2).mean()
+    loss.backward()
+    for p in (*ad_reuse.reuse_gates, *ad_reuse.reuse_q_norms.parameters(), ad_reuse.q_proj.weight, ad_reuse.k_proj.weight, ad_reuse.v_proj.weight):
+        assert p.grad is not None and torch.isfinite(p.grad).all() and p.grad.abs().sum() > 0
+
+    # Roundtrip checkpoint save/load preserves reuse_layers and exact Scheme E output
+    m_reuse.eval()
+    ckpt = m_reuse.save_checkpoint(tmp_path / "v3_potts_reuse.pt")
+    loaded, kind = load_checkpoint(ckpt, "cpu")
+    assert kind == "v3_stage2" and loaded.has_potts and loaded.adapter.config() == {"reuse_layers": [0, 1]}
+    enc_l = loaded.encode(feat)
+    torch.testing.assert_close(
+        loaded.sample_v2(enc_l, mask, design, use_potts=True, potts_sweeps=6, **kw),
+        m_reuse.sample_v2(m_reuse.encode(feat), mask, design, use_potts=True, potts_sweeps=6, **kw),
+    )
+    out_d = loaded.sample_potts_1shot(enc_l, mask, design, samples=3, num_sweeps=8, seed=17, fixed_tokens=feat["S"])
+    assert torch.equal(out_d[:, ::4], feat["S"][:, ::4].expand(3, -1))

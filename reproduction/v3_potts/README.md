@@ -34,3 +34,17 @@ reproduction/v3_potts/train_v3_stage2_potts.py \
 --out /data_raid2/lyzhao/v33_potts_20261214 --gpu-id 2 \
 > /data_raid2/lyzhao/v33_potts_20261214/train.log 2>&1 &
 ```
+
+### 叠加实验：Decoder 内配体适配器复用（`--adapter-reuse-layers`）
+
+可在同一套 `GraphPottsHead` 训练框架上叠加序列条件化的深层配体再查询（缓存静态 `(K, V, h_sum)`、按层独立零初始化 `LayerNorm + gate`），形成干净消融阶梯 `V4-Base → +GraphPotts (Scheme E) → +Adapter-Reuse (1,3,5)`：
+
+```bash
+CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=2 \
+HOME=/data_raid2/lyzhao/home_sandbox TMPDIR=/data_raid2/lyzhao/tmp \
+nohup /data_raid2/lyzhao/envs/rlpt/bin/python -u \
+reproduction/v3_potts/train_v3_stage2_potts.py \
+--out /data_raid2/lyzhao/v33_potts_reuse_20261214 --gpu-id 2 \
+--adapter-reuse-layers 1,3,5 \
+> /data_raid2/lyzhao/v33_potts_reuse_20261214/train.log 2>&1 &
+```

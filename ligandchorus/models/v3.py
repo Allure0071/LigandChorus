@@ -221,8 +221,15 @@ class LigandChorusV3Base(nn.Module):
         t: torch.Tensor,
         *,
         return_potts: bool = False,
+        adapter=None,
     ):
-        h_V, h_E, E_idx, vcb_emb, shell = encoded
+        h_V, h_E, E_idx, vcb_emb, shell = encoded[:5]
+        adapter_cache = encoded[5] if len(encoded) > 5 else None
+        reuse_map = (
+            {layer_i: tap_i + 1 for tap_i, layer_i in enumerate(adapter.reuse_layers)}
+            if (adapter is not None and adapter_cache is not None and getattr(adapter, "reuse_layers", ()))
+            else {}
+        )
         B, L = noisy_sequence.shape
         t_emb = self.time_embedding(t.unsqueeze(-1)).unsqueeze(1).expand(B, L, -1)
         h_S = self.seq_embedding(noisy_sequence)
@@ -241,6 +248,8 @@ class LigandChorusV3Base(nn.Module):
                 h_ES = cat_neighbors_nodes(h_S, h_E, E_idx)
                 h_ESV = cat_neighbors_nodes(h_V, h_ES, E_idx)
                 h_V = layer(h_V, h_ESV, mask)
+            if idx_l in reuse_map:
+                h_V = adapter.apply_from_cache(h_V, adapter_cache, tap_idx=reuse_map[idx_l])
             if self.edge_updates is not None and idx_l < len(self.edge_updates):
                 eu = self.edge_updates[idx_l]
                 if use_ckpt:
@@ -280,6 +289,7 @@ class LigandChorusV3Base(nn.Module):
         potts_sweeps: int = 20,
         potts_dt: float = 0.1,
         potts_temp_init: float = 1.0,
+        adapter=None,
     ) -> torch.Tensor:
         """Iterative parallel unmasking + confidence-guided remask polish (optional BF16, Inpainting, and Scheme E Potts)."""
         if pair_mode not in ("joint", "marginal"):
@@ -288,7 +298,8 @@ class LigandChorusV3Base(nn.Module):
             raise ValueError("Cannot combine pair_head and use_potts in sample_v2")
         if use_potts and self.potts_head is None:
             raise ValueError("use_potts=True requires a model initialized with potts_head")
-        h_V, h_E, E_idx, vcb_emb, shell = encoded
+        h_V, h_E, E_idx, vcb_emb, shell = encoded[:5]
+        adapter_cache = encoded[5] if len(encoded) > 5 else None
         device = h_V.device
         gen = torch.Generator(device=device).manual_seed(seed)
 
@@ -299,6 +310,8 @@ class LigandChorusV3Base(nn.Module):
             vcb_emb.expand(samples, *vcb_emb.shape[1:]) if vcb_emb is not None else None,
             shell.expand(samples, *shell.shape[1:]),
         )
+        if adapter_cache is not None:
+            enc_exp = (*enc_exp, adapter_cache)
         mask_exp = mask.expand(samples, -1)
         design_exp = design.expand(samples, -1)
         L_des = design_exp.sum(-1)
@@ -331,10 +344,10 @@ class LigandChorusV3Base(nn.Module):
                 clock = known_des.sum(-1).float() / L_des.clamp_min(1).float()
             with amp_ctx:
                 if use_potts:
-                    logits_raw, potts_aux = self.decode(enc_exp, mask_exp, state, clock, return_potts=True)
+                    logits_raw, potts_aux = self.decode(enc_exp, mask_exp, state, clock, return_potts=True, adapter=adapter)
                     logits = logits_raw.float()
                 else:
-                    logits = self.decode(enc_exp, mask_exp, state, clock).float()
+                    logits = self.decode(enc_exp, mask_exp, state, clock, adapter=adapter).float()
             probs = logits.softmax(-1)
             conf = probs.amax(-1) + priority_bonus
             pending = design_exp & ~known_des
@@ -380,10 +393,10 @@ class LigandChorusV3Base(nn.Module):
                 known_frac = (design_exp & ~to_remask).sum(-1).float() / L_des.clamp_min(1).float()
             with amp_ctx:
                 if use_potts:
-                    logits1_raw, potts_aux1 = self.decode(enc_exp, mask_exp, masked_state, known_frac, return_potts=True)
+                    logits1_raw, potts_aux1 = self.decode(enc_exp, mask_exp, masked_state, known_frac, return_potts=True, adapter=adapter)
                     logits1 = logits1_raw.float()
                 else:
-                    logits1 = self.decode(enc_exp, mask_exp, masked_state, known_frac).float()
+                    logits1 = self.decode(enc_exp, mask_exp, masked_state, known_frac, adapter=adapter).float()
             state = state.clone()
             if use_potts:
                 weights = (logits1 / temp).softmax(-1)
@@ -425,11 +438,12 @@ class LigandChorusV3Base(nn.Module):
         seed: int = 0,
         use_bf16: bool = False,
         fixed_tokens: torch.Tensor | None = None,
+        adapter=None,
     ) -> torch.Tensor:
         """Scheme D (Caliby-v5 1-shot): one NN pass producing `(h, J)`, followed by DLMC sweeps."""
         if self.potts_head is None:
             raise ValueError("sample_potts_1shot requires a model initialized with use_potts=True")
-        h_V, _, _, _, shell = encoded
+        h_V, _, _, _, shell = encoded[:5]
         device = h_V.device
         gen = torch.Generator(device=device).manual_seed(seed)
 
@@ -452,7 +466,7 @@ class LigandChorusV3Base(nn.Module):
             else nullcontext()
         )
         with amp_ctx:
-            logits_1, potts_aux_1 = self.decode(encoded, mask[:1], state_1, clock_1, return_potts=True)
+            logits_1, potts_aux_1 = self.decode(encoded, mask[:1], state_1, clock_1, return_potts=True, adapter=adapter)
         logits_1 = logits_1.float()
 
         temp = torch.where(shell[0], inside, outside)[None, :, None]
@@ -480,11 +494,12 @@ class LigandChorusV3Base(nn.Module):
 class CatalyticShellAdapter(nn.Module):
     """Zero-initialized, shell-gated 48-atom chemical, covalent-proximity & multi-ligand attention adapter."""
 
-    def __init__(self, hidden_dim: int = 192, n_heads: int = 4):
+    def __init__(self, hidden_dim: int = 192, n_heads: int = 4, reuse_layers: tuple[int, ...] = ()):
         super().__init__()
         self.hidden_dim = hidden_dim
         self.n_heads = n_heads
         self.head_dim = hidden_dim // n_heads
+        self.reuse_layers = tuple(sorted({int(i) for i in reuse_layers}))
         self.register_buffer("elem_lut", torch.tensor(_ELEM_GROUP_LUT, dtype=torch.long))
         self.register_buffer("rbf_cb_c", torch.linspace(1.0, 16.0, 16))
         self.register_buffer("rbf_ca_c", torch.linspace(2.0, 16.0, 8))
@@ -504,25 +519,39 @@ class CatalyticShellAdapter(nn.Module):
         self.norm = nn.LayerNorm(hidden_dim)
         self.gate = nn.Parameter(torch.zeros(1, 1, hidden_dim))
 
-    def forward(
+        if self.reuse_layers:
+            self.reuse_q_norms = nn.ModuleList([nn.LayerNorm(hidden_dim) for _ in self.reuse_layers])
+            self.reuse_gates = nn.ParameterList(
+                [nn.Parameter(torch.zeros(1, 1, hidden_dim)) for _ in self.reuse_layers]
+            )
+        else:
+            self.reuse_q_norms = None
+            self.reuse_gates = None
+
+    def config(self) -> dict | None:
+        if not self.reuse_layers:
+            return None
+        return {"reuse_layers": list(self.reuse_layers)}
+
+    def prepare_cache(
         self,
-        h_V: torch.Tensor,
         X: torch.Tensor,
         Y48: torch.Tensor,
         Yt48: torch.Tensor,
         Ym48: torch.Tensor,
         shell: torch.Tensor,
-    ) -> torch.Tensor:
+    ) -> dict[str, torch.Tensor]:
+        """Compute reusable ligand K/V and geometric summary cache for `shell` residues."""
         shell_idx = shell[0].nonzero(as_tuple=False).flatten()
         if shell_idx.numel() == 0:
-            return h_V
+            return {"shell_idx": shell_idx}
 
-        N = X[:, shell_idx, 0, :]
-        CA = X[:, shell_idx, 1, :]
-        C = X[:, shell_idx, 2, :]
-        Ys = Y48[:, shell_idx]
-        Yts = Yt48[:, shell_idx]
-        Yms = Ym48[:, shell_idx]
+        N = X[:1, shell_idx, 0, :]
+        CA = X[:1, shell_idx, 1, :]
+        C = X[:1, shell_idx, 2, :]
+        Ys = Y48[:1, shell_idx]
+        Yts = Yt48[:1, shell_idx]
+        Yms = Ym48[:1, shell_idx]
 
         b = CA - N
         c = C - CA
@@ -558,14 +587,9 @@ class CatalyticShellAdapter(nn.Module):
         h_a = self.atom_proj(atom_feat)
 
         Ns, M = h_a.shape[1], h_a.shape[2]
-        h_vs = h_V[:, shell_idx]
-        q = self.q_proj(h_vs).view(1, Ns, self.n_heads, 1, self.head_dim)
         k = self.k_proj(h_a).view(1, Ns, M, self.n_heads, self.head_dim).transpose(2, 3)
         v = self.v_proj(h_a).view(1, Ns, M, self.n_heads, self.head_dim).transpose(2, 3)
-        attn_logits = (q * k).sum(dim=-1) / math.sqrt(self.head_dim)
-        attn_logits = attn_logits.masked_fill(Yms[:, :, None, :] < 0.5, -1e9)
-        attn_w = attn_logits.softmax(dim=-1) * (Yms[:, :, None, :] > 0.5).float()
-        pooled = (attn_w.unsqueeze(-1) * v).sum(dim=3).reshape(1, Ns, self.hidden_dim)
+        ym = (Yms > 0.5).unsqueeze(2)  # [1, Ns, 1, M]
 
         valid_a = (Yms > 0.5).float()
         n_0_5 = torch.log1p(((d_cb < 5.0) * valid_a).sum(dim=-1))
@@ -591,18 +615,55 @@ class CatalyticShellAdapter(nn.Module):
             dim=-1,
         )
         h_sum = self.summary_proj(summary)
-        delta = self.norm(self.out_proj(torch.cat([pooled, h_sum], dim=-1)))
-        gated = self.gate * delta
+        return {"shell_idx": shell_idx, "k": k, "v": v, "ym": ym, "h_sum": h_sum}
+
+    def apply_from_cache(self, h_V: torch.Tensor, cache: dict[str, torch.Tensor], *, tap_idx: int = 0) -> torch.Tensor:
+        """Query cached ligand keys/values using arbitrary-batch `h_V` and layer-specific zero gate."""
+        shell_idx = cache["shell_idx"]
+        if shell_idx.numel() == 0:
+            return h_V
+
+        B = h_V.shape[0]
+        Ns = int(shell_idx.numel())
+        h_vs = h_V[:, shell_idx]
+        if tap_idx > 0:
+            h_vs = self.reuse_q_norms[tap_idx - 1](h_vs)
+
+        q = self.q_proj(h_vs).view(B, Ns, self.n_heads, 1, self.head_dim)
+        k, v, ym, h_sum = cache["k"], cache["v"], cache["ym"], cache["h_sum"]
+        attn_logits = (q * k.to(q.dtype)).sum(dim=-1) / math.sqrt(self.head_dim)
+        attn_logits = attn_logits.masked_fill(~ym, -1e9)
+        attn_w = attn_logits.softmax(dim=-1) * ym.to(attn_logits.dtype)
+        pooled = (attn_w.unsqueeze(-1) * v.to(attn_w.dtype)).sum(dim=3).reshape(B, Ns, self.hidden_dim)
+
+        delta = self.norm(self.out_proj(torch.cat([pooled, h_sum.to(pooled.dtype).expand(B, -1, -1)], dim=-1)))
+        gate = self.gate if tap_idx == 0 else self.reuse_gates[tap_idx - 1]
+        gated = (gate * delta).to(h_V.dtype)
 
         out = h_V.clone()
         out[:, shell_idx] = out[:, shell_idx] + gated
         return out
+
+    def forward(
+        self,
+        h_V: torch.Tensor,
+        X: torch.Tensor,
+        Y48: torch.Tensor,
+        Yt48: torch.Tensor,
+        Ym48: torch.Tensor,
+        shell: torch.Tensor,
+    ) -> torch.Tensor:
+        return self.apply_from_cache(h_V, self.prepare_cache(X, Y48, Yt48, Ym48, shell), tap_idx=0)
 
 
 def encode_stage2(base_model: LigandChorusV3Base, adapter: CatalyticShellAdapter, static_enc, X: torch.Tensor, ctx48):
     """Apply trainable 192d projection + vCB + shell-gated 48-atom adapter on frozen 128d static features."""
     h_V, h_E, E_idx, vcb_emb, shell = base_model.apply_vcb(static_enc)
     Y48, Yt48, Ym48 = ctx48
+    if adapter.reuse_layers:
+        cache = adapter.prepare_cache(X, Y48, Yt48, Ym48, shell)
+        h_V = adapter.apply_from_cache(h_V, cache, tap_idx=0)
+        return h_V, h_E, E_idx, vcb_emb, shell, cache
     h_V = adapter(h_V, X, Y48, Yt48, Ym48, shell)
     return h_V, h_E, E_idx, vcb_emb, shell
 
@@ -615,6 +676,10 @@ class LigandChorusV3(nn.Module):
 
     def __init__(self, base: LigandChorusV3Base, adapter: CatalyticShellAdapter | None = None):
         super().__init__()
+        if adapter is not None and adapter.reuse_layers:
+            bad = [i for i in adapter.reuse_layers if i < 0 or i >= base.num_decoder_layers]
+            if bad:
+                raise ValueError(f"reuse_layers {bad} out of range for {base.num_decoder_layers} decoder layers")
         self.base = base
         self.adapter = adapter
         self.mask_token = base.mask_token
@@ -681,15 +746,15 @@ class LigandChorusV3(nn.Module):
         *,
         return_potts: bool = False,
     ):
-        return self.base.decode(encoded, mask, noisy_sequence, t, return_potts=return_potts)
+        return self.base.decode(encoded, mask, noisy_sequence, t, return_potts=return_potts, adapter=self.adapter)
 
     @torch.inference_mode()
     def sample_v2(self, encoded, mask: torch.Tensor, design: torch.Tensor, **kwargs) -> torch.Tensor:
-        return self.base.sample_v2(encoded, mask, design, **kwargs)
+        return self.base.sample_v2(encoded, mask, design, adapter=self.adapter, **kwargs)
 
     @torch.inference_mode()
     def sample_potts_1shot(self, encoded, mask: torch.Tensor, design: torch.Tensor, **kwargs) -> torch.Tensor:
-        return self.base.sample_potts_1shot(encoded, mask, design, **kwargs)
+        return self.base.sample_potts_1shot(encoded, mask, design, adapter=self.adapter, **kwargs)
 
     def save_checkpoint(self, path: str | Path) -> Path:
         out = Path(path)
@@ -706,6 +771,9 @@ class LigandChorusV3(nn.Module):
             payload = {"model": model_sd, "adapter": ad_sd}
             if potts_cfg is not None:
                 payload["potts_cfg"] = potts_cfg
+            adapter_cfg = self.adapter.config()
+            if adapter_cfg is not None:
+                payload["adapter_cfg"] = adapter_cfg
             torch.save(payload, out)
         return out
 
@@ -747,6 +815,7 @@ def build_v3_stage2_model(
     k_potts: int = 24,
     potts_factors: int = 20,
     potts_edge_dim: int = 128,
+    adapter_reuse_layers: tuple[int, ...] = (),
 ) -> LigandChorusV3:
     """Build a unified Stage-2 / M5 `LigandChorusV3` model (optionally initialized from Stage-1)."""
     base = build_v3_stage1_model(
@@ -777,7 +846,7 @@ def build_v3_stage2_model(
         for p in base.ligandmpnn.parameters():
             p.requires_grad = False
         base.ligandmpnn.eval()
-    adapter = CatalyticShellAdapter(hidden_dim=hidden_dim, n_heads=n_heads).to(device)
+    adapter = CatalyticShellAdapter(hidden_dim=hidden_dim, n_heads=n_heads, reuse_layers=adapter_reuse_layers).to(device)
     return LigandChorusV3(base, adapter).to(device)
 
 

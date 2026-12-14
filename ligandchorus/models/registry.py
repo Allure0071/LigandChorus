@@ -146,7 +146,9 @@ def load_checkpoint(
             **potts_kw,
         )
         base.load_state_dict(model_sd, strict=True)
-        adapter = CatalyticShellAdapter(hidden_dim=hidden_dim, n_heads=4).to(device)
+        adapter_cfg = payload.get("adapter_cfg")
+        reuse_layers = tuple(adapter_cfg["reuse_layers"]) if adapter_cfg is not None else ()
+        adapter = CatalyticShellAdapter(hidden_dim=hidden_dim, n_heads=4, reuse_layers=reuse_layers).to(device)
         adapter.load_state_dict(adapter_sd, strict=True)
         model = LigandChorusV3(base, adapter).to(device).eval()
         return model, kind

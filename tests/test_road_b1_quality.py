@@ -111,8 +111,35 @@ def test_archived_quality_snapshot():
     assert crystal["contact_evidence"]["3+1"] == {
         "fully_supported": 1, "mixed": 1, "link_only": 17, "no_matching_link": 11, "uncertain": 13,
     }
+    assert crystal["uncertain_reasons"]["3+1"] == {
+        "copies_none_short": 6, "copies_disagree": 3, "partial_not_short": 2, "different_residue": 2,
+    }
     tables = root / "stat_tables"
     shared = source_overlap(tables / "paired_sources.csv", preference_counts(tables))
     assert sum(row["common_scored"] for row in shared.values()) == 232
     assert sum(row["common_retained"] for row in shared.values()) == 148
     assert shared["multi_ligand"]["common_retained"] == 3
+
+
+def test_lock_interaction():
+    from scripts.replay_lock_interaction import audit
+
+    folder = Path(__file__).resolve().parents[1] / "reproduction/enzbench_catinpaint/quality_20261214/p0table"
+    rows = list(audit(folder))
+    assert len(rows) == 63
+    values = {(r["group"], r["metric"], r["contrast"]): r["pp"] for r in rows}
+    assert values["all", "top1", "gap_locked"] == pytest.approx(-650 / 70)
+    assert values["all", "mean5", "interaction"] == pytest.approx(-550 / 70)
+    assert values["aligned", "majority", "gap_locked"] == pytest.approx(25 / 48)
+
+
+def test_impossible_votes(tmp_path):
+    from scripts.replay_lock_interaction import paired_data
+
+    keys = [f"A,{model},{k}" for model in ("S2", "3+1", "31", "31M5") for k in range(4)]
+    (tmp_path / "trajectory.csv").write_text(
+        "id,model,sample,j,best,fail\n" + "".join(key + ",0,0,C\n" for key in keys)
+    )
+    (tmp_path / "unlocked_votes.csv").write_text("id,model,sample,passes,top1\nA,S2,0,0,1\n")
+    with pytest.raises(ValueError, match="Inconsistent unlocked votes"):
+        paired_data(tmp_path, ["A"])

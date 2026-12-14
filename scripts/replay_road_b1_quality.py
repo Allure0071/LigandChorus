@@ -77,6 +77,7 @@ def crystal_review(folder, references, flagged, top_indices):
     """Cross-check sidecars against the exact archived Top-1 selection."""
     expected = {(r["id"], r["model"], int(r["sample"])) for r in flagged}
     evidence = defaultdict(Counter)
+    pending = {}
     for row in read_csv(folder / "crystal_contacts.csv"):
         key = row["id"], row["model"], int(row["sample"])
         if key not in expected or int(row["j"]) != top_indices[key]:
@@ -95,6 +96,8 @@ def crystal_review(folder, references, flagged, top_indices):
         if status not in allowed:
             raise ValueError(f"Inconsistent contact evidence: {key}")
         evidence[row["model"]][status] += 1
+        if status == "uncertain":
+            pending[key] = pairs
     if expected:
         raise ValueError("Missing crystal contact evidence")
 
@@ -106,7 +109,23 @@ def crystal_review(folder, references, flagged, top_indices):
         if not (int(row["matched_atoms"]) == int(row["reference_atoms"]) == int(references[key]["aref"])):
             raise ValueError(f"Reference coverage changed: {key}")
         findings[key] = row["finding"]
-    return {"inventory_findings": findings, "contact_evidence": evidence}
+    result = {"inventory_findings": findings, "contact_evidence": evidence}
+    if (folder / "contact_audit.csv").is_file():
+        reasons = defaultdict(Counter)
+        fields = ("different_residue", "copies_disagree", "partial_short",
+                  "partial_not_short", "copies_none_short", "not_short_link", "not_short_no_link")
+        for row in read_csv(folder / "contact_audit.csv"):
+            key = row["id"], row["model"], int(row["sample"])
+            counts = {field: int(row[field]) for field in fields}
+            if (min(counts.values()) < 0 or pending.pop(key, None) != sum(counts.values())
+                    or int(row["j"]) != top_indices[key]):
+                raise ValueError(f"Inconsistent contact audit: {key}")
+            reason = next((f for f in fields[:5] if counts[f]), "mixed_annotations")
+            reasons[row["model"]][reason] += 1
+        if pending:
+            raise ValueError("Incomplete contact audit")
+        result["uncertain_reasons"] = reasons
+    return result
 
 
 def preference_counts(folder):

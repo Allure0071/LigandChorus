@@ -73,6 +73,42 @@ def inventory_review(path, references, mismatches):
     return reasons
 
 
+def crystal_review(folder, references, flagged, top_indices):
+    """Cross-check sidecars against the exact archived Top-1 selection."""
+    expected = {(r["id"], r["model"], int(r["sample"])) for r in flagged}
+    evidence = defaultdict(Counter)
+    for row in read_csv(folder / "crystal_contacts.csv"):
+        key = row["id"], row["model"], int(row["sample"])
+        if key not in expected or int(row["j"]) != top_indices[key]:
+            raise ValueError(f"Unexpected or stale contact evidence: {key}")
+        expected.remove(key)
+        pairs, supported = int(row["pair_count"]), int(row["supported_pairs"])
+        status = row["evidence"]
+        if not 0 <= supported <= pairs or pairs == 0:
+            raise ValueError(f"Invalid contact counts: {key}")
+        if supported == pairs:
+            allowed = {"fully_supported"}
+        elif supported:
+            allowed = {"mixed"}
+        else:
+            allowed = {"link_only", "no_matching_link", "uncertain"}
+        if status not in allowed:
+            raise ValueError(f"Inconsistent contact evidence: {key}")
+        evidence[row["model"]][status] += 1
+    if expected:
+        raise ValueError("Missing crystal contact evidence")
+
+    findings = {}
+    for row in read_csv(folder / "reference_review.csv"):
+        key = row["id"]
+        if key in findings or key not in references:
+            raise ValueError(f"Invalid crystal review ID: {key}")
+        if not (int(row["matched_atoms"]) == int(row["reference_atoms"]) == int(references[key]["aref"])):
+            raise ValueError(f"Reference coverage changed: {key}")
+        findings[key] = row["finding"]
+    return {"inventory_findings": findings, "contact_evidence": evidence}
+
+
 def preference_counts(folder):
     # Anonymous source numbers are local to each pool.
     pair_counts = Counter((r["pool"], r["id"]) for r in read_csv(folder / "Preference_pairs.csv"))
@@ -119,6 +155,7 @@ def replay(folder, k, trajectories):
     pending = Counter()
     flagged = []
     selected_failures = {}
+    top_indices = {}
     for (key, model, sample), rows in designs.items():
         ref = references[key]
         selected = [r for r in rows if r["j"] == r["best"]]
@@ -129,6 +166,7 @@ def replay(folder, k, trajectories):
         if not all(map(math.isfinite, scores)) or float(top["score"]) != max(scores):
             raise ValueError(f"Top-1 rank mismatch: {key}, {model}, {sample}")
         selected_failures[key, model, sample] = top["fail"]
+        top_indices[key, model, sample] = int(top["j"])
         audit = []
         for row in rows:
             aligned = (
@@ -183,6 +221,12 @@ def replay(folder, k, trajectories):
     report["metal_flags_evidence"] = evidence
     if (folder / "inventory.csv").is_file():
         report["inventory_review"] = inventory_review(folder / "inventory.csv", references, mismatches)
+    if (folder / "crystal_contacts.csv").is_file() or (folder / "reference_review.csv").is_file():
+        review = crystal_review(folder, references, flagged, top_indices)
+        pending = mismatches.difference(report.get("inventory_review", {}).get("multiplicity_changed", []))
+        if set(review["inventory_findings"]) != pending:
+            raise ValueError("Crystal review does not cover the unresolved inventory set")
+        report["crystal_review"] = review
     return report
 
 

@@ -105,6 +105,12 @@ def test_archived_quality_snapshot():
     assert len(report["inventory_review"]["multiplicity_changed"]) == 12
     assert len(report["zero_design_and_wt_passes"]) == 6
     assert sum(report["metal_flags_evidence"]["3+1"].values()) == 43
+    crystal = report["crystal_review"]
+    assert len(crystal["inventory_findings"]) == 10
+    assert sum(sum(x.values()) for x in crystal["contact_evidence"].values()) == 343
+    assert crystal["contact_evidence"]["3+1"] == {
+        "fully_supported": 1, "mixed": 1, "link_only": 17, "no_matching_link": 11, "uncertain": 13,
+    }
     tables = root / "stat_tables"
     shared = source_overlap(tables / "paired_sources.csv", preference_counts(tables))
     assert sum(row["common_scored"] for row in shared.values()) == 232

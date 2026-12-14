@@ -320,7 +320,7 @@ def evaluate_val_v3_modes(model, precomp, device: torch.device, *, samples: int 
     model.eval()
     mode_specs = [
         ("mode_a_unary_3p1", dict(kind="sample_v2", use_potts=False, inside=0.28, outside=0.38, rounds=3, refine_rounds=1)),
-        ("mode_e_potts_loop_3p1", dict(kind="sample_v2", use_potts=True, potts_sweeps=20, inside=0.28, outside=0.38, rounds=3, refine_rounds=1)),
+        ("mode_e_potts_loop_3p1", dict(kind="sample_v2", use_potts=True, potts_sweeps=20, potts_temp_init=0.38, inside=0.28, outside=0.38, rounds=3, refine_rounds=1)),
         ("mode_d_potts_1shot", dict(kind="potts_1shot", inside=0.10, outside=0.15, num_sweeps=100)),
     ]
     rows_by_mode = {m: [] for m, _ in mode_specs}
@@ -400,7 +400,7 @@ def evaluate_general_93_modes(model, device: torch.device, *, samples: int = 10)
     refs = {r["key"]: r for r in map(json.loads, GENERAL93_REFS.read_text(encoding="utf-8").splitlines()) if r}
     mode_specs = [
         ("mode_a_unary_3p1", dict(kind="sample_v2", use_potts=False, inside=0.28, outside=0.38, rounds=3, refine_rounds=1)),
-        ("mode_e_potts_loop_3p1", dict(kind="sample_v2", use_potts=True, potts_sweeps=20, inside=0.28, outside=0.38, rounds=3, refine_rounds=1)),
+        ("mode_e_potts_loop_3p1", dict(kind="sample_v2", use_potts=True, potts_sweeps=20, potts_temp_init=0.38, inside=0.28, outside=0.38, rounds=3, refine_rounds=1)),
         ("mode_d_potts_1shot", dict(kind="potts_1shot", inside=0.10, outside=0.15, num_sweeps=150)),
     ]
     out = {}
@@ -677,7 +677,7 @@ def main():
             eta_h = (args.steps - step) / max(rate, 1e-6) / 3600.0
             print(
                 f"[step {step:5d}/{args.steps} {phase_tag}] ce={mean(ce_buf):.4f} potts={pt_mean:.4f} kl={mean(kl_buf):.4f} "
-                f"scale={float(torch.exp(model.base.potts_head.log_scale)):.4f} "
+                f"scale={float(torch.exp(model.base.potts_head.log_scale.detach())):.4f} "
                 f"speed={rate:.2f} it/s RSS={read_rss_gb():.1f}GB VRAM={torch.cuda.max_memory_allocated()/1e9:.1f}GB "
                 f"T={gpu_temp_c(args.gpu_id)}C ETA={eta_h:.2f}h",
                 flush=True,

@@ -18,6 +18,7 @@ import importlib.util
 import json
 from pathlib import Path
 import random
+import subprocess
 import sys
 import time
 
@@ -61,7 +62,12 @@ def _load_catalytic_sites_map(path: Path | None) -> dict[str, list[int]]:
             continue
         row = json.loads(ln)
         key = str(row.get("key", "")).strip()
-        pos = row.get("catalytic_positions") or row.get("fixed_positions") or row.get("anchor_positions")
+        pos = (
+            row.get("catalytic_positions")
+            or row.get("fixed_positions_0based")
+            or row.get("fixed_positions")
+            or row.get("anchor_positions")
+        )
         if key and isinstance(pos, list) and pos:
             out[key] = [int(p) for p in pos]
     return out
@@ -207,8 +213,35 @@ def build_arg_parser() -> argparse.ArgumentParser:
         help="Modality weights for modality_balanced mode ('default', 'equal', or JSON dict)",
     )
     ap.add_argument("--max-pairs-per-source", type=int, default=0, help="Optional per-source pair cap (0=uncapped)")
+    ap.add_argument("--thermal-max-c", type=int, default=78, help="GPU thermal guard pause threshold in C (<=0 disables)")
+    ap.add_argument("--thermal-cool-c", type=int, default=68, help="GPU thermal guard resume threshold in C")
     ap.add_argument("--smoke", action="store_true", help="Short 8-step gradient & freeze verification run")
     return ap
+
+
+def _thermal_guard(device: torch.device, max_c: int, cool_c: int) -> None:
+    if max_c <= 0 or device.type != "cuda":
+        return
+    gpu_idx = device.index if device.index is not None else 0
+    try:
+        out = subprocess.check_output(
+            ["nvidia-smi", "-i", str(gpu_idx), "--query-gpu=temperature.gpu", "--format=csv,noheader"],
+            text=True,
+            timeout=5,
+        )
+        t = int(out.strip().splitlines()[0].strip())
+        if t >= max_c:
+            print(f"[THERMAL] GPU {gpu_idx} at {t}C >= {max_c}C, cooling to <= {cool_c}C...", flush=True)
+            while t > cool_c:
+                time.sleep(10)
+                out = subprocess.check_output(
+                    ["nvidia-smi", "-i", str(gpu_idx), "--query-gpu=temperature.gpu", "--format=csv,noheader"],
+                    text=True,
+                    timeout=5,
+                )
+                t = int(out.strip().splitlines()[0].strip())
+    except Exception:
+        pass
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -369,6 +402,8 @@ def main(argv: list[str] | None = None) -> None:
     qm_pinned_steps = 0
 
     for step in range(1, total_steps + 1):
+        if step % 50 == 0:
+            _thermal_guard(device, int(args.thermal_max_c), int(args.thermal_cool_c))
         if not args.disable_grpo:
             row_evo = ready_evo[rng.randrange(len(ready_evo))]
             rec = load_record(Path(row_evo["npz_path"]))

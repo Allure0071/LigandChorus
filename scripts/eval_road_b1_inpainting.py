@@ -59,7 +59,16 @@ from ligandchorus.infer import infer_record
 from ligandchorus.models import DecodingPreset, load_checkpoint, load_decoding_presets
 from ligandchorus.rl_rewards import AA_TO_IDX, tokens_to_sequence
 
-from road_b1_quality import coverage, entity_count, index_families, inventory, quality_report, summary_with_quality
+from road_b1_quality import (
+    compute_clashes_detailed,
+    coverage,
+    entity_count,
+    index_families,
+    inventory,
+    protein_elements_from_res_heavy,
+    quality_report,
+    summary_with_quality,
+)
 from ligand_inventory import check_cached_context, save_context
 from eval_enzbench_dev_3d import (
     compute_catalytic_metal_sites,
@@ -1297,9 +1306,17 @@ def eval_b1_protenix_best_sample(
             lig_al = (lig_p - t_p_glb) @ R_glb.T + t_q_glb
             lig_c = round(float(np.linalg.norm(lig_al.mean(0) - nat_y.mean(0))), 3)
 
-        # Pocket-aligned heavy-atom ligand RMSD & steric clashes (Eval v3.1 standard)
+        # Pocket-aligned heavy-atom ligand RMSD & steric clashes (Eval v3.1 primary + v3.2 metal sensitivity)
         lig_rmsd_pkt = None
         raw_cl, noncov_cl = 0, 0
+        cl_detail = {
+            "raw_clashes": 0,
+            "noncov_clashes": 0,
+            "non_metal_clashes": 0,
+            "metal_severe_clashes": 0,
+            "metal_coord_near": 0,
+            "metal_aware_clashes": 0,
+        }
         if pred_ents and nat_ents:
             if len(pkt_idx) >= 4:
                 _, R_pkt, t_p_pkt, t_q_pkt, _, _ = kabsch_full(ca_p[pkt_idx], nat_ca[pkt_idx])
@@ -1317,6 +1334,14 @@ def eval_b1_protenix_best_sample(
             if pkt_rmsds:
                 lig_rmsd_pkt = round(float(np.mean(pkt_rmsds)), 3)
             raw_cl, noncov_cl = compute_clashes(prot_h, pred_ents, modality, cutoff=2.0)
+            cl_detail = compute_clashes_detailed(
+                prot_h,
+                pred_ents,
+                modality,
+                prot_elems=protein_elements_from_res_heavy(pred_res_heavy),
+                cutoff=2.0,
+                metal_coord_min=1.75,
+            )
 
         motif_geom = compute_motif_geometry_metrics(
             pred_bb,
@@ -1343,6 +1368,8 @@ def eval_b1_protenix_best_sample(
             "raw_clashes": int(raw_cl),
             "noncov_clashes": int(noncov_cl),
             "clash_free": bool(noncov_cl == 0),
+            "metal_coord_near": int(cl_detail["metal_coord_near"]),
+            "metal_aware_clashes": int(cl_detail["metal_aware_clashes"]),
             "ipTM": round(iptm, 4),
             "pTM": round(ptm, 4),
             "pLDDT": round(plddt, 2),
@@ -1359,11 +1386,19 @@ def eval_b1_protenix_best_sample(
                 and lig_rmsd_pkt <= 3.0
                 and noncov_cl == 0
             ),
+            "pass_catalytic_strict_metal_aware": bool(
+                sc_tm >= 0.80
+                and motif_geom["motif_bb_global_rmsd"] <= 1.5
+                and lig_rmsd_pkt is not None
+                and lig_rmsd_pkt <= 3.0
+                and cl_detail["metal_aware_clashes"] == 0
+            ),
         }
         audit.append({
             "index": s,
             "rank_available": bool(len(cifs) == 1 and len(cjs) == 1 and "ranking_score" in cj and np.isfinite(rank)),
             "passed": rec["pass_catalytic_strict"],
+            "passed_metal_aware": rec["pass_catalytic_strict_metal_aware"],
             "coverage": coverage(reference, inventory(pred_ents), expected_entities),
             "predicted_entities": len(pred_ents),
             "predicted_atoms": len(lig_p),

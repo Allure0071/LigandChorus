@@ -5,11 +5,11 @@ from pathlib import Path
 
 import pytest
 
-from scripts.ligand_inventory import component_counts, check_cached_context, check_cached_inputs, save_context
+from scripts.ligand_inventory import component_counts, check_cached_context, check_cached_inputs, save_context, save_context_keys
 from scripts.replay_road_b1_quality import preference_counts, replay, source_overlap
 
 from scripts.road_b1_quality import (
-    coverage, entity_count, family_status, index_families, inventory, quality_report, summary_with_quality,
+    compute_clashes_detailed, coverage, entity_count, family_status, index_families, inventory, protein_elements_from_res_heavy, quality_report, summary_with_quality,
 )
 
 
@@ -238,3 +238,119 @@ def test_swapped_source_ids_rejected_even_if_histogram_matches(tmp_path):
         paired_tables(tmp_path)
     links.write_text("source,M5,31M5\n1,1,1\n2,2,\n")
     assert len(paired_tables(tmp_path)[0]) == 1
+
+
+def test_save_context_keys_and_road_a_cache_guard(tmp_path):
+    first = {"name": "1abc", "sequences": [{"proteinChain": {"sequence": "AAA"}}, {"ion": {"ion": "ZN", "count": 1}}]}
+    changed = {"name": "1abc", "sequences": [{"proteinChain": {"sequence": "AAA"}}, {"ion": {"ion": "ZN", "count": 2}}]}
+    work = tmp_path / "m5"
+    (tmp_path / "m5.json").write_text(json.dumps({
+        "per_enzyme": [{"key": "1abc", "samples": [{"sample_idx": 0}, {"sample_idx": 1}]}]
+    }))
+    with pytest.raises(ValueError, match="Missing input provenance"):
+        check_cached_context(work, {"1abc": first})
+    save_context_keys(work, {"1abc": first}, ["1abc"])
+    check_cached_context(work, {"1abc": first})
+    with pytest.raises(ValueError, match="Inventory changed"):
+        check_cached_context(work, {"1abc": changed})
+
+
+def test_metal_aware_clash_sensitivity_preserves_primary_rule():
+    import numpy as np
+
+    res_heavy = [{"NE2": np.array([0.0, 0.0, 0.0]), "CB": np.array([5.0, 0.0, 0.0]), "SE": np.array([9.0, 0.0, 0.0])}]
+    elems = protein_elements_from_res_heavy(res_heavy)
+    assert elems == ["N", "C", "SE"]
+    prot = np.array([res_heavy[0]["NE2"], res_heavy[0]["CB"], res_heavy[0]["SE"]], dtype=np.float64)
+
+    # 1. Zn-NE2 at 1.92 A: primary still flags clash (<2.0 A), metal-aware separates coordination band [1.75, 2.00)
+    zn_coord = [{"elems": ["ZN"], "coords": np.array([[1.92, 0.0, 0.0]])}]
+    d1 = compute_clashes_detailed(prot, zn_coord, "catalytic_metal", prot_elems=elems)
+    assert d1 == {
+        "raw_clashes": 1,
+        "noncov_clashes": 1,
+        "non_metal_clashes": 0,
+        "metal_severe_clashes": 0,
+        "metal_coord_near": 1,
+        "metal_aware_clashes": 0,
+    }
+
+    # 2. Severe Zn-NE2 overlap at 1.60 A (<1.75 A): flagged by both primary and metal-aware
+    zn_severe = [{"elems": ["ZN"], "coords": np.array([[1.60, 0.0, 0.0]])}]
+    d2 = compute_clashes_detailed(prot, zn_severe, "catalytic_metal", prot_elems=elems)
+    assert d2["noncov_clashes"] == 1 and d2["metal_severe_clashes"] == 1 and d2["metal_aware_clashes"] == 1
+
+    # 3. Zn-CB (metal-carbon) at 1.90 A: NOT a donor atom -> still flagged as severe/clash
+    zn_carbon = [{"elems": ["ZN"], "coords": np.array([[6.90, 0.0, 0.0]])}]
+    d3 = compute_clashes_detailed(prot, zn_carbon, "catalytic_metal", prot_elems=elems)
+    assert d3["noncov_clashes"] == 1 and d3["metal_coord_near"] == 0 and d3["metal_aware_clashes"] == 1
+
+    # 4. Covalent ligand junction (1.55 A + 1.90 A non-metal) excluded consistently
+    cov_lig = [{"elems": ["C", "O"], "coords": np.array([[1.55, 0.0, 0.0], [1.90, 0.0, 0.0]])}]
+    d4 = compute_clashes_detailed(prot, cov_lig, "covalent", prot_elems=elems)
+    assert d4["raw_clashes"] == 2 and d4["noncov_clashes"] == 0 and d4["metal_aware_clashes"] == 0
+
+
+def test_dev_v2_input_builder_fail_closed_and_non_destructive(tmp_path):
+    from scripts.build_dev_protenix_inputs_v2 import DEFAULT_ADJUDICATION, write_clean_dev_inputs
+
+    adj = json.loads(DEFAULT_ADJUDICATION.read_text(encoding="utf-8"))
+    assert len(adj["copy_count_fixes"]) == 2
+    assert len(adj["disputed_10"]) == 10
+    assert all(r["status"] == "approved" for r in adj["copy_count_fixes"] + adj["disputed_10"])
+
+    def job(name, extra):
+        return {"name": name, "sequences": [{"proteinChain": {"sequence": "MAAA", "count": 1}}] + extra}
+
+    legacy = [
+        job("1jgt", [{"ligand": {"ligand": "CCD_APC", "count": 1}}]),
+        job("4zvf", [{"ligand": {"ligand": "CCD_GAV", "count": 1}}, {"ion": {"ion": "CA", "count": 1}}]),
+        job("5cxl", [{"ion": {"ion": "CA", "count": 1}}]),
+        job("2pbj", [{"ligand": {"ligand": "CCD_GSH", "count": 1}}, {"ligand": {"ligand": "CCD_HEM", "count": 1}}, {"ion": {"ion": "FE", "count": 1}}]),
+        job("9uyc", [{"ligand": {"ligand": "CCD_HEM", "count": 1}}, {"ion": {"ion": "FE", "count": 1}}]),
+        job("4m7t", [{"ligand": {"ligand": "CCD_25W", "count": 1}}, {"ligand": {"ligand": "CCD_SAM", "count": 1}}, {"ion": {"ion": "FE", "count": 1}}]),
+        job("1u3g", [{"ligand": {"ligand": "CCD_PO4", "count": 1}}, {"ligand": {"ligand": "CCD_ADP", "count": 1}}, {"ligand": {"ligand": "CCD_THF", "count": 1}}]),
+        job("2ddx", [{"ligand": {"ligand": "CCD_GOL", "count": 1}}, {"ion": {"ion": "MG", "count": 1}}]),
+        job("4ytb", [{"ligand": {"ligand": "CCD_AZI", "count": 1}}, {"ligand": {"ligand": "CCD_GLN", "count": 1}}, {"ligand": {"ligand": "CCD_ASP", "count": 1}}]),
+        job("2z8p", [{"proteinChain": {"sequence": "GEATVYA", "count": 1}}]),
+        job("3hds", [{"proteinChain": {"sequence": "ASWSA", "count": 1}}]),
+        job("3wwc", [{"ligand": {"ligand": "CCD_BUA", "count": 1}}]),
+        job("4i9j", [{"ligand": {"ligand": "CCD_XP5", "count": 1}}]),
+    ]
+    src_dir = tmp_path / "legacy"
+    src_dir.mkdir()
+    src_file = src_dir / "protenix_inputs.json"
+    src_file.write_text(json.dumps(legacy), encoding="utf-8")
+
+    # Must refuse writing into legacy source directory
+    with pytest.raises(ValueError, match="distinct from legacy"):
+        write_clean_dev_inputs(src_file, DEFAULT_ADJUDICATION, src_dir)
+
+    # Must fail closed if any disputed family is pending_signoff
+    pending_adj = json.loads(DEFAULT_ADJUDICATION.read_text(encoding="utf-8"))
+    pending_adj["disputed_10"][3]["status"] = "pending_signoff"
+    pending_path = tmp_path / "pending_adj.json"
+    pending_path.write_text(json.dumps(pending_adj), encoding="utf-8")
+    with pytest.raises(ValueError, match="pending_signoff"):
+        write_clean_dev_inputs(src_file, pending_path, tmp_path / "v2_strict", use_recommended=False)
+
+    # Approved build succeeds cleanly without --use-recommended and verifies Option A fixes
+    out_dir = tmp_path / "v2_final"
+    manifest = write_clean_dev_inputs(src_file, DEFAULT_ADJUDICATION, out_dir)
+    assert manifest["mode"] == "approved_final"
+    assert manifest["n_legacy_entries"] == 13
+    assert manifest["n_v2_entries"] == 7
+    assert set(manifest["changed_keys"]) == {"4zvf", "5cxl", "2pbj", "9uyc", "4m7t", "1u3g"}
+    assert set(manifest["excluded_keys"]) == {"2ddx", "4ytb", "2z8p", "3hds", "3wwc", "4i9j"}
+
+    v2 = {e["name"]: e for e in json.loads((out_dir / "protenix_inputs_v2.json").read_text(encoding="utf-8"))}
+    assert v2["4zvf"]["sequences"][2] == {"ion": {"ion": "CA", "count": 2}}
+    assert v2["5cxl"]["sequences"][1] == {"ion": {"ion": "CA", "count": 2}}
+    assert len(v2["2pbj"]["sequences"]) == 3
+    assert len(v2["9uyc"]["sequences"]) == 2
+    assert v2["4m7t"]["sequences"][3] == {"ligand": {"ligand": "CCD_SF4", "count": 1}}
+    assert len(v2["1u3g"]["sequences"]) == 3
+
+    # Must refuse overwriting an existing output directory
+    with pytest.raises(FileExistsError):
+        write_clean_dev_inputs(src_file, DEFAULT_ADJUDICATION, out_dir)

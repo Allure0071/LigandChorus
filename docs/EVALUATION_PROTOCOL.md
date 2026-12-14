@@ -169,3 +169,14 @@ M 表示基序骨架偏差未达标，L 表示配体位置偏差未达标，C �
 读取历史结果时，WT 已有文件必须能在完整快照或待处理快照中找到对应条目。设计结果须有一致的家族上下文或覆盖每个样本的输入快照。缺失记录或输入冲突会中止复用，原文件保留。上下文检查覆盖非受体实体，不验证整个运行环境。历史目录若缺少来源材料，不能据此认定已有预测有效。
 
 匿名映射 stat_tables/source_links.csv 由服务器两池的原始来源键生成。分别按各池已评分键去重排序，从 1 开始编号，再按并集排序生成联合编号。空字段表示该池未评分。归档回放和清单校正都逐项验证池内编号、类别、保留数和完整覆盖。映射不含序列。相同类别和数量的匿名条目无法仅凭这些字段独立鉴别，仍需保留原始来源记录。映射不改变偏好对或抽样分布。
+
+---
+
+## 八、Eval v3.2 清洁面板、双口径与金属敏感性预注册规范（2026-12-14）
+
+在重新产生任何新预测或新训练权重之前，事前锁定以下四项规则（不修改历史归档分数，**`EnzBench-Blind` 继续严格封存**）：
+
+1. **选轨与主决策口径升级**：Road B-1 正式对比表以 **`equal5`（五轨迹等权通过率）作为模型选型主口径**，并列报告 **`Top-1`**（兼容历史基线）与 **`majority`（`≥ 3/5` 多数通过）**，同步附 20,000 次家族配对 Bootstrap 95% 区间。任何“模型胜出”主张须满足 `equal5` 与 `Top-1` 方向一致。
+2. **金属短接触双层敏感性**：主指标 `pass_catalytic_strict` 严格保留原有 `noncov_clashes == 0`（`< 2.0 Å`）判分，不事后批量改判历史标记；同时在 `scripts/road_b1_quality.py`（`compute_clashes_detailed`）与 `scripts/eval_road_b1_inpainting.py` 中新增次级敏感性字段 `metal_coord_near`、`metal_aware_clashes` 与 `pass_catalytic_strict_metal_aware`，仅将金属与蛋白供体原子（`N/O/S`）落在 `[1.75, 2.00) Å` 的典型配位键区与非金属碰撞、金属–碳碰撞（`< 2.0 Å`）及严重金属重叠（`< 1.75 Å`）分离汇报。
+3. **清洁面板 `v2` 与统一 5 轨 WT 基准**：Dev 面板通过独立无破坏脚本 `scripts/build_dev_protenix_inputs_v2.py` 与裁定配置 `reproduction/enzbench_catinpaint/dev_10_adjudication_v2.json` 在新目录生成 `protenix_inputs_v2.json`（含 `D20/4zvf`、`D21/5cxl` 副本校正与 10 争议家族显式处置，严禁覆盖旧目录）；Dev 30 家族与修正后的 Cat 家族统一补齐 `Protenix-Mini-ISM (-e 5)` 5 轨 WT 基准。
+4. **全链路缓存来源防护**：`check_cached_context` 与 `save_context_keys` 同步覆盖 Road A（`scripts/eval_enzbench_dev_3d.py`）与 V4 评测脚本（`scripts/eval_v4data_m5_full.py`），禁止输入实体变更后静默复用历史缓存。

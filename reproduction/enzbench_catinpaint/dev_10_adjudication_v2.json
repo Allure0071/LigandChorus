@@ -1,0 +1,249 @@
+{
+  "schema_version": "road_b1_dev_adjudication_v2",
+  "created_date": "2026-12-14",
+  "approved_date": "2026-12-14",
+  "approval_summary": "Option A approved: 2 copy-count fixes (D20/4zvf, D21/5cxl), 4 entity-list fixes (D08/2pbj, D30/9uyc, D18/4m7t, D03/1u3g), and 6 transparent exclusions from the strict equal-atom clean panel (D06/2ddx, D19/4ytb, D10/2z8p, D13/3hds, D14/3wwc, D17/4i9j) -> 64 clean families (Cat 40 + Dev 24).",
+  "policy": "Never mutate legacy EnzBench-Dev inputs or predictions. Write clean v2 inputs to a new directory only. EnzBench-Blind remains strictly sealed.",
+  "copy_count_fixes": [
+    {
+      "family_id": "D20",
+      "key": "4zvf",
+      "pdb_id": "4ZVF",
+      "modality": "organic_small_mol",
+      "status": "approved",
+      "action": "copy_count_fix",
+      "ion_or_ligand_counts": {
+        "CA": 2,
+        "GAV": 1
+      },
+      "reference_sha256": "58a1c9f43891270f6c27e7d8863ab9dee6181b2f0f9a8a1cf66423556474fb69",
+      "rationale": "Crystal reference contains 34 heavy atoms (GAV 32 + 2 independent CA ions); legacy Protenix input deduplicated CA to count=1 (33 atoms)."
+    },
+    {
+      "family_id": "D21",
+      "key": "5cxl",
+      "pdb_id": "5CXL",
+      "modality": "catalytic_metal",
+      "status": "approved",
+      "action": "copy_count_fix",
+      "ion_or_ligand_counts": {
+        "CA": 2
+      },
+      "reference_sha256": "72471258c9ff7647e112a57b007d9489fbced46a1c9e6119bcb8a0c4e946c9c3",
+      "rationale": "Crystal reference contains 2 independent CA ions (2 atoms); legacy Protenix input deduplicated CA to count=1 (1 atom)."
+    }
+  ],
+  "disputed_10": [
+    {
+      "family_id": "D08",
+      "key": "2pbj",
+      "pdb_id": "2PBJ",
+      "modality": "multi_ligand",
+      "finding": "component_difference",
+      "status": "approved",
+      "approved_action": "replace_entities",
+      "approved_entities": [
+        {"ligand": {"ligand": "CCD_GSH", "count": 1}},
+        {"ligand": {"ligand": "CCD_HEM", "count": 1}}
+      ],
+      "recommended_action": "replace_entities",
+      "recommended_entities": [
+        {"ligand": {"ligand": "CCD_GSH", "count": 1}},
+        {"ligand": {"ligand": "CCD_HEM", "count": 1}}
+      ],
+      "observed_crystal": [["HEM", 43], ["GSH", 20]],
+      "legacy_predicted": [["GSH", 20], ["HEM", 43], ["FE", 1]],
+      "occupancies": [1],
+      "wt_primary_pass": "1/1",
+      "wt_supplement_pass": null,
+      "rationale": "HEM already contains the central Fe atom (43 heavy atoms). Legacy input erroneously added a second standalone FE(1) ion. Remove standalone FE."
+    },
+    {
+      "family_id": "D30",
+      "key": "9uyc",
+      "pdb_id": "9UYC",
+      "modality": "organic_small_mol",
+      "finding": "component_difference",
+      "status": "approved",
+      "approved_action": "replace_entities",
+      "approved_entities": [
+        {"ligand": {"ligand": "CCD_HEM", "count": 1}}
+      ],
+      "recommended_action": "replace_entities",
+      "recommended_entities": [
+        {"ligand": {"ligand": "CCD_HEM", "count": 1}}
+      ],
+      "observed_crystal": [["HEM", 43]],
+      "legacy_predicted": [["HEM", 43], ["FE", 1]],
+      "occupancies": [1],
+      "wt_primary_pass": "0/1",
+      "wt_supplement_pass": "4/5",
+      "rationale": "HEM already contains the central Fe atom (43 heavy atoms). Legacy input erroneously added a duplicate standalone FE(1) ion. Remove standalone FE."
+    },
+    {
+      "family_id": "D18",
+      "key": "4m7t",
+      "pdb_id": "4M7T",
+      "modality": "multi_ligand",
+      "finding": "component_difference",
+      "status": "approved",
+      "approved_action": "replace_entities",
+      "approved_entities": [
+        {"ligand": {"ligand": "CCD_25W", "count": 1}},
+        {"ligand": {"ligand": "CCD_SAM", "count": 1}},
+        {"ligand": {"ligand": "CCD_SF4", "count": 1}}
+      ],
+      "recommended_action": "replace_entities",
+      "recommended_entities": [
+        {"ligand": {"ligand": "CCD_25W", "count": 1}},
+        {"ligand": {"ligand": "CCD_SAM", "count": 1}},
+        {"ligand": {"ligand": "CCD_SF4", "count": 1}}
+      ],
+      "observed_crystal": [["SAM", 27], ["SF4", 8], ["25W", 11]],
+      "legacy_predicted": [["25W", 11], ["SAM", 27], ["FE", 1]],
+      "occupancies": [1],
+      "wt_primary_pass": "0/1",
+      "wt_supplement_pass": "4/5",
+      "rationale": "Radical SAM enzyme crystal contains a full [4Fe-4S] cluster SF4 (8 atoms) plus SAM (27) and 25W (11). Legacy input substituted SF4 with a single FE(1). Restore CCD_SF4."
+    },
+    {
+      "family_id": "D03",
+      "key": "1u3g",
+      "pdb_id": "1U3G",
+      "modality": "multi_ligand",
+      "finding": "component_difference",
+      "status": "approved",
+      "approved_action": "replace_entities",
+      "approved_entities": [
+        {"ligand": {"ligand": "CCD_THF", "count": 1}},
+        {"ligand": {"ligand": "CCD_PO4", "count": 1}}
+      ],
+      "recommended_action": "replace_entities",
+      "recommended_entities": [
+        {"ligand": {"ligand": "CCD_THF", "count": 1}},
+        {"ligand": {"ligand": "CCD_PO4", "count": 1}}
+      ],
+      "alternative_action": "rebuild_reference_with_ADP_or_exclude",
+      "observed_crystal": [["THF", 34], ["PO4", 5]],
+      "legacy_predicted": [["PO4", 5], ["ADP", 27], ["THF", 34]],
+      "occupancies": [0, 1],
+      "wt_primary_pass": "0/1",
+      "wt_supplement_pass": null,
+      "rationale": "Option A approved: remove extraneous ADP from Protenix input to align strictly with reference backbone.pdb (THF 34 + PO4 5)."
+    },
+    {
+      "family_id": "D06",
+      "key": "2ddx",
+      "pdb_id": "2DDX",
+      "modality": "catalytic_metal",
+      "finding": "component_difference",
+      "status": "approved",
+      "approved_action": "exclude_from_clean_panel",
+      "approved_entities": null,
+      "recommended_action": "exclude_from_clean_panel",
+      "recommended_entities": null,
+      "alternative_action": "rebuild_reference_pdb_with_MG",
+      "observed_crystal": [["GOL", 6]],
+      "legacy_predicted": [["GOL", 6], ["MG", 1]],
+      "occupancies": [1],
+      "wt_primary_pass": "0/1",
+      "wt_supplement_pass": null,
+      "rationale": "Option A approved: exclude from strict clean panel because reference backbone.pdb lost MG (kept only GOL 6) while modality is catalytic_metal."
+    },
+    {
+      "family_id": "D19",
+      "key": "4ytb",
+      "pdb_id": "4YTB",
+      "modality": "multi_ligand",
+      "finding": "component_difference",
+      "status": "approved",
+      "approved_action": "exclude_from_clean_panel",
+      "approved_entities": null,
+      "recommended_action": "exclude_from_clean_panel",
+      "recommended_entities": null,
+      "alternative_action": "rebuild_reference_pdb_with_GLN_ASP",
+      "observed_crystal": [["AZI", 3]],
+      "legacy_predicted": [["AZI", 3], ["GLN", 10], ["ASP", 9]],
+      "occupancies": [1],
+      "wt_primary_pass": "0/1",
+      "wt_supplement_pass": null,
+      "rationale": "Option A approved: exclude from strict clean panel because reference backbone.pdb kept only AZI(3) while panel/legacy input listed GLN+ASP."
+    },
+    {
+      "family_id": "D10",
+      "key": "2z8p",
+      "pdb_id": "2Z8P",
+      "modality": "short_peptide",
+      "finding": "modification_difference",
+      "status": "approved",
+      "approved_action": "exclude_from_clean_panel",
+      "approved_entities": null,
+      "recommended_action": "exclude_from_clean_panel",
+      "recommended_entities": null,
+      "alternative_action": "add_protenix_ptm_TPO_PTR_modifications",
+      "observed_crystal": [["GLY", 4], ["GLU", 9], ["ALA", 5], ["TPO", 11], ["VAL", 7], ["PTR", 16], ["ALA", 6]],
+      "legacy_predicted": [["GLY", 4], ["GLU", 9], ["ALA", 5], ["THR", 7], ["VAL", 7], ["TYR", 12], ["ALA", 6]],
+      "occupancies": [0, 1],
+      "wt_primary_pass": "0/1",
+      "wt_supplement_pass": null,
+      "rationale": "Option A approved: exclude from strict equal-atom panel due to TPO/PTR phosphorylation and zero-occupancy atoms (58 vs 50 heavy atoms)."
+    },
+    {
+      "family_id": "D13",
+      "key": "3hds",
+      "pdb_id": "3HDS",
+      "modality": "short_peptide",
+      "finding": "terminal_atom_difference",
+      "status": "approved",
+      "approved_action": "exclude_from_clean_panel",
+      "approved_entities": null,
+      "recommended_action": "exclude_from_clean_panel",
+      "recommended_entities": null,
+      "alternative_action": "ignore_cterm_OXT_in_short_peptide_eval",
+      "observed_crystal": [["ALA", 5], ["SER", 6], ["TRP", 14], ["SER", 6], ["ALA", 5]],
+      "legacy_predicted": [["ALA", 5], ["SER", 6], ["TRP", 14], ["SER", 6], ["ALA", 6]],
+      "occupancies": [1],
+      "wt_primary_pass": "0/1",
+      "wt_supplement_pass": null,
+      "rationale": "Option A approved: exclude from strict equal-atom panel due to C-terminal OXT atom count discrepancy (36 vs 37 heavy atoms)."
+    },
+    {
+      "family_id": "D14",
+      "key": "3wwc",
+      "pdb_id": "3WWC",
+      "modality": "multi_ligand",
+      "finding": "distinct_instances",
+      "status": "approved",
+      "approved_action": "exclude_from_clean_panel",
+      "approved_entities": null,
+      "recommended_action": "exclude_from_clean_panel",
+      "recommended_entities": null,
+      "alternative_action": "set_BUA_count_2_if_simultaneous_sites",
+      "observed_crystal": [["BUA", 6], ["BUA", 6]],
+      "legacy_predicted": [["BUA", 6]],
+      "occupancies": [0.5, 1],
+      "wt_primary_pass": "1/1",
+      "wt_supplement_pass": "2/5",
+      "rationale": "Option A approved: exclude from strict clean panel due to partial occupancy (0.5 and 1.0) across two BUA instances."
+    },
+    {
+      "family_id": "D17",
+      "key": "4i9j",
+      "pdb_id": "4I9J",
+      "modality": "multi_ligand",
+      "finding": "distinct_instances",
+      "status": "approved",
+      "approved_action": "exclude_from_clean_panel",
+      "approved_entities": null,
+      "recommended_action": "exclude_from_clean_panel",
+      "recommended_entities": null,
+      "alternative_action": "partial_resolved_atom_subset_matching",
+      "observed_crystal": [["XP5", 26], ["XP5", 26]],
+      "legacy_predicted": [["XP5", 32]],
+      "occupancies": [0.7, 0.8],
+      "wt_primary_pass": "0/1",
+      "wt_supplement_pass": "0/5",
+      "rationale": "Option A approved: exclude from strict clean panel due to partial occupancy (0.7/0.8) and 6 disordered atoms per XP5 copy (52 vs 64 heavy atoms)."
+    }
+  ]
+}

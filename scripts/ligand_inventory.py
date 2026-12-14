@@ -107,12 +107,17 @@ def check_cached_context(folder: Path, inputs: dict) -> None:
             raise ValueError(f"Missing input provenance for {job.name}")
 
 
-def save_context(folder: Path, inputs: dict, jobs: list) -> None:
+def save_context_keys(folder: Path, inputs: dict, keys) -> None:
+    """Persist non-receptor input entities for any iterable of enzyme keys."""
+    folder.mkdir(parents=True, exist_ok=True)
     contexts = {}
-    for item, _, _ in jobs:
-        key = item["anchor"]["key"]
+    for key in keys:
         contexts[key] = inputs[key]["sequences"][1:]
     snapshot = folder / "contexts.json"
     with NamedTemporaryFile(dir=folder, mode="w", encoding="utf-8", delete=False) as stream:
         json.dump(contexts, stream, sort_keys=True)
     Path(stream.name).replace(snapshot)
+
+
+def save_context(folder: Path, inputs: dict, jobs: list) -> None:
+    save_context_keys(folder, inputs, (item["anchor"]["key"] for item, _, _ in jobs))

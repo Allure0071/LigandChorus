@@ -36,6 +36,13 @@ from ligandchorus.infer import infer_record
 from ligandchorus.models import DecodingPreset, load_checkpoint, load_decoding_presets
 from ligandchorus.rl_rewards import AA_TO_IDX, tokens_to_sequence
 
+if __package__:
+    from .ligand_inventory import check_cached_context, save_context_keys
+    from .road_b1_quality import entity_count, index_families, quality_report, summary_with_quality
+else:
+    from ligand_inventory import check_cached_context, save_context_keys
+    from road_b1_quality import entity_count, index_families, quality_report, summary_with_quality
+
 AA20 = "ACDEFGHIKLMNPQRSTVWY"
 METAL_Z = {11, 12, 19, 20, 25, 26, 27, 28, 29, 30, 42, 74, 23, 24}
 METAL_COORD_AA = {AA_TO_IDX[a] for a in ("H", "C", "D", "E")}
@@ -758,6 +765,8 @@ def run_stage_protenix(args, specs: list[dict], rows: list[dict], refs: dict[str
     for sp in specs:
         mname = sp["name"]
         res_json = ptx_dir / f"{mname}.json"
+        if not args.overwrite:
+            check_cached_context(ptx_dir / mname, base_inputs)
         if res_json.is_file() and not args.overwrite:
             print(f"[Stage C: protenix] Reusing cached {res_json.name}", flush=True)
             continue
@@ -786,6 +795,7 @@ def run_stage_protenix(args, specs: list[dict], rows: list[dict], refs: dict[str
                 if args.overwrite or not done_cifs:
                     todo_jobs.append(entry)
 
+        save_context_keys(model_work, base_inputs, foldable_keys)
         if todo_jobs:
             in_json = model_work / "protenix_inputs.json"
             in_json.write_text(json.dumps(todo_jobs, indent=2), encoding="utf-8")
@@ -866,7 +876,10 @@ def run_stage_protenix(args, specs: list[dict], rows: list[dict], refs: dict[str
                 }
             )
 
-        summary = summarize_protenix_cases(per_enzyme, mname, args.fold_k, args.protenix_samples, round(time.monotonic() - t0, 1))
+        summary = summarize_protenix_cases(
+            per_enzyme, mname, args.fold_k, args.protenix_samples, round(time.monotonic() - t0, 1),
+            expected_keys=foldable_keys,
+        )
         res_json.write_text(json.dumps({"summary": summary, "per_enzyme": per_enzyme}, indent=2) + "\n", encoding="utf-8")
         a = summary["all62"]
         print(
@@ -880,7 +893,9 @@ def run_stage_protenix(args, specs: list[dict], rows: list[dict], refs: dict[str
         )
 
 
-def summarize_protenix_cases(per_enzyme: list[dict], name: str, k_fold: int, n_ode: int, elapsed_s: float) -> dict:
+def summarize_protenix_cases(
+    per_enzyme: list[dict], name: str, k_fold: int, n_ode: int, elapsed_s: float, *, expected_keys=()
+) -> dict:
     def _agg(xs: list[dict]) -> dict:
         if not xs:
             return {"n_enzymes": 0}
@@ -913,6 +928,7 @@ def summarize_protenix_cases(per_enzyme: list[dict], name: str, k_fold: int, n_o
         "ode_samples": n_ode,
         "elapsed_s": elapsed_s,
         "all62": _agg(per_enzyme),
+        "quality": quality_report({name: index_families(per_enzyme)}, k_fold, n_ode, expected_keys),
         "post_lmpnn": _agg(post),
         "by_modality": {m: _agg(xs) for m, xs in sorted(by_mod.items())},
     }
@@ -950,7 +966,7 @@ def run_stage_summary(specs: list[dict], out_dir: Path) -> None:
             esm_maps[m] = {e["key"]: e["mean"] for e in d["per_enzyme"]}
         if (ptx_dir / f"{m}.json").is_file():
             d = json.loads((ptx_dir / f"{m}.json").read_text(encoding="utf-8"))
-            report["protenix_ism_62"][m] = d["summary"]
+            report["protenix_ism_62"][m] = summary_with_quality(d)
             ptx_maps[m] = {e["key"]: e["mean"] for e in d["per_enzyme"]}
 
     def _boot_suite(maps: dict, ref_name: str, metrics: list[str], out_bucket: dict):

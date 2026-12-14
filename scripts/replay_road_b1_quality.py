@@ -18,6 +18,34 @@ def read_csv(path):
         yield from csv.DictReader(stream)
 
 
+def validate_source_links(path):
+    """Require a bijection between joint source rows and observed pool entries."""
+    links = {}
+    for r in read_csv(path.with_name("source_links.csv")):
+        if not r["source"] or r["source"] in links or not (r["M5"] or r["31M5"]):
+            raise ValueError("Invalid source link")
+        links[r["source"]] = r
+    remaining = {}
+    for r in read_csv(path.with_name("Preference_pool.csv")):
+        key = r["pool"], r["id"]
+        if not key[1] or key in remaining:
+            raise ValueError("Invalid pool ID")
+        remaining[key] = r["mod"], r["kept"]
+    for row in read_csv(path):
+        link = links.pop(row["source"], None)
+        if link is None:
+            raise ValueError("Missing source link")
+        for pool, column in (("M5", "V3"), ("31M5", "V31")):
+            local = link[pool]
+            if local == "" and row[column] == "":
+                continue
+            expected = remaining.pop((pool, local), None)
+            if expected != (row["category"], row[column]):
+                raise ValueError(f"Source link mismatch: {pool}, {row['source']}")
+    if links or remaining:
+        raise ValueError("Incomplete source link coverage")
+
+
 def source_overlap(path, totals):
     """Only the jointly anonymized export has stable IDs across both pools."""
     seen = set()
@@ -43,6 +71,7 @@ def source_overlap(path, totals):
                 for category, values in categories.items()}
     if check != expected:
         raise ValueError("Joint source table disagrees with pool totals")
+    validate_source_links(path)
     return counts
 
 

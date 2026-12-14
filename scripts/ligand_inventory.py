@@ -45,25 +45,66 @@ def check_cached_inputs(snapshot: Path, jobs: list[dict]) -> None:
     """A changed inventory invalidates predictions cached by name alone."""
     if not snapshot.is_file():
         return
-    old = {entry["name"]: entry["sequences"] for entry in json.loads(snapshot.read_text(encoding="utf-8"))}
+    entries = json.loads(snapshot.read_text(encoding="utf-8"))
+    old = {entry["name"]: entry["sequences"] for entry in entries}
+    if len(old) != len(entries):
+        raise ValueError(f"Duplicate cached input names in {snapshot}")
     changed = [job["name"] for job in jobs if job["name"] in old and old[job["name"]] != job["sequences"]]
     if changed:
         raise ValueError(f"{len(changed)} changed inputs in {snapshot}. Use a separate output directory.")
 
 
+def check_wt_cache(folder: Path, jobs: list[dict]) -> None:
+    """Do not accept cached files with missing or conflicting input records."""
+    names = {job["name"] for job in jobs}
+    if len(names) != len(jobs):
+        raise ValueError("Duplicate WT input names")
+    documented = set()
+    for filename in ("protenix_inputs.json", "protenix_inputs_todo.json"):
+        path = folder / filename
+        check_cached_inputs(path, jobs)
+        if path.is_file():
+            documented.update(e["name"] for e in json.loads(path.read_text(encoding="utf-8")))
+    for name in names - documented:
+        if any((folder / "preds" / name).rglob("*.cif")):
+            raise ValueError(f"Missing WT input snapshot for {name}. Use a separate output directory.")
+
+
 def check_cached_context(folder: Path, inputs: dict) -> None:
     """Compare non-receptor entities before accepting a cached design run."""
+    documented = set()
     snapshot = folder / "protenix_inputs.json"
     if snapshot.is_file():
         for entry in json.loads(snapshot.read_text(encoding="utf-8")):
+            if entry["name"] in documented:
+                raise ValueError(f"Duplicate cached job in {snapshot}")
+            documented.add(entry["name"])
             key = entry["name"].rsplit("__s", 1)[0]
             if key in inputs and entry["sequences"][1:] != inputs[key]["sequences"][1:]:
                 raise ValueError(f"Inventory changed for {key} in {snapshot}. Use a separate output directory.")
     full = folder / "contexts.json"
+    contexts = {}
     if full.is_file():
-        for key, context in json.loads(full.read_text(encoding="utf-8")).items():
+        contexts = json.loads(full.read_text(encoding="utf-8"))
+        for key, context in contexts.items():
             if key in inputs and context != inputs[key]["sequences"][1:]:
                 raise ValueError(f"Inventory changed for {key} in {full}. Use a separate output directory.")
+
+    result = folder.parent / (folder.name + ".json")
+    if result.is_file():
+        rows = json.loads(result.read_text(encoding="utf-8"))["per_enzyme"]
+        if not rows:
+            raise ValueError(f"Empty cached result: {result}")
+        for row in rows:
+            key = row["key"]
+            samples = row["samples"]
+            if key not in inputs or not samples or (key not in contexts and any(
+                    f"{key}__s{sample['sample_idx']}" not in documented for sample in samples)):
+                raise ValueError(f"Missing input provenance for {key} in {result}")
+    for job in (folder / "preds").glob("*__s*"):
+        key = job.name.rsplit("__s", 1)[0]
+        if key in inputs and key not in contexts and job.name not in documented and any(job.rglob("*.cif")):
+            raise ValueError(f"Missing input provenance for {job.name}")
 
 
 def save_context(folder: Path, inputs: dict, jobs: list) -> None:

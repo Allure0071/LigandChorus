@@ -197,3 +197,44 @@ def test_joint_counts_preserve_distribution(tmp_path):
     (tmp_path / "paired_sources.csv").write_text("source,category,V3,V31\n1,x,2,\n2,x,2,\n")
     with pytest.raises(ValueError, match="distribution"):
         paired_tables(tmp_path)
+
+
+def test_reject_orphaned_cache(tmp_path):
+    from scripts.ligand_inventory import check_wt_cache
+
+    job = {"name": "A", "sequences": [{}, {"value": 1}]}
+    folder = tmp_path / "run"
+    folder.mkdir()
+    (tmp_path / "run.json").write_text(json.dumps({
+        "per_enzyme": [{"key": "A", "samples": [{"sample_idx": 0}, {"sample_idx": 1}]}]
+    }))
+    with pytest.raises(ValueError, match="Missing input provenance"):
+        check_cached_context(folder, {"A": job})
+    (folder / "protenix_inputs.json").write_text(json.dumps([dict(job, name="A__s0")]))
+    with pytest.raises(ValueError, match="Missing input provenance"):
+        check_cached_context(folder, {"A": job})
+    (folder / "contexts.json").write_text(json.dumps({"A": job["sequences"][1:]}))
+    check_cached_context(folder, {"A": job})
+    path = folder / "preds" / "A"
+    path.mkdir(parents=True)
+    (path / "cached.cif").touch()
+    with pytest.raises(ValueError, match="Missing WT input"):
+        check_wt_cache(folder, [job])
+    (folder / "protenix_inputs_todo.json").write_text(json.dumps([job]))
+    check_wt_cache(folder, [job])
+    with pytest.raises(ValueError, match="Duplicate"):
+        check_wt_cache(folder, [job, job])
+
+
+def test_swapped_source_ids_rejected_even_if_histogram_matches(tmp_path):
+    from scripts.reconcile_archive import paired_tables
+
+    (tmp_path / "Preference_pool.csv").write_text("pool,id,mod,kept\nM5,1,x,0\nM5,2,x,1\n31M5,1,x,0\n")
+    (tmp_path / "Preference_pairs.csv").write_text("pool,id\nM5,2\n")
+    (tmp_path / "paired_sources.csv").write_text("source,category,V3,V31\n1,x,0,0\n2,x,1,\n")
+    links = tmp_path / "source_links.csv"
+    links.write_text("source,M5,31M5\n1,2,1\n2,1,\n")
+    with pytest.raises(ValueError, match="Source link mismatch"):
+        paired_tables(tmp_path)
+    links.write_text("source,M5,31M5\n1,1,1\n2,2,\n")
+    assert len(paired_tables(tmp_path)[0]) == 1

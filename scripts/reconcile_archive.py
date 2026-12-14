@@ -52,13 +52,13 @@ def reconcile(folder, report):
 
 def paired_tables(folder):
     path = folder / "paired_sources.csv"
-    source_overlap(path, preference_counts(folder))
     expected = Counter((r["pool"], r["mod"], int(r["kept"]))
                        for r in read_csv(folder / "Preference_pool.csv"))
     actual = Counter((pool, r["category"], int(r[col])) for r in read_csv(path)
                      for pool, col in (("M5", "V3"), ("31M5", "V31")) if r[col])
     if actual != expected:
         raise ValueError("Joint table changed the per-source count distribution")
+    source_overlap(path, preference_counts(folder))
     rows, groups = [], defaultdict(list)
     for row in read_csv(path):
         if not row["category"] or not (row["V3"] or row["V31"]):

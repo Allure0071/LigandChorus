@@ -20,9 +20,9 @@ from pathlib import Path
 import numpy as np
 
 if __package__:
-    from .ligand_inventory import check_cached_inputs
+    from .ligand_inventory import check_wt_cache
 else:
-    from ligand_inventory import check_cached_inputs
+    from ligand_inventory import check_wt_cache
 
 REPO_ROOT = Path("/data_raid2/yxhuang/LigandChorus_v3")
 for _p in (str(REPO_ROOT), str(REPO_ROOT / "scripts")):
@@ -122,8 +122,7 @@ def main():
     anchors = json.loads((OUT_ROOT / "enzbench_catinpaint_anchors_manifest.json").read_text(encoding="utf-8"))
     anchor_by_key = {e["key"]: e for e in anchors["entries"]}
     wt_inputs = json.loads((OUT_ROOT / "protenix_wt_inputs.json").read_text(encoding="utf-8"))
-    check_cached_inputs(WT_DIR / "protenix_inputs.json", wt_inputs)
-    check_cached_inputs(WT_DIR / "protenix_inputs_todo.json", wt_inputs)
+    check_wt_cache(WT_DIR, wt_inputs)
 
     # Resume-friendly: only run missing jobs
     todo = [j for j in wt_inputs if not list((pred_out / j["name"]).rglob("*_sample_4.cif"))]

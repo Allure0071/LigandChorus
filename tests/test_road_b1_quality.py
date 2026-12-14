@@ -167,3 +167,33 @@ def test_bad_wt_supplement(tmp_path):
         (tmp_path / "wt_supplement.csv").write_text(header + body)
         with pytest.raises(ValueError):
             wt_review(tmp_path, {"D01": {0: "L"}}, {})
+
+
+def test_reconciled_tables(tmp_path):
+    from scripts.reconcile_archive import build, export
+
+    root = Path(__file__).resolve().parents[1] / "reproduction/enzbench_catinpaint/quality_20261214"
+    tables = build(root)
+    assert len(tables["aligned"]) == 48
+    data = {r["id"]: r for r in tables["inventory"]}
+    assert len(data) == 70
+    assert sum(r["reconciled_count"] is None for r in data.values()) == 10
+    assert data["C36"]["reconciled_count"] == 3 and data["C36"]["archive_count"] == 1
+    assert data["D18"]["reconciled_count"] is None
+    assert len(tables["paired_scored"]) == 232
+    assert sum(r["neither"] for r in tables["retention"]) == 34
+    assert sum(r["both"] for r in tables["retention"]) == 148
+    assert sum(r["only_v31"] for r in tables["retention"]) == 29
+    export(tables, tmp_path / "tables")
+    with pytest.raises(FileExistsError):
+        export(tables, tmp_path / "tables")
+
+
+def test_joint_counts_preserve_distribution(tmp_path):
+    from scripts.reconcile_archive import paired_tables
+
+    (tmp_path / "Preference_pool.csv").write_text("pool,id,mod,kept\nM5,1,x,1\nM5,2,x,3\n")
+    (tmp_path / "Preference_pairs.csv").write_text("pool,id\nM5,1\nM5,2\nM5,2\nM5,2\n")
+    (tmp_path / "paired_sources.csv").write_text("source,category,V3,V31\n1,x,2,\n2,x,2,\n")
+    with pytest.raises(ValueError, match="distribution"):
+        paired_tables(tmp_path)

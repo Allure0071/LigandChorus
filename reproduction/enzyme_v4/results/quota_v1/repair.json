@@ -1,0 +1,145 @@
+{
+  "before": {
+    "count": 39952,
+    "old": 29473,
+    "backups": 225,
+    "tier": {
+      "1": 15733,
+      "2": 24219
+    },
+    "modality": {
+      "catalytic_metal": 3482,
+      "covalent": 1588,
+      "multi_ligand": 3525,
+      "organic_small_mol": 30024,
+      "short_peptide": 1333
+    },
+    "ec1": {
+      "1": 7066,
+      "2": 14410,
+      "3": 12218,
+      "4": 2841,
+      "5": 1672,
+      "6": 1568,
+      "7": 177
+    },
+    "sample_weight": {
+      "0.5": 6216,
+      "0.8": 18003,
+      "1.0": 15733
+    },
+    "c30": {
+      "groups": 12021,
+      "maximum": 35,
+      "over": 334,
+      "excess": 1579,
+      "old_only_over": 311,
+      "over_with_backup": 23
+    },
+    "c95": {
+      "groups": 35850,
+      "maximum": 5,
+      "over": 83,
+      "excess": 106,
+      "old_only_over": 58,
+      "over_with_backup": 0
+    },
+    "reference_2a": {
+      "max_family_draw_pct": 0.135071,
+      "max_family_weighted_mass_pct": 0.147632
+    },
+    "reference_2b": {
+      "max_family_draw_pct": 0.198826,
+      "max_family_weighted_mass_pct": 0.198826
+    }
+  },
+  "after": {
+    "count": 38299,
+    "old": 27865,
+    "backups": 210,
+    "tier": {
+      "1": 15169,
+      "2": 23130
+    },
+    "modality": {
+      "catalytic_metal": 3349,
+      "covalent": 1537,
+      "multi_ligand": 3494,
+      "organic_small_mol": 28590,
+      "short_peptide": 1329
+    },
+    "ec1": {
+      "1": 6734,
+      "2": 13932,
+      "3": 11684,
+      "4": 2710,
+      "5": 1569,
+      "6": 1497,
+      "7": 173
+    },
+    "sample_weight": {
+      "0.5": 6196,
+      "0.8": 16934,
+      "1.0": 15169
+    },
+    "c30": {
+      "groups": 12021,
+      "maximum": 10,
+      "over": 0,
+      "excess": 0,
+      "old_only_over": 0,
+      "over_with_backup": 0
+    },
+    "c95": {
+      "groups": 34626,
+      "maximum": 2,
+      "over": 0,
+      "excess": 0,
+      "old_only_over": 0,
+      "over_with_backup": 0
+    },
+    "reference_2a": {
+      "max_family_draw_pct": 0.05367,
+      "max_family_weighted_mass_pct": 0.064266
+    },
+    "reference_2b": {
+      "max_family_draw_pct": 0.12994,
+      "max_family_weighted_mass_pct": 0.12994
+    }
+  },
+  "removed": 1653,
+  "networkx": "3.6.1",
+  "max_cardinality_verified": true,
+  "date_checks": 38299,
+  "source_header_sha256": "a382cc692a974d1ebfcc5fc823ed2bd4e8ba8a4ae1136f136e48f9bbf083b807",
+  "source_hashes": {
+    "rcsb_release_dates.json": "2eeb043433bb433c097efb546c22fe53b37e0818e7296509f2a10a1a77acaf02",
+    "train_enzyme_v4_metadata.jsonl": "5e908aa84f15c351783d8dc19bbe4ad6d3822b6f6d752ac3c6bb584a1d4e6ee2",
+    "u_c30_cluster.tsv": "5fddfaf40ff4f4779effb89b7cf5a59badbf0c40956f45bd8e47d66a1a290c1f",
+    "u_c95_cluster.tsv": "16c31de9754f9d1139b538e3ecb854bd02022ab0e279b19f3bcaaa1d32391a15",
+    "v4_new_tier1_backups.jsonl": "e4f4020ecf4fec36f6f411990bf65ce7b8dfc8ccf3a64ed5245f310afd728359",
+    "v4_new_tier2_a_backups.jsonl": "20f42ac1a84280d6c0463a0be2f16dd15f659d5ba5140ee7290224bbd982cedf"
+  },
+  "source_meta_sha256": "402bf64bc07b75d390a66b227d5bbdddda63f5ebd615b4a2abd9dd76c2fc8179",
+  "source_cores_sha256": "971207bbb38d84f9c12ef687a6877fea0d9aab0dad2866190d3ef85c0084c94f",
+  "mask_positions_verified": true,
+  "script_sha256": "f0c00d214568b77cbbf78b3eb01c59e1336701f34cdd5cff4a56f377c60fda0a",
+  "output_hashes": {
+    "S.bin": "063d3a94cffee4101831ce260b5cae566ddb7bac9a41f37ed7f1f85a0c4636a9",
+    "X.bin": "d7307babf0bc70ccb88399e2e8145b6135a519a2be5e8e73b9c6e048ffd58e8d",
+    "Y.bin": "97ba534ebe8ec7e91e7629bdd0a03e872df57a300887c309d97de7ae363294d1",
+    "Y_t.bin": "e4822d3baccf747b9205ff30eeb1cfe9c9d1ff203ebb2edeabacc9eb4af2034c",
+    "audit/index.tsv": "cf41e345fd504fc25e09cdaa57d3326d7f778ddd6b867c7ded0e05a8c94b04a5",
+    "audit/quotas.tsv": "c37ab9cb292a6a0696f8fc1a2359e93b4c685c77903e615cdcd4362ac10f4706",
+    "catalytic_cores/catalytic_mask.bin": "f55b4e7eacd2cfe8c61a969239c7b9fdf04f5128163499d4f71a76adb9cbcde3",
+    "catalytic_cores/summary.json": "93402c57a9a5ccc38047cf49f8838a2916750448bcc459cd565cad1284ac8729",
+    "catalytic_cores/train_v4_catalytic_cores.jsonl": "079311bbc1726404191f3b53e1d11e84317db907f4cae43bd9a09b6a604efe0f",
+    "chain_labels.bin": "52285951d31263690eb008daba7a04e0053781e872efba34c79334991507b2fc",
+    "header.json": "20d85ea13f2ccda0e7f33e0553adac6d7d0d4362fa05ad9e2f4c8e550fd88a2c",
+    "loss_mask.bin": "5e24d9d6b6f8927b917896ee5733bf6ea051317b86fcd5ce663f7e636df867fa",
+    "meta.jsonl": "cb72bb26b73be4e7e99eb1b675a6db5f60f3bf232e68998c9a27e84da2dc6eb7",
+    "offsets.npy": "af249f173ee23111a5a942381e029c7b5c690cf17442b073c6d827c0dc899f0c",
+    "residue_mask.bin": "e12a6b79a564a23a0d34b839d25b4a2027b4781717e54b9633005378502eb290",
+    "train_enzyme_v4_metadata.jsonl": "3bc34f70fde637004a17d1e8e2a21e71fa5ca81dea2217be791ec0590f778682"
+  }
+}

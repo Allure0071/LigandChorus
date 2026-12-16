@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN" data-theme="light" data-active-tone="brand">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -1806,6 +1806,535 @@ html[data-theme="dark"] .p06-stop[aria-pressed="true"] { color: #080F1E; }
   #page-7 .p07-zone-bar { padding: 4px 8px; font-size: 12.5px; }
 }
 
+
+/* ==================== ROUND-10 BRAND LOCK & 8-PALETTE SEMANTIC TOKEN SYSTEM (§02 & §03) ==================== */
+:root {
+  /* Fixed Brand Blue — NEVER overridden by chapter tones */
+  --brand-blue: #245BDB;
+  --brand-blue-dark: #6699FF;
+
+  /* Default chapter tokens (Brand Blue — Pages 01 & 16) */
+  --ch-tone: #245BDB;
+  --ch-title: #1C47B2;
+  --ch-wash: #F3F7FF;
+  --ch-bg-end: #F8FAFE;
+  --ch-soft: rgba(36, 91, 219, 0.09);
+  --ch-border: rgba(36, 91, 219, 0.30);
+  --ch-focus: #245BDB;
+  --ch-ink-on: #FFFFFF;
+}
+html[data-theme="dark"] {
+  --ch-tone: #88B5FF;
+  --ch-title: #A6C8FF;
+  --ch-wash: #0C172E;
+  --ch-bg-end: #080F1E;
+  --ch-soft: rgba(136, 181, 255, 0.14);
+  --ch-border: rgba(136, 181, 255, 0.36);
+  --ch-focus: #88B5FF;
+  --ch-ink-on: #071124;
+}
+
+/* 8 Chapter/Stage Palettes — scoped BOTH on html[data-active-tone] (for top nav, dock, rail)
+   AND independently on each .slide[data-tone] so transitions NEVER leak colors between leaving & entering pages! */
+
+/* 1. Brand Blue — Pages 01 & 16 */
+html[data-active-tone="brand"], .slide[data-tone="brand"] {
+  --ch-tone: #245BDB; --ch-title: #1C47B2; --ch-wash: #F3F7FF; --ch-bg-end: #F8FAFE;
+  --ch-soft: rgba(36, 91, 219, 0.09); --ch-border: rgba(36, 91, 219, 0.30); --ch-focus: #245BDB; --ch-ink-on: #FFFFFF;
+}
+html[data-theme="dark"][data-active-tone="brand"], html[data-theme="dark"] .slide[data-tone="brand"] {
+  --ch-tone: #88B5FF; --ch-title: #A6C8FF; --ch-wash: #0C172E; --ch-bg-end: #080F1E;
+  --ch-soft: rgba(136, 181, 255, 0.14); --ch-border: rgba(136, 181, 255, 0.36); --ch-focus: #88B5FF; --ch-ink-on: #071124;
+}
+
+/* 2. Terracotta — Pages 02 & 03 (Motivation & Bottlenecks) */
+html[data-active-tone="terracotta"], .slide[data-tone="terracotta"] {
+  --ch-tone: #AE422D; --ch-title: #8E3321; --ch-wash: #FFF4ED; --ch-bg-end: #FAF7F5;
+  --ch-soft: rgba(174, 66, 45, 0.09); --ch-border: rgba(174, 66, 45, 0.30); --ch-focus: #AE422D; --ch-ink-on: #FFFFFF;
+}
+html[data-theme="dark"][data-active-tone="terracotta"], html[data-theme="dark"] .slide[data-tone="terracotta"] {
+  --ch-tone: #FF9F87; --ch-title: #FFB3A0; --ch-wash: #231719; --ch-bg-end: #130D10;
+  --ch-soft: rgba(255, 159, 135, 0.14); --ch-border: rgba(255, 159, 135, 0.36); --ch-focus: #FF9F87; --ch-ink-on: #1E0D0A;
+}
+
+/* 3. Indigo — Pages 04 & 05 (Architecture Exploded & Topology) */
+html[data-active-tone="indigo"], .slide[data-tone="indigo"] {
+  --ch-tone: #4644AE; --ch-title: #36348F; --ch-wash: #F1F1FF; --ch-bg-end: #F7F8FC;
+  --ch-soft: rgba(70, 68, 174, 0.09); --ch-border: rgba(70, 68, 174, 0.30); --ch-focus: #4644AE; --ch-ink-on: #FFFFFF;
+}
+html[data-theme="dark"][data-active-tone="indigo"], html[data-theme="dark"] .slide[data-tone="indigo"] {
+  --ch-tone: #B5AEFF; --ch-title: #C9C3FF; --ch-wash: #15162D; --ch-bg-end: #0B0D1E;
+  --ch-soft: rgba(181, 174, 255, 0.14); --ch-border: rgba(181, 174, 255, 0.36); --ch-focus: #B5AEFF; --ch-ink-on: #12102B;
+}
+
+/* 4. Tech Blue — Page 06 (Stage 1 Parallel Decoding) */
+html[data-active-tone="techblue"], .slide[data-tone="techblue"] {
+  --ch-tone: #135CBA; --ch-title: #0E4A97; --ch-wash: #EFF7FF; --ch-bg-end: #F6F9FC;
+  --ch-soft: rgba(19, 92, 186, 0.09); --ch-border: rgba(19, 92, 186, 0.30); --ch-focus: #135CBA; --ch-ink-on: #FFFFFF;
+}
+html[data-theme="dark"][data-active-tone="techblue"], html[data-theme="dark"] .slide[data-tone="techblue"] {
+  --ch-tone: #7EBFFF; --ch-title: #A3D1FF; --ch-wash: #0B1C31; --ch-bg-end: #07111F;
+  --ch-soft: rgba(126, 191, 255, 0.14); --ch-border: rgba(126, 191, 255, 0.36); --ch-focus: #7EBFFF; --ch-ink-on: #061426;
+}
+
+/* 5. Amber — Pages 07 & 08 (Stage 2 Concentric Catalytic Shell) */
+html[data-active-tone="amber"], .slide[data-tone="amber"] {
+  --ch-tone: #975109; --ch-title: #7A4006; --ch-wash: #FFF4DD; --ch-bg-end: #FAF8F2;
+  --ch-soft: rgba(151, 81, 9, 0.095); --ch-border: rgba(151, 81, 9, 0.32); --ch-focus: #975109; --ch-ink-on: #FFFFFF;
+}
+html[data-theme="dark"][data-active-tone="amber"], html[data-theme="dark"] .slide[data-tone="amber"] {
+  --ch-tone: #FFC06C; --ch-title: #FFD191; --ch-wash: #271D11; --ch-bg-end: #14100A;
+  --ch-soft: rgba(255, 192, 108, 0.14); --ch-border: rgba(255, 192, 108, 0.36); --ch-focus: #FFC06C; --ch-ink-on: #211505;
+}
+
+/* 6. Emerald — Pages 09 & 10 (Stage 3 Dual-Field Alignment & Preference Data) */
+html[data-active-tone="emerald"], .slide[data-tone="emerald"] {
+  --ch-tone: #08725F; --ch-title: #065B4C; --ch-wash: #E8F9F2; --ch-bg-end: #F5FAF8;
+  --ch-soft: rgba(8, 114, 95, 0.09); --ch-border: rgba(8, 114, 95, 0.30); --ch-focus: #08725F; --ch-ink-on: #FFFFFF;
+}
+html[data-theme="dark"][data-active-tone="emerald"], html[data-theme="dark"] .slide[data-tone="emerald"] {
+  --ch-tone: #65D8BC; --ch-title: #8AE4CE; --ch-wash: #0B241F; --ch-bg-end: #061412;
+  --ch-soft: rgba(101, 216, 188, 0.14); --ch-border: rgba(101, 216, 188, 0.36); --ch-focus: #65D8BC; --ch-ink-on: #041D18;
+}
+
+/* 7. Deep Teal — Page 11 (Inference Configurations) */
+html[data-active-tone="teal"], .slide[data-tone="teal"] {
+  --ch-tone: #00697B; --ch-title: #005362; --ch-wash: #E8F8FC; --ch-bg-end: #F4FAFB;
+  --ch-soft: rgba(0, 105, 123, 0.09); --ch-border: rgba(0, 105, 123, 0.30); --ch-focus: #00697B; --ch-ink-on: #FFFFFF;
+}
+html[data-theme="dark"][data-active-tone="teal"], html[data-theme="dark"] .slide[data-tone="teal"] {
+  --ch-tone: #6AD9EE; --ch-title: #92E4F4; --ch-wash: #0B202B; --ch-bg-end: #061218;
+  --ch-soft: rgba(106, 217, 238, 0.14); --ch-border: rgba(106, 217, 238, 0.36); --ch-focus: #6AD9EE; --ch-ink-on: #041821;
+}
+
+/* 8. Steel Blue — Pages 12–15 (Protocol, Overall, Subgroups, Throughput — objective, never green!) */
+html[data-active-tone="steel"], .slide[data-tone="steel"] {
+  --ch-tone: #324E75; --ch-title: #263D5E; --ch-wash: #EDF3F9; --ch-bg-end: #F6F8FB;
+  --ch-soft: rgba(50, 78, 117, 0.095); --ch-border: rgba(50, 78, 117, 0.30); --ch-focus: #324E75; --ch-ink-on: #FFFFFF;
+}
+html[data-theme="dark"][data-active-tone="steel"], html[data-theme="dark"] .slide[data-tone="steel"] {
+  --ch-tone: #A6C8F9; --ch-title: #C2DAFC; --ch-wash: #101B2B; --ch-bg-end: #080E18;
+  --ch-soft: rgba(166, 200, 249, 0.14); --ch-border: rgba(166, 200, 249, 0.36); --ch-focus: #A6C8F9; --ch-ink-on: #091323;
+}
+
+/* ==================== SEAMLESS PER-SLIDE GRADIENT WASH + ZERO-FLASH SVG BLENDING ==================== */
+body {
+  background: linear-gradient(122deg, var(--ch-wash) 0%, var(--ch-bg-end) 84%);
+}
+/* Each slide owns its own opaque directional gradient wash:
+   1. During transitions, outgoing & incoming slides keep their OWN palettes with zero color clash!
+   2. In Light Mode, .svg-blend-plate is background:transparent so mix-blend-mode:multiply blends
+      pixel-for-pixel directly onto the local slide gradient with ZERO rectangular edge AND ZERO flash! */
+.slide {
+  background: linear-gradient(122deg, var(--ch-wash) 0%, var(--ch-bg-end) 84%);
+}
+#deck-ambient { z-index: 3; }
+.nav-float { z-index: 85; }
+.keynote-dock { z-index: 82; }
+
+.svg-blend-plate {
+  background: transparent;
+  isolation: auto;
+  border-radius: 0;
+}
+/* Do NOT animate transform on .plate-wrap (which wraps SVG) -> prevents temporary stacking context -> maxRGBdiff = 0! */
+.slide.tr-adj-in-fwd .plate-wrap,
+.slide.tr-adj-in-bwd .plate-wrap {
+  animation: none !important;
+}
+
+/* Dark Mode Refined Gallery Paper Matte Frame (§07: softens white-plate contrast shock without inverting SVG!) */
+html[data-theme="dark"] .svg-blend-plate {
+  background: #F1F3F6;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  padding: 6px 8px;
+  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.038), 0 22px 52px rgba(0, 0, 0, 0.50);
+  isolation: isolate;
+}
+html[data-theme="dark"] #page-3 .svg-blend-plate svg { max-height: calc(100vh - 308px); }
+html[data-theme="dark"] #page-4 .svg-blend-plate svg { max-height: calc(100vh - 254px); }
+html[data-theme="dark"] #page-5 .svg-blend-plate svg { max-height: calc(100vh - 252px); }
+html[data-theme="dark"] #page-7 .svg-blend-plate svg { max-height: calc(100vh - 288px); }
+html[data-theme="dark"] #page-8 #p08-svg-host svg { max-height: calc(100vh - 294px); }
+html[data-theme="dark"] .svg-blend-plate svg {
+  mix-blend-mode: multiply;
+  filter: brightness(0.965) contrast(1.015);
+}
+html[data-theme="dark"] .svg-data-plate {
+  background: #F1F3F6;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.035), 0 18px 44px rgba(0, 0, 0, 0.45);
+}
+html[data-theme="dark"] .svg-data-plate svg {
+  filter: brightness(0.97) contrast(1.015);
+}
+
+/* ==================== GLOBAL CHROME: BRAND BLUE LOCKED ON LOGO, CHAPTER TONE ON ORIENTATION ==================== */
+.nav-brand-word .bw-c,
+.hero-brand-line .bw-c,
+.finale-brand .bw-c {
+  color: var(--brand-blue) !important;
+}
+html[data-theme="dark"] .nav-brand-word .bw-c,
+html[data-theme="dark"] .hero-brand-line .bw-c,
+html[data-theme="dark"] .finale-brand .bw-c {
+  color: var(--brand-blue-dark) !important;
+}
+
+.deck-rail-fill {
+  background: linear-gradient(90deg, var(--ch-tone), var(--ch-focus));
+  transition: width 0.34s var(--ease-smooth), background 0.30s ease;
+}
+.nav-chapters .chap-btn.active {
+  color: var(--ch-title);
+  background: var(--ch-soft);
+  border-color: var(--ch-border);
+  box-shadow: 0 2px 8px rgba(11, 22, 51, 0.05);
+}
+html[data-theme="dark"] .nav-chapters .chap-btn.active {
+  color: var(--ch-tone);
+  background: var(--ch-soft);
+  border-color: var(--ch-border);
+}
+.chap-page-btn.current,
+.chap-page-btn:hover {
+  color: var(--ch-title);
+  background: var(--ch-soft);
+}
+html[data-theme="dark"] .chap-page-btn.current,
+html[data-theme="dark"] .chap-page-btn:hover {
+  color: var(--ch-tone);
+}
+.dock-page .dp-num { color: var(--ch-title); }
+html[data-theme="dark"] .dock-page .dp-num { color: var(--ch-tone); }
+.dock-btn:hover:not(:disabled) {
+  background: var(--ch-tone); border-color: var(--ch-tone); color: var(--ch-ink-on);
+}
+.dock-mode-btn:hover { color: var(--ch-title); border-color: var(--ch-border); }
+.dock-mode-btn[aria-pressed="true"] {
+  background: var(--ch-soft); color: var(--ch-title); border-color: var(--ch-border);
+}
+html[data-theme="dark"] .dock-mode-btn:hover,
+html[data-theme="dark"] .dock-mode-btn[aria-pressed="true"] { color: var(--ch-tone); }
+
+/* Focus Ring uses Chapter Focus Color (WCAG >= 3:1) */
+.slide :focus-visible { outline: 2.5px solid var(--ch-focus); outline-offset: 2px; border-radius: 6px; }
+
+/* ==================== VISUAL HIERARCHY: FIRST EYE -> SECOND EYE -> THIRD EYE -> NEUTRAL TOOLS (§04) ==================== */
+/* First Eye: Deep Chapter-Tinted Headline */
+.slide .ed-h2 { color: var(--ch-title); }
+.slide .ed-tag { color: var(--ch-tone); }
+
+/* Third Eye: Active Segmented Controls, Links & Collapsible Drawers */
+.slide .ui-link-btn { color: var(--ch-title); }
+.slide .ui-link-btn:hover { border-bottom-color: var(--ch-tone); }
+html[data-theme="dark"] .slide .ui-link-btn { color: var(--ch-tone); }
+
+.slide .ed-drawer summary { color: var(--ch-title); }
+html[data-theme="dark"] .slide .ed-drawer summary { color: var(--ch-tone); }
+
+.slide .seg-btn[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--ch-title);
+  box-shadow: inset 0 0 0 1px var(--ch-border), 0 2px 6px rgba(11, 22, 51, 0.06);
+  font-weight: 700;
+}
+html[data-theme="dark"] .slide .seg-btn[aria-pressed="true"] {
+  background: var(--ch-soft);
+  color: var(--ch-tone);
+  box-shadow: inset 0 0 0 1px var(--ch-border);
+}
+
+.slide .ui-btn:hover {
+  border-color: var(--ch-border);
+  color: var(--ch-title);
+  background: var(--ch-soft);
+}
+html[data-theme="dark"] .slide .ui-btn:hover { color: var(--ch-tone); }
+
+.slide .ui-btn[aria-pressed="true"] {
+  background: var(--ch-soft);
+  color: var(--ch-title);
+  border-color: var(--ch-border);
+}
+html[data-theme="dark"] .slide .ui-btn[aria-pressed="true"] { color: var(--ch-tone); }
+
+/* Single High-Prominence Primary Action Button (ONLY where .solid is intentionally kept: P01 CTA, P06 Play, P16 Primary!) */
+.slide .ui-btn.solid {
+  background: var(--ch-tone);
+  border-color: var(--ch-tone);
+  color: var(--ch-ink-on);
+  font-weight: 700;
+}
+.slide .ui-btn.solid:hover {
+  filter: brightness(0.92);
+  background: var(--ch-tone);
+  border-color: var(--ch-tone);
+  color: var(--ch-ink-on);
+}
+
+/* Neutral Auxiliary Toolbar Buttons (Zoom, Clean, SVG Export, Reset) — NEVER compete with primary content! */
+.slide .plate-actions .dl-svg-btn,
+.slide .plate-actions .dl-svg-btn.solid,
+.slide .svg-dir-row .ui-btn,
+.slide .svg-dir-row .ui-btn.solid,
+html[data-theme="dark"] .slide .plate-actions .dl-svg-btn,
+html[data-theme="dark"] .slide .plate-actions .dl-svg-btn.solid,
+html[data-theme="dark"] .slide .svg-dir-row .ui-btn,
+html[data-theme="dark"] .slide .svg-dir-row .ui-btn.solid {
+  background: var(--surface-soft);
+  border: 1px solid var(--paper-line-strong);
+  color: var(--paper-ink);
+  font-weight: 600;
+}
+.slide .plate-actions .dl-svg-btn:hover,
+.slide .plate-actions .dl-svg-btn.solid:hover,
+.slide .svg-dir-row .ui-btn:hover,
+.slide .svg-dir-row .ui-btn.solid:hover {
+  background: var(--ch-soft);
+  border-color: var(--ch-border);
+  color: var(--ch-title);
+  filter: none;
+}
+html[data-theme="dark"] .slide .plate-actions .dl-svg-btn:hover,
+html[data-theme="dark"] .slide .plate-actions .dl-svg-btn.solid:hover,
+html[data-theme="dark"] .slide .svg-dir-row .ui-btn:hover,
+html[data-theme="dark"] .slide .svg-dir-row .ui-btn.solid:hover {
+  background: var(--ch-soft);
+  border-color: var(--ch-border);
+  color: var(--ch-tone);
+  filter: none;
+}
+
+/* Sliders inherit Chapter Tone cleanly */
+.slide .fluid-slider { accent-color: var(--ch-tone); }
+.slide .fluid-slider::-webkit-slider-thumb { background: var(--ch-tone); }
+
+/* ==================== PER-PAGE BESPOKE VISUAL HIERARCHY POLISH (§06) ==================== */
+/* Page 01: Brand Blue Hero CTA */
+#page-1 .cta-primary { background: var(--brand-blue); color: #FFFFFF; }
+#page-1 .cta-primary:hover { background: #1B46B3; }
+html[data-theme="dark"] #page-1 .cta-primary { background: var(--brand-blue-dark); color: #071124; }
+#page-1 .hso-num span, #page-1 .hso-tag { color: var(--brand-blue); }
+html[data-theme="dark"] #page-1 .hso-num span, html[data-theme="dark"] #page-1 .hso-tag { color: var(--brand-blue-dark); }
+
+/* Page 02 & 03: Terracotta Keyword Weight Contrast + Local Restrained Limitation Marker */
+#page-2 .ed-pt-title { color: var(--paper-ink); font-weight: 800; letter-spacing: -0.015em; }
+#page-2 .ed-pt-desc { color: var(--paper-muted); font-weight: 400; }
+#page-3 .big-num-inline.warn { color: var(--ch-tone); }
+#page-3 .rail-col.coral { border-left-color: var(--ch-tone); }
+#page-3 .rail-col.coral .rail-k { color: var(--ch-title); }
+html[data-theme="dark"] #page-3 .rail-col.coral .rail-k { color: var(--ch-tone); }
+
+/* Page 04: Indigo Overview Controls while preserving 4 semantic layer colors! */
+#page-4 .p04-status-pill {
+  color: var(--ch-title); background: var(--ch-soft); border-color: var(--ch-border);
+}
+html[data-theme="dark"] #page-4 .p04-status-pill { color: var(--ch-tone); }
+#page-4 .p04-overview-btn[aria-pressed="true"] {
+  background: var(--ch-soft); color: var(--ch-title); border-color: var(--ch-border);
+}
+html[data-theme="dark"] #page-4 .p04-overview-btn[aria-pressed="true"] { color: var(--ch-tone); }
+
+/* Page 05: Indigo Chapter Overview Chrome; Inspector prioritizes Node Title -> Connection -> Copy;
+   Selected SVG nodes keep their own semantic --p05-accent! */
+#page-5 .p05-inspector-panel { border-left-color: var(--p05-accent, var(--ch-tone)); }
+#page-5 .p05-mod-tag { color: var(--p05-accent, var(--ch-tone)); }
+#page-5 .p05-conn-line {
+  color: var(--ch-title);
+  background: var(--ch-soft);
+  border: 1px solid color-mix(in srgb, var(--ch-border) 55%, transparent);
+}
+html[data-theme="dark"] #page-5 .p05-conn-line { color: var(--ch-tone); }
+#page-5 .p05-mod-btn.is-overview[aria-pressed="true"] {
+  background: var(--ch-tone); border-color: var(--ch-tone); color: var(--ch-ink-on);
+}
+#page-5 .p05-actions-row .ui-btn.solid {
+  background: var(--ch-soft); border-color: var(--ch-border); color: var(--ch-title);
+}
+html[data-theme="dark"] #page-5 .p05-actions-row .ui-btn.solid { color: var(--ch-tone); }
+#page-5 .p05-actions-row .ui-btn.solid:hover {
+  background: var(--ch-tone); border-color: var(--ch-tone); color: var(--ch-ink-on); filter: none;
+}
+
+/* Page 06: Tech Blue Primary Round Readout (#p06-round-big), Subdued Secondary Chip! */
+#page-6 #p06-round-big { color: var(--ch-title); }
+html[data-theme="dark"] #page-6 #p06-round-big { color: var(--ch-tone); }
+#page-6 #p06-round-chip { font-size: 12px; font-weight: 500; opacity: 0.72; }
+#page-6 .p06-state-badge {
+  background: var(--ch-soft); color: var(--ch-title); border-color: var(--ch-border);
+}
+html[data-theme="dark"] #page-6 .p06-state-badge { color: var(--ch-tone); }
+#page-6 .p06-stop.is-passed {
+  background: var(--ch-soft); color: var(--ch-title); border-color: var(--ch-border);
+}
+html[data-theme="dark"] #page-6 .p06-stop.is-passed { color: var(--ch-tone); }
+#page-6 .p06-stop[aria-pressed="true"] {
+  background: var(--ch-tone); border-color: var(--ch-tone); color: var(--ch-ink-on);
+}
+
+/* Page 07: Deep Amber Legend Header & Overview Control, Neutral Overview Bar (doesn't look pre-selected!), Multi-color Legend Dots Preserved! */
+#page-7 .tn-lbl { color: var(--ch-title); }
+html[data-theme="dark"] #page-7 .tn-lbl { color: var(--ch-tone); }
+#page-7 .p04-overview-btn[aria-pressed="true"] {
+  background: var(--ch-soft); color: var(--ch-title); border-color: var(--ch-border);
+}
+html[data-theme="dark"] #page-7 .p04-overview-btn[aria-pressed="true"] { color: var(--ch-tone); }
+#page-7 .p07-zone-bar.is-overview {
+  border-left-color: var(--paper-line-strong);
+  background: var(--surface-subtle);
+  color: var(--paper-muted);
+}
+#page-7 .p07-zone-bar:not(.is-overview) {
+  border-left-color: var(--ch-tone);
+  background: var(--ch-soft);
+}
+#page-7 .leg-item.interactive-leg[aria-pressed="true"] {
+  background: var(--ch-soft);
+  border-color: var(--ch-border);
+}
+
+/* Page 08: Amber Gate Readout & Active Hotspots; Light-Outlined Evidence Link (never steals focus!) */
+#page-8 .big-num-inline.amber { color: var(--ch-title); }
+html[data-theme="dark"] #page-8 .big-num-inline.amber { color: var(--ch-tone); }
+#page-8 .p08-ann-readout.is-overview { border-left-color: var(--paper-line-strong); }
+#page-8 .p08-ann-readout:not(.is-overview):not(.is-preview) { border-left-color: var(--ch-tone); background: var(--ch-soft); }
+#page-8 .p08-hot-pill[aria-pressed="true"] {
+  background: var(--ch-soft); color: var(--ch-title); border-color: var(--ch-border);
+}
+html[data-theme="dark"] #page-8 .p08-hot-pill[aria-pressed="true"] { color: var(--ch-tone); }
+#page-8 .ev-callout-open {
+  background: var(--surface-subtle);
+  border-left: 3px solid var(--ch-border);
+}
+#page-8 #p08-stage2-ev-btn {
+  background: var(--surface-soft);
+  border: 1.4px solid var(--ch-border);
+  color: var(--ch-title);
+  font-weight: 700;
+}
+html[data-theme="dark"] #page-8 #p08-stage2-ev-btn { color: var(--ch-tone); }
+#page-8 #p08-stage2-ev-btn:hover {
+  background: var(--ch-soft);
+  border-color: var(--ch-tone);
+}
+
+/* Page 09 & 10: Emerald Chapter Tone while preserving GRPO Blue & QM-DPO Amber rails at equal weight in Overview! */
+#page-10 .ledger-num { color: var(--ch-title); }
+html[data-theme="dark"] #page-10 .ledger-num { color: var(--ch-tone); }
+#page-10 .rail-k { color: var(--ch-title); }
+html[data-theme="dark"] #page-10 .rail-k { color: var(--ch-tone); }
+
+/* Page 11: Deep Teal + Visually Separated Orthogonal Control Groups (Phases vs Presets — NOT mutually exclusive!) */
+.p11-ctrl-block {
+  padding: 8px 11px;
+  border-radius: 11px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--paper-line);
+}
+.p11-ctrl-block .tn-lbl {
+  margin: 0 0 6px;
+  color: var(--ch-title);
+  display: flex; align-items: center; justify-content: space-between;
+}
+html[data-theme="dark"] .p11-ctrl-block .tn-lbl { color: var(--ch-tone); }
+#page-11 .p11-ctrl-block .seg-btn {
+  padding: 5px 8px;
+  font-size: 12.5px;
+}
+#page-11 .rail-col.emerald { border-left-color: var(--ch-tone); }
+#page-11 .rail-col.emerald .rail-k { color: var(--ch-title); }
+html[data-theme="dark"] #page-11 .rail-col.emerald .rail-k { color: var(--ch-tone); }
+
+/* Pages 12–15: Calm Objective Steel Blue Page Chrome (Scientific Model & Subgroup Colors Remain 100% Invariant!) */
+#page-12 .rail-col:not(.coral):not(.amber) { border-left-color: var(--ch-tone); }
+#page-12 .rail-col:not(.coral):not(.amber) .rail-k { color: var(--ch-title); }
+html[data-theme="dark"] #page-12 .rail-col:not(.coral):not(.amber) .rail-k { color: var(--ch-tone); }
+
+#page-13 .meta-inline .m-accent { color: var(--ch-title); }
+html[data-theme="dark"] #page-13 .meta-inline .m-accent { color: var(--ch-tone); }
+#page-13 .live-readout-bar:not(.is-preview),
+#page-14 .live-readout-bar:not(.is-preview) {
+  border-left: 3px solid var(--ch-tone);
+}
+#page-15 .tp-caveat-open { color: var(--paper-ink); }
+#page-15 .ed-pt-desc { color: var(--paper-muted); }
+
+/* Page 16: Full-Circle Brand Blue Return; Code & Citation Prominent, Directory Auxiliary Neutral! */
+#page-16 .ext-pill {
+  background: var(--ch-tone); border-color: var(--ch-tone); color: var(--ch-ink-on);
+}
+#page-16 .ext-pill:hover { filter: brightness(0.92); }
+#page-16 .ext-pill.secondary,
+html[data-theme="dark"] #page-16 .ext-pill.secondary {
+  background: var(--surface-soft);
+  border: 1px solid var(--paper-line-strong);
+  color: var(--paper-ink);
+}
+#page-16 .ext-pill.secondary:hover {
+  background: var(--ch-soft);
+  border-color: var(--ch-border);
+  color: var(--ch-title);
+  filter: none;
+}
+html[data-theme="dark"] #page-16 .ext-pill.secondary:hover {
+  background: var(--ch-soft);
+  border-color: var(--ch-border);
+  color: var(--ch-tone);
+  filter: none;
+}
+#page-16 #copy-bib-btn {
+  background: var(--ch-tone); border-color: var(--ch-tone); color: var(--ch-ink-on); font-weight: 700;
+}
+#page-16 #copy-bib-btn:hover { filter: brightness(0.92); }
+#page-16 .svg-dir-row .ui-btn.solid,
+html[data-theme="dark"] #page-16 .svg-dir-row .ui-btn.solid {
+  background: var(--surface-soft); border-color: var(--paper-line-strong); color: var(--paper-ink);
+}
+#page-16 .svg-dir-row .ui-btn.solid:hover {
+  background: var(--ch-soft); border-color: var(--ch-border); color: var(--ch-title); filter: none;
+}
+html[data-theme="dark"] #page-16 .svg-dir-row .ui-btn.solid:hover {
+  background: var(--ch-soft); border-color: var(--ch-border); color: var(--ch-tone); filter: none;
+}
+
+/* ==================== MOBILE POLISH (§07: Page 05 2x2 Region Switcher — Zero Text Clipping in ZH & EN!) ==================== */
+@media (max-width: 600px) {
+  #p05-region-seg {
+    display: grid !important;
+    grid-auto-flow: row !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 5px;
+    border-radius: 14px;
+    width: 100%;
+    padding: 5px;
+  }
+  #p05-region-seg .seg-btn {
+    white-space: normal;
+    text-align: center;
+    line-height: 1.3;
+    min-height: 40px;
+    padding: 6px 8px;
+    font-size: 12.8px;
+    overflow: visible;
+    border-radius: 10px;
+  }
+  #page-5 .plate-actions { width: 100%; }
+}
+
+/* Compact height guard for Page 11 separated control boxes at 1366x768 & 1280x720 */
+@media (max-height: 790px) and (min-width: 840px) {
+  #page-11 .open-telemetry { gap: 7px; }
+  .p11-ctrl-block { padding: 6px 9px; }
+  .p11-ctrl-block .tn-lbl { margin-bottom: 4px; }
+}
+@media (max-height: 750px) and (min-width: 840px) {
+  #page-11 .open-telemetry { gap: 5px; }
+  .p11-ctrl-block { padding: 5px 8px; }
+  #page-11 #p11-readout { font-size: 14.5px; line-height: 1.46; }
+}
+
 </style>
 </head>
 <body>
@@ -1836,7 +2365,7 @@ html[data-theme="dark"] .p06-stop[aria-pressed="true"] { color: #080F1E; }
   <canvas id="deck-ambient" aria-hidden="true"></canvas>
 
   <!-- ==================== PAGE 01 / 16 · LUMINOUS BRAND HERO (FRAMELESS OBSERVATORY!) ==================== -->
-  <section class="slide active" id="page-1" data-page="1" aria-label="Page 01 Overview">
+  <section class="slide active" id="page-1" data-page="1" data-tone="brand" aria-label="Page 01 Overview">
     <div class="slide-inner">
       <div class="hero-grid">
         <div>
@@ -1976,7 +2505,7 @@ html[data-theme="dark"] .p06-stop[aria-pressed="true"] { color: #080F1E; }
   </section>
 
   <!-- ==================== PAGE 02 / 16 · DARK MOLECULAR THEATER + OPEN PROSE ==================== -->
-  <section class="slide" id="page-2" data-page="2" aria-label="Page 02 Why Multi-Ligand Pockets">
+  <section class="slide" id="page-2" data-page="2" data-tone="terracotta" aria-label="Page 02 Why Multi-Ligand Pockets">
     <div class="slide-inner">
       <header class="ed-head">
         <h2 class="ed-h2" data-i18n="p02_h2"></h2>
@@ -2038,7 +2567,7 @@ html[data-theme="dark"] .p06-stop[aria-pressed="true"] { color: #080F1E; }
   </section>
 
   <!-- ==================== PAGE 03 / 16 · LIMITS OF EXISTING METHODS (OPEN RAIL + SCRUBBER) ==================== -->
-  <section class="slide" id="page-3" data-page="3" aria-label="Page 03 Existing Method Limits">
+  <section class="slide" id="page-3" data-page="3" data-tone="terracotta" aria-label="Page 03 Existing Method Limits">
     <div class="slide-inner">
       <header class="ed-head">
         <h2 class="ed-h2" data-i18n="p03_h2"></h2>
@@ -2244,7 +2773,7 @@ html[data-theme="dark"] .p06-stop[aria-pressed="true"] { color: #080F1E; }
   </section>
 
   <!-- ==================== PAGE 04 / 16 · EXPLODED STACK + LAYER-ALIGNED ARCHITECTURAL INDEX ==================== -->
-  <section class="slide" id="page-4" data-page="4" aria-label="Page 04 Exploded Architecture">
+  <section class="slide" id="page-4" data-page="4" data-tone="indigo" aria-label="Page 04 Exploded Architecture">
     <div class="slide-inner">
       <header class="ed-head">
         <h2 class="ed-h2" data-i18n="p04_h2"></h2>
@@ -2543,7 +3072,7 @@ html[data-theme="dark"] .p06-stop[aria-pressed="true"] { color: #080F1E; }
   </section>
 
   <!-- ==================== PAGE 05 / 16 · SINGLE-SCREEN INTERACTIVE TOPOLOGY + IN-VIEWPORT INSPECTOR ==================== -->
-  <section class="slide" id="page-5" data-page="5" aria-label="Page 05 Neural Network Topology">
+  <section class="slide" id="page-5" data-page="5" data-tone="indigo" aria-label="Page 05 Neural Network Topology">
     <div class="slide-inner">
       <header class="ed-head wide compact">
         <h2 class="ed-h2" data-i18n="p05_h2"></h2>
@@ -2912,7 +3441,7 @@ html[data-theme="dark"] .p06-stop[aria-pressed="true"] { color: #080F1E; }
   </section>
 
   <!-- ==================== PAGE 06 / 16 · STAGE 1 PARALLEL (REVERSED RHYTHM: LEFT TELEMETRY -> RIGHT PLATE!) ==================== -->
-  <section class="slide" id="page-6" data-page="6" aria-label="Page 06 Stage 1 Parallel Decoding">
+  <section class="slide" id="page-6" data-page="6" data-tone="techblue" aria-label="Page 06 Stage 1 Parallel Decoding">
     <div class="slide-inner">
       <div class="kinetic-split-rev">
         <div class="open-telemetry">
@@ -3118,7 +3647,7 @@ html[data-theme="dark"] .p06-stop[aria-pressed="true"] { color: #080F1E; }
   </section>
 
   <!-- ==================== PAGE 07 / 16 · STAGE 2 CATALYTIC SHELL + BORDERLESS COLOR LEGEND ==================== -->
-  <section class="slide" id="page-7" data-page="7" aria-label="Page 07 Stage 2 Catalytic Shell">
+  <section class="slide" id="page-7" data-page="7" data-tone="amber" aria-label="Page 07 Stage 2 Catalytic Shell">
     <div class="slide-inner">
       <header class="ed-head">
         <h2 class="ed-h2" data-i18n="p07_h2"></h2>
@@ -3327,7 +3856,7 @@ html[data-theme="dark"] .p06-stop[aria-pressed="true"] { color: #080F1E; }
   </section>
 
   <!-- ==================== PAGE 08 / 16 · ADAPTER POSITION, 306K MACRO CROP & EVIDENCE JUMP ==================== -->
-  <section class="slide" id="page-8" data-page="8" aria-label="Page 08 Adapter Position">
+  <section class="slide" id="page-8" data-page="8" data-tone="amber" aria-label="Page 08 Adapter Position">
     <div class="slide-inner">
       <header class="ed-head">
         <h2 class="ed-h2" data-i18n="p08_h2"></h2>
@@ -3374,7 +3903,7 @@ html[data-theme="dark"] .p06-stop[aria-pressed="true"] { color: #080F1E; }
 
           <div class="ev-callout-open">
             <div style="font-size:14.5px;line-height:1.48;color:var(--paper-ink)" data-i18n="p08_ev_txt"></div>
-            <div><button class="ui-btn solid" id="p08-stage2-ev-btn" type="button" data-i18n="p08_ev_btn"></button></div>
+            <div><button class="ui-btn" id="p08-stage2-ev-btn" type="button" data-i18n="p08_ev_btn"></button></div>
           </div>
 
           <details class="ed-drawer" id="p08-drawer">
@@ -3387,7 +3916,7 @@ html[data-theme="dark"] .p06-stop[aria-pressed="true"] { color: #080F1E; }
   </section>
 
   <!-- ==================== PAGE 09 / 16 · STAGE 3 DUAL-FIELD (REVERSED DUAL-PATH SPLIT!) ==================== -->
-  <section class="slide" id="page-9" data-page="9" aria-label="Page 09 Stage 3 Dual-Field Overview">
+  <section class="slide" id="page-9" data-page="9" data-tone="emerald" aria-label="Page 09 Stage 3 Dual-Field Overview">
     <div class="slide-inner">
       <div class="p09-split">
         <div class="p09-left">
@@ -3599,7 +4128,7 @@ html[data-theme="dark"] .p06-stop[aria-pressed="true"] { color: #080F1E; }
   </section>
 
   <!-- ==================== PAGE 10 / 16 · PREFERENCE DATA (CONTINUOUS HORIZONTAL LEDGER, ZERO 3-BOX GRID!) ==================== -->
-  <section class="slide" id="page-10" data-page="10" aria-label="Page 10 Preference Data in Post-Training">
+  <section class="slide" id="page-10" data-page="10" data-tone="emerald" aria-label="Page 10 Preference Data in Post-Training">
     <div class="slide-inner">
       <header class="ed-head">
         <h2 class="ed-h2" data-i18n="p10_h2"></h2>
@@ -3649,7 +4178,7 @@ html[data-theme="dark"] .p06-stop[aria-pressed="true"] { color: #080F1E; }
   </section>
 
   <!-- ==================== PAGE 11 / 16 · INFERENCE CONFIGURATIONS (FIG 2B + INLINE PRESET STRIP) ==================== -->
-  <section class="slide" id="page-11" data-page="11" aria-label="Page 11 Inference Configurations">
+  <section class="slide" id="page-11" data-page="11" data-tone="teal" aria-label="Page 11 Inference Configurations">
     <div class="slide-inner">
       <header class="ed-head">
         <h2 class="ed-h2" data-i18n="p11_h2"></h2>
@@ -3865,21 +4394,25 @@ html[data-theme="dark"] .p06-stop[aria-pressed="true"] { color: #080F1E; }
         </div>
 
         <div class="open-telemetry">
-          <div class="tn-lbl" data-i18n="p11_phase_lbl"></div>
-          <div class="seg-group" id="p11-phase-seg" role="group" aria-label="Decoding Phases">
-            <button class="seg-btn" type="button" data-ph="0" aria-pressed="true" data-i18n="p11_ph0"></button>
-            <button class="seg-btn" type="button" data-ph="1" aria-pressed="false" data-i18n="p11_ph1"></button>
-            <button class="seg-btn" type="button" data-ph="2" aria-pressed="false" data-i18n="p11_ph2"></button>
-            <button class="seg-btn" type="button" data-ph="3" aria-pressed="false" data-i18n="p11_ph3"></button>
-            <button class="seg-btn" type="button" data-ph="-1" aria-pressed="false" data-i18n="p11_ph_all"></button>
+          <div class="p11-ctrl-block">
+            <div class="tn-lbl" data-i18n="p11_phase_lbl"></div>
+            <div class="seg-group" id="p11-phase-seg" role="group" aria-label="Decoding Phases">
+              <button class="seg-btn" type="button" data-ph="0" aria-pressed="true" data-i18n="p11_ph0"></button>
+              <button class="seg-btn" type="button" data-ph="1" aria-pressed="false" data-i18n="p11_ph1"></button>
+              <button class="seg-btn" type="button" data-ph="2" aria-pressed="false" data-i18n="p11_ph2"></button>
+              <button class="seg-btn" type="button" data-ph="3" aria-pressed="false" data-i18n="p11_ph3"></button>
+              <button class="seg-btn" type="button" data-ph="-1" aria-pressed="false" data-i18n="p11_ph_all"></button>
+            </div>
           </div>
 
-          <div class="tn-lbl" style="margin-top:6px" data-i18n="p11_gear_lbl"></div>
-          <div class="seg-group" id="p11-gear-seg" role="group" aria-label="Inference Presets">
-            <button class="seg-btn" type="button" data-gear="3p1" aria-pressed="true">3+1 (G1)</button>
-            <button class="seg-btn" type="button" data-gear="5p1" aria-pressed="false">5+1</button>
-            <button class="seg-btn" type="button" data-gear="8p2" aria-pressed="false">8+2</button>
-            <button class="seg-btn" type="button" data-gear="psg" aria-pressed="false">PSG-8+2</button>
+          <div class="p11-ctrl-block">
+            <div class="tn-lbl" data-i18n="p11_gear_lbl"></div>
+            <div class="seg-group" id="p11-gear-seg" role="group" aria-label="Inference Presets">
+              <button class="seg-btn" type="button" data-gear="3p1" aria-pressed="true">3+1 (G1)</button>
+              <button class="seg-btn" type="button" data-gear="5p1" aria-pressed="false">5+1</button>
+              <button class="seg-btn" type="button" data-gear="8p2" aria-pressed="false">8+2</button>
+              <button class="seg-btn" type="button" data-gear="psg" aria-pressed="false">PSG-8+2</button>
+            </div>
           </div>
           <div style="font-size:15.5px;line-height:1.58;color:var(--paper-ink)" id="p11-readout"></div>
 
@@ -3894,7 +4427,7 @@ html[data-theme="dark"] .p06-stop[aria-pressed="true"] { color: #080F1E; }
   </section>
 
   <!-- ==================== PAGE 12 / 16 · DATASET INCLUSION DIAGRAM & OPEN METRIC LEDGER ==================== -->
-  <section class="slide" id="page-12" data-page="12" aria-label="Page 12 Datasets and Metrics">
+  <section class="slide" id="page-12" data-page="12" data-tone="steel" aria-label="Page 12 Datasets and Metrics">
     <div class="slide-inner">
       <header class="ed-head">
         <h2 class="ed-h2" data-i18n="p12_h2"></h2>
@@ -3927,7 +4460,7 @@ html[data-theme="dark"] .p06-stop[aria-pressed="true"] { color: #080F1E; }
   </section>
 
   <!-- ==================== PAGE 13 / 16 · CONCLUSION-FIRST OVERALL RESULTS (UNIFIED OPEN ZONE!) ==================== -->
-  <section class="slide" id="page-13" data-page="13" aria-label="Page 13 Overall Structural Results">
+  <section class="slide" id="page-13" data-page="13" data-tone="steel" aria-label="Page 13 Overall Structural Results">
     <div class="slide-inner">
       <header class="ed-head wide compact">
         <h2 class="ed-h2" id="p13-dynamic-h2">V3-M5 相对官方 AR 高 +1.25 pp，95% 区间跨零</h2>
@@ -4005,7 +4538,7 @@ html[data-theme="dark"] .p06-stop[aria-pressed="true"] { color: #080F1E; }
   </section>
 
   <!-- ==================== PAGE 14 / 16 · SUBGROUPS (32 vs 32 UNIFIED AXIS + EXPLORATORY + P08 RETURN) ==================== -->
-  <section class="slide" id="page-14" data-page="14" aria-label="Page 14 Subgroup Results">
+  <section class="slide" id="page-14" data-page="14" data-tone="steel" aria-label="Page 14 Subgroup Results">
     <div class="slide-inner">
       <header class="ed-head wide compact">
         <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
@@ -4076,7 +4609,7 @@ html[data-theme="dark"] .p06-stop[aria-pressed="true"] { color: #080F1E; }
   </section>
 
   <!-- ==================== PAGE 15 / 16 · THROUGHPUT & LIMITATIONS (ASYMMETRIC 62:38 SPLIT!) ==================== -->
-  <section class="slide" id="page-15" data-page="15" aria-label="Page 15 Throughput and Limitations">
+  <section class="slide" id="page-15" data-page="15" data-tone="steel" aria-label="Page 15 Throughput and Limitations">
     <div class="slide-inner">
       <header class="ed-head">
         <h2 class="ed-h2" data-i18n="p15_h2"></h2>
@@ -4120,7 +4653,7 @@ html[data-theme="dark"] .p06-stop[aria-pressed="true"] { color: #080F1E; }
   </section>
 
   <!-- ==================== PAGE 16 / 16 · MONOGRAPH BOOKEND FINALE & LIGHTWEIGHT DIRECTORY ==================== -->
-  <section class="slide" id="page-16" data-page="16" aria-label="Page 16 Summary and Resources">
+  <section class="slide" id="page-16" data-page="16" data-tone="brand" aria-label="Page 16 Summary and Resources">
     <div class="slide-inner">
       <div class="finale-head">
         <div>
@@ -4968,31 +5501,46 @@ window.LIGANDCHORUS_RESULTS = {
   }
 
   /* ==================== ROUND-4 ATMOSPHERIC BACKGROUND & CALM AMBIENT CANVAS ==================== */
+  const PAGE_TONES = {
+    1: 'brand', 2: 'terracotta', 3: 'terracotta', 4: 'indigo', 5: 'indigo',
+    6: 'techblue', 7: 'amber', 8: 'amber', 9: 'emerald', 10: 'emerald',
+    11: 'teal', 12: 'steel', 13: 'steel', 14: 'steel', 15: 'steel', 16: 'brand'
+  };
   const PAGE_THEME_LIGHT = {
-    1:  { bg: '#F7F9FC', rgb: [36, 91, 219],  sec: [56, 189, 248] },
-    2:  { bg: '#F8F7F6', rgb: [194, 52, 38],  sec: [36, 91, 219]  },
-    3:  { bg: '#F8F7F6', rgb: [194, 52, 38],  sec: [36, 91, 219]  },
-    4:  { bg: '#F6F8FC', rgb: [36, 91, 219],  sec: [19, 121, 94]  },
-    5:  { bg: '#F6F8FC', rgb: [36, 91, 219],  sec: [19, 121, 94]  },
-    6:  { bg: '#F6F9FC', rgb: [36, 91, 219],  sec: [56, 189, 248] },
-    7:  { bg: '#F9F8F4', rgb: [180, 93, 4],   sec: [109, 40, 217] },
-    8:  { bg: '#F9F8F4', rgb: [180, 93, 4],   sec: [36, 91, 219]  },
-    9:  { bg: '#F6F9FB', rgb: [36, 91, 219],  sec: [19, 121, 94]  },
-    10: { bg: '#F7F8FA', rgb: [180, 93, 4],   sec: [19, 121, 94]  },
-    11: { bg: '#F5FAF8', rgb: [19, 121, 94],  sec: [36, 91, 219]  },
-    12: { bg: '#F7F9FC', rgb: [36, 91, 219],  sec: [19, 121, 94]  },
-    13: { bg: '#F7F9FC', rgb: [36, 91, 219],  sec: [56, 189, 248] },
-    14: { bg: '#F7F9FC', rgb: [19, 121, 94],  sec: [36, 91, 219]  },
-    15: { bg: '#F7F8FB', rgb: [180, 93, 4],   sec: [36, 91, 219]  },
-    16: { bg: '#F6F8FC', rgb: [36, 91, 219],  sec: [56, 189, 248] },
+    1:  { bg: '#F8FAFE', rgb: [36, 91, 219],  sec: [56, 189, 248] },
+    2:  { bg: '#FAF7F5', rgb: [174, 66, 45],  sec: [217, 119, 87] },
+    3:  { bg: '#FAF7F5', rgb: [174, 66, 45],  sec: [217, 119, 87] },
+    4:  { bg: '#F7F8FC', rgb: [70, 68, 174],  sec: [129, 140, 248]},
+    5:  { bg: '#F7F8FC', rgb: [70, 68, 174],  sec: [129, 140, 248]},
+    6:  { bg: '#F6F9FC', rgb: [19, 92, 186],  sec: [56, 189, 248] },
+    7:  { bg: '#FAF8F2', rgb: [151, 81, 9],   sec: [217, 119, 6]  },
+    8:  { bg: '#FAF8F2', rgb: [151, 81, 9],   sec: [217, 119, 6]  },
+    9:  { bg: '#F5FAF8', rgb: [8, 114, 95],   sec: [52, 211, 153] },
+    10: { bg: '#F5FAF8', rgb: [8, 114, 95],   sec: [52, 211, 153] },
+    11: { bg: '#F4FAFB', rgb: [0, 105, 123],  sec: [34, 211, 238] },
+    12: { bg: '#F6F8FB', rgb: [50, 78, 117],  sec: [100, 116, 139]},
+    13: { bg: '#F6F8FB', rgb: [50, 78, 117],  sec: [100, 116, 139]},
+    14: { bg: '#F6F8FB', rgb: [50, 78, 117],  sec: [100, 116, 139]},
+    15: { bg: '#F6F8FB', rgb: [50, 78, 117],  sec: [100, 116, 139]},
+    16: { bg: '#F8FAFE', rgb: [36, 91, 219],  sec: [56, 189, 248] },
   };
   const PAGE_THEME_DARK = {
-    1:  { bg: '#080F1E', rgb: [102, 153, 255], sec: [103, 232, 249] },
-    2:  { bg: '#0A0F1D', rgb: [248, 113, 113], sec: [102, 153, 255] },
-    3:  { bg: '#0A0F1D', rgb: [248, 113, 113], sec: [102, 153, 255] },
-    7:  { bg: '#0C111E', rgb: [245, 158, 11],  sec: [167, 139, 250] },
-    8:  { bg: '#0C111E', rgb: [245, 158, 11],  sec: [102, 153, 255] },
-    11: { bg: '#08121D', rgb: [52, 211, 153],  sec: [102, 153, 255] },
+    1:  { bg: '#080F1E', rgb: [136, 181, 255], sec: [56, 189, 248] },
+    2:  { bg: '#130D10', rgb: [255, 159, 135], sec: [248, 113, 113]},
+    3:  { bg: '#130D10', rgb: [255, 159, 135], sec: [248, 113, 113]},
+    4:  { bg: '#0B0D1E', rgb: [181, 174, 255], sec: [129, 140, 248]},
+    5:  { bg: '#0B0D1E', rgb: [181, 174, 255], sec: [129, 140, 248]},
+    6:  { bg: '#07111F', rgb: [126, 191, 255], sec: [56, 189, 248] },
+    7:  { bg: '#14100A', rgb: [255, 192, 108], sec: [245, 158, 11] },
+    8:  { bg: '#14100A', rgb: [255, 192, 108], sec: [245, 158, 11] },
+    9:  { bg: '#061412', rgb: [101, 216, 188], sec: [52, 211, 153] },
+    10: { bg: '#061412', rgb: [101, 216, 188], sec: [52, 211, 153] },
+    11: { bg: '#061218', rgb: [106, 217, 238], sec: [34, 211, 238] },
+    12: { bg: '#080E18', rgb: [166, 200, 249], sec: [148, 163, 184]},
+    13: { bg: '#080E18', rgb: [166, 200, 249], sec: [148, 163, 184]},
+    14: { bg: '#080E18', rgb: [166, 200, 249], sec: [148, 163, 184]},
+    15: { bg: '#080E18', rgb: [166, 200, 249], sec: [148, 163, 184]},
+    16: { bg: '#080F1E', rgb: [136, 181, 255], sec: [56, 189, 248] },
   };
 
   const ambCanvas = document.getElementById('deck-ambient');
@@ -5007,6 +5555,7 @@ window.LIGANDCHORUS_RESULTS = {
 
   function applyPageAtmosphere() {
     const isDark = resolvedTheme() === 'dark';
+    document.documentElement.dataset.activeTone = PAGE_TONES[curPage] || 'brand';
     const th = isDark ? (PAGE_THEME_DARK[curPage] || PAGE_THEME_DARK[1]) : (PAGE_THEME_LIGHT[curPage] || PAGE_THEME_LIGHT[1]);
     document.documentElement.style.setProperty('--cur-bg', th.bg);
     tgtRgb = th.rgb; tgtSec = th.sec;
@@ -5395,9 +5944,9 @@ window.LIGANDCHORUS_RESULTS = {
     const isPreview = Boolean(p05HoverNode && p05HoverNode !== p05NodeId);
     const activeNode = effNodeId ? TOPO_NODES[effNodeId] : null;
     const effMod = activeNode ? activeNode.mod : p05Stage;
-    const acc = effMod && ARCH_ACCENTS[effMod] ? ARCH_ACCENTS[effMod] : { col: '#245BDB', bg: 'rgba(36,91,219,0.10)' };
-    if (p05Inspector) p05Inspector.style.setProperty('--p05-accent', acc.col);
-    if (topo) topo.style.setProperty('--p05-accent', acc.col);
+    const acc = effMod && ARCH_ACCENTS[effMod] ? ARCH_ACCENTS[effMod] : null;
+    if (p05Inspector) { if (acc) p05Inspector.style.setProperty('--p05-accent', acc.col); else p05Inspector.style.removeProperty('--p05-accent'); }
+    if (topo) { if (acc) topo.style.setProperty('--p05-accent', acc.col); else topo.style.removeProperty('--p05-accent'); }
     if (p05PreviewPill) {
       p05PreviewPill.hidden = !isPreview;
       p05PreviewPill.textContent = isZh ? '预览' : 'Preview';
@@ -7228,6 +7777,7 @@ window.LIGANDCHORUS_RESULTS = {
 
   window.__transitionInfoForQA = () => ({ activeTrType, activeTrLeaving, curPage, hasMorphEl: Boolean(activeMorphEl && activeMorphEl.isConnected), leavingCount: document.querySelectorAll('.slide.leaving').length });
   window.__p14StateForQA = () => ({ focusSub: p14FocusSub, previewSub: p14PreviewSub, liveText: p14LiveStrip.textContent, isPreview: p14LiveStrip.classList.contains('is-preview'), view: p14View, met: p14Met, highlightS2Rem: p14HighlightS2Rem, bannerHidden: p14RetBanner.hidden, hasReturnSnap: Boolean(p08ReturnContext) });
+  window.__r10ToneForQA = () => ({ page: curPage, activeTone: document.documentElement.dataset.activeTone, slideTone: document.querySelector('.slide.active')?.dataset.tone || '', theme: document.documentElement.dataset.theme || 'light' });
   window.__p04StateForQA = () => ({ selected: p04Selected, hover: p04Hover, dockStep: getDiagramStepInfo(), statusText: p04StatusPill ? p04StatusPill.textContent : '', drTitle: p04DrTitle ? p04DrTitle.textContent : '' });
   window.__p05StateForQA = () => ({ stage: p05Stage, nodeId: p05NodeId, hoverNode: p05HoverNode, region: p05Region, insTitle: p05InsTitle.textContent, insConn: p05InsConn.textContent, insOne: p05InsOne.textContent, primaryNodes: Array.from(document.querySelectorAll('#arch-topology-svg .arch-node-primary')).map(e => e.dataset.nodeId), activeEdges: Array.from(document.querySelectorAll('#arch-topology-svg .topo-edge-active')).map(e => e.dataset.edgeId), insTop: Math.round(p05Inspector.getBoundingClientRect().top), insBottom: Math.round(p05Inspector.getBoundingClientRect().bottom) });
   window.__p06StateForQA = () => ({ round: p06Round, pool: p06Pool, playState: p06PlayState, hasTimer: Boolean(p06Timer), stageTag: p06StageTag ? p06StageTag.textContent : '', dockStep: getDiagramStepInfo() });

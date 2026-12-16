@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" id="arch-exploded-svg" width="183.00mm" height="104.02mm" viewBox="0 0 760 432">
+  <rect x="0" y="0" width="760" height="432" fill="#FFFFFF"/>
+  <g id="hdr:arch-exp-zh">
+    <text x="16.00" y="21.00" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, Arial, Helvetica, sans-serif" font-size="9.6" font-weight="700" fill="#16263D">LigandChorus V3-M5 四层架构轴测拆解（点击任意层查看研究问题与贡献边界）</text>
+    <line x1="16.00" y1="29.00" x2="744.00" y2="29.00" stroke="#D6E2F0" stroke-width="0.8"/>
+  </g>
+  <g id="arch-exp-traces-zh" data-role="traces">
+    <line data-role="trace" x1="66.00" y1="342.00" x2="66.00" y2="120.00" stroke="#16263D" stroke-opacity="0.26" stroke-width="0.9" stroke-dasharray="4 3"/>
+    <line data-role="trace" x1="302.00" y1="360.00" x2="302.00" y2="138.00" stroke="#16263D" stroke-opacity="0.26" stroke-width="0.9" stroke-dasharray="4 3"/>
+    <line data-role="trace" x1="166.00" y1="292.00" x2="166.00" y2="70.00" stroke="#16263D" stroke-opacity="0.16" stroke-width="0.8" stroke-dasharray="3 3"/>
+  </g>
+  <g class="arch-part" data-mod="base" data-level="0" data-step="4" style="--lift:0px" tabindex="0" role="button" aria-label="Official LigandMPNN 编码器">
+      <path d="M 166.00 278.00 L 302.00 346.00 L 302.00 360.00 L 202.00 410.00 L 66.00 342.00 L 66.00 328.00 Z" fill="#FFFFFF" stroke="none"/>
+      <polygon points="166.00,278.00 302.00,346.00 202.00,396.00 66.00,328.00" fill="#F4F6F9" stroke="none"/>
+      <polygon points="66.00,328.00 202.00,396.00 202.00,410.00 66.00,342.00" fill="#E4E9F0" stroke="none"/>
+      <polygon points="202.00,396.00 302.00,346.00 302.00,360.00 202.00,410.00" fill="#D2DAE6" stroke="none"/>
+      <path d="M 66.00 328.00 L 202.00 396.00 L 302.00 346.00 M 202.00 396.00 L 202.00 410.00" fill="none" stroke="#94A3B8" stroke-width="0.75" stroke-linejoin="round"/>
+      <path data-role="silhouette" d="M 166.00 278.00 L 302.00 346.00 L 302.00 360.00 L 202.00 410.00 L 66.00 342.00 L 66.00 328.00 Z" fill="none" stroke="#475569" stroke-width="1.15" stroke-linejoin="round" stroke-dasharray="4 3"/>
+      <polygon points="164.00,291.00 184.00,301.00 150.00,318.00 130.00,308.00" fill="#FFFFFF" stroke="#64748B" stroke-width="0.7" stroke-linejoin="round"/>
+      <polygon points="190.00,304.00 210.00,314.00 176.00,331.00 156.00,321.00" fill="#FFFFFF" stroke="#64748B" stroke-width="0.7" stroke-linejoin="round"/>
+      <polygon points="216.00,317.00 236.00,327.00 202.00,344.00 182.00,334.00" fill="#FFFFFF" stroke="#64748B" stroke-width="0.7" stroke-linejoin="round"/>
+      <polygon points="246.00,332.00 276.00,347.00 242.00,364.00 212.00,349.00" fill="#E2E8F0" stroke="#475569" stroke-width="0.75" stroke-linejoin="round" stroke-dasharray="3 2"/>
+      <polygon points="120.00,313.00 232.00,369.00 204.00,383.00 92.00,327.00" fill="#FFFFFF" stroke="#64748B" stroke-width="0.7" stroke-linejoin="round" stroke-dasharray="3 2"/>
+      <circle cx="126.00" cy="330.00" r="2.2" fill="#475569"/>
+      <circle cx="162.00" cy="348.00" r="2.2" fill="#475569"/>
+      <circle cx="198.00" cy="366.00" r="2.2" fill="#475569"/>
+    <g class="arch-part-label">
+      <circle cx="302.00" cy="353.00" r="2.6" fill="#475569" stroke="#FFFFFF" stroke-width="0.9"/>
+      <line x1="308.00" y1="353.00" x2="382.00" y2="353.00" stroke="#475569" stroke-opacity="0.62" stroke-width="0.95"/>
+      <rect class="arch-lbl-bar" x="387.00" y="333.00" width="2.4" height="40.0" rx="1.2" fill="#475569"/>
+      <text x="395.00" y="342.00" font-family="Consolas, Menlo, Monaco, monospace" font-size="7.8" font-weight="700" fill="#475569">已有基座 · 全程位级冻结</text>
+      <text x="395.00" y="355.50" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, Arial, Helvetica, sans-serif" font-size="10.0" font-weight="700" fill="#12161F">Official LigandMPNN 编码器</text>
+      <text x="395.00" y="367.20" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, Arial, Helvetica, sans-serif" font-size="8.0" fill="#3B4759">128d GNN×3 + 25 原子注意力 · 0 可训参数</text>
+      <text x="395.00" y="377.40" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, Arial, Helvetica, sans-serif" font-size="7.8" fill="#5A6678">torch.equal 位级锁定 · 基础上下文 25 原子</text>
+    </g>
+  </g>
+  <g class="arch-part" data-mod="s1" data-level="1" data-step="3" style="--lift:46px" tabindex="0" role="button" aria-label="双向并行序列解码器 + VCB">
+      <path d="M 166.00 204.00 L 302.00 272.00 L 302.00 286.00 L 202.00 336.00 L 66.00 268.00 L 66.00 254.00 Z" fill="#FFFFFF" stroke="none"/>
+      <polygon points="166.00,204.00 302.00,272.00 202.00,322.00 66.00,254.00" fill="#F5F8FF" stroke="none"/>
+      <polygon points="66.00,254.00 202.00,322.00 202.00,336.00 66.00,268.00" fill="#E2EBFC" stroke="none"/>
+      <polygon points="202.00,322.00 302.00,272.00 302.00,286.00 202.00,336.00" fill="#CCDDF9" stroke="none"/>
+      <path d="M 66.00 254.00 L 202.00 322.00 L 302.00 272.00 M 202.00 322.00 L 202.00 336.00" fill="none" stroke="#7EA6DE" stroke-width="0.75" stroke-linejoin="round"/>
+      <path data-role="silhouette" d="M 166.00 204.00 L 302.00 272.00 L 302.00 286.00 L 202.00 336.00 L 66.00 268.00 L 66.00 254.00 Z" fill="none" stroke="#1D5A9E" stroke-width="1.15" stroke-linejoin="round"/>
+      <polygon points="166.00,216.00 246.00,256.00 237.50,260.25 157.50,220.25" fill="#FFFFFF" stroke="#1D5A9E" stroke-width="0.7" stroke-linejoin="round"/>
+      <polygon points="153.00,222.50 233.00,262.50 224.50,266.75 144.50,226.75" fill="#FFFFFF" stroke="#1D5A9E" stroke-width="0.7" stroke-linejoin="round"/>
+      <polygon points="140.00,229.00 220.00,269.00 211.50,273.25 131.50,233.25" fill="#FFFFFF" stroke="#1D5A9E" stroke-width="0.7" stroke-linejoin="round"/>
+      <polygon points="127.00,235.50 207.00,275.50 198.50,279.75 118.50,239.75" fill="#FFFFFF" stroke="#1D5A9E" stroke-width="0.7" stroke-linejoin="round"/>
+      <polygon points="114.00,242.00 194.00,282.00 185.50,286.25 105.50,246.25" fill="#FFFFFF" stroke="#1D5A9E" stroke-width="0.7" stroke-linejoin="round"/>
+      <polygon points="101.00,248.50 181.00,288.50 172.50,292.75 92.50,252.75" fill="#FFFFFF" stroke="#1D5A9E" stroke-width="0.7" stroke-linejoin="round"/>
+      <polygon points="254.00,260.00 278.00,272.00 204.00,309.00 180.00,297.00" fill="#DCE8FC" stroke="#1D5A9E" stroke-width="0.85" stroke-linejoin="round"/>
+      <line x1="182.00" y1="228.00" x2="156.00" y2="281.00" stroke="#1D5A9E" stroke-opacity="0.45" stroke-width="0.9" stroke-dasharray="2.5 2"/>
+      <line x1="222.00" y1="248.00" x2="116.00" y2="261.00" stroke="#1D5A9E" stroke-opacity="0.45" stroke-width="0.9" stroke-dasharray="2.5 2"/>
+    <g class="arch-part-label">
+      <circle cx="302.00" cy="279.00" r="2.6" fill="#1D5A9E" stroke="#FFFFFF" stroke-width="0.9"/>
+      <line x1="308.00" y1="279.00" x2="382.00" y2="279.00" stroke="#1D5A9E" stroke-opacity="0.62" stroke-width="0.95"/>
+      <rect class="arch-lbl-bar" x="387.00" y="259.00" width="2.4" height="40.0" rx="1.2" fill="#1D5A9E"/>
+      <text x="395.00" y="268.00" font-family="Consolas, Menlo, Monaco, monospace" font-size="7.8" font-weight="700" fill="#1D5A9E">STAGE 1 · 本文贡献（FIG. 1B）</text>
+      <text x="395.00" y="281.50" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, Arial, Helvetica, sans-serif" font-size="10.0" font-weight="700" fill="#12161F">双向并行序列解码器 + VCB</text>
+      <text x="395.00" y="293.20" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, Arial, Helvetica, sans-serif" font-size="8.0" fill="#3B4759">192d × 6L (3.99M) + 36d 虚拟 Cβ 分支</text>
+      <text x="395.00" y="303.40" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, Arial, Helvetica, sans-serif" font-size="7.8" fill="#5A6678">48,485 条纯净非酶链预训练通用折叠先验</text>
+    </g>
+  </g>
+  <g class="arch-part arch-part-active" data-mod="s2" data-level="2" data-step="2" style="--lift:92px" tabindex="0" role="button" aria-label="306K 同心催化壳层适配器">
+      <path d="M 166.00 130.00 L 302.00 198.00 L 302.00 212.00 L 202.00 262.00 L 66.00 194.00 L 66.00 180.00 Z" fill="#FFFFFF" stroke="none"/>
+      <polygon points="166.00,130.00 302.00,198.00 202.00,248.00 66.00,180.00" fill="#FFF8EC" stroke="none"/>
+      <polygon points="66.00,180.00 202.00,248.00 202.00,262.00 66.00,194.00" fill="#FBE6BE" stroke="none"/>
+      <polygon points="202.00,248.00 302.00,198.00 302.00,212.00 202.00,262.00" fill="#F3CE8A" stroke="none"/>
+      <path d="M 66.00 180.00 L 202.00 248.00 L 302.00 198.00 M 202.00 248.00 L 202.00 262.00" fill="none" stroke="#D98A2B" stroke-width="0.75" stroke-linejoin="round"/>
+      <path data-role="silhouette" d="M 166.00 130.00 L 302.00 198.00 L 302.00 212.00 L 202.00 262.00 L 66.00 194.00 L 66.00 180.00 Z" fill="none" stroke="#B45D04" stroke-width="1.45" stroke-linejoin="round"/>
+      <polygon points="238.00,216.00 229.16,219.38 218.58,221.60 206.68,222.56 193.90,222.23 180.74,220.63 167.71,217.81 155.30,213.88 144.00,209.00 134.23,203.35 126.38,197.15 120.74,190.63 117.53,184.05 116.88,177.66 118.80,171.71 123.23,166.42 130.00,162.00 138.84,158.62 149.42,156.40 161.32,155.44 174.10,155.77 187.26,157.37 200.29,160.19 212.70,164.12 224.00,169.00 233.77,174.65 241.62,180.85 247.26,187.37 250.47,193.95 251.12,200.34 249.20,206.29 244.77,211.58" fill="#FFFDF8" stroke="#64748B" stroke-width="0.8" stroke-dasharray="3 2.5"/>
+      <polygon points="223.00,208.50 216.59,210.95 208.93,212.56 200.32,213.27 191.07,213.04 181.55,211.89 172.13,209.86 163.17,207.03 155.00,203.50 147.95,199.42 142.28,194.93 138.22,190.22 135.92,185.46 135.46,180.84 136.87,176.53 140.09,172.70 145.00,169.50 151.41,167.05 159.07,165.44 167.68,164.73 176.93,164.96 186.45,166.11 195.87,168.14 204.83,170.97 213.00,174.50 220.05,178.58 225.72,183.07 229.78,187.78 232.08,192.54 232.54,197.16 231.13,201.47 227.91,205.30" fill="#FEF0D0" stroke="#B45D04" stroke-width="1.35"/>
+      <polygon points="207.00,200.50 203.24,201.94 198.74,202.88 193.68,203.28 188.24,203.14 182.64,202.46 177.10,201.25 171.81,199.58 167.00,197.50 162.84,195.09 159.49,192.45 157.09,189.68 155.72,186.88 155.43,184.16 156.25,181.63 158.13,179.38 161.00,177.50 164.76,176.06 169.26,175.12 174.32,174.72 179.76,174.86 185.36,175.54 190.90,176.75 196.19,178.42 201.00,180.50 205.16,182.91 208.51,185.55 210.91,188.32 212.28,191.12 212.57,193.84 211.75,196.37 209.87,198.62" fill="#EDF9F5" stroke="#13795E" stroke-width="0.95"/>
+      <circle cx="174.00" cy="184.00" r="3.4" fill="#D97706" stroke="#FFFFFF" stroke-width="0.9"/>
+      <circle cx="193.00" cy="187.50" r="3.0" fill="#7C3AED" stroke="#FFFFFF" stroke-width="0.9"/>
+      <circle cx="191.00" cy="197.50" r="3.0" fill="#C23426" stroke="#FFFFFF" stroke-width="0.9"/>
+    <g class="arch-part-label">
+      <circle cx="302.00" cy="205.00" r="2.6" fill="#B45D04" stroke="#FFFFFF" stroke-width="0.9"/>
+      <line x1="308.00" y1="205.00" x2="382.00" y2="205.00" stroke="#B45D04" stroke-opacity="0.62" stroke-width="0.95"/>
+      <rect class="arch-lbl-bar" x="387.00" y="185.00" width="2.4" height="40.0" rx="1.2" fill="#B45D04"/>
+      <text x="395.00" y="194.00" font-family="Consolas, Menlo, Monaco, monospace" font-size="7.8" font-weight="700" fill="#B45D04">STAGE 2 · 核心增量模块（FIG. 1C）</text>
+      <text x="395.00" y="207.50" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, Arial, Helvetica, sans-serif" font-size="10.0" font-weight="700" fill="#12161F">306K 同心催化壳层适配器</text>
+      <text x="395.00" y="219.20" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, Arial, Helvetica, sans-serif" font-size="8.0" fill="#3B4759">4 头 48 原子上下文上限（~7.1% 增量参数）</text>
+      <text x="395.00" y="229.40" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, Arial, Helvetica, sans-serif" font-size="7.8" fill="#5A6678">壳层外 Δh_V ≡ 0 硬隔离 · 零初始化门控</text>
+    </g>
+  </g>
+  <g class="arch-part" data-mod="s3" data-level="3" data-step="1" style="--lift:138px" tabindex="0" role="button" aria-label="V3-M5 双场后训练与四档配置">
+      <path d="M 166.00 56.00 L 302.00 124.00 L 302.00 138.00 L 202.00 188.00 L 66.00 120.00 L 66.00 106.00 Z" fill="#FFFFFF" stroke="none"/>
+      <polygon points="166.00,56.00 302.00,124.00 202.00,174.00 66.00,106.00" fill="#F2FBF7" stroke="none"/>
+      <polygon points="66.00,106.00 202.00,174.00 202.00,188.00 66.00,120.00" fill="#D8F0E5" stroke="none"/>
+      <polygon points="202.00,174.00 302.00,124.00 302.00,138.00 202.00,188.00" fill="#BCE3D2" stroke="none"/>
+      <path d="M 66.00 106.00 L 202.00 174.00 L 302.00 124.00 M 202.00 174.00 L 202.00 188.00" fill="none" stroke="#5DA891" stroke-width="0.75" stroke-linejoin="round"/>
+      <path data-role="silhouette" d="M 166.00 56.00 L 302.00 124.00 L 302.00 138.00 L 202.00 188.00 L 66.00 120.00 L 66.00 106.00 Z" fill="none" stroke="#13795E" stroke-width="1.15" stroke-linejoin="round"/>
+      <polygon points="166.00,68.00 220.00,95.00 186.00,112.00 132.00,85.00" fill="#EBF3FF" stroke="#1D5A9E" stroke-width="0.85" stroke-linejoin="round"/>
+      <polygon points="124.00,89.00 178.00,116.00 144.00,133.00 90.00,106.00" fill="#FFF5E0" stroke="#B45D04" stroke-width="0.85" stroke-linejoin="round"/>
+      <polygon points="230.00,100.00 251.00,110.50 217.00,127.50 196.00,117.00" fill="#1D5AE8" stroke="#1D5AE8" stroke-width="0.85" stroke-linejoin="round"/>
+      <polygon points="257.00,113.50 278.00,124.00 244.00,141.00 223.00,130.50" fill="#FFFFFF" stroke="#13795E" stroke-width="0.85" stroke-linejoin="round"/>
+      <polygon points="188.00,121.00 209.00,131.50 175.00,148.50 154.00,138.00" fill="#FFFFFF" stroke="#13795E" stroke-width="0.85" stroke-linejoin="round"/>
+      <polygon points="215.00,134.50 236.00,145.00 202.00,162.00 181.00,151.50" fill="#D7F3E8" stroke="#13795E" stroke-width="0.85" stroke-linejoin="round"/>
+    <g class="arch-part-label">
+      <circle cx="302.00" cy="131.00" r="2.6" fill="#13795E" stroke="#FFFFFF" stroke-width="0.9"/>
+      <line x1="308.00" y1="131.00" x2="382.00" y2="131.00" stroke="#13795E" stroke-opacity="0.62" stroke-width="0.95"/>
+      <rect class="arch-lbl-bar" x="387.00" y="111.00" width="2.4" height="40.0" rx="1.2" fill="#13795E"/>
+      <text x="395.00" y="120.00" font-family="Consolas, Menlo, Monaco, monospace" font-size="7.8" font-weight="700" fill="#13795E">STAGE 3 双场对齐 &amp; 推理配置（FIG. 2A/B）</text>
+      <text x="395.00" y="133.50" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, Arial, Helvetica, sans-serif" font-size="10.0" font-weight="700" fill="#12161F">V3-M5 双场后训练与四档配置</text>
+      <text x="395.00" y="145.20" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, Arial, Helvetica, sans-serif" font-size="8.0" fill="#3B4759">奇数步全链 GRPO × 偶数步口袋 QM-DPO</text>
+      <text x="395.00" y="155.40" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, Arial, Helvetica, sans-serif" font-size="7.8" fill="#5A6678">单权重 → 3+1 (G1 主测) · 5+1 · 8+2 · PSG</text>
+    </g>
+  </g>
+  <g id="leg:arch-exp-zh">
+    <line x1="16.00" y1="406.00" x2="744.00" y2="406.00" stroke="#D6E2F0" stroke-width="0.65"/>
+    <text x="16.00" y="421.00" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, Arial, Helvetica, sans-serif" font-size="8.0" fill="#4B5565">垂直轴测堆叠表示同一检查点的模块化分层；点击左侧任意层或右侧胶囊可查看研究问题与证据入口。</text>
+  </g>
+</svg>

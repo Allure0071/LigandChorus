@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none" role="img" aria-label="LigandChorus LC Brand Mark">
+  <title>LigandChorus Brand Mark</title>
+  <!-- L ribbon: fixed backbone scaffold -->
+  <path d="M13 13V41.5C13 48.4 18.2 52.5 25.5 52.5H33.5" stroke="#0B1633" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- C ribbon: catalytic pocket arc embracing the active site -->
+  <path d="M51.5 18.8C48.1 14.9 43.1 13 37.8 13.6C30.4 14.4 25.4 20.8 25.4 28.4C25.4 36.1 30.6 42.3 38.2 42.9C43.5 43.3 48.2 41.2 51.5 37.6" stroke="#245BDB" stroke-width="6.8" stroke-linecap="round"/>
+  <!-- Multi-ligand coordination vector + primary & secondary ligand nodes -->
+  <line x1="41.5" y1="28.3" x2="52.8" y2="28.3" stroke="#38BDF8" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="40.5" cy="28.3" r="4.6" fill="#245BDB"/>
+  <circle cx="53.6" cy="28.3" r="3.1" fill="#38BDF8"/>
+</svg>

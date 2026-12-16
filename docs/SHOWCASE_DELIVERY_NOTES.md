@@ -1,55 +1,49 @@
-# LigandChorus 论文主模型主页｜第二轮精修交付说明与验收对照表
+# LigandChorus 论文主模型主页｜第三轮复审发布候选版交付说明与验收对照表
 
 - **交付日期**：2026-12-16
-- **审阅依据**：`LigandChorus_Gemini二轮复审_20261216/00_LigandChorus_二轮复审与精修任务书.md`（并融合 Slide 02 双视图总架构升级与 `2560×1600 @ 200%` 笔记本比例适配）
-- **原修订版（严格未覆盖）**：`LigandChorus_论文主模型主页_修订版.html`（1,624,940 bytes，SHA-256 维持 `1346F33224D1A420BB0AAECBF2E43D0FC2BA41F48A433CF82CC1B5A228F4352E`，与交接包 `evidence/SHA256SUMS.txt` 逐字节一致）
-- **本轮精修主交付**：`LigandChorus_论文主模型主页_精修版.html`（1,749,842 bytes / ~1708.8 KB，离线单文件，零外部依赖，9 屏 / 21 态，SHA-256 `2220E5052ED962A3AF88291DEB723076D3CA2B9CA9B9F87FD32DE23C310215DE`）
-- **独立双语 183 mm 矢量图目录**：`机理矢量图_精修版_中英双语/`（共 14 张纯白底 183 mm SVG：5 张机理图的中英文版各 5 张 + Slide 02 双视图总架构图的中英文版各 2 张）
-- **实测截图与导出重开预览目录**：`精修版截图_20261216/`（含桌面 `1440×900`、`1366×768`、笔记本 `1280×660`、移动端 `390×844` / `360×800` 及 `svg_export_previews/` 下全部 14 张浏览器实际导出 SVG 重开渲染 PNG）
+- **审阅依据**：`LigandChorus_Gemini三轮复审_20261216/00_LigandChorus_第三轮复审与发布前修订任务书.md`
+- **精修版源文件（严格未覆盖）**：`LigandChorus_论文主模型主页_精修版.html`（1,749,842 bytes，SHA-256 维持 `2220E5052ED962A3AF88291DEB723076D3CA2B9CA9B9F87FD32DE23C310215DE`）
+- **本轮发布候选主交付**：`LigandChorus_论文主模型主页_发布候选版.html`（1,749,179 bytes / ~1708.2 KB，离线单文件，零外部依赖，9 屏 / 21 态，SHA-256 `8C481ECA9C3335D0A5DF4366E87BB66D40B160688391D6B050B2C12212A0DBB9`）
+- **高可读性 183 mm 双语独立 SVG 目录**：`机理矢量图_发布候选版_中英双语/`（共 14 张纯白底 183 mm SVG，最小有效字号提升至 `5.80–6.01 pt`，标题/核心模块名提升至 `6.80–7.85 pt`）
+- **实测前后对照截图与 14 份导出重开渲染目录**：`发布候选版截图_20261216/`（含 `svg_export_previews/` 全部 14 张浏览器实际导出重开 PNG）
 
 ---
 
-## 一、二轮复审精修与架构升级对照表
+## 一、三轮复审修订对照表（问题 / 改动位置 / 实际验证 / 仍待确认）
 
-| 优先级 | 位置 | 原问题 | 改动 | 验证结果 | 证据文件 |
-|---|---|---|---|---|---|
-| **P0-A** | Fig. 1A 动机（HTML 内嵌 SVG、独立 SVG、Lightbox、导出文件） | 图底注释残留 `100 条序列推理耗时 149.3 s`，与仓库 README 表 4 的 `141 结构 × 10 条序列 = 1,410 条` 口径冲突 | 删除该处具体耗时，改以机理表述“逐位点串行生成（步数随链长 L 线性增长）· 141 例吞吐见结果页表 4”，中英文四载体同步 | **已验证（通过）**：全文与 14 张 SVG 扫描 `100 条序列推理耗时` 为 0 命中；EN/ZH 导出图重开无裁切 | `机理矢量图_精修版_中英双语/fig1a_bottleneck_{zh,en}.svg`；`精修版截图_20261216/03_motivation_en_1440x900.png`；`精修版截图_20261216/svg_export_previews/browser_export_svg-act0_{zh,en}.png` |
-| **P0-A** | Fig. 1B 并行解码（四载体同步） | 图内保留无同口径归档日志的 `13.5× (11.1 s)` 与 `24 步`，以及绝对化措辞 `绝不破坏通用结构感知` | 删除 `13.5×`、`11.1 s` 与 `24 步`，保留原有并行流程与折叠漏斗示意；将绝对化表述改为可验证的 `保留预训练编码器参数`（EN：`Preserves encoder params`） | **已验证（通过）**：全文与 14 张 SVG 扫描 `13.5×`/`11.1 s`/`24 步`/`绝不破坏通用结构感知` 为 0 命中；Nature SVG 审计 0 警告 | `机理矢量图_精修版_中英双语/fig1b_stage1_parallel_{zh,en}.svg`；`精修版截图_20261216/04_stage1_en_1440x900.png`；`精修版截图_20261216/svg_export_previews/browser_export_svg-act1_{zh,en}.png` |
-| **P0-A** | Fig. 2B 推理配置（四载体同步）与 Slide 07 效率图注 | Fig. 2B 底栏四档卡片仍印有旧版 `test140` 倍率 `8.18× / 5.82× / 3.69×`；效率页图注含编辑日志口吻 `历史倍率已撤出本图` | Fig. 2B 仅保留档位名称（`3+1 / 5+1 / 8+2 / PSG-8+2`）及 Gate G1 标注，明确指引吞吐见结果页表 4；Slide 07 效率页删除 `历史倍率已撤出本图`，保留 141 结构 × 10 条序列样本规模、RTX 5090、FP32 vs BF16 精度边界及原始日志待复核声明 | **已验证（通过）**：全文与 14 张 SVG 扫描 `8.18×`/`5.82×`/`3.69×`/`历史倍率已撤出` 为 0 命中；效率页图注中英同步且无重复前缀 | `机理矢量图_精修版_中英双语/fig2b_decoding_remask_{zh,en}.svg`；`精修版截图_20261216/07_decoding_en_1440x900.png`；`精修版截图_20261216/08b_results_throughput_zh_1440x900.png` |
-| **P0-B** | Fig. 2A 双场对齐（四载体同步）及 Slide 05 正文 | 将 `2.5%–3.4%` 误标为 `多配体来源`（实际 `2.54%` 为 V3-M5 偏好对占比 `20/788`，有效来源为 `4/176 = 2.27%`），且含内部措辞 `历史隐患伏笔` | 删去 `多配体来源仅占` 与 `历史隐患伏笔`；主模型展示页严格聚焦当前展示版本 V3-M5，中英文分别改为：`V3-M5 中，多配体偏好对占 2.54%（20/788）` 与 `Multi-ligand pairs account for 2.54% of retained preference pairs in V3-M5 (20/788).`；内置 JSON 同时分列 `20/788`（偏好对）与 `4/176`（有效来源） | **已验证（通过）**：全文扫描 `多配体来源仅占`/`伏笔` 为 0 命中；中英文网页、独立 SVG 与导出图逐字核对一致 | `机理矢量图_精修版_中英双语/fig2a_m5_cotrain_{zh,en}.svg`；`精修版截图_20261216/06_stage3_en_1440x900.png`；`精修版截图_20261216/svg_export_previews/browser_export_svg-act3_{zh,en}.png` |
-| **P0-C & P1-1** | 全部 5 幅机理图 + 2 幅总架构图的 4 处载体（HTML 内嵌 / 独立文件 / Lightbox / 实际浏览器导出） | 英文模式下内嵌 SVG 与导出 SVG 仍显示中文，存在双语不同步及潜在重复 ID | 全部 7 幅 SVG 采用「单份底层光栅/结构 + 独立 `.svg-lang-zh` / `.svg-lang-en` 矢量文字层」；切换语言同步切换正文字段、FX 交互层 HUD、Lightbox 放大视图与实际浏览器 `SVG ↘` 导出文件；导出时自动剥离非激活语言层与 `.fx-layer` 并还原 `#FFFFFF` 纯白底和 `183.00mm` 尺寸 | **已验证（通过）**：Chromium 实测 EN 模式下 7 幅内嵌 SVG 可见汉字泄露 `EN_VISIBLE_SVG_CJK_LEAKS: {}`；14 份实际浏览器导出 XML 全部通过合法性、纯白底、`183.00mm`、EN 零汉字、`audit_svg_schematic.py`（14/14 PASS）及浏览器重开渲染 `outOfBounds: 0` 目视验收 | `机理矢量图_精修版_中英双语/*.svg`（14 文件）；`精修版截图_20261216/10_lightbox_en_1440x900.png`；`精修版截图_20261216/svg_export_previews/*.png`（14 文件） |
-| **P1-2** | Fig. 1C 催化壳层（四载体同步）与 Slide 04 交互文案 | 右下角标注含内部草稿措辞 `隔离边界与版本 Gate 伏笔` | 统一替换为中立科研表述 `模块边界与版本差异`（EN：`Module Boundary & Versions`），并同步更新 Beat 3 按钮与状态栏文本 | **已验证（通过）**：全文与 14 张 SVG 扫描 `伏笔`/`第 0 幕` 为 0 命中；中英文导出图目视清晰 | `机理矢量图_精修版_中英双语/fig1c_stage2_shell_{zh,en}.svg`；`精修版截图_20261216/05_stage2_en_1440x900.png`；`精修版截图_20261216/svg_export_previews/browser_export_svg-act2_{zh,en}.png` |
-| **P1-3** | Slide 07 结果页状态标签栏（Beat 0 / Beat 1 / Beat 2） | 切换至 Beat 1 效率图（141 结构）时，左下方仍残留 `已审计 64 家族 · 63 对齐 · 1 项差异` 标签 | 改为按视图动态更新：Beat 0 保留 64 家族审计标签；Beat 1 替换为 `141 个结构 · 1,410 条序列 · RTX 5090` 与 `README 表 4 (3cb4d5a) · AR FP32 vs V3-M5 BF16`；Beat 2 显示 `探索性子组边界 · 计算结构代理指标` 与盲测封存标签 | **已验证（通过）**：Chromium 实测 ZH/EN 切换至 Beat 1 后 `64 家族`/`64 Families` 完全消失，`141` 口径标签准确显示 | `精修版截图_20261216/08a_results_dev64_zh_1440x900.png`；`精修版截图_20261216/08b_results_throughput_zh_1440x900.png`；`精修版截图_20261216/08c_results_limitations_zh_1440x900.png` |
-| **P1-4** | 移动端（`390×844`、`360×800`）Slide 07 首屏结果阅读与焦点安全 | 窄屏 SVG 图表字号偏小需放大阅读；静态模式下关闭 Lightbox 存在焦点未回原按钮隐患；底栏可能遮挡键盘焦点元素 | 新增与主图共用唯一数据源 `window.LIGANDCHORUS_RESULTS` 的移动端可换行文本摘要卡 `#res-mobile-summary`（同步呈现三模型通过率、MA 及两组配对差值与 95% CI）；为 `.slide` 添加 `scroll-padding-bottom: 100px`；重构 Lightbox 显隐与 `finalizeCloseSheet()`，确保普通与静态阅读模式下按 `Esc` 关闭后焦点稳定返回原触发按钮 | **已验证（通过）**：Chromium 实测 `390×844` 与 `360×800` 全 9 屏横向溢出 `[]`，`#res-mobile-summary` 首屏清晰可读且与 24 态数据 100% 同步；正常模式与静态模式 Lightbox `opacity >= 0.9`、`closed: True`、`focusBack: True` | `精修版截图_20261216/12_mobile_390x844_s7.png`；`精修版截图_20261216/12_mobile_360x800_s7.png`；`精修版截图_20261216/10_lightbox_en_1440x900.png` |
-| **P1-5 + 双视图升级** | Slide 02 系统总架构（Beat 0 / Beat 1 + 右侧模块检视卡） | 原架构图结构偏简略，右侧卡片重复罗列图内参数 | 左侧升级为可一键切换（支持放大与纯白 183 mm 双语 SVG 导出）的双视图架构图：**视图 1「2:1 轴测四层拆解」**（`diagram-design` 规范，带克制 Z 轴展开与严格不交叉水平引线）↔ **视图 2「183 mm 神经网络与三阶段训练拓扑」**（`nature-figure` 规范 + 正交无交叉连线）；右侧精简为按所选模块展示「研究问题 / 贡献与口径边界 / 章节与结果证据入口」的交互卡，全模块支持鼠标点击与键盘 `Tab` + `Enter/Space` 聚焦切换 | **已验证（通过）**：4 幅架构 SVG 全部通过 `audit_svg_schematic.py`（4/4 PASS）与 `verify_geometry.py`（4/4 `0 finding(s)`）；Chromium `ARCH_KB_TEST` 键盘 `Enter` 切换通过；`1440×900` 与 `1280×660` 目视清爽无遮挡 | `机理矢量图_精修版_中英双语/fig_arch_exploded_{zh,en}.svg`；`机理矢量图_精修版_中英双语/fig_arch_topology_{zh,en}.svg`；`精修版截图_20261216/02a_arch_exploded_zh_1440x900.png`；`02b_arch_topology_zh_1440x900.png`；`02c_arch_exploded_en_1440x900.png`；`11_laptop_1280x660_s2.png`；`11_laptop_1280x660_s2_topology.png` |
-| **P2 & 笔记本适配** | Slide 00 首页三句短文、Slide 08 版本化资源链接、全局 `2560×1600 @ 200%`（`1280×625–660`）视口适配 | 首页导语偏长；仓库链接未锁具体版本提交；短高笔记本屏上下浮窗易压缩或遮挡主体 | 首页导语凝练为「方法贡献 + 评测范围 + 局限性与盲测封存」三句短文并保留“工作版本”；Slide 08 仓库、评测协议与 README 表 4 链接全部锁定至提交 `3cb4d5a`，零本地路径泄露，保持维护模式默认折叠；继承并验证 `max-height: 820px / 700px` 短屏响应规则 | **已验证（通过）**：本地路径泄露扫描 0 命中；DOM 重复 ID 为 0（318 个唯一 ID）；`1280×660`、`1280×625`、`1366×768` 全 9 屏横向溢出 `[]`、顶栏/底栏遮挡 `[]` | `精修版截图_20261216/01_hero_zh_1440x900.png`；`01b_hero_en_1440x900.png`；`09_resources_zh_1440x900.png`；`11_laptop_1280x660_s0.png`；`11_laptop_1280x660_s7.png`；`11_desktop_1366x768_s4.png` |
+| 优先级 | 问题 | 改动位置 | 实际验证 | 仍待确认 |
+|---|---|---|---|---|
+| **P1-1** | 效率页（141 结构）与局限性页仍显示 Dev/Cat-64 的 64 家族筛选器，误触后直接跳回结构评测 | `Slide 07` HTML 将 `res-sub` 与 `res-met` 两行包入独立容器 `#res-struct-filters`（`#res-readout` 留在外侧对三视图均可见）；`renderResultsChart()` 在 `resView !== 0` 时设置 `hidden = true`、`aria-hidden="true"` 并将全部 7 个筛选按钮 `disabled = true`、`tabIndex = -1`；`resSubSeg` / `resMetSeg` 回调增加 `if (resView !== 0) return;` 且不再重置 `resView`；新增 `#res-struct-filters[hidden]` 与 `.ctrl-readout.no-filters` CSS | **已验证（通过）**：Chromium 严格复跑任务书第 2 节全部 4 步验收：① 结构页选 `Cat-Metal + Top-1`（`+3.12 pp / +10.16 pp`）→ 切至效率页后 `#res-struct-filters` 隐藏、`display: none`、`allDisabled: True`、`tabbableInside: 0`，程序点击隐藏按钮不会跳回，中英文切换后仍停留在 `141` 效率视图；② 切至英文局限性页说明可见且无结构筛选项；③ 回到结构页自动恢复 `Cat-Metal + Top-1` 选中状态与数值；④ `ArrowDown/Up` 与底栏按钮切换进度/高亮全同步。对照图：`发布候选版截图_20261216/01_speed_zh_1366x768.png`（对比原 `screens/speed.png`）、`02_limitations_en_1440x900.png`、`06_laptop_1280x660_s7.png` | 真实触屏手机与不同屏幕阅读器（NVDA / VoiceOver）上的焦点读屏体验未在真机实测 |
+| **P1-2** | 14 张 183 mm 双语 SVG 部分小字约 `5.0–5.3 pt`，正常尺寸下偏小 | 全面重排 5 张机理图（`fig1a–fig2b` × ZH/EN，画布宽 `518.74 = 183 mm`）与 2 张总架构图（`fig_arch_exploded` / `fig_arch_topology` × ZH/EN，画布 `760×448`）：次要标注与图例由 `5.0–5.3 pt` 提升至 `5.80–6.42 pt`，面板标题、模块主名与核心结论提升至 `6.80–7.85 pt`，并微调英文短语与框体留白，同步更新 HTML 内嵌、Lightbox、独立 SVG 与浏览器导出四处载体 | **已验证（通过）**：① 14 张独立 SVG 全部通过 `audit_svg_schematic.py --min-pt 5.5 --max-pt 8.2`（`PASS`、0 警告）；4 张架构图通过 `verify_geometry.py`（`0 finding(s)`）；② 14 份浏览器实时导出文件与独立 SVG 的文本节点 `text_equal = 14/14 (100%)`；③ 14 份导出文件逐一在 Chromium 重新打开并测量全部 `<text>` 边界，**14/14 全部 `oob = 0` 且 `overlaps = 0`**，并逐张目视复核 `发布候选版截图_20261216/svg_export_previews/*.png` | 最终投稿阶段需按具体目标期刊（如 Nature / Science / Cell 子刊）的最终字号与字体嵌入规范微调，并在专业印刷/矢量排版软件中终检 |
+| **P1-3** | 首页眉题、正文与底部状态栏重复声明工作版本和盲测封存 | `Slide 00`（`I18N_RC` 中英文）：眉题精简为项目与版本（`01 / LIGANDCHORUS · 阶段性展示版本：V3-M5`）；正文压缩为 2 句聚焦研究任务与对照范围；底部状态栏统一承载工作版本、`catStrict` 代理边界与 `EnzBench-Blind`（65 家族）封存声明 | **已验证（通过）**：中英文首页 `03_hero_zh_1440x900.png`、`03b_hero_en_1440x900.png`、`06_laptop_1280x660_s0.png` 目视确认层次清爽、无重复声明、两个主按钮（按论文脉络 / 查看 Dev/Cat-64 结果）首屏直达 | 若后续正式论文定稿或盲测启封，需同步更新该处状态栏 |
+| **P2-1** | 正文章节编号从 `00/01` 起而底栏与移动下拉从 `01` 起（如总架构正显 `02` 而底栏显 `03/09`） | 保留内部 `data-slide="0..8"` 不变，将全部 9 章正文眉题可见编号统一为 `01 /` 至 `09 /`（覆盖中英文及静态 HTML 回退文本），与顶部移动下拉 `01 ·`–`09 ·` 及底部进度 `01 / 09`–`09 / 09` 完全对齐 | **已验证（通过）**：Chromium 逐章核对中英文全部 9 章：`CHAPTER_01_09_PARITY_ZH: mismatches=[]`、`CHAPTER_01_09_PARITY_EN: mismatches=[]` | 无 |
+| **P2-2** | 总架构右侧卡片需更清晰区分贡献归属并提供对应证据直达入口 | `Slide 02`（第 03 章）右侧 `#arch-inspector-card` 新增贡献归属徽章 `#arch-ins-origin`（`已有基座` / `本文新增` / `本文核心新增` / `本文工作版本` / `本文推理策略`），将结果入口升级为随模块切换的语境直达按钮（如选中 `推理配置` 直达 Slide 07 视图 2「141 例吞吐表 4」），并补齐直达第 09 章「证据与协议」的快捷按钮 | **已验证（通过）**：Chromium `P2_SLIDE02_INF_EVIDENCE_JUMP` 实测点击 `推理配置` 显示归属徽章 `本文推理策略`，点击 `141 例吞吐表 4 ↘` 直达吞吐视图且结构筛选器自动隐藏；对照图 `04a_arch_exploded_zh_1440x900.png`、`04b_arch_topology_en_1440x900.png`、`04c_arch_exploded_en_1440x900.png`、`04d_arch_topology_zh_1440x900.png` | 无 |
 
 ---
 
-## 二、Gate G1 Clean v2 24 态回归核验结果
+## 二、回归基线、多视口与 14 份导出 SVG 实测汇总
 
-对 `window.LIGANDCHORUS_RESULTS` 进行了两层独立验证：
-1. **静态与主档逐项对账**（`audit_paper_homepage_refined.py`）：相对 `gate_g1_clean_64_report.json` 核验全部 4 子集（`all_64` / `aligned_only` / `cat_metal` / `non_cat_metal`）× 3 口径（`equal5` / `top1` / `majority`）×（3 模型 `catStrict` + 对应 `Metal-Aware` 或 `null` + 2 组配对差值 `pp / low / high`），共 **144 项数值 100% 精确一致**；`EnzBench-Blind`（65 家族）保持 `SEALED` 且成绩槽位为 `null`。
-2. **Chromium 实时 DOM 24 态复跑**（`verify_refined_browser.py`）：在真实浏览器中依次点击切换 `ZH / EN × 4 子集 × 3 口径 = 24 个状态`，同时断言主图 `#results-svg`、右侧双基线对比卡片 `#cc-ar-v` / `#cc-s2-v` 以及移动端摘要卡 `#res-mobile-summary` 三处完全同步，且 `Majority` 口径明确标注 `Metal-Aware` 暂无归档（`N/A`），**24/24 全部通过，控制台报错 `[]`**。
+1. **24 态 Benchmark 回归核验（对照 `evidence/benchmark_checks.csv`）**：
+   - 静态对账：`24 行 × 9 指标 = 216 项数值` 100% 精确一致；`EnzBench-Blind`（65 家族）维持 `SEALED` 与 `null` 成绩槽。
+   - Chromium 实时 DOM 复跑：`LIVE_24_STATES_CSV_PARITY: 24/24 PASS`，主图 `#results-svg` 与移动端摘要卡 `#res-mobile-summary` 全量同步。
+2. **多视口零溢出与零遮挡实测**：
+   - 桌面与笔记本：`1440×900`、`1366×768`、`1280×660`（`2560×1600 @ 200%`）全部 9 章横向溢出 `ov=[]`、顶栏/底栏遮挡 `occ=[]`。
+   - 移动端：`390×844`（EN）与 `360×800`（ZH）全部 9 章横向溢出 `ov=[]`，手机端可换行结果卡片首屏直读（`05_mobile_en_390x844_results.png`、`05_mobile_zh_360x800_results.png`）。
+   - 全程运行控制台与异常报错：`CONSOLE_ERRORS: []`。
+3. **14 张 183 mm 双语矢量图字号与重开检查**：
+
+| 文件名 | 宽度 | 底色 | 有效字号范围 (pt) | 文本节点数 | 导出与独立版 `text_equal` | 重开 `oob` / `overlaps` |
+|---|---|---|---|---:|---|---|
+| `fig1a_bottleneck_{zh,en}.svg` | 183.00mm | `#FFFFFF` | ZH 5.90–7.80 / EN 5.80–7.80 | 21 | True | 0 / 0 |
+| `fig1b_stage1_parallel_{zh,en}.svg` | 183.00mm | `#FFFFFF` | ZH 5.80–7.80 / EN 5.80–7.80 | 19 | True | 0 / 0 |
+| `fig1c_stage2_shell_{zh,en}.svg` | 183.00mm | `#FFFFFF` | ZH 5.90–7.80 / EN 5.80–7.80 | 29 | True | 0 / 0 |
+| `fig2a_m5_cotrain_{zh,en}.svg` | 183.00mm | `#FFFFFF` | ZH 5.80–7.80 / EN 5.80–7.80 | 30 | True | 0 / 0 |
+| `fig2b_decoding_remask_{zh,en}.svg` | 183.00mm | `#FFFFFF` | ZH 5.80–7.80 / EN 5.80–7.80 | 39 | True | 0 / 0 |
+| `fig_arch_exploded_{zh,en}.svg` | 183.00mm | `#FFFFFF` | ZH 6.01–7.85 / EN 6.01–7.85 | 18 | True | 0 / 0 |
+| `fig_arch_topology_{zh,en}.svg` | 183.00mm | `#FFFFFF` | ZH 6.01–7.78 / EN 6.01–7.78 | 53 | True | 0 / 0 |
 
 ---
 
-## 三、已验证 / 未验证 / 缺少原始记录清单
-
-### 1. 本轮已验证项
-- 单文件离线打开无外部依赖空白；原修订版与二轮复审交接包 100% 未覆盖（SHA-256 一致）。
-- 全部禁止旧口径词汇（`100 条序列推理耗时`、`13.5×`、`11.1 s`、`8.18×`、`5.82×`、`3.69×`、`伏笔`、`多配体来源仅占`、`历史倍率已撤出`、`绝不破坏通用结构感知`、`24 步`、`第 0 幕`）在精修 HTML 及全部 14 张独立 SVG 中 **0 命中**。
-- 全部 14 张独立 SVG 与 14 份浏览器实时导出 SVG 均通过 `nature-figure/scripts/audit_svg_schematic.py`（`183.00 mm`、字号 5–7 pt、0 警告）；4 张总架构 SVG 额外通过 `diagram-design/scripts/verify_geometry.py`（`0 finding(s)`）；且 14 份浏览器导出文件均已在 Chromium 中单独重新打开渲染并目视核对白底、文字、裁切与语言（`outOfBounds: 0`）。
-- 真实 Chromium 实测覆盖 `1440×900`、`1366×768`、`1280×660`、`1280×625`、`390×844`、`360×800` 六组视口、24 态结果、双语切换、键盘交互、静态模式、Lightbox 显隐与焦点恢复，全项 0 报错。
-
-### 2. 本轮未验证项（如实披露）
-- **科研实验未独立重跑**：本轮工作聚焦网页呈现、矢量插图与已有归档报告一致性，未重新执行蛋白折叠、序列采样或 GPU 推理实验。
-- **匿名公网环境外链可达性未探测**：Slide 08 所列锁定提交 `3cb4d5a` 的 GitHub URL 已验证语法与 `rel="noopener noreferrer"` 属性，但本轮在离线沙箱验证中未从匿名外网发起 HTTP 200 探活。
-- **真实浏览器磁盘下载弹窗与系统剪贴板写入**：已通过 `window.__exportSvgXmlForQA()` 逐字验证实际执行序列化后的 14 份导出 XML 内容与重开渲染，未测试操作系统的本地下载目录弹窗落盘及系统剪贴板读写权限。
-- **全组合真机覆盖**：未在 iOS Safari / Android Chrome 真机上实测触摸惯性与所有语言×设备组合。
-
-### 3. 当前仓库缺少的原始记录（已在网页中如实标明边界）
-- **README 表 4 逐结构原始计时日志缺失**：本地仓库仅存早期 V2.3/AR 计时文件（`enzbench_dev_v3_timings.json`），缺少 `README.md` 表 4 中 V3-M5 BF16（`16.9 s / 24.2 s / 38.7 s`）与 Official AR FP32（`149.3 s`）对应的逐结构原始计时 JSON；网页已注明“README 报告值（原始逐例计时日志未复核）”并保留 FP32 vs BF16 精度差异提示。
-- **`PSG-8+2` 统一 141 结构端到端计时日志缺失**：网页效率图与架构边界说明中维持“待同口径 141 结构核实”。
-- **`Cat-Metal` 子组多重比较校正记录缺失**：网页继续如实标注为“探索性子组（多重比较校正：未核实）”。
-- **正式发表元数据、公开权重与 `EnzBench-Blind`（65 家族）终审成绩**：当前仍处于工作版本与盲测封存阶段，网页均明确标为“待发布 / 严格封存中”，未填入任何盲测分数或占位结论。
+## 三、未测试与仍待确认事项（如实列明）
+1. **未测项**：未重跑科研实验；未在真机 iOS Safari / Android Chrome 上测试物理触屏手势；未在浏览器外测操作系统剪贴板写入弹窗与磁盘下载对话落盘；未执行特定期刊印前排版软件（Illustrator / InDesign）最终字形嵌入测试。
+2. **缺少原始记录项（与前轮保持透明声明）**：`README.md` 表 4（`3cb4d5a`）的 141 结构逐例原始计时日志缺失、FP32 vs BF16 混合精度计时边界保留、`PSG-8+2` 统一 141 结构计时待核实、`Cat-Metal` 子组多重比较校正未核实、`EnzBench-Blind`（65 家族）维持严格封存。

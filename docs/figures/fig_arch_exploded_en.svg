@@ -1,114 +1,293 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" id="arch-exploded-svg" width="183.00mm" height="107.87mm" viewBox="0 0 760 448">
-  <rect x="0" y="0" width="760" height="448" fill="#FFFFFF"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="183.00mm" height="116.54mm" viewBox="0 0 760.0000 484.00">
+  <rect x="0" y="0" width="760.0000" height="484.00" fill="#FFFFFF"/>
+  <defs>
+    <marker id="p04-as-en" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#334155"/></marker>
+    <marker id="p04-ab-en" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1D5A9E"/></marker>
+    <marker id="p04-aa-en" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#B45D04"/></marker>
+    <marker id="p04-at-en" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0F766E"/></marker>
+  </defs>
   <g id="hdr:arch-exp-en">
-    <text x="16.00" y="23.00" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.4" font-weight="700" fill="#16263D">LigandChorus V3-M5 Exploded Axonometric Stack (Click Any Layer for Scope)</text>
-    <line x1="16.00" y1="32.00" x2="744.00" y2="32.00" stroke="#D6E2F0" stroke-width="0.85"/>
+    <text x="18.00" y="22.00" font-family="Inter, Arial, Helvetica, sans-serif" font-size="13.2" font-weight="700" fill="#0F1D36">From Frozen Encoder to V3-M5</text>
+    <text x="18.00" y="36.50" font-family="Inter, Arial, Helvetica, sans-serif" font-size="9.4" fill="#526178">One foundation module, three training stages</text>
+    <line x1="18.00" y1="44.00" x2="742.00" y2="44.00" stroke="#D6E2F0" stroke-width="0.85"/>
   </g>
   <g id="arch-exp-traces-en" data-role="traces">
-    <line data-role="trace" x1="62.00" y1="353.00" x2="62.00" y2="122.00" stroke="#16263D" stroke-opacity="0.26" stroke-width="0.9" stroke-dasharray="4 3"/>
-    <line data-role="trace" x1="294.00" y1="371.00" x2="294.00" y2="140.00" stroke="#16263D" stroke-opacity="0.26" stroke-width="0.9" stroke-dasharray="4 3"/>
-    <line data-role="trace" x1="160.00" y1="304.00" x2="160.00" y2="73.00" stroke="#16263D" stroke-opacity="0.16" stroke-width="0.8" stroke-dasharray="3 3"/>
+    <line data-role="trace" x1="72.00" y1="354.00" x2="72.00" y2="120.00" stroke="#16263D" stroke-opacity="0.22" stroke-width="0.85" stroke-dasharray="4 3"/>
+    <line data-role="trace" x1="364.00" y1="388.00" x2="364.00" y2="154.00" stroke="#16263D" stroke-opacity="0.22" stroke-width="0.85" stroke-dasharray="4 3"/>
+    <line data-role="trace" x1="184.00" y1="298.00" x2="184.00" y2="64.00" stroke="#16263D" stroke-opacity="0.13" stroke-width="0.75" stroke-dasharray="3 3"/>
   </g>
-  <g class="arch-part" data-mod="base" data-level="0" data-step="4" style="--lift:0px" tabindex="0" role="button" aria-label="Official LigandMPNN Encoder">
-      <path d="M 160.00 290.00 L 294.00 357.00 L 294.00 371.00 L 196.00 420.00 L 62.00 353.00 L 62.00 339.00 Z" fill="#FFFFFF" stroke="none"/>
-      <polygon points="160.00,290.00 294.00,357.00 196.00,406.00 62.00,339.00" fill="#F4F6F9" stroke="none"/>
-      <polygon points="62.00,339.00 196.00,406.00 196.00,420.00 62.00,353.00" fill="#E4E9F0" stroke="none"/>
-      <polygon points="196.00,406.00 294.00,357.00 294.00,371.00 196.00,420.00" fill="#D2DAE6" stroke="none"/>
-      <path d="M 62.00 339.00 L 196.00 406.00 L 294.00 357.00 M 196.00 406.00 L 196.00 420.00" fill="none" stroke="#94A3B8" stroke-width="0.75" stroke-linejoin="round"/>
-      <path data-role="silhouette" d="M 160.00 290.00 L 294.00 357.00 L 294.00 371.00 L 196.00 420.00 L 62.00 353.00 L 62.00 339.00 Z" fill="none" stroke="#475569" stroke-width="1.15" stroke-linejoin="round" stroke-dasharray="4 3"/>
-      <polygon points="158.00,303.00 178.00,313.00 144.00,330.00 124.00,320.00" fill="#FFFFFF" stroke="#64748B" stroke-width="0.7" stroke-linejoin="round"/>
-      <polygon points="184.00,316.00 204.00,326.00 170.00,343.00 150.00,333.00" fill="#FFFFFF" stroke="#64748B" stroke-width="0.7" stroke-linejoin="round"/>
-      <polygon points="210.00,329.00 230.00,339.00 196.00,356.00 176.00,346.00" fill="#FFFFFF" stroke="#64748B" stroke-width="0.7" stroke-linejoin="round"/>
-      <polygon points="240.00,344.00 268.00,358.00 234.00,375.00 206.00,361.00" fill="#E2E8F0" stroke="#475569" stroke-width="0.75" stroke-linejoin="round" stroke-dasharray="3 2"/>
-      <polygon points="114.00,325.00 224.00,380.00 198.00,393.00 88.00,338.00" fill="#FFFFFF" stroke="#64748B" stroke-width="0.7" stroke-linejoin="round" stroke-dasharray="3 2"/>
-      <circle cx="121.00" cy="341.50" r="2.2" fill="#475569"/>
-      <circle cx="156.00" cy="359.00" r="2.2" fill="#475569"/>
-      <circle cx="191.00" cy="376.50" r="2.2" fill="#475569"/>
+  <g class="arch-part" data-mod="base" data-level="0" data-step="4" style="--p04-layer-col:#475569" tabindex="0" role="button" aria-label="Official Encoder, frozen encoder">
+    <g class="arch-slab-body">
+        <path d="M 184.00 286.00 L 364.00 376.00 L 364.00 388.00 L 252.00 444.00 L 72.00 354.00 L 72.00 342.00 Z" fill="#FFFFFF" stroke="none"/>
+        <polygon points="184.00,286.00 364.00,376.00 252.00,432.00 72.00,342.00" fill="#F2F5F9" stroke="none"/>
+        <polygon points="72.00,342.00 252.00,432.00 252.00,444.00 72.00,354.00" fill="#E1E7F0" stroke="none"/>
+        <polygon points="252.00,432.00 364.00,376.00 364.00,388.00 252.00,444.00" fill="#CED7E4" stroke="none"/>
+        <path d="M 72.00 342.00 L 252.00 432.00 L 364.00 376.00 M 252.00 432.00 L 252.00 444.00" fill="none" stroke="#94A3B8" stroke-width="0.78" stroke-linejoin="round"/>
+        <path data-role="silhouette" d="M 184.00 286.00 L 364.00 376.00 L 364.00 388.00 L 252.00 444.00 L 72.00 354.00 L 72.00 342.00 Z" fill="none" stroke="#475569" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="4.5 3"/>
+        <polygon points="184.00,291.00 354.00,376.00 252.00,427.00 82.00,342.00" fill="none" stroke="#94A3B8" stroke-width="0.45" stroke-linejoin="round"/>
+        <polygon points="244.00,392.00 238.41,394.07 231.53,395.34 223.57,395.78 214.77,395.38 205.40,394.15 195.75,392.12 186.11,389.36 176.76,385.95 168.00,382.00 160.09,377.62 153.27,372.95 147.75,368.12 143.70,363.30 141.23,358.61 140.43,354.22 141.32,350.24 143.87,346.80 148.00,344.00 153.59,341.93 160.47,340.66 168.43,340.22 177.23,340.62 186.60,341.85 196.25,343.88 205.89,346.64 215.24,350.05 224.00,354.00 231.91,358.38 238.73,363.05 244.25,367.88 248.30,372.70 250.77,377.39 251.57,381.78 250.68,385.76 248.13,389.20" fill="none" stroke="#94A3B8" stroke-opacity="0.34" stroke-width="0.65" stroke-dasharray="2.5 2"/>
+        <polygon points="222.00,381.00 218.83,382.19 214.96,382.95 210.52,383.26 205.63,383.10 200.46,382.48 195.14,381.43 189.86,379.96 184.76,378.14 180.00,376.00 175.73,373.62 172.07,371.07 169.14,368.43 167.03,365.77 165.80,363.18 165.48,360.74 166.10,358.52 167.62,356.59 170.00,355.00 173.17,353.81 177.04,353.05 181.48,352.74 186.37,352.90 191.54,353.52 196.86,354.57 202.14,356.04 207.24,357.86 212.00,360.00 216.27,362.38 219.93,364.93 222.86,367.57 224.97,370.23 226.20,372.82 226.52,375.26 225.90,377.48 224.38,379.41" fill="#E2E8F0" fill-opacity="0.38" stroke="#64748B" stroke-opacity="0.48" stroke-width="0.7"/>
+        <line x1="178.00" y1="351.00" x2="156.00" y2="338.00" stroke="#94A3B8" stroke-width="0.65" stroke-opacity="0.65" stroke-dasharray="2 1.8"/>
+        <line x1="148.00" y1="356.00" x2="156.00" y2="338.00" stroke="#94A3B8" stroke-width="0.65" stroke-opacity="0.65" stroke-dasharray="2 1.8"/>
+        <line x1="148.00" y1="356.00" x2="171.00" y2="374.50" stroke="#94A3B8" stroke-width="0.65" stroke-opacity="0.65" stroke-dasharray="2 1.8"/>
+        <line x1="272.00" y1="398.00" x2="256.00" y2="414.00" stroke="#94A3B8" stroke-width="0.65" stroke-opacity="0.65" stroke-dasharray="2 1.8"/>
+        <line x1="238.00" y1="395.00" x2="256.00" y2="414.00" stroke="#94A3B8" stroke-width="0.65" stroke-opacity="0.65" stroke-dasharray="2 1.8"/>
+        <line x1="290.00" y1="367.00" x2="324.00" y2="374.00" stroke="#94A3B8" stroke-width="0.65" stroke-opacity="0.65" stroke-dasharray="2 1.8"/>
+        <line x1="304.00" y1="384.00" x2="324.00" y2="374.00" stroke="#94A3B8" stroke-width="0.65" stroke-opacity="0.65" stroke-dasharray="2 1.8"/>
+        <line x1="228.00" y1="378.00" x2="304.00" y2="384.00" stroke="#94A3B8" stroke-width="0.65" stroke-opacity="0.65" stroke-dasharray="2 1.8"/>
+        <line x1="200.00" y1="346.00" x2="196.00" y2="368.00" stroke="#94A3B8" stroke-width="0.65" stroke-opacity="0.65" stroke-dasharray="2 1.8"/>
+        <line x1="178.00" y1="351.00" x2="171.00" y2="374.50" stroke="#64748B" stroke-width="1.05" stroke-opacity="0.78"/>
+        <line x1="178.00" y1="351.00" x2="148.00" y2="356.00" stroke="#64748B" stroke-width="1.05" stroke-opacity="0.78"/>
+        <line x1="228.00" y1="378.00" x2="200.00" y2="386.00" stroke="#64748B" stroke-width="1.05" stroke-opacity="0.78"/>
+        <line x1="228.00" y1="378.00" x2="238.00" y2="395.00" stroke="#64748B" stroke-width="1.05" stroke-opacity="0.78"/>
+        <line x1="200.00" y1="386.00" x2="238.00" y2="395.00" stroke="#64748B" stroke-width="1.05" stroke-opacity="0.78"/>
+        <line x1="238.00" y1="395.00" x2="272.00" y2="398.00" stroke="#64748B" stroke-width="1.05" stroke-opacity="0.78"/>
+        <line x1="264.00" y1="382.00" x2="272.00" y2="398.00" stroke="#64748B" stroke-width="1.05" stroke-opacity="0.78"/>
+        <line x1="264.00" y1="382.00" x2="290.00" y2="367.00" stroke="#64748B" stroke-width="1.05" stroke-opacity="0.78"/>
+        <line x1="264.00" y1="382.00" x2="304.00" y2="384.00" stroke="#64748B" stroke-width="1.05" stroke-opacity="0.78"/>
+        <line x1="290.00" y1="367.00" x2="304.00" y2="384.00" stroke="#64748B" stroke-width="1.05" stroke-opacity="0.78"/>
+        <line class="p04-fx-base-edge" x1="196.00" y1="368.00" x2="178.00" y2="351.00" stroke="#334155" stroke-width="1.75" stroke-linecap="round"/>
+        <line class="p04-fx-base-edge" x1="196.00" y1="368.00" x2="228.00" y2="378.00" stroke="#334155" stroke-width="1.75" stroke-linecap="round"/>
+        <line class="p04-fx-base-edge" x1="196.00" y1="368.00" x2="171.00" y2="374.50" stroke="#334155" stroke-width="1.75" stroke-linecap="round"/>
+        <line class="p04-fx-base-edge" x1="196.00" y1="368.00" x2="200.00" y2="386.00" stroke="#334155" stroke-width="1.75" stroke-linecap="round"/>
+        <line class="p04-fx-base-edge" x1="178.00" y1="351.00" x2="200.00" y2="346.00" stroke="#334155" stroke-width="1.75" stroke-linecap="round"/>
+        <line class="p04-fx-base-edge" x1="228.00" y1="378.00" x2="264.00" y2="382.00" stroke="#334155" stroke-width="1.75" stroke-linecap="round"/>
+        <line class="p04-fx-base-edge" x1="171.00" y1="374.50" x2="200.00" y2="386.00" stroke="#334155" stroke-width="1.75" stroke-linecap="round"/>
+        <circle cx="196.00" cy="368.00" r="6.80" fill="#FFFFFF" stroke="#334155" stroke-width="1.15"/>
+        <circle cx="196.00" cy="368.00" r="3.20" fill="#334155"/>
+        <circle cx="178.00" cy="351.00" r="3.30" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+        <circle cx="228.00" cy="378.00" r="3.30" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+        <circle cx="171.00" cy="374.50" r="3.20" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+        <circle cx="200.00" cy="386.00" r="3.00" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+        <circle cx="148.00" cy="356.00" r="2.50" fill="#F8FAFC" stroke="#64748B" stroke-width="0.95"/>
+        <circle cx="238.00" cy="395.00" r="2.60" fill="#F8FAFC" stroke="#64748B" stroke-width="0.95"/>
+        <circle cx="264.00" cy="382.00" r="2.70" fill="#F8FAFC" stroke="#64748B" stroke-width="0.95"/>
+        <circle cx="272.00" cy="398.00" r="2.30" fill="#F8FAFC" stroke="#64748B" stroke-width="0.95"/>
+        <circle cx="290.00" cy="367.00" r="2.60" fill="#F8FAFC" stroke="#64748B" stroke-width="0.95"/>
+        <circle cx="304.00" cy="384.00" r="2.40" fill="#F8FAFC" stroke="#64748B" stroke-width="0.95"/>
+        <circle cx="324.00" cy="374.00" r="2.00" fill="#CBD5E1" stroke="#64748B" stroke-width="0.7"/>
+        <circle cx="156.00" cy="338.00" r="2.10" fill="#CBD5E1" stroke="#64748B" stroke-width="0.7"/>
+        <circle cx="200.00" cy="346.00" r="2.30" fill="#CBD5E1" stroke="#64748B" stroke-width="0.7"/>
+        <circle cx="256.00" cy="414.00" r="2.00" fill="#CBD5E1" stroke="#64748B" stroke-width="0.7"/>
+        <polygon points="215.00,366.10 218.40,369.50 215.00,372.90 211.60,369.50" fill="#475569" stroke="#FFFFFF" stroke-width="0.8"/>
+        <polygon points="142.00,316.00 304.00,397.00 251.00,423.50 89.00,342.50" fill="none" stroke="#475569" stroke-width="0.65" stroke-linejoin="round" stroke-dasharray="3 2"/>
+        <g class="p04-fx-lock">
+          <circle cx="114.00" cy="343.00" r="9.8" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+          <rect x="109.60" y="342.20" width="8.8" height="6.4" rx="1.4" fill="#334155"/>
+          <path d="M 111.40 342.20 V 339.40 a 2.6 2.6 0 0 1 5.2 0 V 342.20" fill="none" stroke="#334155" stroke-width="1.35" stroke-linecap="round"/>
+          <circle cx="114.00" cy="345.30" r="1.0" fill="#FFFFFF"/>
+        </g>
+    </g>
     <g class="arch-part-label">
-      <circle cx="294.00" cy="364.00" r="2.7" fill="#475569" stroke="#FFFFFF" stroke-width="0.9"/>
-      <line x1="300.00" y1="364.00" x2="368.00" y2="364.00" stroke="#475569" stroke-opacity="0.65" stroke-width="1.0"/>
-      <rect class="arch-lbl-bar" x="373.00" y="341.00" width="2.6" height="48.0" rx="1.3" fill="#475569"/>
-      <text x="382.00" y="350.50" font-family="Consolas, Menlo, Monaco, monospace" font-size="8.8" font-weight="700" fill="#475569">EXISTING BASELINE · FROZEN</text>
-      <text x="382.00" y="365.50" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#12161F">Official LigandMPNN Encoder</text>
-      <text x="382.00" y="378.50" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.2" fill="#3B4759">128d GNN×3 + 25-atom attn · 0 trainable</text>
-      <text x="382.00" y="390.20" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.8" fill="#5A6678">torch.equal locked · base ctx = 25</text>
+      <circle cx="364.00" cy="382.00" r="3.2" fill="#475569" stroke="#FFFFFF" stroke-width="1.1"/>
+      <line class="arch-leader" x1="370.50" y1="382.00" x2="460.00" y2="382.00" stroke="#475569" stroke-opacity="0.72" stroke-width="1.15"/>
+      <rect class="arch-lbl-bar" x="466.00" y="363.00" width="3.0" height="40.0" rx="1.5" fill="#475569"/>
+      <text class="arch-lbl-name" x="478.00" y="379.00" font-family="Inter, Arial, Helvetica, sans-serif" font-size="14.2" font-weight="700" fill="#0F1D36">Official Encoder</text>
+      <rect class="arch-tag-pill" x="478.00" y="386.50" width="110.4" height="18.0" rx="9.0" fill="#EEF2F6" stroke="#94A3B8" stroke-width="0.85"/>
+      <text class="arch-tag-txt" x="533.2" y="398.50" text-anchor="middle" font-family="Inter, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" fill="#475569">Frozen encoder</text>
     </g>
   </g>
-  <g class="arch-part" data-mod="s1" data-level="1" data-step="3" style="--lift:48px" tabindex="0" role="button" aria-label="Parallel Sequence Decoder">
-      <path d="M 160.00 213.00 L 294.00 280.00 L 294.00 294.00 L 196.00 343.00 L 62.00 276.00 L 62.00 262.00 Z" fill="#FFFFFF" stroke="none"/>
-      <polygon points="160.00,213.00 294.00,280.00 196.00,329.00 62.00,262.00" fill="#F5F8FF" stroke="none"/>
-      <polygon points="62.00,262.00 196.00,329.00 196.00,343.00 62.00,276.00" fill="#E2EBFC" stroke="none"/>
-      <polygon points="196.00,329.00 294.00,280.00 294.00,294.00 196.00,343.00" fill="#CCDDF9" stroke="none"/>
-      <path d="M 62.00 262.00 L 196.00 329.00 L 294.00 280.00 M 196.00 329.00 L 196.00 343.00" fill="none" stroke="#7EA6DE" stroke-width="0.75" stroke-linejoin="round"/>
-      <path data-role="silhouette" d="M 160.00 213.00 L 294.00 280.00 L 294.00 294.00 L 196.00 343.00 L 62.00 276.00 L 62.00 262.00 Z" fill="none" stroke="#1D5A9E" stroke-width="1.15" stroke-linejoin="round"/>
-      <polygon points="160.00,225.00 238.00,264.00 229.80,268.10 151.80,229.10" fill="#FFFFFF" stroke="#1D5A9E" stroke-width="0.7" stroke-linejoin="round"/>
-      <polygon points="147.40,231.30 225.40,270.30 217.20,274.40 139.20,235.40" fill="#FFFFFF" stroke="#1D5A9E" stroke-width="0.7" stroke-linejoin="round"/>
-      <polygon points="134.80,237.60 212.80,276.60 204.60,280.70 126.60,241.70" fill="#FFFFFF" stroke="#1D5A9E" stroke-width="0.7" stroke-linejoin="round"/>
-      <polygon points="122.20,243.90 200.20,282.90 192.00,287.00 114.00,248.00" fill="#FFFFFF" stroke="#1D5A9E" stroke-width="0.7" stroke-linejoin="round"/>
-      <polygon points="109.60,250.20 187.60,289.20 179.40,293.30 101.40,254.30" fill="#FFFFFF" stroke="#1D5A9E" stroke-width="0.7" stroke-linejoin="round"/>
-      <polygon points="97.00,256.50 175.00,295.50 166.80,299.60 88.80,260.60" fill="#FFFFFF" stroke="#1D5A9E" stroke-width="0.7" stroke-linejoin="round"/>
-      <polygon points="246.00,268.00 270.00,280.00 198.00,316.00 174.00,304.00" fill="#DCE8FC" stroke="#1D5A9E" stroke-width="0.85" stroke-linejoin="round"/>
-      <line x1="176.00" y1="237.00" x2="150.00" y2="288.00" stroke="#1D5A9E" stroke-opacity="0.45" stroke-width="0.9" stroke-dasharray="2.5 2"/>
-      <line x1="214.00" y1="256.00" x2="112.00" y2="269.00" stroke="#1D5A9E" stroke-opacity="0.45" stroke-width="0.9" stroke-dasharray="2.5 2"/>
+  <g class="arch-part" data-mod="s1" data-level="1" data-step="3" style="--p04-layer-col:#1D5A9E" tabindex="0" role="button" aria-label="Stage 1, parallel decoding">
+    <g class="arch-slab-body">
+        <path d="M 184.00 208.00 L 364.00 298.00 L 364.00 310.00 L 252.00 366.00 L 72.00 276.00 L 72.00 264.00 Z" fill="#FFFFFF" stroke="none"/>
+        <polygon points="184.00,208.00 364.00,298.00 252.00,354.00 72.00,264.00" fill="#F1F6FF" stroke="none"/>
+        <polygon points="72.00,264.00 252.00,354.00 252.00,366.00 72.00,276.00" fill="#DCE8FC" stroke="none"/>
+        <polygon points="252.00,354.00 364.00,298.00 364.00,310.00 252.00,366.00" fill="#C3D8F8" stroke="none"/>
+        <path d="M 72.00 264.00 L 252.00 354.00 L 364.00 298.00 M 252.00 354.00 L 252.00 366.00" fill="none" stroke="#7EA6DE" stroke-width="0.78" stroke-linejoin="round"/>
+        <path data-role="silhouette" d="M 184.00 208.00 L 364.00 298.00 L 364.00 310.00 L 252.00 366.00 L 72.00 276.00 L 72.00 264.00 Z" fill="none" stroke="#1D5A9E" stroke-width="1.35" stroke-linejoin="round"/>
+        <polygon points="184.00,213.00 354.00,298.00 252.00,349.00 82.00,264.00" fill="none" stroke="#7EA6DE" stroke-width="0.45" stroke-linejoin="round"/>
+        <polygon points="139.00,241.50 297.00,320.50 254.00,342.00 96.00,263.00" fill="#FFFFFF" fill-opacity="0.82" stroke="#93B8E8" stroke-width="0.75" stroke-linejoin="round"/>
+        <polygon points="138.50,247.25 152.00,254.00 138.50,260.75 125.00,254.00" fill="#F8FAFC" stroke="#94B3DC" stroke-width="0.65" stroke-linejoin="round" stroke-dasharray="3 2"/>
+        <g class="p04-fx-tok-lit">
+        <path d="M 155.10 252.35 L 168.60 259.10 L 168.60 262.30 L 155.10 269.05 L 141.60 262.30 L 141.60 259.10 Z" fill="#FFFFFF" stroke="none"/>
+        <polygon points="155.10,252.35 168.60,259.10 155.10,265.85 141.60,259.10" fill="#3B82F6" stroke="none"/>
+        <polygon points="141.60,259.10 155.10,265.85 155.10,269.05 141.60,262.30" fill="#1D5A9E" stroke="none"/>
+        <polygon points="155.10,265.85 168.60,259.10 168.60,262.30 155.10,269.05" fill="#16457A" stroke="none"/>
+        <path d="M 141.60 259.10 L 155.10 265.85 L 168.60 259.10 M 155.10 265.85 L 155.10 269.05" fill="none" stroke="#93C5FD" stroke-width="0.78" stroke-linejoin="round"/>
+        <path d="M 155.10 252.35 L 168.60 259.10 L 168.60 262.30 L 155.10 269.05 L 141.60 262.30 L 141.60 259.10 Z" fill="none" stroke="#16457A" stroke-width="0.72" stroke-linejoin="round"/>
+        </g>
+        <polygon points="171.70,263.85 185.20,270.60 171.70,277.35 158.20,270.60" fill="#DBEAFE" stroke="#3B82F6" stroke-width="0.72" stroke-linejoin="round"/>
+        <polygon points="188.30,272.15 201.80,278.90 188.30,285.65 174.80,278.90" fill="#F8FAFC" stroke="#94B3DC" stroke-width="0.65" stroke-linejoin="round" stroke-dasharray="3 2"/>
+        <g class="p04-fx-tok-lit">
+        <path d="M 204.90 277.25 L 218.40 284.00 L 218.40 287.20 L 204.90 293.95 L 191.40 287.20 L 191.40 284.00 Z" fill="#FFFFFF" stroke="none"/>
+        <polygon points="204.90,277.25 218.40,284.00 204.90,290.75 191.40,284.00" fill="#3B82F6" stroke="none"/>
+        <polygon points="191.40,284.00 204.90,290.75 204.90,293.95 191.40,287.20" fill="#1D5A9E" stroke="none"/>
+        <polygon points="204.90,290.75 218.40,284.00 218.40,287.20 204.90,293.95" fill="#16457A" stroke="none"/>
+        <path d="M 191.40 284.00 L 204.90 290.75 L 218.40 284.00 M 204.90 290.75 L 204.90 293.95" fill="none" stroke="#93C5FD" stroke-width="0.78" stroke-linejoin="round"/>
+        <path d="M 204.90 277.25 L 218.40 284.00 L 218.40 287.20 L 204.90 293.95 L 191.40 287.20 L 191.40 284.00 Z" fill="none" stroke="#16457A" stroke-width="0.72" stroke-linejoin="round"/>
+        </g>
+        <polygon points="221.50,288.75 235.00,295.50 221.50,302.25 208.00,295.50" fill="#F8FAFC" stroke="#94B3DC" stroke-width="0.65" stroke-linejoin="round" stroke-dasharray="3 2"/>
+        <polygon points="238.10,297.05 251.60,303.80 238.10,310.55 224.60,303.80" fill="#DBEAFE" stroke="#3B82F6" stroke-width="0.72" stroke-linejoin="round"/>
+        <g class="p04-fx-tok-lit">
+        <path d="M 254.70 302.15 L 268.20 308.90 L 268.20 312.10 L 254.70 318.85 L 241.20 312.10 L 241.20 308.90 Z" fill="#FFFFFF" stroke="none"/>
+        <polygon points="254.70,302.15 268.20,308.90 254.70,315.65 241.20,308.90" fill="#3B82F6" stroke="none"/>
+        <polygon points="241.20,308.90 254.70,315.65 254.70,318.85 241.20,312.10" fill="#1D5A9E" stroke="none"/>
+        <polygon points="254.70,315.65 268.20,308.90 268.20,312.10 254.70,318.85" fill="#16457A" stroke="none"/>
+        <path d="M 241.20 308.90 L 254.70 315.65 L 268.20 308.90 M 254.70 315.65 L 254.70 318.85" fill="none" stroke="#93C5FD" stroke-width="0.78" stroke-linejoin="round"/>
+        <path d="M 254.70 302.15 L 268.20 308.90 L 268.20 312.10 L 254.70 318.85 L 241.20 312.10 L 241.20 308.90 Z" fill="none" stroke="#16457A" stroke-width="0.72" stroke-linejoin="round"/>
+        </g>
+        <polygon points="271.30,313.65 284.80,320.40 271.30,327.15 257.80,320.40" fill="#F8FAFC" stroke="#94B3DC" stroke-width="0.65" stroke-linejoin="round" stroke-dasharray="3 2"/>
+        <g class="p04-fx-tok-lit">
+        <path d="M 119.50 253.55 L 133.00 260.30 L 133.00 263.50 L 119.50 270.25 L 106.00 263.50 L 106.00 260.30 Z" fill="#FFFFFF" stroke="none"/>
+        <polygon points="119.50,253.55 133.00,260.30 119.50,267.05 106.00,260.30" fill="#3B82F6" stroke="none"/>
+        <polygon points="106.00,260.30 119.50,267.05 119.50,270.25 106.00,263.50" fill="#1D5A9E" stroke="none"/>
+        <polygon points="119.50,267.05 133.00,260.30 133.00,263.50 119.50,270.25" fill="#16457A" stroke="none"/>
+        <path d="M 106.00 260.30 L 119.50 267.05 L 133.00 260.30 M 119.50 267.05 L 119.50 270.25" fill="none" stroke="#93C5FD" stroke-width="0.78" stroke-linejoin="round"/>
+        <path d="M 119.50 253.55 L 133.00 260.30 L 133.00 263.50 L 119.50 270.25 L 106.00 263.50 L 106.00 260.30 Z" fill="none" stroke="#16457A" stroke-width="0.72" stroke-linejoin="round"/>
+        </g>
+        <polygon points="136.10,265.05 149.60,271.80 136.10,278.55 122.60,271.80" fill="#F8FAFC" stroke="#94B3DC" stroke-width="0.65" stroke-linejoin="round" stroke-dasharray="3 2"/>
+        <polygon points="152.70,273.35 166.20,280.10 152.70,286.85 139.20,280.10" fill="#DBEAFE" stroke="#3B82F6" stroke-width="0.72" stroke-linejoin="round"/>
+        <g class="p04-fx-tok-lit">
+        <path d="M 169.30 278.45 L 182.80 285.20 L 182.80 288.40 L 169.30 295.15 L 155.80 288.40 L 155.80 285.20 Z" fill="#FFFFFF" stroke="none"/>
+        <polygon points="169.30,278.45 182.80,285.20 169.30,291.95 155.80,285.20" fill="#3B82F6" stroke="none"/>
+        <polygon points="155.80,285.20 169.30,291.95 169.30,295.15 155.80,288.40" fill="#1D5A9E" stroke="none"/>
+        <polygon points="169.30,291.95 182.80,285.20 182.80,288.40 169.30,295.15" fill="#16457A" stroke="none"/>
+        <path d="M 155.80 285.20 L 169.30 291.95 L 182.80 285.20 M 169.30 291.95 L 169.30 295.15" fill="none" stroke="#93C5FD" stroke-width="0.78" stroke-linejoin="round"/>
+        <path d="M 169.30 278.45 L 182.80 285.20 L 182.80 288.40 L 169.30 295.15 L 155.80 288.40 L 155.80 285.20 Z" fill="none" stroke="#16457A" stroke-width="0.72" stroke-linejoin="round"/>
+        </g>
+        <polygon points="185.90,289.95 199.40,296.70 185.90,303.45 172.40,296.70" fill="#F8FAFC" stroke="#94B3DC" stroke-width="0.65" stroke-linejoin="round" stroke-dasharray="3 2"/>
+        <g class="p04-fx-tok-lit">
+        <path d="M 202.50 295.05 L 216.00 301.80 L 216.00 305.00 L 202.50 311.75 L 189.00 305.00 L 189.00 301.80 Z" fill="#FFFFFF" stroke="none"/>
+        <polygon points="202.50,295.05 216.00,301.80 202.50,308.55 189.00,301.80" fill="#3B82F6" stroke="none"/>
+        <polygon points="189.00,301.80 202.50,308.55 202.50,311.75 189.00,305.00" fill="#1D5A9E" stroke="none"/>
+        <polygon points="202.50,308.55 216.00,301.80 216.00,305.00 202.50,311.75" fill="#16457A" stroke="none"/>
+        <path d="M 189.00 301.80 L 202.50 308.55 L 216.00 301.80 M 202.50 308.55 L 202.50 311.75" fill="none" stroke="#93C5FD" stroke-width="0.78" stroke-linejoin="round"/>
+        <path d="M 202.50 295.05 L 216.00 301.80 L 216.00 305.00 L 202.50 311.75 L 189.00 305.00 L 189.00 301.80 Z" fill="none" stroke="#16457A" stroke-width="0.72" stroke-linejoin="round"/>
+        </g>
+        <polygon points="219.10,306.55 232.60,313.30 219.10,320.05 205.60,313.30" fill="#F8FAFC" stroke="#94B3DC" stroke-width="0.65" stroke-linejoin="round" stroke-dasharray="3 2"/>
+        <polygon points="235.70,314.85 249.20,321.60 235.70,328.35 222.20,321.60" fill="#DBEAFE" stroke="#3B82F6" stroke-width="0.72" stroke-linejoin="round"/>
+        <g class="p04-fx-tok-lit">
+        <path d="M 252.30 319.95 L 265.80 326.70 L 265.80 329.90 L 252.30 336.65 L 238.80 329.90 L 238.80 326.70 Z" fill="#FFFFFF" stroke="none"/>
+        <polygon points="252.30,319.95 265.80,326.70 252.30,333.45 238.80,326.70" fill="#3B82F6" stroke="none"/>
+        <polygon points="238.80,326.70 252.30,333.45 252.30,336.65 238.80,329.90" fill="#1D5A9E" stroke="none"/>
+        <polygon points="252.30,333.45 265.80,326.70 265.80,329.90 252.30,336.65" fill="#16457A" stroke="none"/>
+        <path d="M 238.80 326.70 L 252.30 333.45 L 265.80 326.70 M 252.30 333.45 L 252.30 336.65" fill="none" stroke="#93C5FD" stroke-width="0.78" stroke-linejoin="round"/>
+        <path d="M 252.30 319.95 L 265.80 326.70 L 265.80 329.90 L 252.30 336.65 L 238.80 329.90 L 238.80 326.70 Z" fill="none" stroke="#16457A" stroke-width="0.72" stroke-linejoin="round"/>
+        </g>
+        <path class="p04-fx-arc" d="M 155.10 259.10 Q 204.90 273.00 254.70 308.90" fill="none" stroke="#1D5A9E" stroke-opacity="0.58" stroke-width="0.95" stroke-dasharray="2.6 1.8"/>
+        <path class="p04-fx-arc" d="M 155.10 259.10 Q 180.00 264.55 204.90 284.00" fill="none" stroke="#1D5A9E" stroke-opacity="0.58" stroke-width="0.95" stroke-dasharray="2.6 1.8"/>
+        <path class="p04-fx-arc" d="M 204.90 284.00 Q 228.60 297.35 252.30 326.70" fill="none" stroke="#1D5A9E" stroke-opacity="0.58" stroke-width="0.95" stroke-dasharray="2.6 1.8"/>
+        <path class="p04-fx-arc" d="M 119.50 260.30 Q 161.00 272.05 202.50 301.80" fill="none" stroke="#1D5A9E" stroke-opacity="0.58" stroke-width="0.95" stroke-dasharray="2.6 1.8"/>
+        <path class="p04-fx-arc" d="M 169.30 285.20 Q 212.00 287.05 254.70 308.90" fill="none" stroke="#1D5A9E" stroke-opacity="0.58" stroke-width="0.95" stroke-dasharray="2.6 1.8"/>
+        <polygon points="300.00,282.00 334.00,299.00 306.00,313.00 272.00,296.00" fill="#FFFFFF" fill-opacity="0.92" stroke="#1D5A9E" stroke-width="0.85" stroke-linejoin="round"/>
+        <polygon points="300.00,290.00 318.00,300.00 293.00,301.50" fill="#DBEAFE" stroke="#1D5A9E" stroke-width="1.05" stroke-linejoin="round"/>
+        <circle cx="300.00" cy="290.00" r="2.0" fill="#1D5A9E"/>
+        <circle cx="318.00" cy="300.00" r="2.0" fill="#1D5A9E"/>
+        <circle cx="293.00" cy="301.50" r="2.0" fill="#1D5A9E"/>
+        <circle cx="303.00" cy="297.50" r="1.5" fill="#FFFFFF" stroke="#1D5A9E" stroke-width="0.8"/>
+    </g>
     <g class="arch-part-label">
-      <circle cx="294.00" cy="287.00" r="2.7" fill="#1D5A9E" stroke="#FFFFFF" stroke-width="0.9"/>
-      <line x1="300.00" y1="287.00" x2="368.00" y2="287.00" stroke="#1D5A9E" stroke-opacity="0.65" stroke-width="1.0"/>
-      <rect class="arch-lbl-bar" x="373.00" y="264.00" width="2.6" height="48.0" rx="1.3" fill="#1D5A9E"/>
-      <text x="382.00" y="273.50" font-family="Consolas, Menlo, Monaco, monospace" font-size="8.8" font-weight="700" fill="#1D5A9E">STAGE 1 · THIS WORK (FIG. 1B)</text>
-      <text x="382.00" y="288.50" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#12161F">Parallel Sequence Decoder</text>
-      <text x="382.00" y="301.50" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.2" fill="#3B4759">192d × 6L (3.99M) + 36d Virtual Cβ</text>
-      <text x="382.00" y="313.20" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.8" fill="#5A6678">Pre-trained on 48,485 Plan A non-enzymes</text>
+      <circle cx="364.00" cy="304.00" r="3.2" fill="#1D5A9E" stroke="#FFFFFF" stroke-width="1.1"/>
+      <line class="arch-leader" x1="370.50" y1="304.00" x2="460.00" y2="304.00" stroke="#1D5A9E" stroke-opacity="0.72" stroke-width="1.15"/>
+      <rect class="arch-lbl-bar" x="466.00" y="285.00" width="3.0" height="40.0" rx="1.5" fill="#1D5A9E"/>
+      <text class="arch-lbl-name" x="478.00" y="301.00" font-family="Inter, Arial, Helvetica, sans-serif" font-size="14.2" font-weight="700" fill="#0F1D36">Stage 1</text>
+      <rect class="arch-tag-pill" x="478.00" y="308.50" width="130.2" height="18.0" rx="9.0" fill="#E8F1FE" stroke="#93B8E8" stroke-width="0.85"/>
+      <text class="arch-tag-txt" x="543.1" y="320.50" text-anchor="middle" font-family="Inter, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" fill="#1D5A9E">Parallel decoding</text>
     </g>
   </g>
-  <g class="arch-part arch-part-active" data-mod="s2" data-level="2" data-step="2" style="--lift:96px" tabindex="0" role="button" aria-label="306K Concentric Catalytic Shell">
-      <path d="M 160.00 136.00 L 294.00 203.00 L 294.00 217.00 L 196.00 266.00 L 62.00 199.00 L 62.00 185.00 Z" fill="#FFFFFF" stroke="none"/>
-      <polygon points="160.00,136.00 294.00,203.00 196.00,252.00 62.00,185.00" fill="#FFF8EC" stroke="none"/>
-      <polygon points="62.00,185.00 196.00,252.00 196.00,266.00 62.00,199.00" fill="#FBE6BE" stroke="none"/>
-      <polygon points="196.00,252.00 294.00,203.00 294.00,217.00 196.00,266.00" fill="#F3CE8A" stroke="none"/>
-      <path d="M 62.00 185.00 L 196.00 252.00 L 294.00 203.00 M 196.00 252.00 L 196.00 266.00" fill="none" stroke="#D98A2B" stroke-width="0.75" stroke-linejoin="round"/>
-      <path data-role="silhouette" d="M 160.00 136.00 L 294.00 203.00 L 294.00 217.00 L 196.00 266.00 L 62.00 199.00 L 62.00 185.00 Z" fill="none" stroke="#B45D04" stroke-width="1.45" stroke-linejoin="round"/>
-      <polygon points="231.00,220.50 222.37,223.80 212.04,225.95 200.40,226.87 187.90,226.53 175.02,224.94 162.25,222.16 150.09,218.30 139.00,213.50 129.41,207.96 121.69,201.87 116.13,195.49 112.95,189.05 112.26,182.80 114.11,176.98 118.41,171.81 125.00,167.50 133.63,164.20 143.96,162.05 155.60,161.13 168.10,161.47 180.98,163.06 193.75,165.84 205.91,169.70 217.00,174.50 226.59,180.04 234.31,186.13 239.87,192.51 243.05,198.95 243.74,205.20 241.89,211.02 237.59,216.19" fill="#FFFDF8" stroke="#64748B" stroke-width="0.8" stroke-dasharray="3 2.5"/>
-      <polygon points="216.00,213.00 209.81,215.37 202.39,216.91 194.04,217.58 185.07,217.33 175.83,216.20 166.67,214.21 157.95,211.44 150.00,208.00 143.12,204.02 137.59,199.66 133.61,195.08 131.33,190.46 130.85,185.98 132.18,181.80 135.27,178.10 140.00,175.00 146.19,172.63 153.61,171.09 161.96,170.42 170.93,170.67 180.17,171.80 189.33,173.79 198.05,176.56 206.00,180.00 212.88,183.98 218.41,188.34 222.39,192.92 224.67,197.54 225.15,202.02 223.82,206.20 220.73,209.90" fill="#FEF0D0" stroke="#B45D04" stroke-width="1.35"/>
-      <polygon points="200.00,205.00 196.46,206.35 192.20,207.22 187.40,207.59 182.24,207.44 176.92,206.76 171.64,205.60 166.60,203.99 162.00,202.00 158.02,199.70 154.80,197.18 152.47,194.54 151.13,191.88 150.82,189.30 151.55,186.90 153.30,184.77 156.00,183.00 159.54,181.65 163.80,180.78 168.60,180.41 173.76,180.56 179.08,181.24 184.36,182.40 189.40,184.01 194.00,186.00 197.98,188.30 201.20,190.82 203.53,193.46 204.87,196.12 205.18,198.70 204.45,201.10 202.70,203.23" fill="#EDF9F5" stroke="#13795E" stroke-width="0.95"/>
-      <circle cx="168.00" cy="189.00" r="3.4" fill="#D97706" stroke="#FFFFFF" stroke-width="0.9"/>
-      <circle cx="187.00" cy="192.50" r="3.0" fill="#7C3AED" stroke="#FFFFFF" stroke-width="0.9"/>
-      <circle cx="185.00" cy="202.50" r="3.0" fill="#C23426" stroke="#FFFFFF" stroke-width="0.9"/>
+  <g class="arch-part" data-mod="s2" data-level="2" data-step="2" style="--p04-layer-col:#B45D04" tabindex="0" role="button" aria-label="Stage 2, shell residual">
+    <g class="arch-slab-body">
+        <path d="M 184.00 130.00 L 364.00 220.00 L 364.00 232.00 L 252.00 288.00 L 72.00 198.00 L 72.00 186.00 Z" fill="#FFFFFF" stroke="none"/>
+        <polygon points="184.00,130.00 364.00,220.00 252.00,276.00 72.00,186.00" fill="#F7F8FA" stroke="none"/>
+        <polygon points="72.00,186.00 252.00,276.00 252.00,288.00 72.00,198.00" fill="#E7EBF0" stroke="none"/>
+        <polygon points="252.00,276.00 364.00,220.00 364.00,232.00 252.00,288.00" fill="#D6DCE5" stroke="none"/>
+        <path d="M 72.00 186.00 L 252.00 276.00 L 364.00 220.00 M 252.00 276.00 L 252.00 288.00" fill="none" stroke="#B8C2D0" stroke-width="0.78" stroke-linejoin="round"/>
+        <path data-role="silhouette" d="M 184.00 130.00 L 364.00 220.00 L 364.00 232.00 L 252.00 288.00 L 72.00 198.00 L 72.00 186.00 Z" fill="none" stroke="#B45D04" stroke-width="1.35" stroke-linejoin="round"/>
+        <polygon points="184.00,135.00 354.00,220.00 252.00,271.00 82.00,186.00" fill="none" stroke="#B8C2D0" stroke-width="0.45" stroke-linejoin="round"/>
+        <line x1="294.00" y1="209.00" x2="308.00" y2="224.00" stroke="#94A3B8" stroke-width="0.75" stroke-opacity="0.7"/>
+        <line x1="294.00" y1="209.00" x2="280.00" y2="226.00" stroke="#94A3B8" stroke-width="0.75" stroke-opacity="0.7"/>
+        <line x1="308.00" y1="224.00" x2="288.00" y2="238.00" stroke="#94A3B8" stroke-width="0.75" stroke-opacity="0.7"/>
+        <line x1="280.00" y1="226.00" x2="288.00" y2="238.00" stroke="#94A3B8" stroke-width="0.75" stroke-opacity="0.7"/>
+        <line x1="142.00" y1="177.00" x2="166.00" y2="177.00" stroke="#94A3B8" stroke-width="0.75" stroke-opacity="0.7"/>
+        <circle cx="294.00" cy="209.00" r="2.4" fill="#FFFFFF" stroke="#64748B" stroke-width="0.85"/>
+        <circle cx="308.00" cy="224.00" r="2.4" fill="#FFFFFF" stroke="#64748B" stroke-width="0.85"/>
+        <circle cx="280.00" cy="226.00" r="2.4" fill="#FFFFFF" stroke="#64748B" stroke-width="0.85"/>
+        <circle cx="288.00" cy="238.00" r="2.4" fill="#FFFFFF" stroke="#64748B" stroke-width="0.85"/>
+        <circle cx="142.00" cy="177.00" r="2.4" fill="#FFFFFF" stroke="#64748B" stroke-width="0.85"/>
+        <circle cx="166.00" cy="177.00" r="2.4" fill="#FFFFFF" stroke="#64748B" stroke-width="0.85"/>
+        <line x1="101.00" y1="183.50" x2="257.00" y2="261.50" stroke="#334155" stroke-width="2.35" stroke-linecap="round" marker-end="url(#p04-as-en)"/>
+        <circle cx="115.00" cy="190.50" r="2.9" fill="#FFFFFF" stroke="#334155" stroke-width="1.15"/>
+        <circle cx="145.00" cy="205.50" r="2.9" fill="#FFFFFF" stroke="#334155" stroke-width="1.15"/>
+        <circle cx="181.00" cy="223.50" r="2.9" fill="#FFFFFF" stroke="#334155" stroke-width="1.15"/>
+        <circle cx="243.00" cy="254.50" r="2.9" fill="#FFFFFF" stroke="#334155" stroke-width="1.15"/>
+        <polygon points="236.00,224.00 231.98,225.46 226.99,226.33 221.18,226.59 214.72,226.22 207.82,225.23 200.68,223.66 193.52,221.55 186.56,218.97 180.00,216.00 174.05,212.72 168.89,209.24 164.68,205.66 161.54,202.09 159.57,198.64 158.82,195.41 159.33,192.51 161.07,190.01 164.00,188.00 168.02,186.54 173.01,185.67 178.82,185.41 185.28,185.78 192.18,186.77 199.32,188.34 206.48,190.45 213.44,193.03 220.00,196.00 225.95,199.28 231.11,202.76 235.32,206.34 238.46,209.91 240.43,213.36 241.18,216.59 240.67,219.49 238.93,221.99" fill="#FDE68A" fill-opacity="0.22" stroke="#D97706" stroke-opacity="0.55" stroke-width="0.85" stroke-dasharray="3 2"/>
+        <polygon class="p04-fx-patch" points="225.00,218.50 222.19,219.53 218.70,220.14 214.65,220.33 210.15,220.08 205.35,219.40 200.38,218.31 195.39,216.85 190.55,215.06 186.00,213.00 181.87,210.72 178.29,208.30 175.38,205.81 173.21,203.33 171.85,200.92 171.35,198.67 171.72,196.65 172.95,194.91 175.00,193.50 177.81,192.47 181.30,191.86 185.35,191.67 189.85,191.92 194.65,192.60 199.62,193.69 204.61,195.15 209.45,196.94 214.00,199.00 218.13,201.28 221.71,203.70 224.62,206.19 226.79,208.67 228.15,211.08 228.65,213.33 228.28,215.35 227.05,217.09" fill="#F59E0B" fill-opacity="0.28" stroke="#B45D04" stroke-width="1.35"/>
+        <circle cx="193.00" cy="201.50" r="3.3" fill="#D97706" stroke="#FFFFFF" stroke-width="0.85"/>
+        <circle cx="206.00" cy="205.00" r="2.7" fill="#7C3AED" stroke="#FFFFFF" stroke-width="0.85"/>
+        <circle cx="206.00" cy="212.00" r="2.7" fill="#C23426" stroke="#FFFFFF" stroke-width="0.85"/>
+        <circle cx="178.00" cy="200.00" r="2.3" fill="#B45D04" stroke="#FFFFFF" stroke-width="0.85"/>
+        <circle cx="221.00" cy="212.50" r="2.3" fill="#B45D04" stroke="#FFFFFF" stroke-width="0.85"/>
+        <path class="p04-fx-branch" d="M 225.00 218.50 L 248.00 230.00 L 229.00 239.50" fill="none" stroke="#B45D04" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="100" marker-end="url(#p04-aa-en)"/>
+        <g class="p04-fx-plus">
+          <circle cx="221.00" cy="243.50" r="7.4" fill="#FFFBEB" stroke="#B45D04" stroke-width="1.6"/>
+          <path d="M 217.40 243.50 H 224.60 M 221.00 239.90 V 247.10" stroke="#B45D04" stroke-width="1.65" stroke-linecap="round"/>
+        </g>
+    </g>
     <g class="arch-part-label">
-      <circle cx="294.00" cy="210.00" r="2.7" fill="#B45D04" stroke="#FFFFFF" stroke-width="0.9"/>
-      <line x1="300.00" y1="210.00" x2="368.00" y2="210.00" stroke="#B45D04" stroke-opacity="0.65" stroke-width="1.0"/>
-      <rect class="arch-lbl-bar" x="373.00" y="187.00" width="2.6" height="48.0" rx="1.3" fill="#B45D04"/>
-      <text x="382.00" y="196.50" font-family="Consolas, Menlo, Monaco, monospace" font-size="8.8" font-weight="700" fill="#B45D04">STAGE 2 · FOCAL MODULE (FIG. 1C)</text>
-      <text x="382.00" y="211.50" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#12161F">306K Concentric Catalytic Shell</text>
-      <text x="382.00" y="224.50" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.2" fill="#3B4759">4-head 48-atom adapter (~7.1% params)</text>
-      <text x="382.00" y="236.20" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.8" fill="#5A6678">Outer Δh_V ≡ 0 · Zero-Init |gate| 0→0.022</text>
+      <circle cx="364.00" cy="226.00" r="3.2" fill="#B45D04" stroke="#FFFFFF" stroke-width="1.1"/>
+      <line class="arch-leader" x1="370.50" y1="226.00" x2="460.00" y2="226.00" stroke="#B45D04" stroke-opacity="0.72" stroke-width="1.15"/>
+      <rect class="arch-lbl-bar" x="466.00" y="207.00" width="3.0" height="40.0" rx="1.5" fill="#B45D04"/>
+      <text class="arch-lbl-name" x="478.00" y="223.00" font-family="Inter, Arial, Helvetica, sans-serif" font-size="14.2" font-weight="700" fill="#0F1D36">Stage 2</text>
+      <rect class="arch-tag-pill" x="478.00" y="230.50" width="110.4" height="18.0" rx="9.0" fill="#FEF3DC" stroke="#E5B567" stroke-width="0.85"/>
+      <text class="arch-tag-txt" x="533.2" y="242.50" text-anchor="middle" font-family="Inter, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" fill="#B45D04">Shell residual</text>
     </g>
   </g>
-  <g class="arch-part" data-mod="s3" data-level="3" data-step="1" style="--lift:144px" tabindex="0" role="button" aria-label="Dual-Field Alignment &amp; Presets">
-      <path d="M 160.00 59.00 L 294.00 126.00 L 294.00 140.00 L 196.00 189.00 L 62.00 122.00 L 62.00 108.00 Z" fill="#FFFFFF" stroke="none"/>
-      <polygon points="160.00,59.00 294.00,126.00 196.00,175.00 62.00,108.00" fill="#F2FBF7" stroke="none"/>
-      <polygon points="62.00,108.00 196.00,175.00 196.00,189.00 62.00,122.00" fill="#D8F0E5" stroke="none"/>
-      <polygon points="196.00,175.00 294.00,126.00 294.00,140.00 196.00,189.00" fill="#BCE3D2" stroke="none"/>
-      <path d="M 62.00 108.00 L 196.00 175.00 L 294.00 126.00 M 196.00 175.00 L 196.00 189.00" fill="none" stroke="#5DA891" stroke-width="0.75" stroke-linejoin="round"/>
-      <path data-role="silhouette" d="M 160.00 59.00 L 294.00 126.00 L 294.00 140.00 L 196.00 189.00 L 62.00 122.00 L 62.00 108.00 Z" fill="none" stroke="#13795E" stroke-width="1.15" stroke-linejoin="round"/>
-      <polygon points="160.00,71.00 213.00,97.50 180.00,114.00 127.00,87.50" fill="#EBF3FF" stroke="#1D5A9E" stroke-width="0.85" stroke-linejoin="round"/>
-      <polygon points="119.00,91.50 172.00,118.00 139.00,134.50 86.00,108.00" fill="#FFF5E0" stroke="#B45D04" stroke-width="0.85" stroke-linejoin="round"/>
-      <polygon points="223.00,102.50 243.00,112.50 210.00,129.00 190.00,119.00" fill="#1D5AE8" stroke="#1D5AE8" stroke-width="0.85" stroke-linejoin="round"/>
-      <polygon points="249.00,115.50 269.00,125.50 236.00,142.00 216.00,132.00" fill="#FFFFFF" stroke="#13795E" stroke-width="0.85" stroke-linejoin="round"/>
-      <polygon points="182.00,123.00 202.00,133.00 169.00,149.50 149.00,139.50" fill="#FFFFFF" stroke="#13795E" stroke-width="0.85" stroke-linejoin="round"/>
-      <polygon points="208.00,136.00 228.00,146.00 195.00,162.50 175.00,152.50" fill="#D7F3E8" stroke="#13795E" stroke-width="0.85" stroke-linejoin="round"/>
+  <g class="arch-part" data-mod="s3" data-level="3" data-step="1" style="--p04-layer-col:#0F766E" tabindex="0" role="button" aria-label="Stage 3 V3-M5, single weights">
+    <g class="arch-slab-body">
+        <path d="M 184.00 52.00 L 364.00 142.00 L 364.00 154.00 L 252.00 210.00 L 72.00 120.00 L 72.00 108.00 Z" fill="#FFFFFF" stroke="none"/>
+        <polygon points="184.00,52.00 364.00,142.00 252.00,198.00 72.00,108.00" fill="#EFFAF6" stroke="none"/>
+        <polygon points="72.00,108.00 252.00,198.00 252.00,210.00 72.00,120.00" fill="#D4EEE4" stroke="none"/>
+        <polygon points="252.00,198.00 364.00,142.00 364.00,154.00 252.00,210.00" fill="#B5E0D0" stroke="none"/>
+        <path d="M 72.00 108.00 L 252.00 198.00 L 364.00 142.00 M 252.00 198.00 L 252.00 210.00" fill="none" stroke="#6BB7A8" stroke-width="0.78" stroke-linejoin="round"/>
+        <path data-role="silhouette" d="M 184.00 52.00 L 364.00 142.00 L 364.00 154.00 L 252.00 210.00 L 72.00 120.00 L 72.00 108.00 Z" fill="none" stroke="#0F766E" stroke-width="1.35" stroke-linejoin="round"/>
+        <polygon points="184.00,57.00 354.00,142.00 252.00,193.00 82.00,108.00" fill="none" stroke="#6BB7A8" stroke-width="0.45" stroke-linejoin="round"/>
+        <polygon points="182.00,65.00 205.00,76.50 123.00,117.50 100.00,106.00" fill="#FFFFFF" fill-opacity="0.80" stroke="#94A3B8" stroke-width="0.55" stroke-linejoin="round"/>
+        <polygon points="210.00,79.00 233.00,90.50 151.00,131.50 128.00,120.00" fill="#FFFFFF" fill-opacity="0.80" stroke="#D97706" stroke-width="0.72" stroke-linejoin="round"/>
+        <polygon points="238.00,93.00 261.00,104.50 179.00,145.50 156.00,134.00" fill="#FFFFFF" fill-opacity="0.80" stroke="#94A3B8" stroke-width="0.55" stroke-linejoin="round"/>
+        <polygon points="266.00,107.00 289.00,118.50 207.00,159.50 184.00,148.00" fill="#FFFFFF" fill-opacity="0.80" stroke="#D97706" stroke-width="0.72" stroke-linejoin="round"/>
+        <polygon points="168.00,70.00 279.00,125.50 259.00,135.50 148.00,80.00" fill="#DBEAFE" fill-opacity="0.88" stroke="#1D5A9E" stroke-width="0.8" stroke-linejoin="round"/>
+        <line class="p04-fx-rail-b" x1="158.00" y1="75.00" x2="271.00" y2="131.50" stroke="#1D5A9E" stroke-width="2.75" stroke-linecap="round" pathLength="100"/>
+        <circle cx="171.50" cy="81.75" r="3.1" fill="#1D5A9E" stroke="#FFFFFF" stroke-width="1.0"/>
+        <circle cx="199.50" cy="95.75" r="3.1" fill="#1D5A9E" stroke="#FFFFFF" stroke-width="1.0"/>
+        <circle cx="227.50" cy="109.75" r="3.1" fill="#1D5A9E" stroke="#FFFFFF" stroke-width="1.0"/>
+        <circle cx="255.50" cy="123.75" r="3.1" fill="#1D5A9E" stroke="#FFFFFF" stroke-width="1.0"/>
+        <line x1="132.50" y1="97.25" x2="140.50" y2="101.25" stroke="#CBD5E1" stroke-width="1.15" stroke-linecap="round"/>
+        <g class="p04-fx-rail-g">
+        <polygon points="169.50,102.75 185.50,110.75 159.50,123.75 143.50,115.75" fill="#FEF3C7" stroke="#B45D04" stroke-width="1.15" stroke-linejoin="round" stroke-dasharray="3 2"/>
+          <polygon points="164.50,110.25 167.50,113.25 164.50,116.25 161.50,113.25" fill="#B45D04"/>
+        </g>
+        <line x1="188.50" y1="125.25" x2="196.50" y2="129.25" stroke="#CBD5E1" stroke-width="1.15" stroke-linecap="round"/>
+        <g class="p04-fx-rail-g">
+        <polygon points="225.50,130.75 241.50,138.75 215.50,151.75 199.50,143.75" fill="#FEF3C7" stroke="#B45D04" stroke-width="1.15" stroke-linejoin="round" stroke-dasharray="3 2"/>
+          <polygon points="220.50,138.25 223.50,141.25 220.50,144.25 217.50,141.25" fill="#B45D04"/>
+        </g>
+        <line class="p04-fx-rail-g" x1="172.50" y1="117.25" x2="212.50" y2="137.25" stroke="#B45D04" stroke-opacity="0.45" stroke-width="0.9" stroke-dasharray="2.5 2"/>
+        <path class="p04-fx-rail-b" d="M 271.00 131.50 L 284.00 138.00 L 276.00 147.00" fill="none" stroke="#1D5A9E" stroke-width="1.85" stroke-linejoin="round" pathLength="100" marker-end="url(#p04-ab-en)"/>
+        <path class="p04-fx-rail-g" d="M 228.50 145.25 L 249.00 155.50 L 266.00 152.00" fill="none" stroke="#B45D04" stroke-width="1.55" stroke-dasharray="3 1.8" stroke-linejoin="round" marker-end="url(#p04-aa-en)"/>
+        <g class="p04-fx-weight">
+          <polygon points="302.00,165.00 298.79,166.35 295.16,167.39 291.22,168.11 287.10,168.48 282.90,168.48 278.78,168.11 274.84,167.39 271.21,166.35 268.00,165.00 265.31,163.39 263.21,161.58 261.78,159.61 261.05,157.55 261.05,155.45 261.78,153.39 263.21,151.42 265.31,149.61 268.00,148.00 271.21,146.65 274.84,145.61 278.78,144.89 282.90,144.52 287.10,144.52 291.22,144.89 295.16,145.61 298.79,146.65 302.00,148.00 304.69,149.61 306.79,151.42 308.22,153.39 308.95,155.45 308.95,157.55 308.22,159.61 306.79,161.58 304.69,163.39" fill="#0F766E" fill-opacity="0.14" stroke="#0F766E" stroke-opacity="0.55" stroke-width="0.85"/>
+        <path d="M 285.00 134.50 L 307.00 145.50 L 307.00 156.50 L 285.00 167.50 L 263.00 156.50 L 263.00 145.50 Z" fill="#FFFFFF" stroke="none"/>
+        <polygon points="285.00,134.50 307.00,145.50 285.00,156.50 263.00,145.50" fill="#14B8A6" stroke="none"/>
+        <polygon points="263.00,145.50 285.00,156.50 285.00,167.50 263.00,156.50" fill="#0F766E" stroke="none"/>
+        <polygon points="285.00,156.50 307.00,145.50 307.00,156.50 285.00,167.50" fill="#0B534D" stroke="none"/>
+        <path d="M 263.00 145.50 L 285.00 156.50 L 307.00 145.50 M 285.00 156.50 L 285.00 167.50" fill="none" stroke="#0B534D" stroke-width="0.78" stroke-linejoin="round"/>
+        <path d="M 285.00 134.50 L 307.00 145.50 L 307.00 156.50 L 285.00 167.50 L 263.00 156.50 L 263.00 145.50 Z" fill="none" stroke="#0B534D" stroke-width="1.05" stroke-linejoin="round"/>
+          <circle cx="285.00" cy="146.00" r="5.0" fill="#FFFFFF" fill-opacity="0.92"/>
+          <text x="285.00" y="148.20" text-anchor="middle" font-family="Consolas, JetBrains Mono, ui-monospace, monospace" font-size="6.4" font-weight="800" fill="#0F766E">W</text>
+        </g>
+    </g>
     <g class="arch-part-label">
-      <circle cx="294.00" cy="133.00" r="2.7" fill="#13795E" stroke="#FFFFFF" stroke-width="0.9"/>
-      <line x1="300.00" y1="133.00" x2="368.00" y2="133.00" stroke="#13795E" stroke-opacity="0.65" stroke-width="1.0"/>
-      <rect class="arch-lbl-bar" x="373.00" y="110.00" width="2.6" height="48.0" rx="1.3" fill="#13795E"/>
-      <text x="382.00" y="119.50" font-family="Consolas, Menlo, Monaco, monospace" font-size="8.8" font-weight="700" fill="#13795E">STAGE 3 &amp; PRESETS · V3-M5 (FIG. 2A/B)</text>
-      <text x="382.00" y="134.50" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#12161F">Dual-Field Alignment &amp; Presets</text>
-      <text x="382.00" y="147.50" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.2" fill="#3B4759">Global GRPO × Pocket QM-DPO (3 gates)</text>
-      <text x="382.00" y="159.20" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.8" fill="#5A6678">1 ckpt → 3+1 (G1) · 5+1 · 8+2 · PSG-8+2</text>
+      <circle cx="364.00" cy="148.00" r="3.2" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.1"/>
+      <line class="arch-leader" x1="370.50" y1="148.00" x2="460.00" y2="148.00" stroke="#0F766E" stroke-opacity="0.72" stroke-width="1.15"/>
+      <rect class="arch-lbl-bar" x="466.00" y="129.00" width="3.0" height="40.0" rx="1.5" fill="#0F766E"/>
+      <text class="arch-lbl-name" x="478.00" y="145.00" font-family="Inter, Arial, Helvetica, sans-serif" font-size="14.2" font-weight="700" fill="#0F1D36">Stage 3 · V3-M5</text>
+      <rect class="arch-tag-pill" x="478.00" y="152.50" width="110.4" height="18.0" rx="9.0" fill="#E2F6F0" stroke="#6CC2B0" stroke-width="0.85"/>
+      <text class="arch-tag-txt" x="533.2" y="164.50" text-anchor="middle" font-family="Inter, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" fill="#0F766E">Single weights</text>
     </g>
   </g>
   <g id="leg:arch-exp-en">
-    <line x1="16.00" y1="420.00" x2="744.00" y2="420.00" stroke="#D6E2F0" stroke-width="0.65"/>
-    <text x="16.00" y="436.00" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.0" fill="#4B5565">Vertical stack shows modular layers inside one checkpoint; click any layer or tab for attribution &amp; evidence.</text>
+    <line x1="18.00" y1="456.00" x2="742.00" y2="456.00" stroke="#D6E2F0" stroke-width="0.7"/>
+    <rect x="18" y="466.5" width="16" height="5" rx="2.5" fill="#1D5A9E"/><text x="39" y="472" font-family="Inter, Arial, Helvetica, sans-serif" font-size="8.3" fill="#3B4A60">GRPO · every step</text>    <rect x="128" y="466.5" width="16" height="5" rx="2" fill="#FEF3C7" stroke="#B45D04" stroke-width="1.0" stroke-dasharray="2.5 1.5"/><text x="149" y="472" font-family="Inter, Arial, Helvetica, sans-serif" font-size="8.3" fill="#3B4A60">QM-DPO · conditional</text>    <rect x="256" y="464.5" width="9" height="9" rx="2" fill="#0F766E"/><text x="270" y="472" font-family="Inter, Arial, Helvetica, sans-serif" font-size="8.3" fill="#3B4A60">Single weights (V3-M5)</text><text x="742" y="472" text-anchor="end" font-family="Inter, Arial, Helvetica, sans-serif" font-size="8.1" fill="#64748B">Schematic · Inference presets on Page 11</text>
   </g>
 </svg>

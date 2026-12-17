@@ -1,152 +1,176 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" id="arch-topology-svg" width="183.00mm" height="107.87mm" viewBox="0 0 760 448">
-  <rect x="0" y="0" width="760" height="448" fill="#FFFFFF"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="183.00mm" height="107.87mm" viewBox="0 0 760.0000 448.00">
+  <rect x="0" y="0" width="760.0000" height="448.00" fill="#FFFFFF"/>
   <defs>
-    <marker id="arr-b-en" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1D5A9E"/>
-    </marker>
-    <marker id="arr-s-en" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#475569"/>
-    </marker>
-    <marker id="arr-a-en" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#B45D04"/>
-    </marker>
-    <marker id="arr-g-en" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#13795E"/>
-    </marker>
+    <marker id="arr-b-en" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1D5A9E"/></marker>
+    <marker id="arr-s-en" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#475569"/></marker>
+    <marker id="arr-a-en" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#B45D04"/></marker>
+    <marker id="arr-g-en" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#13795E"/></marker>
+    <marker id="arr-i-en" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#3949AB"/></marker>
   </defs>
 
   <g id="hdr:arch-topo-en">
-    <text x="16.00" y="23.00" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.4" font-weight="700" fill="#16263D">LigandChorus V3-M5 Neural Network Topology &amp; Three-Stage Decoupled Training</text>
+    <text x="16.00" y="23.00" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.2" font-weight="700" fill="#16263D">LigandChorus V3-M5 Forward Computation Topology &amp; Training Scope by Stage</text>
     <line x1="16.00" y1="32.00" x2="744.00" y2="32.00" stroke="#D6E2F0" stroke-width="0.85"/>
   </g>
 
   <!-- 1. ZONES -->
   <g id="zones:topo-en">
-    <rect x="14" y="42" width="118" height="278" rx="8" fill="#F6F8FB" stroke="none"/>
-    <text x="22" y="58" font-family="Consolas, Menlo, Monaco, monospace" font-size="8.8" font-weight="700" fill="#475569">INPUTS</text>
+    <rect x="14" y="42" width="110" height="278" rx="8" fill="#F6F8FB" stroke="none"/>
+    <text x="20" y="57" font-family="Consolas, Menlo, Monaco, monospace" font-size="8.6" font-weight="700" fill="#475569">INPUTS</text>
 
-    <rect x="146" y="42" width="238" height="278" rx="8" fill="#F8FAFD" stroke="none"/>
-    <text x="154" y="58" font-family="Consolas, Menlo, Monaco, monospace" font-size="8.8" font-weight="700" fill="#1D5A9E">THREE FEATURE BRANCHES</text>
+    <rect x="134" y="42" width="248" height="278" rx="8" fill="#F8FAFD" stroke="none"/>
+    <text x="142" y="57" font-family="Consolas, Menlo, Monaco, monospace" font-size="8.6" font-weight="700" fill="#1D5A9E">ENCODING &amp; SEQUENTIAL FUSION</text>
 
-    <rect x="424" y="42" width="156" height="278" rx="8" fill="#F4F8FF" stroke="none"/>
-    <text x="432" y="58" font-family="Consolas, Menlo, Monaco, monospace" font-size="8.8" font-weight="700" fill="#1D5A9E">PARALLEL CORE</text>
+    <rect x="418" y="42" width="166" height="278" rx="8" fill="#F4F8FF" stroke="none"/>
+    <text x="426" y="57" font-family="Consolas, Menlo, Monaco, monospace" font-size="8.6" font-weight="700" fill="#1D5A9E">PARALLEL DECODER CORE</text>
 
-    <rect x="594" y="42" width="152" height="278" rx="8" fill="#F2FBF7" stroke="none"/>
-    <text x="602" y="58" font-family="Consolas, Menlo, Monaco, monospace" font-size="8.8" font-weight="700" fill="#13795E">INFERENCE PRESETS</text>
+    <rect x="596" y="42" width="150" height="278" rx="8" fill="#EEF2FF" stroke="none"/>
+    <text x="604" y="57" font-family="Consolas, Menlo, Monaco, monospace" font-size="8.6" font-weight="700" fill="#3949AB">POST-CKPT · INFERENCE</text>
 
     <rect x="14" y="332" width="732" height="104" rx="8" fill="#F7F8FB" stroke="none"/>
-    <text x="24" y="349" font-family="Consolas, Menlo, Monaco, monospace" font-size="8.8" font-weight="700" fill="#16263D">THREE-STAGE DECOUPLED TRAINING (MODULAR ISOLATION &amp; ANTI-DRIFT)</text>
+    <text x="24" y="349" font-family="Consolas, Menlo, Monaco, monospace" font-size="8.6" font-weight="700" fill="#16263D">TRAINING SCOPE BY STAGE (OFFLINE PARAMETER UPDATES, NOT RUNTIME LOSS INPUTS)</text>
   </g>
 
-  <!-- 2. ORTHOGONAL CONNECTORS -->
+  <!-- 2. ORTHOGONAL CONNECTORS (10 edges tagged cleanly in build script!) -->
   <g id="arrows:topo-en">
-    <path d="M 124 106 L 155 106" fill="none" stroke="#475569" stroke-width="1.3" marker-end="url(#arr-s-en)"/>
-    <path d="M 124 128 L 138 128 L 138 188 L 155 188" fill="none" stroke="#1D5A9E" stroke-width="1.3" marker-end="url(#arr-b-en)"/>
-    <path d="M 124 264 L 155 264" fill="none" stroke="#B45D04" stroke-width="1.35" marker-end="url(#arr-a-en)"/>
-    <path d="M 374 106 L 404 106 L 404 175" fill="none" stroke="#475569" stroke-width="1.3" marker-end="url(#arr-s-en)"/>
-    <path d="M 374 188 L 391 188" fill="none" stroke="#1D5A9E" stroke-width="1.3" marker-end="url(#arr-b-en)"/>
-    <path d="M 374 264 L 404 264 L 404 201" fill="none" stroke="#B45D04" stroke-width="1.35" marker-end="url(#arr-a-en)"/>
-    <path d="M 417 188 L 434 188" fill="none" stroke="#1D5A9E" stroke-width="1.45" marker-end="url(#arr-b-en)"/>
-    <path d="M 570 188 L 603 188" fill="none" stroke="#13795E" stroke-width="1.45" marker-end="url(#arr-g-en)"/>
-    <path d="M 244 391 L 266 391" fill="none" stroke="#1D5A9E" stroke-width="1.3" marker-end="url(#arr-b-en)"/>
-    <path d="M 490 391 L 512 391" fill="none" stroke="#B45D04" stroke-width="1.3" marker-end="url(#arr-a-en)"/>
+    <!-- 1. e_bb_enc -->
+    <path d="M 116 106 L 142 106" fill="none" stroke="#475569" stroke-width="1.25" marker-end="url(#arr-s-en)"/>
+    <!-- 2. e_bb_vcb -->
+    <path d="M 116 132 L 128 132 L 128 268 L 142 268" fill="none" stroke="#1D5A9E" stroke-width="1.25" marker-end="url(#arr-b-en)"/>
+    <!-- 3. e_lig_shell -->
+    <path d="M 116 206 L 142 206" fill="none" stroke="#B45D04" stroke-width="1.3" marker-end="url(#arr-a-en)"/>
+    <!-- 4. e_enc_sum: 192d proj splits into ShellAdapter AND ⊕1 -->
+    <path d="M 372 106 L 398 106 L 398 158" fill="none" stroke="#475569" stroke-width="1.25" marker-end="url(#arr-s-en)"/>
+    <!-- 5. e_vcb_sum: 36d VCB feeds into ⊕2 at decoder entry -->
+    <path d="M 372 270 L 398 270 L 398 228" fill="none" stroke="#1D5A9E" stroke-width="1.25" marker-end="url(#arr-b-en)"/>
+    <!-- 6. e_shell_sum: ShellAdapter residual merges at ⊕1 -->
+    <path d="M 372 198 L 398 198 L 398 182" fill="none" stroke="#B45D04" stroke-width="1.3" marker-end="url(#arr-a-en)"/>
+    <!-- 7. e_sum_core: ⊕1 -> ⊕2 -> Decoder -->
+    <path d="M 398 180 L 398 206 M 408 216 L 426 216" fill="none" stroke="#1D5A9E" stroke-width="1.4" marker-end="url(#arr-b-en)"/>
+    <!-- 8. e_core_inf: Decoder -> Saved Weight -> Inference Presets -->
+    <path d="M 576 188 L 604 188" fill="none" stroke="#3949AB" stroke-width="1.4" marker-end="url(#arr-i-en)"/>
+    <!-- 9. e_tr1_tr2 -->
+    <path d="M 244 391 L 266 391" fill="none" stroke="#1D5A9E" stroke-width="1.25" marker-end="url(#arr-b-en)"/>
+    <!-- 10. e_tr2_tr3 -->
+    <path d="M 490 391 L 512 391" fill="none" stroke="#B45D04" stroke-width="1.25" marker-end="url(#arr-a-en)"/>
   </g>
 
-  <!-- 3. INTERACTIVE MODULE NODES -->
-  <g class="arch-part" data-mod="base" tabindex="0" role="button" aria-label="Inputs">
-    <rect x="22" y="70" width="102" height="94" rx="7" fill="#FFFFFF" stroke="#64748B" stroke-width="1.15"/>
-    <text x="73" y="88" text-anchor="middle" font-family="Consolas, Menlo, Monaco, monospace" font-size="8.8" font-weight="700" fill="#475569">BACKBONE</text>
-    <text x="73" y="108" text-anchor="middle" font-family="Consolas, Menlo, Monaco, monospace" font-size="9.8" font-weight="700" fill="#12161F">X [L, 4, 3]</text>
-    <text x="73" y="125" text-anchor="middle" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.8" fill="#4B5565">Fixed N,Cα,C,O</text>
-    <text x="73" y="142" text-anchor="middle" font-family="Consolas, Menlo, Monaco, monospace" font-size="8.8" fill="#1D5A9E">S_t (+ Lock F)</text>
-    <text x="73" y="156" text-anchor="middle" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.8" fill="#64748B">Opt. 1–3%</text>
-  </g>
-  <g class="arch-part" data-mod="s2" tabindex="0" role="button" aria-label="Ligands">
-    <rect x="22" y="216" width="102" height="92" rx="7" fill="#FFFFFF" stroke="#B45D04" stroke-width="1.2"/>
-    <text x="73" y="235" text-anchor="middle" font-family="Consolas, Menlo, Monaco, monospace" font-size="8.8" font-weight="700" fill="#B45D04">LIGANDS</text>
-    <text x="73" y="255" text-anchor="middle" font-family="Consolas, Menlo, Monaco, monospace" font-size="9.4" font-weight="700" fill="#12161F">Y, Y_t [25+48]</text>
-    <text x="73" y="274" text-anchor="middle" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.8" fill="#4B5565">Zn²⁺ · Cofactor</text>
-    <text x="73" y="292" text-anchor="middle" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.8" fill="#4B5565">2nd Substrate</text>
-  </g>
+  <!-- Auxiliary non-edge feed from 192d projection into ShellAdapter + independent t_emb feed -->
+  <path d="M 340 144 L 340 162" fill="none" stroke="#64748B" stroke-width="1.1" stroke-dasharray="3 2" marker-end="url(#arr-s-en)"/>
+  <rect x="442" y="64" width="118" height="22" rx="4" fill="#EEF4FF" stroke="#1D5A9E" stroke-width="0.9"/>
+  <text x="501" y="78" text-anchor="middle" font-family="Consolas, Menlo, Monaco, monospace" font-size="8.2" font-weight="700" fill="#1D5A9E">t_emb (direct to decoder)</text>
+  <line x1="501" y1="86" x2="501" y2="96" stroke="#1D5A9E" stroke-width="1.15" marker-end="url(#arr-b-en)"/>
 
-  <g class="arch-part" data-mod="base" tabindex="0" role="button" aria-label="Official LigandMPNN Frozen Encoder">
-    <rect x="157" y="68" width="217" height="76" rx="8" fill="#FFFFFF" stroke="#475569" stroke-width="1.25" stroke-dasharray="4 3"/>
-    <text x="167" y="85" font-family="Consolas, Menlo, Monaco, monospace" font-size="8.8" font-weight="700" fill="#475569">EXISTING · FROZEN (0 TRAIN)</text>
-    <text x="167" y="103" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.6" font-weight="700" fill="#12161F">Official LigandMPNN (128d)</text>
-    <text x="167" y="119" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.8" fill="#3B4759">GNN×3 + LigAttn (ctx=25) → 192d</text>
-    <text x="167" y="134" font-family="Consolas, Menlo, Monaco, monospace" font-size="8.8" fill="#64748B">torch.equal locked · encode once</text>
-  </g>
+  <!-- Two Sequential Fusion Symbols ⊕1 (ShellAdapter) and ⊕2 (VCB) -->
+  <circle cx="398" cy="170" r="10" fill="#FFFBEB" stroke="#B45D04" stroke-width="1.35"/>
+  <path d="M 394 170 H 402 M 398 166 V 174" stroke="#B45D04" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="398" cy="216" r="10" fill="#FFFFFF" stroke="#1D5A9E" stroke-width="1.35"/>
+  <path d="M 394 216 H 402 M 398 212 V 220" stroke="#1D5A9E" stroke-width="1.6" stroke-linecap="round"/>
 
-  <g class="arch-part" data-mod="s1" tabindex="0" role="button" aria-label="36d Virtual C-beta Branch">
-    <rect x="157" y="156" width="217" height="60" rx="8" fill="#FFFFFF" stroke="#1D5A9E" stroke-width="1.2"/>
-    <text x="167" y="173" font-family="Consolas, Menlo, Monaco, monospace" font-size="8.8" font-weight="700" fill="#1D5A9E">STAGE 1 · GEOMETRY</text>
-    <text x="167" y="191" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.4" font-weight="700" fill="#12161F">36d Virtual Cβ (VCB) + t_emb</text>
-    <text x="167" y="206" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.8" fill="#4B5565">Zero-init gated side-chain &amp; time</text>
+  <!-- 3. INTERACTIVE MODULE NODES (10 nodes) -->
+  <g class="arch-part" data-mod="base" tabindex="0" role="button" aria-label="Backbone Input">
+    <rect x="20" y="68" width="96" height="90" rx="7" fill="#FFFFFF" stroke="#64748B" stroke-width="1.15"/>
+    <text x="68" y="85" text-anchor="middle" font-family="Consolas, Menlo, Monaco, monospace" font-size="8.4" font-weight="700" fill="#475569">BACKBONE</text>
+    <text x="68" y="104" text-anchor="middle" font-family="Consolas, Menlo, Monaco, monospace" font-size="9.4" font-weight="700" fill="#12161F">X [L, 4, 3]</text>
+    <text x="68" y="120" text-anchor="middle" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.4" fill="#4B5565">Fixed N,Cα,C,O</text>
+    <text x="68" y="136" text-anchor="middle" font-family="Consolas, Menlo, Monaco, monospace" font-size="8.4" fill="#1D5A9E">S_t (+ Opt. F)</text>
+    <text x="68" y="150" text-anchor="middle" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.2" fill="#64748B">Input-defined</text>
+  </g>
+  <g class="arch-part" data-mod="s2" tabindex="0" role="button" aria-label="Ligands Input">
+    <rect x="20" y="172" width="96" height="106" rx="7" fill="#FFFFFF" stroke="#B45D04" stroke-width="1.2"/>
+    <text x="68" y="190" text-anchor="middle" font-family="Consolas, Menlo, Monaco, monospace" font-size="8.4" font-weight="700" fill="#B45D04">LIGANDS</text>
+    <text x="68" y="208" text-anchor="middle" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.4" font-weight="700" fill="#12161F">Encoder ≤25</text>
+    <text x="68" y="224" text-anchor="middle" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.4" font-weight="700" fill="#B45D04">Adapter ≤48</text>
+    <text x="68" y="242" text-anchor="middle" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.0" fill="#4B5565">Per-res cap (overlap)</text>
+    <text x="68" y="258" text-anchor="middle" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.0" fill="#4B5565">Metal·Cofactor·Sub</text>
   </g>
 
-  <g class="arch-part arch-part-active" data-mod="s2" tabindex="0" role="button" aria-label="306K Concentric Catalytic Shell Adapter">
-    <rect x="157" y="226" width="217" height="82" rx="8" fill="#FFFBF2" stroke="#B45D04" stroke-width="1.65"/>
-    <text x="167" y="243" font-family="Consolas, Menlo, Monaco, monospace" font-size="8.8" font-weight="700" fill="#B45D04">STAGE 2 · FOCAL (+306K / 7.1%)</text>
-    <text x="167" y="261" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.6" font-weight="700" fill="#12161F">Concentric ShellAdapter</text>
-    <text x="167" y="278" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.8" fill="#3B4759">4-Head Cross-Attn · ctx limit 48</text>
-    <text x="167" y="295" font-family="Consolas, Menlo, Monaco, monospace" font-size="8.8" font-weight="700" fill="#B45D04">Outer Δh_V≡0 · |gate| 0→0.022</text>
+  <!-- Node 3: Official 128d Frozen Encoder + Explicit 192d Projection Divider -->
+  <g class="arch-part" data-mod="base" tabindex="0" role="button" aria-label="Official LigandMPNN Frozen Encoder and 192d Projection">
+    <rect x="144" y="66" width="228" height="78" rx="8" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+    <!-- Inner Frozen Border strictly around Official 128d Encoder -->
+    <rect x="150" y="72" width="144" height="66" rx="5.5" fill="#F8FAFC" stroke="#475569" stroke-width="1.15" stroke-dasharray="3.5 2.5"/>
+    <text x="157" y="86" font-family="Consolas, Menlo, Monaco, monospace" font-size="8.0" font-weight="700" fill="#475569">🔒 OFFICIAL ENC (FROZEN)</text>
+    <text x="157" y="102" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.6" font-weight="700" fill="#12161F">LigandMPNN 128d</text>
+    <text x="157" y="117" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.2" fill="#3B4759">GNN×3 · ctx ≤ 25</text>
+    <text x="157" y="131" font-family="Consolas, Menlo, Monaco, monospace" font-size="7.8" fill="#64748B">torch.equal locked</text>
+    <!-- Explicit Trainable 192d Projection Box -->
+    <rect x="300" y="72" width="66" height="66" rx="5.5" fill="#EEF4FF" stroke="#1D5A9E" stroke-width="1.0"/>
+    <text x="333" y="92" text-anchor="middle" font-family="Consolas, Menlo, Monaco, monospace" font-size="8.0" font-weight="700" fill="#1D5A9E">192d Proj</text>
+    <text x="333" y="107" text-anchor="middle" font-family="Consolas, Menlo, Monaco, monospace" font-size="7.6" fill="#3B4759">enc_v_proj</text>
+    <text x="333" y="120" text-anchor="middle" font-family="Consolas, Menlo, Monaco, monospace" font-size="7.6" fill="#3B4759">enc_e_proj</text>
+    <text x="333" y="133" text-anchor="middle" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="7.4" fill="#1D5A9E">Trainable</text>
   </g>
 
-  <circle cx="404" cy="188" r="12" fill="#FFFFFF" stroke="#1D5A9E" stroke-width="1.45"/>
-  <path d="M 399 188 L 409 188 M 404 183 L 404 193" fill="none" stroke="#1D5A9E" stroke-width="1.9" stroke-linecap="round"/>
+  <!-- Node 4 (moved below ShellAdapter visually for sequential flow, but keep DOM order matching TOPO_NODE_ORDER!) -->
+  <!-- Wait: TOPO_NODE_ORDER is [inputs-backbone, inputs-ligands, frozen-encoder, geometry-branch, shell-adapter, parallel-core, inference-presets, training-stage1, training-stage2, training-stage3]! -->
+  <g class="arch-part" data-mod="s1" tabindex="0" role="button" aria-label="36d Virtual C-beta Geometry Branch">
+    <rect x="144" y="244" width="228" height="62" rx="8" fill="#FFFFFF" stroke="#1D5A9E" stroke-width="1.2"/>
+    <text x="154" y="261" font-family="Consolas, Menlo, Monaco, monospace" font-size="8.4" font-weight="700" fill="#1D5A9E">STAGE 1 · VCB GEOMETRY ONLY</text>
+    <text x="154" y="278" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.0" font-weight="700" fill="#12161F">36d Virtual Cβ (VCB) Features</text>
+    <text x="154" y="294" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.2" fill="#4B5565">Own vcb_gate · backbone geom (not full sidechain)</text>
+  </g>
 
+  <!-- Node 5: ShellAdapter receives 192d projected node features + ctx<=48, writes shell residuals into ⊕1 -->
+  <g class="arch-part" data-mod="s2" tabindex="0" role="button" aria-label="306K Concentric Catalytic Shell Adapter">
+    <rect x="144" y="160" width="228" height="74" rx="8" fill="#FFFBF2" stroke="#B45D04" stroke-width="1.5"/>
+    <text x="154" y="176" font-family="Consolas, Menlo, Monaco, monospace" font-size="8.4" font-weight="700" fill="#B45D04">STAGE 2 · +306K (7.12% OF DEC+AD)</text>
+    <text x="154" y="193" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.2" font-weight="700" fill="#12161F">Concentric ShellAdapter</text>
+    <text x="154" y="208" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.2" fill="#3B4759">Takes 192d proj · 4-head cross-attn (ctx≤48)</text>
+    <text x="154" y="223" font-family="Consolas, Menlo, Monaco, monospace" font-size="8.1" font-weight="700" fill="#B45D04">Shell-only residual · outer direct Δ=0 · ch-gate</text>
+  </g>
+
+  <!-- Node 6: 6-Layer Parallel Decoder Core + Saved Checkpoint Output -->
   <g class="arch-part" data-mod="s1" tabindex="0" role="button" aria-label="192d x 6L Parallel Graph Decoder">
-    <rect x="436" y="74" width="134" height="232" rx="8" fill="#FFFFFF" stroke="#1D5A9E" stroke-width="1.45"/>
-    <text x="503" y="95" text-anchor="middle" font-family="Consolas, Menlo, Monaco, monospace" font-size="8.8" font-weight="700" fill="#1D5A9E">STAGE 1 · 3.99M</text>
-    <text x="503" y="114" text-anchor="middle" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.8" font-weight="700" fill="#12161F">Bidirectional</text>
-    <text x="503" y="130" text-anchor="middle" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.8" font-weight="700" fill="#1D5A9E">Decoder (192d×6L)</text>
-    <rect x="448" y="143" width="110" height="19" rx="4" fill="#EEF4FF" stroke="#9BB9EC" stroke-width="0.75"/>
-    <text x="503" y="156" text-anchor="middle" font-family="Consolas, Menlo, Monaco, monospace" font-size="8.8" fill="#1D5A9E">L1–2 + Edge Upd</text>
-    <rect x="448" y="168" width="110" height="19" rx="4" fill="#EEF4FF" stroke="#9BB9EC" stroke-width="0.75"/>
-    <text x="503" y="181" text-anchor="middle" font-family="Consolas, Menlo, Monaco, monospace" font-size="8.8" fill="#1D5A9E">L3–4 + Edge Upd</text>
-    <rect x="448" y="193" width="110" height="19" rx="4" fill="#EEF4FF" stroke="#9BB9EC" stroke-width="0.75"/>
-    <text x="503" y="206" text-anchor="middle" font-family="Consolas, Menlo, Monaco, monospace" font-size="8.8" fill="#1D5A9E">L5–6 + Edge Upd</text>
-    <line x1="448" y1="224" x2="558" y2="224" stroke="#D6E2F0" stroke-width="0.8"/>
-    <text x="503" y="243" text-anchor="middle" font-family="Consolas, Menlo, Monaco, monospace" font-size="9.4" font-weight="700" fill="#12161F">W_out → 20 AA</text>
-    <text x="503" y="261" text-anchor="middle" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.8" fill="#4B5565">Fixed-round logits</text>
-    <text x="503" y="277" text-anchor="middle" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.8" fill="#4B5565">Inpainting lock F</text>
-    <text x="503" y="294" text-anchor="middle" font-family="Consolas, Menlo, Monaco, monospace" font-size="8.8" font-weight="700" fill="#13795E">Zero-retrain switch</text>
+    <rect x="428" y="98" width="148" height="210" rx="8" fill="#FFFFFF" stroke="#1D5A9E" stroke-width="1.4"/>
+    <text x="502" y="116" text-anchor="middle" font-family="Consolas, Menlo, Monaco, monospace" font-size="8.4" font-weight="700" fill="#1D5A9E">DECODER · 3.99M</text>
+    <text x="502" y="134" text-anchor="middle" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.4" font-weight="700" fill="#12161F">192d × 6L Decoder</text>
+    <rect x="440" y="146" width="124" height="36" rx="5" fill="#EEF4FF" stroke="#9BB9EC" stroke-width="0.85"/>
+    <text x="502" y="161" text-anchor="middle" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.6" font-weight="700" fill="#1D5A9E">6 Layers · Inter-Layer</text>
+    <text x="502" y="175" text-anchor="middle" font-family="Consolas, Menlo, Monaco, monospace" font-size="8.0" fill="#3B4759">Edge updates btw layers</text>
+    <line x1="440" y1="194" x2="564" y2="194" stroke="#D6E2F0" stroke-width="0.8"/>
+    <text x="502" y="212" text-anchor="middle" font-family="Consolas, Menlo, Monaco, monospace" font-size="9.2" font-weight="700" fill="#12161F">W_out → 20 AA</text>
+    <text x="502" y="229" text-anchor="middle" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.4" fill="#4B5565">Parallel site logits</text>
+    <rect x="440" y="246" width="124" height="48" rx="5" fill="#ECFDF5" stroke="#13795E" stroke-width="1.05"/>
+    <text x="502" y="263" text-anchor="middle" font-family="Consolas, Menlo, Monaco, monospace" font-size="8.2" font-weight="700" fill="#065B4C">SAVED V3-M5 CKPT</text>
+    <text x="502" y="278" text-anchor="middle" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.0" fill="#1E293B">Frozen at inference</text>
   </g>
 
-  <g class="arch-part" data-mod="inf" tabindex="0" role="button" aria-label="Optional Inference Presets">
-    <rect x="605" y="74" width="132" height="232" rx="8" fill="#FFFFFF" stroke="#13795E" stroke-width="1.35"/>
-    <text x="671" y="95" text-anchor="middle" font-family="Consolas, Menlo, Monaco, monospace" font-size="8.8" font-weight="700" fill="#13795E">V3-M5 CKPT</text>
-    <rect x="615" y="104" width="112" height="40" rx="5" fill="#EBF2FF" stroke="#1D5AE8" stroke-width="1.1"/>
-    <text x="671" y="121" text-anchor="middle" font-family="Consolas, Menlo, Monaco, monospace" font-size="9.6" font-weight="700" fill="#1D5AE8">3+1 (Gate G1)</text>
-    <text x="671" y="136" text-anchor="middle" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.8" fill="#3B4759">G1 eval · fast</text>
-    <rect x="615" y="152" width="112" height="32" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.85"/>
-    <text x="671" y="172" text-anchor="middle" font-family="Consolas, Menlo, Monaco, monospace" font-size="9.4" font-weight="700" fill="#334155">5+1 · Balanced</text>
-    <rect x="615" y="192" width="112" height="32" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.85"/>
-    <text x="671" y="212" text-anchor="middle" font-family="Consolas, Menlo, Monaco, monospace" font-size="9.4" font-weight="700" fill="#334155">8+2 · Precision</text>
-    <rect x="615" y="232" width="112" height="44" rx="5" fill="#ECFDF5" stroke="#13795E" stroke-width="0.95"/>
-    <text x="671" y="250" text-anchor="middle" font-family="Consolas, Menlo, Monaco, monospace" font-size="9.4" font-weight="700" fill="#13795E">PSG-8+2</text>
-    <text x="671" y="266" text-anchor="middle" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.8" fill="#13795E">7Å NMS · remask</text>
-    <text x="671" y="295" text-anchor="middle" font-family="Consolas, Menlo, Monaco, monospace" font-size="8.8" fill="#4B5565">Timing in Results</text>
+  <!-- Node 7: Downstream Inference Presets (Strictly AFTER Saved Weight!) -->
+  <g class="arch-part" data-mod="inf" tabindex="0" role="button" aria-label="Inference Presets on Fixed Checkpoint">
+    <rect x="606" y="74" width="132" height="234" rx="8" fill="#FFFFFF" stroke="#3949AB" stroke-width="1.35"/>
+    <text x="672" y="94" text-anchor="middle" font-family="Consolas, Menlo, Monaco, monospace" font-size="8.4" font-weight="700" fill="#3949AB">INFERENCE (FIXED)</text>
+    <rect x="616" y="104" width="112" height="40" rx="5" fill="#EEF2FF" stroke="#3949AB" stroke-width="1.1"/>
+    <text x="672" y="121" text-anchor="middle" font-family="Consolas, Menlo, Monaco, monospace" font-size="9.4" font-weight="700" fill="#283593">3+1 (Gate G1)</text>
+    <text x="672" y="136" text-anchor="middle" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.4" fill="#3B4759">3 decode + 1 refine</text>
+    <rect x="616" y="152" width="112" height="32" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.85"/>
+    <text x="672" y="172" text-anchor="middle" font-family="Consolas, Menlo, Monaco, monospace" font-size="9.2" font-weight="700" fill="#334155">5+1 · Balanced</text>
+    <rect x="616" y="192" width="112" height="32" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.85"/>
+    <text x="672" y="212" text-anchor="middle" font-family="Consolas, Menlo, Monaco, monospace" font-size="9.2" font-weight="700" fill="#334155">8+2 · Precision</text>
+    <rect x="616" y="232" width="112" height="44" rx="5" fill="#ECFDF5" stroke="#13795E" stroke-width="0.95"/>
+    <text x="672" y="250" text-anchor="middle" font-family="Consolas, Menlo, Monaco, monospace" font-size="9.2" font-weight="700" fill="#13795E">PSG-8+2</text>
+    <text x="672" y="266" text-anchor="middle" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.4" fill="#13795E">7Å spatial · remask</text>
+    <text x="672" y="296" text-anchor="middle" font-family="Consolas, Menlo, Monaco, monospace" font-size="8.3" fill="#4B5565">Timing on Page 15</text>
   </g>
 
-  <!-- Bottom 3-Stage Decoupled Training Strip -->
-  <g class="arch-part" data-mod="s1" tabindex="0" role="button" aria-label="Stage 1 Training">
+  <!-- Bottom 3-Stage Training Scope Strip (Nodes 8, 9, 10) -->
+  <g class="arch-part" data-mod="s1" tabindex="0" role="button" aria-label="Stage 1 Training Scope">
     <rect x="24" y="358" width="220" height="68" rx="7" fill="#FFFFFF" stroke="#1D5A9E" stroke-width="1.15"/>
-    <text x="34" y="376" font-family="Consolas, Menlo, Monaco, monospace" font-size="8.8" font-weight="700" fill="#1D5A9E">STAGE 1 · NON-ENZYME BASE</text>
-    <text x="34" y="395" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.8" font-weight="700" fill="#12161F">48,485 Plan A Non-Enzymes</text>
-    <text x="34" y="413" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.8" fill="#4B5565">Freeze encoder → Train decoder</text>
+    <text x="34" y="376" font-family="Consolas, Menlo, Monaco, monospace" font-size="8.4" font-weight="700" fill="#1D5A9E">STAGE 1 · NON-ENZYME BASE</text>
+    <text x="34" y="395" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="700" fill="#12161F">48,485 Plan A Non-Enzymes</text>
+    <text x="34" y="413" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.4" fill="#4B5565">Encoder frozen · train decoder &amp; VCB</text>
   </g>
-  <g class="arch-part" data-mod="s2" tabindex="0" role="button" aria-label="Stage 2 Training">
-    <rect x="268" y="358" width="222" height="68" rx="7" fill="#FFFBF2" stroke="#B45D04" stroke-width="1.3"/>
-    <text x="278" y="376" font-family="Consolas, Menlo, Monaco, monospace" font-size="8.8" font-weight="700" fill="#B45D04">STAGE 2 · SHELL SPECIALIZATION</text>
-    <text x="278" y="395" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.8" font-weight="700" fill="#12161F">Freeze S1 → Train 306K Shell</text>
-    <text x="278" y="413" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.8" fill="#4B5565">Zero-init · Outer Δh_V≡0 · ctx=48</text>
+  <g class="arch-part" data-mod="s2" tabindex="0" role="button" aria-label="Stage 2 Training Scope">
+    <rect x="268" y="358" width="222" height="68" rx="7" fill="#FFFBF2" stroke="#B45D04" stroke-width="1.25"/>
+    <text x="278" y="376" font-family="Consolas, Menlo, Monaco, monospace" font-size="8.4" font-weight="700" fill="#B45D04">STAGE 2 · SHELL SPECIALIZATION</text>
+    <text x="278" y="395" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="700" fill="#12161F">Encoder Frozen · Joint Dec &amp; Adapter</text>
+    <text x="278" y="413" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.4" fill="#4B5565">306K (7.12% dec+ad) · ref-copy KL anchor</text>
   </g>
-  <g class="arch-part" data-mod="s3" tabindex="0" role="button" aria-label="Stage 3 M5 Training">
-    <rect x="514" y="358" width="222" height="68" rx="7" fill="#FFFFFF" stroke="#13795E" stroke-width="1.2"/>
-    <text x="524" y="376" font-family="Consolas, Menlo, Monaco, monospace" font-size="8.8" font-weight="700" fill="#13795E">STAGE 3 · V3-M5 ALIGNMENT</text>
-    <text x="524" y="395" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.8" font-weight="700" fill="#12161F">Global GRPO × Pocket QM-DPO</text>
-    <text x="524" y="413" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.8" fill="#4B5565">3 Pareto gates · 20/788 (2.54%)</text>
+  <g class="arch-part" data-mod="s3" tabindex="0" role="button" aria-label="Stage 3 Post-Training Scope">
+    <rect x="514" y="358" width="222" height="68" rx="7" fill="#F2FBF7" stroke="#13795E" stroke-width="1.2"/>
+    <text x="524" y="376" font-family="Consolas, Menlo, Monaco, monospace" font-size="8.4" font-weight="700" fill="#13795E">STAGE 3 · V3-M5 POST-TRAINING</text>
+    <text x="524" y="395" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="700" fill="#12161F">GRPO Every Step + Cond. Even DPO</text>
+    <text x="524" y="413" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.4" fill="#4B5565">800 steps/100 upd · pool multi-lig 20/788</text>
   </g>
 </svg>

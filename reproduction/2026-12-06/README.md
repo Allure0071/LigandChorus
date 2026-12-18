@@ -1,4 +1,16 @@
-# LigandChorus V3-Stage2 (50k) + M5 Pareto-Spatial Co-Train Benchmark (2026-12-06)
+# V3 Stage 2 与 M5 后训练归档 · 2026-12-06
+
+<a id="report-index"></a>
+
+[← LigandChorus 首页](../../README.md) · [文档与归档](../../README.md#docs)
+
+本报告记录 12 月 6 日的跨版本比较。核对仓库首页的 V3-M5 数值时，请看次日的 [EnzBench-Dev 十模型主表](../enzbench_dev/README.md#dev-comparison)。
+
+[摘要](#summary) · [序列结果](#sequence) · [结构结果](#structure) · [快速模式](#fast-mode) · [文件目录](#files)
+
+**原报告**　LigandChorus V3-Stage2 (50k) + M5 Pareto-Spatial Co-Train Benchmark (2026-12-06)
+
+<a id="summary"></a>
 
 ## Executive Summary
 
@@ -26,7 +38,13 @@ Starting from the completed **LigandChorus V3 Stage 2 (50,000 steps)** enzyme-sp
 
 ---
 
+[↑ 返回目录](#report-index)
+
+<a id="comparisons"></a>
+
 ## Complete Cross-Generation Comparison Tables
+
+<a id="sequence"></a>
 
 ### 1. Sequence Recovery, Zero-Memory OOD & Anti-Forgetting (`EnzBench-Dev` & `val_v3`)
 
@@ -43,6 +61,8 @@ Starting from the completed **LigandChorus V3 Stage 2 (50,000 steps)** enzyme-sp
 | `V3-Stage2-M5 (Off-Pol)` | `8+2 (0.22/0.32)` | **`60.00 / 56.72%`** | `54.15%` | `54.66 /` **`56.96%`** | `61.65 / 56.26%` | `74.34%` | **`46.47%`** | `16.18%` | `61.49 / 58.15%` |
 | **`V3-Stage2-M5 (On-Pol)`** | `8+2 (0.22/0.32)` | `57.19 / 56.62%` | `54.12%` | **`56.25`** `/ 56.90%` | **`61.77 / 57.35%`** | **`74.47%`** | `45.67%` | `15.96%` | **`61.56`** `/ 58.14%` |
 
+<a id="structure"></a>
+
 ### 2. Dual-Tier 3D Verification (`109`-Enz Apo `ESMFold` + `14`-Enz True-Holo `Boltz-2`) & Cross-Target Audit
 
 | Model (`8+2`) | **ESMFold (`n=218`)** `scTM` / `scRMSD` / `pktG` / `pktL` | **ESMFold** `pLDDT` / `TM≥.8` / `R≤2` / `P≤2` / `Strict` | **Boltz-2 (`n=28`)** `scTM` / `pktL` / `ipTM` / `Strict` / `Holo` | **Evo4 (`val_v3 25`)** `Vg / Pr / E3 / Th` Win% | **`OrbMol+ALPB`** med `ΔG` (QC · Win%) |
@@ -58,6 +78,8 @@ Starting from the completed **LigandChorus V3 Stage 2 (50,000 steps)** enzyme-sp
 *\* Statistically significant improvement over `V3 Stage 2 (50k)` Base (`p < 0.05`, 10,000-resample paired bootstrap 95% CI strictly excludes 0: `ΔscTM = +0.0038 [+0.0007, +0.0072]`, `ΔscRMSD = -0.1534 Å [-0.3324, -0.0048]`).*  
 *† `Official AR` and `V3 Stage 1 (8+2)` True-Holo `Boltz-2` baselines measured on the exact same 14 WT-foldable `val_v3` panel (`n=28`, `seed=20261205+idx_k`) in [`../v3_two_stage/results/step1_boltz2_bf16_report.json`](../v3_two_stage/results/step1_boltz2_bf16_report.json). Same-card RTX 5090 FP32/BF16 inference speeds for the shared `V3 Stage 2 / V3-Stage2-M5` architecture (`EnzBench-Dev`: BF16 `3+1 130.0 ms / 7.58×`, `5+1 184.6 ms / 5.34×`, `8+2 273.5 ms / 3.61×`; `test140`: BF16 `3+1 81.1 ms / 8.18×`, `5+1 114.1 ms / 5.82×`, `8+2 180.0 ms / 3.69×`) are archived in [`../v3_two_stage/results/v3_test140_speed_report.json`](../v3_two_stage/results/v3_test140_speed_report.json).*
 
+<a id="fast-mode"></a>
+
 ### 3. Fast-Mode (`3+1`) 3D Benchmarks, `test140`, & Independent Diversity-Matched `val128` Calibration
 
 Archived in [`../v3_two_stage/results/v3_m5_3p1_suite_report.json`](../v3_two_stage/results/v3_m5_3p1_suite_report.json) and [`../v3_two_stage/results/v3_m5_calib_boltz2_report.json`](../v3_two_stage/results/v3_m5_calib_boltz2_report.json):
@@ -71,6 +93,10 @@ Archived in [`../v3_two_stage/results/v3_m5_3p1_suite_report.json`](../v3_two_st
 | `V3-M5 On-Policy (8+2, 0.26/0.32)` *(>AR div)* | **`17.59 / 22.63%`** | `68.50 / 61.80%` | **`0.9488* / 2.198* / 1.515 / 1.032 / 65.14%`** | `0.7608 / 3.84 Å / 42.9% / 0.707 / 32.1%` |
 
 ---
+
+[↑ 返回目录](#report-index)
+
+<a id="files"></a>
 
 ## Directory Structure
 

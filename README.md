@@ -2,36 +2,55 @@
 
 给定蛋白质骨架和配体的三维结构，LigandChorus 并行生成候选氨基酸序列，用于酶序列设计。
 
-| 模型 | 进展 | 重点 |
-| --- | --- | --- |
-| **[V3-M5](#v3-m5)** | 已完成评测 | 一次编码，多轮并行解码，兼顾推理速度与口袋设计质量 |
-| **[V4.2 Base](#v42-base)** | 使用 V4.1 数据集重训中 | 分开验证已见家族和新家族，检验模型的泛化能力 |
+**[V4.2 Base 进展](#current)** · **[V3-M5 历史结果](#v3-m5)** · **[文档与归档](#docs)**
 
-## V3-M5
+| 要查什么 | 从这里开始 |
+| --- | --- |
+| 模型名称、历史别名与权重 | [模型版本对照](docs/MODEL_VERSIONS.md) |
+| 数据集划分、公开文件和封存范围 | [V4.1 数据集](reproduction/dataset_v4_1/README.md) |
+| V3-M5 的评测依据 | [EnzBench-Dev 十模型对照表](reproduction/enzbench_dev/README.md#dev-comparison) · [M5 后训练报告](reproduction/2026-12-06/README.md) |
+| 交互式论文主页 | [20 页展示版源码与图件](https://github.com/Allure0071/LigandChorus/tree/showcase/paper-homepage-r2/docs)（独立展示分支，介绍 V3-M5） |
+
+<a id="current"></a>
+<a id="v42-base"></a>
+
+## V4.2 Base 进展
+
+V4.2 Base 沿用 V4.1 Base 的架构和训练策略，使用 **V4.1 数据集**重训，结果待公布。已有的 V4.1 Base 和 V4.1-M5 权重早于 2026-12-18 冻结的数据划分。
+
+| 划分 | 规模 | 组成与用途 |
+| --- | ---: | --- |
+| 训练 | 100,122 条 | 通用结构 62,166 条，酶结构 37,956 条 |
+| 验证 | 343 条 | 已见家族 186 条，新家族 157 条 |
+| 主测试 | 158 条 | General-93 用于常规评测，Blind-65 继续封存 |
+
+Clean-64 和非酶回归面板单独报告。[查看各面板的关系与重叠](reproduction/dataset_v4_1/README.md#panels)
+
+<a id="v3-m5"></a>
+
+## V3-M5 历史结果
 
 V3-M5 冻结 LigandMPNN 编码器，通过并行解码器同时预测多个残基。催化壳层适配器引入活性位点附近的原子信息，M5 后训练再结合进化和量子化学信号。
 
-在历史基准 EnzBench-Dev 上，V3-M5 使用 `v3_m5_warm_8p2` 预设，完成同一批序列设计的速度是自回归 LigandMPNN 的 **3.84 倍**。
+下表来自已退出常规评测的 EnzBench-Dev。V3-M5 使用 `v3_m5_warm_8p2`，各行的统计范围不同。
 
-| 指标 | LigandMPNN | V3-M5 |
-| --- | ---: | ---: |
-| 推理总耗时 ↓ | 149.3 秒 | **38.9 秒** |
-| 平均口袋序列恢复率 ↑ | 56.48% | **56.90%** |
-| 配体归位率（ligC ≤ 3 Å）↑ | 57.26% | **60.48%** |
+| 指标 | 统计范围 | LigandMPNN (AR) | V3-M5 |
+| --- | --- | ---: | ---: |
+| 推理总耗时 ↓ | 141 个结构，每个生成 10 条序列 | 149.3 秒 | 38.9 秒 |
+| 平均口袋序列恢复率 ↑ | 81 个酶 | 56.48% | 56.90% |
+| 配体归位率（ligC ≤ 3 Å）↑ | 62 个酶，124 个回折预测 | 57.26% | 60.48% |
 
-耗时统计覆盖 141 个结构，每个结构生成 10 条序列，使用 RTX 5090。口袋恢复率取 81 个酶的均值，配体归位率来自 62 个酶的 124 个回折预测。
+在 RTX 5090 上，实测耗时比为 **3.84×**。官方 AR 使用 FP32，V3-M5 使用 BF16，精度差异也会影响耗时。上表不能作为 V4.2 Base 的结果。
 
-[架构图](assets/ligandchorus_v3_architecture.png) · [M5 后训练报告](reproduction/2026-12-06/README.md) · [历史评测数据](reproduction/enzbench_dev/README.md)
+<a id="docs"></a>
 
-## V4.2 Base
+## 文档与归档
 
-V4.2 Base 沿用 V4.1 Base 的架构和训练策略，正在使用 2026 年 12 月 18 日冻结的 **V4.1 数据集**重新训练。 两阶段训练集共 100,122 条，包含 62,166 条通用结构记录和 37,956 条酶结构记录。
-
-这次重训将 343 条验证样本分成两组，分别观察模型在已见家族（186 条）和新家族（157 条）上的表现。常规结构评测使用 General-93，Blind-65 继续封存。
-
-已有的 V4.1 Base 和 V4.1-M5 权重早于这次划分。本轮重训结果待公布。
-
-[V4.1 数据划分与下载](reproduction/dataset_v4_1/README.md) · [模型与权重对照](docs/MODEL_VERSIONS.md)
+| 主题 | 内容 |
+| --- | --- |
+| 工程 | [架构图](assets/ligandchorus_v3_architecture.png) · [工程说明](ARCHITECTURE.md) · [推理预设](configs/decoding_presets.json) |
+| 评测 | [历史评测协议](docs/EVALUATION_PROTOCOL.md) · [EnzBench-Dev 报告目录](reproduction/enzbench_dev/README.md) |
+| 旧版资料 | [完整历史表格、输入格式与复现说明（固定快照）](https://github.com/Allure0071/LigandChorus/blob/0a135bd95264861c7ccb3391d7e3693eb37e8e5a/README.md) |
 
 <details>
 <summary>使用 V3-M5 生成序列</summary>
@@ -46,8 +65,4 @@ python -m ligandchorus.infer \
   --output samples.npy --fasta samples.fasta
 ```
 
-[推理预设](configs/decoding_presets.json) · [工程架构](ARCHITECTURE.md)
-
 </details>
-
-[完整历史表格、输入格式与复现说明](https://github.com/Allure0071/LigandChorus/blob/0a135bd95264861c7ccb3391d7e3693eb37e8e5a/README.md)

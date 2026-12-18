@@ -1,4 +1,19 @@
-# EnzBench-Dev (`test_dev_v3`) · 中间态全模态评测集与首轮四模型基准报告
+# EnzBench-Dev 历史评测归档
+
+<a id="report-index"></a>
+
+[← LigandChorus 首页](../../README.md) · [文档与归档](../../README.md#docs)
+
+首页的 V3-M5 数值取自 **[2026-12-07 十模型主表](#dev-comparison)**。本页同时保留早期四模型结果和后续专项分析。不同批次的样本范围与统计口径有区别。
+
+| 查阅目的 | 对应章节 |
+| --- | --- |
+| 看面板构成及沿革 | [样本与分组](#dev-panel) · [现行面板](../dataset_v4_1/README.md#panels) |
+| 核对首页结果 | [统一评测](#dev-unified) · [参考结构审计](#dev-audit) · [十模型主表](#dev-comparison) |
+| 查阅专项分析 | [分层汇总](#dev-judges) · [多样性曲线](#dev-curve) · [指标审计](#dev-metrics) · [Road B-1](#dev-road) |
+| 追溯早期记录 | [首轮四模型](#dev-early) · [当时的诊断与计划](#dev-notes) |
+
+以下保留历史记录，文中“下一步”等表述反映成文时的计划。
 
 > **V4.1 评测更新**　Dev-141（EnzBench-Dev）已退出常规评测。其 81 条酶样本纳入 General-93，非酶回归单独报告。旧面板、脚本、历史分数和隔离记录保留供复核。
 
@@ -10,6 +25,8 @@
 - **首轮四模型评测结果**：[`results/enzbench_dev_v3_scores.json`](results/enzbench_dev_v3_scores.json) · [`results/enzbench_dev_v3_timings.json`](results/enzbench_dev_v3_timings.json)
 
 ---
+
+<a id="dev-panel"></a>
 
 ## 一、数据集定位、构成与使用纪律
 
@@ -35,6 +52,10 @@
   - 对 **外部基线（Official LigandMPNN `≤2022-12-16` 等）**：`81` 酶家族中 `57` 条发布于 `≤2022-12-16`，因此外部基线在全量 `81` 家族上天然享有部分训练记忆红利（作偏严上界参考）；同时单独切出 **`post-LMPNN`（`>2022-12-16`，`12` 家族）** 子切片供零记忆外推观察。
 
 ---
+
+[↑ 返回目录](#report-index)
+
+<a id="dev-early"></a>
 
 ## 二、首轮四模型同口径 L1 正式打榜（`.60` RTX 5090 `GPU 0`）
 
@@ -77,6 +98,10 @@
 
 ---
 
+[↑ 返回目录](#report-index)
+
+<a id="dev-notes"></a>
+
 ## 三、关键诊断结论与下一步方向
 
 1. **V2.3 相比 V2.2 的净收益得到大样本验证**：在无单家族失真的 `81` 酶全模态面板与 `NonEnz-60` 上，V2.3 全面超越 V2.2（`81` 酶口袋 `+0.46 / +0.45 pp`、整链 `+0.46 pp`；`post-LMPNN 12` 酶口袋 **`+6.15 / +3.36 pp`**；`NonEnz-60` 口袋 **`+2.67 / +1.56 pp`**），同时保持 **`16.6×`** 相对官方自回归的推理加速。
@@ -91,10 +116,16 @@
 
 ---
 
+[↑ 返回目录](#report-index)
+
+<a id="dev-unified"></a>
+
 ## 四、2026-12-07 统一 V3.0.0 10 模型全量基准（141 结构序列/金属 + 62 酶 True-Holo `Protenix-Mini-ISM v0.5.0` + 19 点 Pareto 曲线）
 
 - **统一评测脚本**：[`scripts/eval_enzbench_dev_3d.py`](../../scripts/eval_enzbench_dev_3d.py) · [`scripts/eval_external_baselines_dev.py`](../../scripts/eval_external_baselines_dev.py) · [`scripts/eval_pareto_temp_sweep.py`](../../scripts/eval_pareto_temp_sweep.py)
 - **完整结果 JSON 与标准三线表**：[`results/enzbench_dev_unified_protenix_ism_report.json`](results/enzbench_dev_unified_protenix_ism_report.json) · [`results/enzbench_dev_5judge_report.json`](results/enzbench_dev_5judge_report.json) · [`results/enzbench_dev_pareto_temp_sweep.json`](results/enzbench_dev_pareto_temp_sweep.json) · [`TABLES_THREELINE.tex`](TABLES_THREELINE.tex)
+
+<a id="dev-audit"></a>
 
 ### 1. 全息折叠评估器 WT 审计（为什么改用 `Protenix-Mini-ISM v0.5.0`）
 
@@ -108,6 +139,8 @@
 | **`Protenix-Mini-ISM v0.5.0`** *(主力采用)* | ✅ | **`0.8661 / 0.9563`** | **`62/81` (`76.5%`)** | `55/81` | **`36/81` (`44.4%`)** | **`3.3 s`** *(`-e 5`: `6.4 s`)* |
 
 - **反幻觉 / 口袋破坏特异性检验（`10` 酶）**：真实 `WT`（`scTM 0.974 / ligC 0.58 Å / HoloPass 9/10`）→ 仅破坏口袋 `PocketBroken`（保留 `90.6%` 序列同一性，`pktG 3.80 Å / ligC 8.48 Å / HoloPass 1/10`）→ 全链 50% 随机突变 `GlobalMut50`（`scTM 0.150 / HoloPass 0/10`）。
+
+<a id="dev-comparison"></a>
 
 ### 2. 统一 `EnzBench-Dev` 10 模型全量主表（141 结构序列/催化 + 62 酶 True-Holo `Protenix-Mini-ISM -e 5`）
 
@@ -137,6 +170,10 @@
   - **`short_peptide` (`13` 酶)**：`Official AR 23.08%` → **`V3-M5 warm/co 8+2 26.92%` / `3+1 30.77%` (`+7.69 pp`)**
   - **`organic_small_mol` (`14` 酶)**：`Official AR 92.86%`（`HoloPass 85.71%`）vs `V3-M5` `89.29%`（**`HoloPass 89.29–92.86%`**）
 
+[↑ 返回目录](#report-index)
+
+<a id="dev-judges"></a>
+
 ### 3. `EnzBench-Dev` 五模态分层 25 酶 5 大 Evo+QM 裁判（8 模型同口径对比）
 
 - **脚本与完整 JSON**：[`scripts/eval_enzbench_dev_5judge.py`](../../scripts/eval_enzbench_dev_5judge.py) · [`results/enzbench_dev_5judge_report.json`](results/enzbench_dev_5judge_report.json)
@@ -152,12 +189,18 @@
 | **`V3-M5`**（`8+2 · sb=0.00` · `v3_m5_co_8p2`） | `-1.7132` *(`48.0%` / `48.0%`)* | `-2.2107` *(`44.0%`)* | `-1.4020` *(**`52.0%`**)* | `-18.53` *(**`56.0%`**)* | `42/50` · **`52.4%`** / `45.0%` (`-36.45 kcal/mol`) |
 | **`V3-M5`**（**`3+1`** `· sb=0.00` · `v3_m5_strict_3p1`） | `-1.7171` *(`48.0%` / `40.0%`)* | `-2.2039` *(`48.0%`)* | `-1.4116` *(`40.0%`)* | `-18.03` *(**`52.0%`**)* | **`44/50` · `59.1%`** / `47.6%` (`-53.08 kcal/mol`) |
 
+<a id="dev-curve"></a>
+
 ### 4. 连续多温度“多样性 vs. 质量” Pareto 前沿（19 个温度点）
 
 ![EnzBench-Dev 连续多温度多样性-质量 Pareto 前沿曲线](../../assets/v3_pareto_diversity_quality.png)
 
 - 完整 19 点扫描数据：[`results/enzbench_dev_pareto_temp_sweep.json`](results/enzbench_dev_pareto_temp_sweep.json)（覆盖 `Official AR` `T=0.05–0.50`、`V3-M5 8+2` `0.12/0.18–0.56/0.62`、`V3-M5 3+1` `0.14/0.20–0.60/0.66`）。
 - 即使将 `V3-M5 (8+2)` 升温至 `div = 22.66% / 27.73%`（严格高于 `LASErMPNN` `21.96/25.84%` 与 `ADFLIP` `23.67/24.46%`），`V3-M5` 仍取得 `Enz81 = 56.43 / 56.08%`、`Post-12 = 52.78%`、`Metal H/C/D/E = 87.37%`，在 `9%–34%` 全多样性区间严格位于所有外部基线的 Pareto 前沿上方。
+
+[↑ 返回目录](#report-index)
+
+<a id="dev-metrics"></a>
 
 ### 5. `Eval v3.1` 细粒度物理与 M-CSA 催化核心审计（0 GPU 后处理，10,000 次配对 Bootstrap）
 
@@ -176,6 +219,10 @@
 | **`V3-M5`**（`v3_m5_co_5p1`） | `1.90 / 7.15 Å` | `52.42 / 61.29%`\* | `75.81%` (`1.16`) | `49.19%` | **`57.69%`** | `64.35%` | `63.57%` |
 | **`V3-M5`**（`v3_m5_strict_3p1`） | `1.37 / 7.19 Å` | `54.03 / 58.87%` | `71.77%` (`1.23`) | `44.35%` | `42.31%` | `66.63%` | **`65.83%`**\* |
 
+[↑ 返回目录](#report-index)
+
+<a id="dev-road"></a>
+
 ### 6. Road B-1：催化位点锁定重设计对照（35 锚点酶序列 + 30 酶 True-Holo 3D 催化基序回折）
 
 - **脚本与完整 JSON**：[`scripts/eval_road_b1_inpainting.py`](../../scripts/eval_road_b1_inpainting.py) · [`manifests/road_b1_anchors_manifest.json`](manifests/road_b1_anchors_manifest.json) · [`results/road_b1_inpainting_report.json`](results/road_b1_inpainting_report.json)
@@ -190,5 +237,3 @@
 | **`V3-M5`**（`v3_m5_warm_8p2`） | `10.0 s` (**`3.7×`**) | `55.81%` (`82.37%`) | **`+1.72 pp*`** | **`56.96%`** | `0.9465 / 1.113 Å` | `0.810 / 0.896 Å` | **`0.437 Å`** | `4.255 Å / 73.3%` | **`56.7%`** *(**70.0%** / 43.3%)* |
 | **`V3-M5`**（`v3_m5_co_8p2`） | `9.7 s` (**`3.8×`**) | `55.53%` (`81.35%`) | **`+1.17 pp*`** | `56.82%` | `0.9490 / 1.103 Å` | `0.774 / 0.863 Å` | `0.577 Å` | `4.620 Å /` **`78.3%`** | `53.3%` *(66.7% / 40.0%)* |
 | **`V3-M5`**（`v3_m5_strict_3p1`） | **`4.2 s` (`8.8×`)** | `55.21%` (`80.49%`) | **`+1.44 pp*`** | `56.80%` | **`0.9507 / 0.990 Å*`** | **`0.705* / 0.772 Å`** | `0.534 Å` | **`4.101 Å / 78.3%`** | **`56.7%`** *(66.7% / **46.7%**)* |
-
-

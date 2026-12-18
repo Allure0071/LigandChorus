@@ -1,5 +1,9 @@
 # LigandChorus Engineering & Architecture Guide
 
+[← Home](README.md) · [Documentation](README.md#docs)
+
+[Model versions](docs/MODEL_VERSIONS.md) · [Dataset scope](reproduction/dataset_v4_1/README.md)
+
 > **V4.1 update** Dev-141 is retired from routine evaluation. The EnzBench-Dev references below document the historical workflow.
 
 This document defines the package layout, architectural invariants, checkpoint contracts, and end-to-end training/inference/evaluation pipeline for **LigandChorus v3.0**.

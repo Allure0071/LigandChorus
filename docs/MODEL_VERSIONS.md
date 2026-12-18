@@ -1,6 +1,18 @@
 # LigandChorus 模型版本对照
 
-自 2026-12-18 起，**V4.1** 指原 Balanced 55k 所在的模型系列。单独引用权重时写全 **V4.1 Base** 或 **V4.1-M5**。本次统一名称，权重内容和历史评测数值保持不变。
+[← LigandChorus 首页](../README.md) · [文档与归档](../README.md#docs)
+
+| 名称 | 指代 | 状态 |
+| --- | --- | --- |
+| V4.2 Base | 本轮重训模型 | 使用 [V4.1 数据集](../reproduction/dataset_v4_1/README.md)，结果待公布 |
+| V4.1 Base / V4.1-M5 | 已归档模型 | 早于本次划分，见下方权重表 |
+| V4.1 数据集 | 2026-12-18 冻结的数据划分 | [训练与验证](../reproduction/dataset_v4_1/README.md#splits) · [测试面板](../reproduction/dataset_v4_1/README.md#panels) |
+
+[历史结果归类](#history) · [历史训练池](#datasets)
+
+## 已归档权重
+
+自 2026-12-18 起，模型名中的 **V4.1** 指原 Balanced 55k 所在的模型系列。单独引用权重时写全 **V4.1 Base** 或 **V4.1-M5**。本次统一名称，权重内容和历史评测数值保持不变。
 
 | 模型名称 | 历史标识 | 权重来源 | SHA-256 前 12 位 |
 |---|---|---|---|
@@ -12,6 +24,8 @@
 | V4 Pure-M5 | V4-M5 Pure 60k | V4 Pure Base → M5 | `e525974673d8` |
 | V4 LightPin Base | LightPin 60k | Stage 1 → LightPin 60k 末步 | `14e00712be38` |
 | V4 LightPin-M5 | V4-M5 LightPin 60k | V4 LightPin Base → M5 | `840855c91056` |
+
+<a id="history"></a>
 
 ## 历史结果如何归类
 
@@ -26,6 +40,8 @@
 | 上述报告中的 `orig_v3m5_*` | 原 V3-M5 对照 |
 
 Clean-64 中 `v4_base_55k__mode_a__locked` 对应 **V4.1 Base · A · locked**，`r2_potts_reuse_55k__mode_d__unlocked` 对应 **V4.1-Potts R2 · D · unlocked**。A、D、E 表示解码模式，locked、unlocked 表示评测条件。历史 JSON 键和路径保留原值，便于复核。
+
+<a id="datasets"></a>
 
 ## 数据版本
 

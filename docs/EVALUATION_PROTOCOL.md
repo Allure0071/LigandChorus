@@ -1,5 +1,9 @@
 # LigandChorus 评审标准与双轨验证规范（Eval v3.0 · 收紧锁定版）
 
+[← LigandChorus 首页](../README.md) · [文档与归档](../README.md#docs)
+
+[现行面板](../reproduction/dataset_v4_1/README.md#panels) · [历史基准](../reproduction/enzbench_dev/README.md#dev-comparison)
+
 > **V4.1 评测更新**　Dev-141（EnzBench-Dev）已退出常规评测。其 81 条酶样本纳入 General-93，非酶回归单独报告。旧面板、脚本、历史分数和隔离记录保留供复核。
 
 评测表按[模型版本对照](MODEL_VERSIONS.md)标注权重。原 `v4_base_55k__mode_a__locked` 显示为 **V4.1 Base · A · locked**。模型、解码模式、锁定条件和评测版本分别记录。

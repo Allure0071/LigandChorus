@@ -1,5 +1,7 @@
 # LigandChorus 评审标准与双轨验证规范（Eval v3.0 · 收紧锁定版）
 
+评测表按[模型版本对照](MODEL_VERSIONS.md)标注权重。原 `v4_base_55k__mode_a__locked` 显示为 **V4.1 Base · A · locked**。模型、解码模式、锁定条件和评测版本分别记录。
+
 本文件定义 **LigandChorus v3.0.0** 及后续迭代的双轨验证规范：**Road A（真实酶/蛋白数据集基准）**的正式评审标准、3D 折叠裁判去留规则与酶催化物理映射，以及 **Road B（催化位点锁定重设计 / Catalytic-Site Scaffolding & RFD3 土壤氨基酸脱氨酶闭环，详案见 [ROAD_B_CATALYTIC_INPAINTING_PLAN.md](ROAD_B_CATALYTIC_INPAINTING_PLAN.md)）** 的兼容协议。历史阶段数据（`val128` 109 例 `ESMFold`、`val_v3` 14 酶无 MSA `Boltz-2` 与旧 25 酶 5 裁判、`test140`）统一归档于 [reproduction/LEGACY_BENCHMARK_ARCHIVE.md](../reproduction/LEGACY_BENCHMARK_ARCHIVE.md)。
 
 ---

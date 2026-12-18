@@ -2,14 +2,14 @@
 
 给定蛋白质骨架和配体的三维结构，LigandChorus 并行生成候选氨基酸序列，用于酶序列设计。
 
-**[V4.2 Base 进展](#current)** · **[V3-M5 历史结果](#v3-m5)** · **[文档与归档](#docs)**
+**[在线浏览交互式论文主页 ↗](https://allure0071.github.io/LigandChorus/)** · **[V4.2 Base 进展](#current)** · **[V3-M5 历史结果](#v3-m5)** · **[文档与归档](#docs)**
 
 | 要查什么 | 从这里开始 |
 | --- | --- |
 | 模型名称、历史别名与权重 | [模型版本对照](docs/MODEL_VERSIONS.md) |
 | 数据集划分、公开文件和封存范围 | [V4.1 数据集](reproduction/dataset_v4_1/README.md) |
 | V3-M5 的评测依据 | [EnzBench-Dev 十模型对照表](reproduction/enzbench_dev/README.md#dev-comparison) · [M5 后训练报告](reproduction/2026-12-06/README.md) |
-| 交互式论文主页 | [20 页展示版源码与图件](https://github.com/Allure0071/LigandChorus/tree/showcase/paper-homepage-r2/docs)（独立展示分支，介绍 V3-M5） |
+| 交互式论文主页 | [在线浏览 V3-M5 · 20 页](https://allure0071.github.io/LigandChorus/) · [源码与图件](https://github.com/Allure0071/LigandChorus/tree/showcase/paper-homepage-r2/docs) |
 
 <a id="current"></a>
 <a id="v42-base"></a>

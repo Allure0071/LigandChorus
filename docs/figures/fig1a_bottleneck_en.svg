@@ -49,7 +49,7 @@
     <path d="M 165.53 290.0 L 165.53 296.0 L 354.84 296.0 L 354.84 290.0" fill="none" stroke="#B83B2E" stroke-width="0.85"/>
     <line x1="259.37" y1="296.0" x2="259.37" y2="304.5" stroke="#B83B2E" stroke-width="0.85"/>
     <text x="259.37" y="314.00" text-anchor="middle" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="7.0" font-weight="700" fill="#16263D">4  Token-by-Token Autoregressive Decoding (AR) — Unidirectional O(L) Steps</text>
-    <text x="259.37" y="324.20" text-anchor="middle" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="5.9" fill="#2C3E57">Schematic case · 141-structure timing in Page 15 Table 4 (noting FP32 vs BF16)</text>
+    <text x="259.37" y="324.20" text-anchor="middle" font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, sans-serif" font-size="5.9" fill="#2C3E57">Schematic case · 141-structure timing in Page 17 Table 4 (noting FP32 vs BF16)</text>
   </g>
   <g id="leg:act0-en">
     <line x1="10.00" y1="334.00" x2="508.74" y2="334.00" stroke="#D6E2F0" stroke-width="0.55"/>

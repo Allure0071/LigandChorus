@@ -151,7 +151,7 @@
     <rect x="616" y="232" width="112" height="44" rx="5" fill="#ECFDF5" stroke="#13795E" stroke-width="0.95"/>
     <text x="672" y="250" text-anchor="middle" font-family="Consolas, Menlo, Monaco, monospace" font-size="9.2" font-weight="700" fill="#13795E">PSG-8+2</text>
     <text x="672" y="266" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, Arial, Helvetica, sans-serif" font-size="8.4" fill="#13795E">7Å 空间分散 · 重采</text>
-    <text x="672" y="296" text-anchor="middle" font-family="Consolas, Menlo, Monaco, monospace" font-size="8.3" fill="#4B5565">141 例见第 15 页</text>
+    <text x="672" y="296" text-anchor="middle" font-family="Consolas, Menlo, Monaco, monospace" font-size="8.3" fill="#4B5565">141 例见第 17 页</text>
   </g>
 
   <!-- Bottom 3-Stage Training Scope Strip (Nodes 8, 9, 10) -->

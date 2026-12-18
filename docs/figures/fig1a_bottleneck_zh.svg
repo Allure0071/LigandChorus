@@ -49,7 +49,7 @@
     <path d="M 165.53 290.0 L 165.53 296.0 L 354.84 296.0 L 354.84 290.0" fill="none" stroke="#B83B2E" stroke-width="0.85"/>
     <line x1="259.37" y1="296.0" x2="259.37" y2="304.5" stroke="#B83B2E" stroke-width="0.85"/>
     <text x="259.37" y="314.00" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, Arial, Helvetica, sans-serif" font-size="7.1" font-weight="700" fill="#16263D">4  逐位点自回归解码（AR）—— 按序单向决策，步数随链长 L 线性增长</text>
-    <text x="259.37" y="324.20" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, Arial, Helvetica, sans-serif" font-size="6.0" fill="#2C3E57">示意案例 · 141 例吞吐记录见第 15 页表 4（含 FP32 vs BF16 差异说明）</text>
+    <text x="259.37" y="324.20" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, Arial, Helvetica, sans-serif" font-size="6.0" fill="#2C3E57">示意案例 · 141 例吞吐记录见第 17 页表 4（含 FP32 vs BF16 差异说明）</text>
   </g>
   <g id="leg:act0">
     <line x1="10.00" y1="334.00" x2="508.74" y2="334.00" stroke="#D6E2F0" stroke-width="0.55"/>

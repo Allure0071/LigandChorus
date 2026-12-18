@@ -1,6 +1,6 @@
 # V3 Stage 2 与 M5 后训练归档 · 2026-12-06
 
-> **Archive / 历史归档** · [Docs / 文档目录](../../docs/README.md) · Historical scope / 数据与结论按原评测范围解读
+**Archive / 历史归档** · [Docs / 文档目录](../../docs/README.md)
 
 <a id="report-index"></a>
 

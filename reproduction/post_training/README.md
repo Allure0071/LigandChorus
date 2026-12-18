@@ -1,6 +1,6 @@
 # LigandChorus 后训练评测归档
 
-> **Archive / 历史归档** · [Docs / 文档目录](../../docs/README.md) · Historical scope / 数据与结论按原评测范围解读
+**Archive / 历史归档** · [Docs / 文档目录](../../docs/README.md)
 
 本页汇总截至 2026-12-04 已公开的 GRPO 和 QM-DPO 对照。各组数字按各自的基底、评测集和指标解读。
 

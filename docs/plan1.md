@@ -1,6 +1,6 @@
 # 方案一 · 五阶段掩码恢复
 
-> **Archive / 历史归档** · [Docs / 文档目录](README.md) · Historical scope / 数据与结论按原评测范围解读
+**Archive / 历史归档** · [Docs / 文档目录](README.md)
 
 在冻结的 E18 开发面板上运行 `python -m ligandchorus.recovery_benchmark --plan1 --generation`，传入原比较使用的 `--data`、`--selection`、`--panel`、`--encoder-weights` 和新的 `--out`。正式预算为 25,000 步，batch 4。该模式和方案二共用编码器缓存、数据抽取、解码网络、优化器、检查点和逐结构评分。
 

@@ -1,6 +1,6 @@
 # LigandChorus V2.1-Pilot (40k) 实验结果、深度诊断与 V2.2 干净底座方案
 
-> **Archive / 历史归档** · [Docs / 文档目录](../../docs/README.md) · Historical scope / 数据与结论按原评测范围解读
+**Archive / 历史归档** · [Docs / 文档目录](../../docs/README.md)
 
 本文档完整记录 **LigandChorus V2.1-Pilot（40,000 步，Plan A 50,000 通用 + Enzyme Dataset V2 7,741 严格时间前清洗酶集）** 的训练曲线、140 冻结测试集正式成绩、`4-pass` vs `1-shot` 与 Oracle LOO 定量消融诊断，以及据此发现的 3 个代码级根因与 **V2.2** 定向修复方案。
 

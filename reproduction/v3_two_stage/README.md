@@ -1,6 +1,6 @@
 # LigandChorus V3 Two-Stage 架构与实测归档（Stage 1 通用并行底座 + Stage 2 酶催化特化）
 
-> **Archive / 历史归档** · [Docs / 文档目录](../../docs/README.md) · Historical scope / 数据与结论按原评测范围解读
+**Archive / 历史归档** · [Docs / 文档目录](../../docs/README.md)
 
 本目录归档 **LigandChorus V3 两阶段架构** 的模型定义、训练/评测脚本、消融实证、检查点 SHA256 清单与阶段性完整结果。
 

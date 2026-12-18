@@ -1,6 +1,6 @@
 # 通用结构预训练能否改善酶序列设计？
 
-> **Archive / 历史归档** · [Docs / 文档目录](../../docs/README.md) · Historical scope / 数据与结论按原评测范围解读
+**Archive / 历史归档** · [Docs / 文档目录](../../docs/README.md)
 
 **LigandChorus 两阶段训练与 140 个结构盲评报告**　｜　2026 年 11 月 29 日　｜　大创实验 03.055
 

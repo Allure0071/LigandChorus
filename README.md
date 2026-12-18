@@ -18,14 +18,14 @@
 | --- | --- | --- | --- |
 | [V3-M5](#v3-m5) | [V4.2 Base](#current) · Results pending | [V4.1](reproduction/dataset_v4_1/README.md) · Frozen | [3.0.0](pyproject.toml) |
 
-**Research updates · 2026-12-18**　[RoadA-WT74](RESULTS.md#wt74) has wild-type coverage results. Model scores are pending. The [V4.1 split](reproduction/dataset_v4_1/README.md#splits) is frozen for V4.2 Base.
+**2026-12-18**　[RoadA-WT74](RESULTS.md#wt74) wild-type checks are complete. Model scores are pending.
 
 <a id="current"></a>
 <a id="v42-base"></a>
 
 ## V4.2 Base
 
-V4.2 Base retains the V4.1 Base architecture and training strategy for a new run on **dataset V4.1**, frozen on 2026-12-18. The older V4.1 Base and V4.1-M5 checkpoints predate this split.
+V4.2 Base retains the V4.1 Base architecture and training strategy on the [split frozen on 2026-12-18](reproduction/dataset_v4_1/README.md#splits).
 
 - **Training · 100,122** records from 62,166 general and 37,956 enzyme structures.
 - **Validation · 343** records from seen (186) and novel (157) families.
@@ -38,8 +38,6 @@ Clean-64 and the non-enzyme panel are reported separately. [Dataset coverage and
 ## V3-M5
 
 V3-M5 combines a frozen LigandMPNN encoder with a parallel decoder and a local adapter. Its M5 post-training uses evolutionary and quantum chemistry signals.
-
-### V3-M5 architecture
 
 ![V3-M5 neural topology, gated residual, inference and training stages](assets/v3-overview-en.svg)
 
@@ -64,7 +62,7 @@ V3-M5 combines a frozen LigandMPNN encoder with a parallel decoder and a local a
 
 </details>
 
-The **3.84×** timing ratio on an RTX 5090 includes a precision difference (AR FP32, V3-M5 BF16). These computational results establish neither experimental activity nor V4.2 performance.
+[中文结果图](assets/dev-comparison-zh.svg) · [Full comparison](RESULTS.md)
 
 [Ten-model comparison](reproduction/enzbench_dev/README.md#dev-comparison) · [M5 report](reproduction/2026-12-06/README.md) · [Historical evaluation protocol](docs/EVALUATION_PROTOCOL.md)
 
@@ -79,12 +77,12 @@ The **3.84×** timing ratio on an RTX 5090 includes a precision difference (AR F
 | Provenance | [Version history](CHANGELOG.md) · [GitHub Releases](https://github.com/Allure0071/LigandChorus/releases) · [Project page source](https://github.com/Allure0071/LigandChorus/tree/showcase/paper-homepage-r2/docs) |
 | Historical records | [Archive index](reproduction/README.md) · [EnzBench-Dev](reproduction/enzbench_dev/README.md) · [Legacy tables and input formats](https://github.com/Allure0071/LigandChorus/blob/0a135bd95264861c7ccb3391d7e3693eb37e8e5a/README.md) |
 
-**Example prerequisites**　Current GitHub Releases do not include the V3-M5 checkpoint. [Check availability](AVAILABILITY.md)
+[Example requirements](AVAILABILITY.md) · V3-M5 weights are separate.
 
 <details>
-<summary>V3-M5 example and prerequisites</summary>
+<summary>V3-M5 example</summary>
 
-The example runs from the repository root and requires a separate structure file `structure.npz` and V3-M5 checkpoint `v3_stage2_m5_last.pt`.
+Inputs are `structure.npz` and `v3_stage2_m5_last.pt`.
 
 ```sh
 python -m pip install -e ".[dev]"

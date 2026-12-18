@@ -1,6 +1,6 @@
 # EnzBench-Dev 历史评测归档
 
-> **Archive / 历史归档** · [Docs / 文档目录](../../docs/README.md) · Historical scope / 数据与结论按原评测范围解读
+**Archive / 历史归档** · [Docs / 文档目录](../../docs/README.md)
 
 <a id="report-index"></a>
 

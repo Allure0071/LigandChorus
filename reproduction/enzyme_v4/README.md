@@ -1,6 +1,6 @@
 # Enzyme Dataset V4 · 数据库总览与最终构建验收报告
 
-> **Archive / 历史归档** · [Docs / 文档目录](../../docs/README.md) · Historical scope / 数据与结论按原评测范围解读
+**Archive / 历史归档** · [Docs / 文档目录](../../docs/README.md)
 
 > 最新划分见 [V4.1 数据集](../dataset_v4_1/README.md)。本页记录原池及早期模型使用的数据版本。
 

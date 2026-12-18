@@ -2,8 +2,8 @@
 
 [English](../README.md) · [中文](../README_CN.md) · [Availability / 公开状态](../AVAILABILITY.md)
 
-Generated from tracked Markdown files. Run `python .github/scripts/docs_index.py --write` after staging new documents.
-本目录自动生成。历史记录保留原文，当前发布范围以公开状态表为准。Blind-65 remains sealed / 盲测名单封存。
+Browse by status. [Update the index / 维护说明](../CONTRIBUTING.md)
+Blind-65 · Sealed / 封存
 
 ## Current / 当前文档
 

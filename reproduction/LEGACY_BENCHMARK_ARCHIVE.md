@@ -1,6 +1,6 @@
 # 历史评测与旧版工具归档（Legacy Benchmark Archive）
 
-> **Archive / 历史归档** · [Docs / 文档目录](../docs/README.md) · Historical scope / 数据与结论按原评测范围解读
+**Archive / 历史归档** · [Docs / 文档目录](../docs/README.md)
 
 本文件统一归档 **2026-12-07 统一 `EnzBench-Dev` 标准之前** 的历史阶段数据、验证集回折记录与早期 E18 兼容用法，避免主 [README.md](../README.md) 混排多套数据集口径。
 

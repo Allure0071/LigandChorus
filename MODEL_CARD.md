@@ -28,9 +28,9 @@ The frozen encoder and local adapter supply features to the parallel decoder. M5
 
 ## Data and evaluation / 数据与评测
 
-V3-M5 was evaluated on the retired EnzBench-Dev panel. The [results table](RESULTS.md) separates sequence, structure and runtime denominators. The V4.1 dataset split belongs to V4.2 Base. Older V4.1 models predate that split.
+V3-M5 · [EnzBench-Dev](RESULTS.md)　/　V4.2 Base · [Dataset V4.1](reproduction/dataset_v4_1/README.md)
 
-V3-M5 使用旧版 EnzBench-Dev 评测。新划分沿用了部分旧样本，跨版本比较需核对面板交集。个别指标的差异未给出显著性结论，不能直接推广到未见家族。
+General-93 includes 81 former Dev entries. 新版 General-93 沿用旧 Dev 的 81 条酶样本。
 
 [Dataset scope / 数据范围](reproduction/dataset_v4_1/README.md) · [Version mapping / 版本对照](docs/MODEL_VERSIONS.md)
 
@@ -38,7 +38,6 @@ V3-M5 使用旧版 EnzBench-Dev 评测。新划分沿用了部分旧样本，跨
 
 [Material inventory / 材料公开状态表](AVAILABILITY.md)
 
-- **Code / 代码** — [Source](ligandchorus/) and [reports](reproduction/README.md) are available separately from model weights. 仓库包含代码和报告，运行所需权重与结构文件需单独核对。
-- **Weights / 权重** — [Release assets](https://github.com/Allure0071/LigandChorus/releases) cover earlier milestones. 已列出的早期发布附件不能替代 V3-M5 权重。
-- **Data / 数据** — Published manifests have narrower coverage than the original data. 划分清单与原始结构的公开范围不同，Blind-65 仅公开计数与集合指纹。
+[Source / 源码](ligandchorus/) · [Reports / 报告](reproduction/README.md) · [Releases / 发布附件](https://github.com/Allure0071/LigandChorus/releases)
+
 - **Citation / 引用** — Record the model name, panel, report link and commit SHA. 引用时注明模型、面板、报告和提交编号，便于定位同一版本。

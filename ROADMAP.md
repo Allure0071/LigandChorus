@@ -26,6 +26,4 @@
 - [ ] **Research release** — Agree on authorship, licensing and artifact scope before tagging a snapshot. 确认署名、授权和附件范围，整理带校验值的版本清单。
 - [ ] **Project archive** — Link the manuscript, archived code and public documentation to one revision. 整理论文、代码和公开材料的对应关系，供项目结项使用。
 
-These items describe plans. No submission date or release date has been set here. 具体日期以正式记录为准。
-
 [Version history / 版本沿革](CHANGELOG.md) · [Contributing / 协作](CONTRIBUTING.md) · [Release archive / 发布记录](https://github.com/Allure0071/LigandChorus/releases)

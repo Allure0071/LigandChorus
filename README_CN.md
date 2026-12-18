@@ -18,14 +18,14 @@
 | --- | --- | --- | --- |
 | [V3-M5](#v3-m5) | [V4.2 Base](#current) · 成绩待公布 | [V4.1](reproduction/dataset_v4_1/README.md) · 已冻结 | [3.0.0](pyproject.toml) |
 
-**研究动态 · 2026-12-18**　[RoadA-WT74](RESULTS.md#wt74) 已核对天然序列复折结果，模型三维成绩待测。[V4.1 划分](reproduction/dataset_v4_1/README.md#splits)已冻结，用于 V4.2 Base。
+**2026-12-18**　[RoadA-WT74](RESULTS.md#wt74) 完成天然序列复折核验，模型成绩待测。
 
 <a id="current"></a>
 <a id="v42-base"></a>
 
 ## V4.2 Base
 
-V4.2 Base 沿用 V4.1 Base 的架构和训练策略，使用 2026-12-18 冻结的 **V4.1 数据集**重训。已有的 V4.1 Base 和 V4.1-M5 权重早于这次划分。
+V4.2 Base 沿用 V4.1 Base 的架构与训练策略，使用 2026-12-18 冻结的[新划分](reproduction/dataset_v4_1/README.md#splits)。
 
 - **训练共 100,122 条**，含 62,166 条通用结构和 37,956 条酶结构。
 - **验证共 343 条**，其中 186 条来自已见家族，157 条来自新家族。
@@ -39,17 +39,15 @@ Clean-64 和非酶回归面板单独报告。[面板范围与重叠](reproductio
 
 V3-M5 冻结 LigandMPNN 编码器，结合并行解码器和局部壳层适配器。M5 后训练引入进化和量子化学信号。
 
-### V3-M5 架构
-
 ![V3-M5 神经网络拓扑、门控残差、推理与训练阶段](assets/v3-overview-zh.svg)
 
 [放大中文版](assets/v3-overview-zh.svg) · [English figure](assets/v3-overview-en.svg) · [论文主页第五页原图](https://github.com/Allure0071/LigandChorus/blob/298316b64d2b88ba672fe5ce69c25e47b63761d6/docs/figures/fig_arch_topology_zh.svg) · [工程说明](ARCHITECTURE.md)
 
 ### 历史评测
 
-已退役的历史面板 **EnzBench-Dev** · `v3_m5_warm_8p2`。配体归位率比 AR 高 3.22 个百分点，HoloPass 低 1.62 个百分点。
+历史面板 **EnzBench-Dev** · `v3_m5_warm_8p2`。配体归位率比 AR 高 3.22 个百分点，HoloPass 低 1.62 个百分点。
 
-[![V3-M5 与 AR 历史指标及耗时对比](assets/dev-comparison.svg)](RESULTS.md)
+[![V3-M5 与 AR 历史指标及耗时对比](assets/dev-comparison-zh.svg)](RESULTS.md)
 
 <details>
 <summary>查看数据表与统计范围</summary>
@@ -64,7 +62,7 @@ V3-M5 冻结 LigandMPNN 编码器，结合并行解码器和局部壳层适配�
 
 </details>
 
-RTX 5090 上的 **3.84×** 耗时比包含精度差异（AR 为 FP32，V3-M5 为 BF16）。这些计算结果不能证明实验活性，也不能代表 V4.2 的表现。
+[英文结果图](assets/dev-comparison.svg) · [同批次比较](RESULTS.md)
 
 [十模型主表](reproduction/enzbench_dev/README.md#dev-comparison) · [M5 后训练报告](reproduction/2026-12-06/README.md) · [历史评测协议](docs/EVALUATION_PROTOCOL.md)
 
@@ -79,12 +77,12 @@ RTX 5090 上的 **3.84×** 耗时比包含精度差异（AR 为 FP32，V3-M5 为
 | 版本来源 | [版本沿革](CHANGELOG.md) · [GitHub Releases](https://github.com/Allure0071/LigandChorus/releases) · [展示页源码](https://github.com/Allure0071/LigandChorus/tree/showcase/paper-homepage-r2/docs) |
 | 历史记录 | [归档索引](reproduction/README.md) · [EnzBench-Dev](reproduction/enzbench_dev/README.md) · [旧版表格与输入格式](https://github.com/Allure0071/LigandChorus/blob/0a135bd95264861c7ccb3391d7e3693eb37e8e5a/README.md) |
 
-**示例所需材料**　现有 GitHub Releases 未附 V3-M5 权重。[查看材料公开范围](AVAILABILITY.md)
+[示例所需材料](AVAILABILITY.md) · V3-M5 权重需另行获取。
 
 <details>
-<summary>V3-M5 示例与前置条件</summary>
+<summary>V3-M5 示例</summary>
 
-在仓库根目录运行原有示例。需另行准备结构文件 `structure.npz` 和 V3-M5 权重 `v3_stage2_m5_last.pt`。
+输入文件为 `structure.npz` 和 `v3_stage2_m5_last.pt`。
 
 ```sh
 python -m pip install -e ".[dev]"

@@ -1,6 +1,6 @@
 # V4 训练池联合配额修订 · 2026-12-14
 
-> **Archive / 历史归档** · [Docs / 文档目录](../../docs/README.md) · Historical scope / 数据与结论按原评测范围解读
+**Archive / 历史归档** · [Docs / 文档目录](../../docs/README.md)
 
 **V4.1** 是使用本次修订池的模型系列。Balanced 55k 对应 **V4.1 Base**，其后训练版本为 **V4.1-M5**。历史目录、配置键与权重名称见[模型版本对照](../../docs/MODEL_VERSIONS.md)。
 

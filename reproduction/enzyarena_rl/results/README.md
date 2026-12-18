@@ -1,6 +1,6 @@
 # `enzyarena_rl/results/` 编号结果台账
 
-> **Archive / 历史归档** · [Docs / 文档目录](../../../docs/README.md) · Historical scope / 数据与结论按原评测范围解读
+**Archive / 历史归档** · [Docs / 文档目录](../../../docs/README.md)
 
 本目录仅保存轻量级结构化 JSON 评测汇总（不提交大模型权重与缓存 `.npz`）。
 

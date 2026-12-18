@@ -1,6 +1,6 @@
 # Road B 实验方案：催化位点锁定重设计（Catalytic-Site Scaffolding / Inpainting）与 RFD3 脱氨酶物理验证闭环
 
-> **Proposal / 方案讨论** · [Docs / 文档目录](README.md) · For discussion / 实施情况以正式记录为准
+**Proposal / 方案讨论** · [Docs / 文档目录](README.md)
 
 本方案与 **Road A（真实酶与蛋白数据集通用基准，见 [EVALUATION_PROTOCOL.md](EVALUATION_PROTOCOL.md)）** 共同构成 **LigandChorus v3.0+** 的双轨验证体系：
 

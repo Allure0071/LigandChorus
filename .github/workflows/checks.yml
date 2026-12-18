@@ -65,9 +65,9 @@ jobs:
         run: |
           python -m venv "$RUNNER_TEMP/test-env"
           source "$RUNNER_TEMP/test-env/bin/activate"
-          python -m pip install "torch>=2.5.1" --index-url https://download.pytorch.org/whl/cpu
+          python -m pip download --no-deps --only-binary=:all: --dest "$RUNNER_TEMP/wheels" "torch>=2.5.1" --index-url https://download.pytorch.org/whl/cpu
           python -m pip wheel --no-deps --wheel-dir "$RUNNER_TEMP/wheels" .
-          python -m pip install "$RUNNER_TEMP"/wheels/ligandchorus-*.whl
+          python -m pip install "$RUNNER_TEMP"/wheels/*.whl
           python -m pip check
           cd "$RUNNER_TEMP"
           python -I - <<'PY'

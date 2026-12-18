@@ -1,6 +1,6 @@
 # LigandChorus V2.3-EvoQM Post-Training & 7-Architecture Coupling Benchmark (2026-12-05)
 
-> **Archive / 历史归档** · [Docs / 文档目录](../../docs/README.md) · Historical scope / 数据与结论按原评测范围解读
+**Archive / 历史归档** · [Docs / 文档目录](../../docs/README.md)
 
 ## Executive Summary
 
@@ -167,4 +167,3 @@ To unify the statistical rigor of the `main` branch (`2026-12-04`: `val128` dive
 **Key Biophysical Takeaway (Why Dual-Tier 3D Matters)**:
 - In **Apo ESMFold (`n=218`, no ligand present)**, `M4` (`scRMSD = 2.192 Å`), `M6` (`2.223 Å`), `M5` (`pktLoc = 1.039 Å`, `TM>=0.8 = 98.17%`), and `M1 Soup` (`pkt<=2Å = 82.57%`) surpass `Official LigandMPNN AR` on specific backbone/pocket metrics while `Strict` differences vs `V2.3-Base 8+2` lie within sampling noise (`95% CI` spans `0`).
 - In **True-Holo `Boltz-2` (`n=28`, co-folded WITH native CCD ligands/metals, zero ESM-2 coupling)**, **`M5 (Pareto-Spatial Co-Train)`** delivers **statistically significant (`p < 0.05`) gains on ALL FOUR holo metrics simultaneously**: `ΔpktLoc = -1.002 Å [-1.522, -0.525]`, `ΔipTM = +0.050 [+0.016, +0.087]`, `ΔStrict = +14.3 pp [+3.57, +25.00]`, and `ΔHoloPass = +21.4 pp [+7.14, +35.71]`. Pockets optimized for real ligand coordination look neutral in ligand-free Apo ESMFold, yet lock into sub-2 Å geometry when co-folded with their actual catalytic ligand.
-

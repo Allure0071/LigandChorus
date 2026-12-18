@@ -1,6 +1,6 @@
 # EnzyArena 实证驱动的酶活性 GRPO 强化学习模块
 
-> **Archive / 历史归档** · [Docs / 文档目录](../../docs/README.md) · Historical scope / 数据与结论按原评测范围解读
+**Archive / 历史归档** · [Docs / 文档目录](../../docs/README.md)
 
 本目录在 `cloud` 分支实现了面向 **LigandChorus（兼容 V1 冻结编码器、V2.1 与即将合入的 V2.2 干净残差解码器）** 的多信号酶活性强化学习模块，以 **EnzyArena**（Zeng et al., bioRxiv `10.64898/2026.03.29.715152` / *JCIM* 2026）439 个同实验条件基准为依据，替代 CatIF-RL 的纯监督动力学奖励。
 

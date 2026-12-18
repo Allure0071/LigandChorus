@@ -49,5 +49,5 @@
 <text x="1070" y="558" text-anchor="end" fill="#435878" font-size="19">WT74 model results pending / 模型三维成绩待测</text>
 </g>
 <rect x="26" y="597" width="1067" height="55" rx="6" fill="#e2f4f1"/>
-<text x="559" y="631" fill="#007667" font-size="20" font-weight="600" text-anchor="middle">Clean-64 and General-93 share 24 PDB entries   /   两面板共享 24 个 PDB，不可直接相加</text>
+<text x="559" y="631" fill="#007667" font-size="20" font-weight="600" text-anchor="middle">Clean-64 and General-93 share 24 PDB entries   /   两面板共享 24 个 PDB</text>
 </g></svg>

@@ -1,6 +1,6 @@
 # LigandChorus 评审标准与双轨验证规范（Eval v3.0 · 收紧锁定版）
 
-> **Archive / 历史归档** · [Docs / 文档目录](README.md) · Historical scope / 数据与结论按原评测范围解读
+**Archive / 历史归档** · [Docs / 文档目录](README.md)
 
 [← LigandChorus 首页](../README.md) · [文档与归档](../README.md#docs)
 

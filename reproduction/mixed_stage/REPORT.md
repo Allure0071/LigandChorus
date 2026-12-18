@@ -1,6 +1,6 @@
 # 单阶段 80/20 混合训练能否超越两阶段微调？
 
-> **Archive / 历史归档** · [Docs / 文档目录](../../docs/README.md) · Historical scope / 数据与结论按原评测范围解读
+**Archive / 历史归档** · [Docs / 文档目录](../../docs/README.md)
 
 **LigandChorus 方案 A 配对单阶段混合训练与 140 结构正式复测报告**　｜　2026 年 11 月 30 日
 

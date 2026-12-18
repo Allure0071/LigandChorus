@@ -1,6 +1,6 @@
 # LigandChorus V2.3（200k · 60:40 · Enzyme Dataset V3 + Clean Plan A）训练设置与技术档案
 
-> **Archive / 历史归档** · [Docs / 文档目录](../../docs/README.md) · Historical scope / 数据与结论按原评测范围解读
+**Archive / 历史归档** · [Docs / 文档目录](../../docs/README.md)
 
 - **立项与启动日期**：`2026-12-03`
 - **训练脚本**：[`reproduction/v2_enzyme/train_v23.py`](train_v23.py)

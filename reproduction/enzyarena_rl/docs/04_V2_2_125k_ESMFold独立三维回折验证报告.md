@@ -1,6 +1,6 @@
 # LigandChorus V2.2-125k 强化学习独立三维回折验证报告（ESMFold）
 
-> **Archive / 历史归档** · [Docs / 文档目录](../../../docs/README.md) · Historical scope / 数据与结论按原评测范围解读
+**Archive / 历史归档** · [Docs / 文档目录](../../../docs/README.md)
 
 - **文档编号**：`enzyarena_rl/docs/04`（对应汇总数据 `R04`：[v2_2_125k_esmfold_val128_summary.json](../results/v2_2_125k_esmfold_val128_summary.json)）
 - **实测日期**：2026-12-03

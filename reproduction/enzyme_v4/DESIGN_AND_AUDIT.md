@@ -1,6 +1,6 @@
 # Enzyme Dataset V4 · 正式构建方案与工程规程
 
-> **Archive / 历史归档** · [Docs / 文档目录](../../docs/README.md) · Historical scope / 数据与结论按原评测范围解读
+**Archive / 历史归档** · [Docs / 文档目录](../../docs/README.md)
 
 - **最终交付报告与实落指标**：[`README.md`](README.md) · [`results/dataset_v4_final_audit.json`](results/dataset_v4_final_audit.json)
 - **上游实测元数据依据**：[`results/audit_summary.json`](results/audit_summary.json) · [`results/stage1_v3plus_enumeration_summary.json`](results/stage1_v3plus_enumeration_summary.json) · [`results/v4_presplit_summary.json`](results/v4_presplit_summary.json)

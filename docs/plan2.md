@@ -1,6 +1,6 @@
 # 方案二：替换噪声与天然残基交叉熵
 
-> **Archive / 历史归档** · [Docs / 文档目录](README.md) · Historical scope / 数据与结论按原评测范围解读
+**Archive / 历史归档** · [Docs / 文档目录](README.md)
 
 ## 在固定 E18 面板上比较两种时间轴
 

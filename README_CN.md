@@ -8,6 +8,8 @@
 
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3068ba) ![PyTorch 2.5.1+](https://img.shields.io/badge/PyTorch-2.5.1%2B-b74629) [![Package 3.0.0](https://img.shields.io/badge/Package-3.0.0-13795e)](pyproject.toml)
 
+[![Publication checks](https://github.com/Allure0071/LigandChorus/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/Allure0071/LigandChorus/actions/workflows/checks.yml) · [协作指南](CONTRIBUTING.md)
+
 </div>
 
 **LigandChorus** 根据固定的蛋白质骨架和口袋内配体的三维位置，并行预测多个残基，生成候选氨基酸序列。

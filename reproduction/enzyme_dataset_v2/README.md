@@ -1,15 +1,15 @@
 # 酶数据集 V2：清洗扩充训练集（8,487）与时间外推测试集（59 家族）
 
-本目录归档 **LigandChorus 酶数据集 V2** 的构造代码、统一加载接口、零泄漏审计证据与使用说明。所有结构化 NPZ、盲测输入与原始 mmCIF 存放在实验服务器 `/data_raid/lyzhao/enzyme_dataset_v2_20261130/`（总计 1.7 GB），与冻结的 Plan A 数据集（`/data_raid/yxhuang/ligandchorus_planA_dataset_20261129/`）完全独立、只读兼容。
+本目录归档 **LigandChorus 酶数据集 V2** 的构造代码、统一加载接口、零泄漏审计证据与使用说明。所有结构化 NPZ、盲测输入与原始 mmCIF 存放在实验服务器 `${LEGACY_ROOT}/enzyme_dataset_v2_20261130/`（总计 1.7 GB），与冻结的 Plan A 数据集（`${WORK_ROOT}/ligandchorus_planA_dataset_20261129/`）完全独立、只读兼容。
 
 ---
 
 ## 一、新数据集在哪（服务器资产路径）
 
-服务器根目录：`/data_raid/lyzhao/enzyme_dataset_v2_20261130/`
+服务器根目录：`${LEGACY_ROOT}/enzyme_dataset_v2_20261130/`
 
 ```text
-/data_raid/lyzhao/enzyme_dataset_v2_20261130/
+${LEGACY_ROOT}/enzyme_dataset_v2_20261130/
 ├── manifests/
 │   ├── dataset_v2.json                             # 总描述符（含路径与全部 SHA-256）
 │   ├── train_enzyme_v2.jsonl                       # 8,487 条训练结构清单（RecordStore 直接可读）
@@ -76,7 +76,7 @@ python reproduction/enzyme_dataset_v2/verify.py
 
 # 服务器端全量校验（逐文件核验全部 7 份 manifest SHA-256、8,487 个 NPZ 与 59 套测试目录）
 python reproduction/enzyme_dataset_v2/verify.py \
-  --data-dir /data_raid/lyzhao/enzyme_dataset_v2_20261130
+  --data-dir ${LEGACY_ROOT}/enzyme_dataset_v2_20261130
 ```
 
 ### 2. 在 Python / 训练脚本中加载新数据集（推荐直接用 `loader.py`）
@@ -88,7 +88,7 @@ from pathlib import Path
 from ligandchorus.train import training_features
 from reproduction.enzyme_dataset_v2.loader import load_v2_enzyme_pool, load_v2_temporal_test
 
-DS_V2 = Path("/data_raid/lyzhao/enzyme_dataset_v2_20261130/manifests/dataset_v2.json")
+DS_V2 = Path("${LEGACY_ROOT}/enzyme_dataset_v2_20261130/manifests/dataset_v2.json")
 
 # 1) 全量 8,487 酶训练集（有机 + 功能无机 + 催化金属）
 store, entries, labels_by_key, meta_by_key = load_v2_enzyme_pool(DS_V2)
@@ -110,13 +110,13 @@ panel, refs = load_v2_temporal_test(DS_V2)
 
 现行训练脚本默认硬编码了 Plan A 的 `5044` 截断上限（`targeted_training_entries(..., 5044)` 与 `assert len(enzyme_entries) == 5044`）。接入 V2 数据集时只需修改数据载入段：
 
-1. 通用 50k 池与 128 验证集继续从 Plan A 冻结目录 `/data_raid/yxhuang/ligandchorus_planA_dataset_20261129/` 加载并保留原 SHA-256；
+1. 通用 50k 池与 128 验证集继续从 Plan A 冻结目录 `${WORK_ROOT}/ligandchorus_planA_dataset_20261129/` 加载并保留原 SHA-256；
 2. 酶池改由 `load_v2_enzyme_pool(dataset_v2_json, ...)` 加载（内部已设置 `limit=None`），使用独立的 `RecordStore(enzyme_manifest)`；
 3. 校验 `{r["pdb_id"].lower() for r in general_entries}.isdisjoint(r["pdb_id"].lower() for r in enzyme_entries)`（已确保为 `True`），并将子集过滤条件与 `dataset_v2.json` SHA-256 写入 `protocol.json`。
 
 ### 4. 在 59 例新时间外推测试集上统一评测四套模型
 
-每套测试案例目录 `/data_raid/lyzhao/enzyme_dataset_v2_20261130/new_test/cases/<pdb>/` 已同时备齐：
+每套测试案例目录 `${LEGACY_ROOT}/enzyme_dataset_v2_20261130/new_test/cases/<pdb>/` 已同时备齐：
 - **LigandMPNN / LASErMPNN / ADFLIP** 共享的序列盲化 `backbone.pdb` + `alignment.json`；
 - **LigandChorus（E18 / V2）** 直接可读的序列盲化 `e18_input.npz`。
 
@@ -124,7 +124,7 @@ panel, refs = load_v2_temporal_test(DS_V2)
 
 ```bash
 python -m ligandchorus.benchmark \
-  --references /data_raid/lyzhao/enzyme_dataset_v2_20261130/manifests/new_temporal_enzyme_test_references.jsonl \
+  --references ${LEGACY_ROOT}/enzyme_dataset_v2_20261130/manifests/new_temporal_enzyme_test_references.jsonl \
   --e18 pred_e18.jsonl \
   --ligandmpnn pred_ligandmpnn.jsonl \
   --lasermpnn pred_lasermpnn.jsonl \

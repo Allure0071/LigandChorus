@@ -134,22 +134,22 @@ flowchart LR
 
 ```bash
 python reproduction/enzyarena_rl/train_grpo.py \
-  --dataset-v2 /data_raid/lyzhao/enzyme_dataset_v2_20261130/manifests/dataset_v2.json \
+  --dataset-v2 ${LEGACY_ROOT}/enzyme_dataset_v2_20261130/manifests/dataset_v2.json \
   --max-release-date 2025-07-31 \
   --max-residues 512 \
   --init-weights /path/to/base_ckpt/v2_2_last.pt \
   --auto-base-protocol \
-  --mode-b-models esm1v=/data_raid/lyzhao/hf_cache/esm1v_t33_650M_UR90S_1,saprot=/data_raid/lyzhao/hf_cache/SaProt_650M_AF2 \
+  --mode-b-models esm1v=${LEGACY_ROOT}/hf_cache/esm1v_t33_650M_UR90S_1,saprot=${LEGACY_ROOT}/hf_cache/SaProt_650M_AF2 \
   --mode-b-blocks 4 --mode-b-mask-frac 0.25 --mode-b-batch-size 16 --mode-b-fp16 \
   --mode-b-token-adv \
-  --thermompnn-dir /data_raid/lyzhao/tools/ThermoMPNN \
+  --thermompnn-dir ${LEGACY_ROOT}/tools/ThermoMPNN \
   --general-manifest /path/to/plan_a/manifest.jsonl \
   --general-sft-ratio 0.50 \
-  --out /data_raid/lyzhao/enzyarena_grpo_full_modeb_s2 \
+  --out ${LEGACY_ROOT}/enzyarena_grpo_full_modeb_s2 \
   --steps 1200 --save-every 300 --group-size 8 --grad-accum 8 \
   --token-adv-weight 0.80 --zs-token-weight 0.88 --stab-token-weight 0.12 --stab-token-cap 0.20 \
   --stability-floor -0.10 --stability-scale 0.08 \
   --kl-beta 0.08 --sft-anchor 0.10 --lr 1.0e-5 --cosine-lr --seed 2028
 ```
 
-若服务器上已有预计算的 `thermompnn` 缓存表，也可将 `--thermompnn-dir ...` 替换为 `--wt-marginal-cache /data_raid/lyzhao/rl_cache/wt_marginals`，代码会自动复用缓存中的 `thermompnn` 稳定性表，同时保持 `ESM-1v / SaProt` 全程使用 Mode-B 原生逐残基优势。
+若服务器上已有预计算的 `thermompnn` 缓存表，也可将 `--thermompnn-dir ...` 替换为 `--wt-marginal-cache ${LEGACY_ROOT}/rl_cache/wt_marginals`，代码会自动复用缓存中的 `thermompnn` 稳定性表，同时保持 `ESM-1v / SaProt` 全程使用 Mode-B 原生逐残基优势。

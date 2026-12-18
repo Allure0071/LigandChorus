@@ -78,24 +78,24 @@ python reproduction/enzyarena_rl/benchmark_enzyarena.py \
 ### `[Stage 02]` 预计算 7,741 酶 Mode-A 查表缓存（GPU 1 约 22 分钟，训练期 0 显存）
 ```bash
 python reproduction/enzyarena_rl/precompute_wt_marginals.py \
-  --dataset-v2 /data_raid/lyzhao/enzyme_dataset_v2_20261130/manifests/dataset_v2.json \
+  --dataset-v2 ${LEGACY_ROOT}/enzyme_dataset_v2_20261130/manifests/dataset_v2.json \
   --max-release-date 2025-07-31 \
   --models esm1v,saprot,thermompnn \
-  --out-dir /data_raid/lyzhao/rl_cache/wt_marginals \
+  --out-dir ${LEGACY_ROOT}/rl_cache/wt_marginals \
   --fp16
 ```
 
 ### `[Stage 03]` 全程 Mode-B 原生逐残基 GRPO + 方案 2 通用池 SFT Replay（主推荐配方）
 ```bash
 python reproduction/enzyarena_rl/train_grpo.py \
-  --dataset-v2 /data_raid/lyzhao/enzyme_dataset_v2_20261130/manifests/dataset_v2.json \
+  --dataset-v2 ${LEGACY_ROOT}/enzyme_dataset_v2_20261130/manifests/dataset_v2.json \
   --max-release-date 2025-07-31 --max-residues 512 \
   --init-weights /path/to/supervised_base.pt --auto-base-protocol \
   --mode-b-models esm1v=/path/to/esm1v,saprot=/path/to/saprot \
   --mode-b-blocks 4 --mode-b-mask-frac 0.25 --mode-b-batch-size 16 --mode-b-fp16 \
   --mode-b-token-adv --thermompnn-dir /path/to/ThermoMPNN \
   --general-manifest /path/to/plan_a/manifest.jsonl --general-sft-ratio 0.50 \
-  --out /data_raid/lyzhao/enzyarena_grpo_full_modeb \
+  --out ${LEGACY_ROOT}/enzyarena_grpo_full_modeb \
   --steps 1200 --group-size 8 --grad-accum 8 \
   --token-adv-weight 0.80 --zs-token-weight 0.88 --stab-token-weight 0.12 --stab-token-cap 0.20 \
   --stability-floor -0.10 --stability-scale 0.08 \
@@ -107,8 +107,8 @@ python reproduction/enzyarena_rl/train_grpo.py \
 ```bash
 python reproduction/enzyarena_rl/eval_rl_vs_base.py \
   --base-weights /path/to/supervised_base.pt \
-  --rl-weights /data_raid/lyzhao/enzyarena_grpo_run/grpo_last.pt \
-  --wt-marginal-cache /data_raid/lyzhao/rl_cache/wt_marginals \
+  --rl-weights ${LEGACY_ROOT}/enzyarena_grpo_run/grpo_last.pt \
+  --wt-marginal-cache ${LEGACY_ROOT}/rl_cache/wt_marginals \
   --inside-temp 0.22 --outside-temp 0.29 \
-  --out /data_raid/lyzhao/enzyarena_grpo_run/val128_fixed_vs_base.json
+  --out ${LEGACY_ROOT}/enzyarena_grpo_run/val128_fixed_vs_base.json
 ```

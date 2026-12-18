@@ -106,4 +106,4 @@
 
 **下一项最能消除不确定性的测量。** 直接评估已保存的通用阶段第 100,000 步权重，按同一验证和校准口径与全局第 101,000 步比较，即可估计最初 1,000 步酶适配的贡献。阶段一未做中途验证，目前只有一组训练种子，因此本轮还无法判定最佳预训练预算或种子间变异。
 
-**复核入口。** 实现提交为 `c0cc989`。服务器结果目录为 `/data_raid/lyzhao/ligandchorus_controls/20261128_two_stage_split/formal/`；`stage1_transfer.pt` 保存阶段交接状态，`quota_best.pt` 和 `legacy_best.pt` 为正式测试权重。阶段一清单 SHA-256 为 `e23ba020c9ceb979b9c5b3a0845285aeb6ff32f9a35d39d299236a079457f3c6`。[实验协议及输入哈希](results/protocol.json) · [上一轮单阶段逐结构成绩](results/enzyme_only_scores.json)
+**复核入口。** 实现提交为 `c0cc989`。服务器结果目录为 `${LEGACY_ROOT}/ligandchorus_controls/20261128_two_stage_split/formal/`；`stage1_transfer.pt` 保存阶段交接状态，`quota_best.pt` 和 `legacy_best.pt` 为正式测试权重。阶段一清单 SHA-256 为 `e23ba020c9ceb979b9c5b3a0845285aeb6ff32f9a35d39d299236a079457f3c6`。[实验协议及输入哈希](results/protocol.json) · [上一轮单阶段逐结构成绩](results/enzyme_only_scores.json)

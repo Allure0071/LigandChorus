@@ -1,5 +1,7 @@
 # Research archives · 研究资料索引
 
+[Path placeholders / 归档路径变量说明](../CONTRIBUTING.md#public-paths--公开路径)
+
 [English](../README.md) · [中文](../README_CN.md) · [Version history / 版本沿革](../CHANGELOG.md) · [Checkpoint names / 权重名称](../docs/MODEL_VERSIONS.md)
 
 **Looking for the numbers on the homepage?** Start with the [ten-model table](enzbench_dev/README.md#dev-comparison). 首页引用的是历史评测结果。当前数据划分请看 [V4.1](dataset_v4_1/README.md)。

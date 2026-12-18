@@ -21,10 +21,10 @@ CUDA_VISIBLE_DEVICES=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
 ```bash
 CUDA_VISIBLE_DEVICES=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
   python -B -u reproduction/v2_enzyme/train.py \
-  --dataset /data_raid/yxhuang/ligandchorus_planA_dataset_20261129 \
-  --enzyme-dataset-v2 /data_raid/lyzhao/enzyme_dataset_v2_20261130/manifests/dataset_v2.json \
+  --dataset ${WORK_ROOT}/ligandchorus_planA_dataset_20261129 \
+  --enzyme-dataset-v2 ${LEGACY_ROOT}/enzyme_dataset_v2_20261130/manifests/dataset_v2.json \
   --v2-max-release-date 2025-07-31 \
-  --out /data_raid/yxhuang/ligandchorus_v2_20261130/v2_1_formal \
+  --out ${WORK_ROOT}/ligandchorus_v2_20261130/v2_1_formal \
   --steps 125000 \
   --validate-every 5000 \
   --milestones 40000,75000,100000,125000
@@ -32,11 +32,11 @@ CUDA_VISIBLE_DEVICES=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
 
 ### 3. 128 酶验证集温度校准与 140 冻结测试集评测
 ```bash
-python -B -u reproduction/v2_enzyme/eval.py calibrate --out /data_raid/yxhuang/ligandchorus_v2_20261130/v2_1_formal
-python -B -u reproduction/v2_enzyme/eval.py score     --out /data_raid/yxhuang/ligandchorus_v2_20261130/v2_1_formal
+python -B -u reproduction/v2_enzyme/eval.py calibrate --out ${WORK_ROOT}/ligandchorus_v2_20261130/v2_1_formal
+python -B -u reproduction/v2_enzyme/eval.py score     --out ${WORK_ROOT}/ligandchorus_v2_20261130/v2_1_formal
 ```
 
 ### 4. 定稿后一次性盲测 59 家族时间外推酶集（严格在模型锁定后执行）
 ```bash
-python -B -u reproduction/v2_enzyme/eval.py score-temporal --out /data_raid/yxhuang/ligandchorus_v2_20261130/v2_1_formal
+python -B -u reproduction/v2_enzyme/eval.py score-temporal --out ${WORK_ROOT}/ligandchorus_v2_20261130/v2_1_formal
 ```

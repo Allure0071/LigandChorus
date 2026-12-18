@@ -116,7 +116,7 @@ All numbers below are verified directly against `results/unified_13model_leaderb
 
 ## 5. Directory Structure & Reproducibility
 
-- `checkpoints.json` — Complete `.60` checkpoint registry, SHA256 hashes, and `encoder_bitwise_unchanged=True` audit.
+- `checkpoints.json` — Archived checkpoint registry, SHA256 hashes, and `encoder_bitwise_unchanged=True` audit.
 - `scripts/` — All 16 self-contained precompute, training, evaluation, and True-Holo `Boltz-2` audit scripts:
   - Single-track: `precompute_evorl_600_5mod.py`, `train_v23_evorl_online_modeb.py`, `sample_pack_250_5mod.py`, `score_orbqm_alpb_250.py`, `train_v23_orbqm_dpo.py`
   - 7-method coupling: `phase1_gpu0_pareto_and_evorl_v2.py`, `phase1_gpu1_m1_soup.py`, `phase2_gpu1_m2_seqA.py`, `phase2_gpu0_m3_m4_m5_m6.py`, `phase2_gpu0_m7_online_evoqm_grpo.py`

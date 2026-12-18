@@ -1,0 +1,31 @@
+name: Bug report / 故障反馈
+description: Report a reproducible issue / 反馈可复现的问题
+title: '[bug] '
+body:
+- type: markdown
+  attributes:
+    value: Remove tokens, private addresses and personal paths before posting. 请先移除凭据、内网地址和个人路径。
+- type: input
+  id: field_0
+  attributes:
+    label: Branch, commit and environment / 分支、提交与环境
+  validations:
+    required: true
+- type: textarea
+  id: field_1
+  attributes:
+    label: Steps to reproduce / 复现步骤
+  validations:
+    required: true
+- type: textarea
+  id: field_2
+  attributes:
+    label: Expected and observed behavior / 预期与实际表现
+  validations:
+    required: true
+- type: textarea
+  id: field_3
+  attributes:
+    label: Redacted logs / 脱敏日志
+  validations:
+    required: false

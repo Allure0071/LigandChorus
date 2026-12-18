@@ -7,9 +7,9 @@
 **2026-12-14 更新**　[联合配额修订版 quota_v1](QUOTA_V1.md) 已单独验收，保留 38,299 条及全部 12,021 个 C30 家族，C30 和全局 C95 均无超限。以下为 12 月 13 日原版的数据与路径，复现实验请区分版本。
 
 - **版本与定稿日期**：`Enzyme Dataset V4`（`2026-12-13`；严格时间截断 `<= 2025-07-31`）
-- **主力训练集（`10` 文件 `MmapPool`，服务器 `/data_raid2`）**：`/data_raid2/lyzhao/v23_mmap_datasets/train_enzyme_v4_pre202508/`（总占盘约 **`1.07 GB`**，[`results/header.json`](results/header.json) 含全部二进制字节数与 `SHA-256`）
-- **催化核心真实数据库掩码**：`/data_raid2/lyzhao/v23_mmap_datasets/train_enzyme_v4_pre202508/catalytic_cores/catalytic_mask.bin`（`uint8`，`19,923,116` 字节，与 `S.bin` `1:1` 字节对齐；定量统计见 [`results/catalytic_cores_summary.json`](results/catalytic_cores_summary.json)）
-- **融合新通用结构测试集（`93` 独立家族）**：`/data_raid2/lyzhao/enzyme_dataset_v3plus_20261213/manifests/test_v4_general_93_panel.jsonl`（配对参考 `_references.jsonl`；全榜 `158` 条含密封 `65` 家族 `EnzBench-Blind` 位于 `test_v4_struct_158_panel.jsonl`；新增 `12` 例明细见 [`results/test_v4_rare12_panel.jsonl`](results/test_v4_rare12_panel.jsonl)）
+- **主力训练集（`10` 文件 `MmapPool`，项目存储）**：`${ARCHIVE_ROOT}/v23_mmap_datasets/train_enzyme_v4_pre202508/`（总占盘约 **`1.07 GB`**，[`results/header.json`](results/header.json) 含全部二进制字节数与 `SHA-256`）
+- **催化核心真实数据库掩码**：`${ARCHIVE_ROOT}/v23_mmap_datasets/train_enzyme_v4_pre202508/catalytic_cores/catalytic_mask.bin`（`uint8`，`19,923,116` 字节，与 `S.bin` `1:1` 字节对齐；定量统计见 [`results/catalytic_cores_summary.json`](results/catalytic_cores_summary.json)）
+- **融合新通用结构测试集（`93` 独立家族）**：`${ARCHIVE_ROOT}/enzyme_dataset_v3plus_20261213/manifests/test_v4_general_93_panel.jsonl`（配对参考 `_references.jsonl`；全榜 `158` 条含密封 `65` 家族 `EnzBench-Blind` 位于 `test_v4_struct_158_panel.jsonl`；新增 `12` 例明细见 [`results/test_v4_rare12_panel.jsonl`](results/test_v4_rare12_panel.jsonl)）
 - **终审量化验收文件**：[`results/dataset_v4_final_audit.json`](results/dataset_v4_final_audit.json)
 - **详细方案与前期检索审计**：[`DESIGN_AND_AUDIT.md`](DESIGN_AND_AUDIT.md) · [`../enzyme_v3/README.md`](../enzyme_v3/README.md)
 

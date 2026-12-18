@@ -11,7 +11,7 @@
 ## 一、核心路线结论
 
 正式强化学习采用 **“底座无缝切换 + 两阶段混合升级（Stage-A Mode-A 热启 → Stage-B Mode-B 非线性精调）+ 独立三维重折叠终验”** 路线：
-1. **零重复预计算**：现有 7,741 酶 Mode-A 缓存（`/data_raid/lyzhao/rl_cache/wt_marginals/`，`284 MB`）仅依赖野生型骨架与序列，与监督底座版本无关，可直接复用。
+1. **零重复预计算**：现有 7,741 酶 Mode-A 缓存（`${LEGACY_ROOT}/rl_cache/wt_marginals/`，`284 MB`）仅依赖野生型骨架与序列，与监督底座版本无关，可直接复用。
 2. **先热启再精调**：用 Mode-A RL v1.2（~20 分钟）把 V2.2-125k 快速推入高进化适应度 + 高稳定性的策略流域；随后切入 **Mode-B（整条候选序列非线性前向打分）** 补齐一阶加性近似忽略的位点上位性交互（epistasis），同时保留 Mode-A 逐残基基线压低梯度方差。
 3. **重折叠独立验收 + 密封盲测红线**：在 128 验证集上锁定同多样性配对温度并通过独立三维重折叠（`scTM / scRMSD / pocket-RMSD`）检验后，再一次性启封 **140 冻结测试集** 与 **59 家族 post-2025-08 时间外推新酶盲测集**。
 
@@ -32,7 +32,7 @@
 ### 2. 分支合并与资产交接顺序
 1. 同学完成 `v2_2_formal125k` 完训、自动温度校准与 140 冻结测试集评测，并将结果提交至 `v2.2-clean-residual`（或合并至 `main`）。
 2. 我方在本地执行 `git merge` 将 V2.2 干净残差底座合入 `cloud`，按上表完成 `load_ligandchorus_checkpoint()` 与显式解码参数适配，并补充 1 条 **V2.2 `clean_residual=True` 检查点加载 + `k3 KL == 0` + 反向梯度流单元测试**（单测增至 `10/10`）。
-3. 在服务器 `/data_raid/lyzhao/enzyarena_grpo_v22_formal/` 中备份一份不可变的 `v2_2_formal125k` 锁定权重快照（记录 SHA-256 与 `temperature_lock.json`），不修改同学 `/data_raid/yxhuang/` 目录中的任何原文件。
+3. 在服务器 `${LEGACY_ROOT}/enzyarena_grpo_v22_formal/` 中备份一份不可变的 `v2_2_formal125k` 锁定权重快照（记录 SHA-256 与 `temperature_lock.json`），不修改同学 `${WORK_ROOT}/` 目录中的任何原文件。
 
 ---
 
@@ -90,7 +90,7 @@ $$A_{g,j}^{\text{Mode-B}} = \alpha_{\text{tok}} \cdot \tilde{a}_{g,j}^{\text{Mod
 
 #### (3) `ThermoMPNN` 边界与独立三维重折叠验证
 - `ThermoMPNN` 本质是野生型 3D 骨架上的局部 $\Delta\Delta G$ 预测头，在全链 50% 突变下属于快速局部护栏，不能替代全原子/主链重折叠；
-- 因此 Stage-B **训练内循环**保留 `ThermoMPNN` 铰链门控 + $\pi_{\text{ref}}$ 配体条件结构似然做毫秒级护栏，而**验证集锁定与终局盲测**必须引入**独立三维结构重折叠器**（按服务器现有可用环境优先选用 `ESMFold` 或 `/data/yxhuang/AlphaFold2` / `AlphaFold3` 单序列/快速模式，避免与 `ESM-1v / SaProt / LigandMPNN` 同源打分），定量汇报：
+- 因此 Stage-B **训练内循环**保留 `ThermoMPNN` 铰链门控 + $\pi_{\text{ref}}$ 配体条件结构似然做毫秒级护栏，而**验证集锁定与终局盲测**必须引入**独立三维结构重折叠器**（按服务器现有可用环境优先选用 `ESMFold` 或 `${TOOLS_ROOT}/AlphaFold2` / `AlphaFold3` 单序列/快速模式，避免与 `ESM-1v / SaProt / LigandMPNN` 同源打分），定量汇报：
   - **`scTM`**（自洽 TM-score，目标中位 $\ge 0.80$）
   - **`scRMSD`**（全链自洽 Cα-RMSD，目标中位 $\le 2.0\text{ \AA}$）
   - **`pocket-RMSD`**（活性口袋局部骨架 Cα-RMSD，衡量底物结合构象保真度）

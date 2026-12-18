@@ -31,23 +31,23 @@
 
 大体积权重文件（14 份 `.pt` 检查点，每份 13.6 MB）及底层坐标分片保存在实验服务器上，完整路径与 SHA-256 见 [assets.json](assets.json)：
 
-- **冻结方案 A 数据集目录**：`/data_raid/yxhuang/ligandchorus_planA_dataset_20261129`（构造脚本与校验报告已归档于 [dataset/](dataset/)）
-- **底层坐标分片（只读）**：`/data_raid/yxhuang/ligandmpnn_formal_abc/data`
-- **正式训练产物与权重目录**：`/data_raid/yxhuang/ligandchorus_mixed_20261129/formal`
-- **原始运行代码基点**：基于 `origin/cloud@4bc27d4` 的本地分支提交 `ac52401b`（`/data_raid/yxhuang/ligandchorus_mixed_20261129/repo`）；启动脚本归档于 [archive/run_formal.sh](archive/run_formal.sh)。
+- **冻结方案 A 数据集目录**：`${WORK_ROOT}/ligandchorus_planA_dataset_20261129`（构造脚本与校验报告已归档于 [dataset/](dataset/)）
+- **底层坐标分片（只读）**：`${WORK_ROOT}/ligandmpnn_formal_abc/data`
+- **正式训练产物与权重目录**：`${WORK_ROOT}/ligandchorus_mixed_20261129/formal`
+- **原始运行代码基点**：基于 `origin/cloud@4bc27d4` 的本地分支提交 `ac52401b`（`${WORK_ROOT}/ligandchorus_mixed_20261129/repo`）；启动脚本归档于 [archive/run_formal.sh](archive/run_formal.sh)。
 
 ### 离线结果校验（无需 GPU）
 ```bash
 python reproduction/mixed_stage/verify.py
 # 若在服务器上，可加上 --weights 逐文件核验全部 14 份 .pt 权重 SHA-256：
-python reproduction/mixed_stage/verify.py --weights /data_raid/yxhuang/ligandchorus_mixed_20261129/formal
+python reproduction/mixed_stage/verify.py --weights ${WORK_ROOT}/ligandchorus_mixed_20261129/formal
 ```
 
 ### 完整复现命令（RTX 4090 D，PyTorch 2.5.1+cu121，FP32）
 ```bash
 export CUDA_VISIBLE_DEVICES=0
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
-DATASET=/data_raid/yxhuang/ligandchorus_planA_dataset_20261129
+DATASET=${WORK_ROOT}/ligandchorus_planA_dataset_20261129
 # OUT 指向个人新输出目录
 python -B -u reproduction/mixed_stage/train.py --dataset "$DATASET" --out "$OUT" \
   --steps 125000 --validate-every 5000 --checkpoint-every 1000 --milestones 25000,50000,75000,100000,125000

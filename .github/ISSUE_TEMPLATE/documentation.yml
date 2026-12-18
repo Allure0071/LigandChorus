@@ -1,0 +1,31 @@
+name: Documentation / 文档与展示
+description: Report a broken link or inaccurate text / 反馈链接、表述或展示问题
+title: '[documentation] '
+body:
+- type: markdown
+  attributes:
+    value: Remove tokens, private addresses and personal paths before posting. 请先移除凭据、内网地址和个人路径。
+- type: input
+  id: field_0
+  attributes:
+    label: Page URL or file and line / 页面链接或文件位置
+  validations:
+    required: true
+- type: textarea
+  id: field_1
+  attributes:
+    label: Current wording or behavior / 当前表述或现象
+  validations:
+    required: true
+- type: textarea
+  id: field_2
+  attributes:
+    label: Suggested correction and source / 建议与依据
+  validations:
+    required: true
+- type: textarea
+  id: field_3
+  attributes:
+    label: Browser and viewport, if relevant / 浏览器及窗口尺寸
+  validations:
+    required: false

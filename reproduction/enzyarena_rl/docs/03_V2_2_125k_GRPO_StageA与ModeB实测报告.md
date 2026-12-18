@@ -1,7 +1,7 @@
 # LigandChorus V2.2-125k 强化学习（Stage-A RL v1.2 + Stage-B Mode-B）完整实测与分析报告
 
 - **文档编号**：`enzyarena_rl/docs/03`（对应大创总索引 `11.021`）
-- **实测日期**：2026-12-02（Stage-A & Stage-B 训练于 RTX 4090 D 完成；Stage-B Step-800 与严格同多样性终评于新机 `172.26.19.60:10666` RTX 5090 PCI GPU 0 完成）
+- **实测日期**：2026-12-02（Stage-A & Stage-B 训练于 RTX 4090 D 完成；Stage-B Step-800 与严格同多样性终评于新机 `REMOTE_HOST` RTX 5090 PCI GPU 0 完成）
 - **监督底座起点**：`v2_last.pt`（V2.2-Formal 125k 锁定权重，SHA-256 `3635f943c18bc85ab24084bae4784fee27fe68ef122efb89bb90ec75e3a1281a`，`4-pass r=3+1, sb=0.0`，锁定温度 `0.27 / 0.41`）
 - **原始汇总数据**：[`../results/v2_2_125k_grpo_val128_summary.json`](../results/v2_2_125k_grpo_val128_summary.json)（`R03` · 全 6 组评测完整入库）
 
@@ -61,10 +61,10 @@
 
 ## 四、新机资产路径与下一步
 
-- **新服务器（`172.26.19.60:10666`）完整落盘路径**：
-  - 主力权重（Stage-B 推荐主模型）：`/data_raid2/lyzhao/enzyarena_grpo_v22_stageB_modeb/grpo_last.pt`（配套 `val128_stageB_step400/800/divmatched_vs_base.json`）
-  - 强稳态备选（Stage-A）：`/data_raid2/lyzhao/enzyarena_grpo_v22_stageA/grpo_last.pt`
-  - 128 验证面板个人副本：`/data_raid2/lyzhao/val128_panel/`
+- **新服务器（`REMOTE_HOST`）归档相对位置**：
+  - 主力权重（Stage-B 推荐主模型）：`${ARCHIVE_ROOT}/enzyarena_grpo_v22_stageB_modeb/grpo_last.pt`（配套 `val128_stageB_step400/800/divmatched_vs_base.json`）
+  - 强稳态备选（Stage-A）：`${ARCHIVE_ROOT}/enzyarena_grpo_v22_stageA/grpo_last.pt`
+  - 128 验证面板个人副本：`${ARCHIVE_ROOT}/val128_panel/`
 - **下一步闭环**：
   1. 在新机 48 GB 4090 / 32 GB 5090 上搭建独立三维重折叠环境（`ESMFold` via `hf-mirror`），对 **V2.2-125k Base vs Stage-A vs Stage-B** 做 `scTM / scRMSD / pocket-RMSD / pLDDT` 独立结构验证；
   2. 通过重折叠验证并锁定最终模型后，一次性启封 **140 冻结测试集**与 **59 家族 post-2025-08 时间外推盲测集**（当前仍严格密封未触碰）并归档至 `R04`。

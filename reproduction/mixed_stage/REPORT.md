@@ -16,7 +16,7 @@
 
 ## 1. 数据集与隔离核验（方案 A）
 
-本轮冻结数据包装配于服务器 `/data_raid/yxhuang/ligandchorus_planA_dataset_20261129`（详见 [dataset/dataset.json](dataset/dataset.json) 与 [dataset/verification.json](dataset/verification.json)），对全部 **55,312 条**结构逐条实测载荷坐标、有限值与监督掩码：
+本轮冻结数据包装配于服务器 `${WORK_ROOT}/ligandchorus_planA_dataset_20261129`（详见 [dataset/dataset.json](dataset/dataset.json) 与 [dataset/verification.json](dataset/verification.json)），对全部 **55,312 条**结构逐条实测载荷坐标、有限值与监督掩码：
 
 | 分区 | 组装体数 | 独立 PDB | 监督位置总数 | 监督位置（中位 / 均值 / 最大） | 含配体上下文 | 监督口径 |
 |---|---:|---:|---:|---|---:|---|
@@ -142,5 +142,5 @@
 
 ## 6. 复核入口与下一步方向
 
-- **复核脚本**：在仓库根目录运行 `python reproduction/mixed_stage/verify.py`（加 `--weights /data_raid/yxhuang/ligandchorus_mixed_20261129/formal` 可核验全部 14 份检查点哈希）。
+- **复核脚本**：在仓库根目录运行 `python reproduction/mixed_stage/verify.py`（加 `--weights ${WORK_ROOT}/ligandchorus_mixed_20261129/formal` 可核验全部 14 份检查点哈希）。
 - **核心启示**：单阶段 80/20 混合训练成功解决了两阶段酶适配的过拟合问题，并将 E18 酶口袋恢复率推升至 **62.99%**、非酶整链推至 **48.87%**（逼近官方 49.41%）；但酶口袋上仍存在 **5.48 pp** 差距（尤其集中在 `1yc1|1`、`1elb|1`、`3zm9|1` 等高协同口袋家族）。下一轮突破将转向**编码器顶层解冻/LoRA 双向适配 + 空间各向异性掩码调度 / 迭代重掩码精修**，以及补齐结构回折（ESMFold/AF2）与全新 Time-split 独立盲测集。

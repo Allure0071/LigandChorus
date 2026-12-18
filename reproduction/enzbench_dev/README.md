@@ -19,7 +19,7 @@
 
 **EnzBench-Dev (`test_dev_v3`)** 是位于训练验证集（`val_v3` / `val128`）与密封终极时间盲测集（`test_blind_v3`：`65` 家族 `post-2025-08`）之间的**中间态跨模型/跨路线决胜评测基准**，用于在迭代期统一评估 SFT 底座升级、RL/DPO 后训练及外部基线，并淘汰弱方案、选出晋级终测的候选模型。
 
-- **服务器落盘路径**：`172.26.19.60:/data_raid2/lyzhao/enzbench_dev_v3/`
+- **服务器落盘路径**：`${ARCHIVE_ROOT}/enzbench_dev_v3/`
 - **构造与评测脚本**：[`build_dev_v3.py`](build_dev_v3.py) · [`eval_dev_v3.py`](eval_dev_v3.py)
 - **锁定清单与校验和**：[`manifests/dataset_dev_v3.json`](manifests/dataset_dev_v3.json) · [`manifests/enzbench_dev_v3_panel.jsonl`](manifests/enzbench_dev_v3_panel.jsonl) · [`manifests/enzbench_dev_v3_references.jsonl`](manifests/enzbench_dev_v3_references.jsonl)
 - **首轮四模型评测结果**：[`results/enzbench_dev_v3_scores.json`](results/enzbench_dev_v3_scores.json) · [`results/enzbench_dev_v3_timings.json`](results/enzbench_dev_v3_timings.json)
@@ -57,7 +57,7 @@
 
 <a id="dev-early"></a>
 
-## 二、首轮四模型同口径 L1 正式打榜（`.60` RTX 5090 `GPU 0`）
+## 二、首轮四模型同口径 L1 正式打榜（RTX 5090 `GPU 0`）
 
 所有模型输入完全一致的盲化张量（`e18_input.npz`）、一致的目标链映射、一致的采样预算（`10` 条/结构）与逐结构固定随机种子（`SEED_BASE + idx`），各模型均使用已在 `val128` 上锁定的同多样性采样温度（不针对本库调温）。
 
@@ -107,7 +107,7 @@
 1. **V2.3 相比 V2.2 的净收益得到大样本验证**：在无单家族失真的 `81` 酶全模态面板与 `NonEnz-60` 上，V2.3 全面超越 V2.2（`81` 酶口袋 `+0.46 / +0.45 pp`、整链 `+0.46 pp`；`post-LMPNN 12` 酶口袋 **`+6.15 / +3.36 pp`**；`NonEnz-60` 口袋 **`+2.67 / +1.56 pp`**），同时保持 **`16.6×`** 相对官方自回归的推理加速。
 2. **V3 全模态扩容直接兑现为硬核专项领先**：V2.3 在 **`catalytic_metal`（`+4.95 pp` vs V2.2）**、**`covalent`（`+3.58 pp` 胜 AR）**、**`short_peptide`（`+1.20 pp` 胜 AR）** 以及 **`EC 3 / EC 5 / EC 6`（全部胜 AR）** 上优势显著。
 3. **精准定位下一代改进靶点**：`EnzBench-Dev` 清晰暴露出 V2.3 在 **`multi_ligand`（`-2.40 pp` vs V2.2）** 与 **`EC 1` 氧化还原酶（`-3.34 pp` vs V2.2）** 上偏弱——这两类高度重合（FAD/NAD/HEM 等双辅因子口袋），下一代可针对性提高多配体样本权重、或在 `v2_model.py` 中强化多配体上下文交互（如跨配体注意力/提高 `num_ligand_atoms` 感受野）。
-4. **复现命令（`.60` RTX 5090）**：
+4. **复现命令（RTX 5090）**：
    ```bash
    export CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0
    python -B -u reproduction/enzbench_dev/build_dev_v3.py

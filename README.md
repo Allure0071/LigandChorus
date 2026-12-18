@@ -8,6 +8,8 @@
 
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3068ba) ![PyTorch 2.5.1+](https://img.shields.io/badge/PyTorch-2.5.1%2B-b74629) [![Package 3.0.0](https://img.shields.io/badge/Package-3.0.0-13795e)](pyproject.toml)
 
+[![Publication checks](https://github.com/Allure0071/LigandChorus/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/Allure0071/LigandChorus/actions/workflows/checks.yml) · [Contributing](CONTRIBUTING.md)
+
 </div>
 
 **LigandChorus** proposes amino acid sequences for a fixed protein backbone using the 3D positions of ligands in the pocket. Its parallel decoder predicts multiple residues at once.

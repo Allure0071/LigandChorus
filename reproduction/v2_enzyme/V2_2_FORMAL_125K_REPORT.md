@@ -15,7 +15,7 @@
 - **混合采样与吞吐**（详见 [`v2_2_formal125k_results/training_complete.json`](v2_2_formal125k_results/training_complete.json)）：
   - 累计抽取 **400,000** 次通用结构（`211.6M` 监督残基，~8 轮）+ **100,000** 次清洗酶结构（`36.1M` 监督残基，~12.9 轮）。
   - RTX 4090 D (24 GB) 全程稳定吞吐 `3.653 steps/sec`，峰值显存 `16.08 GB`，GPU 温度 `46–56°C`，**0 次过热暂停**。
-- **保存权重与校验和（服务器路径 `/data_raid/yxhuang/ligandchorus_v2_20261130/v2_2_formal125k/`）**：
+- **保存权重与校验和（服务器路径 `${WORK_ROOT}/ligandchorus_v2_20261130/v2_2_formal125k/`）**：
   - `v2_last.pt`（Step 125k，最终锁定权重）：`sha256 = 3635f943c18bc85ab24084bae4784fee27fe68ef122efb89bb90ec75e3a1281a`
   - `v2_best.pt`（Step 120k，128-val 未校准 `4-pass` 峰值 `57.61%`）：`sha256 = 56f7791de71de70b562d7be0c1f3a61305321aa013cc139ef43856a6137337f4`
   - `v2_step100000.pt`：`sha256 = 618bf9074cdfa5087e470eda55876408937cc41857099ef6e002950594df3507`

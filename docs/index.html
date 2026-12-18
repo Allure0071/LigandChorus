@@ -1124,68 +1124,16 @@ html[data-theme="dark"] .svg-blend-plate {
   isolation: auto;
 }
 
-/* 1. General Adjacent Pages (360ms layered 3-beat choreography, directional — clean 2D glide + backwards fill -> zero HiDPI layer pop!) */
-.slide.tr-adj-out-fwd { animation: lcAdjOutFwd 0.22s var(--ease-smooth) forwards; }
-.slide.tr-adj-out-bwd { animation: lcAdjOutBwd 0.22s var(--ease-smooth) forwards; }
-.slide.tr-adj-in-fwd { animation: lcFadeIn 0.26s ease backwards; }
-.slide.tr-adj-in-bwd { animation: lcFadeIn 0.26s ease backwards; }
-.slide.tr-adj-in-fwd .ed-head,
-.slide.tr-adj-in-fwd .plate-wrap,
-.slide.tr-adj-in-fwd .svg-data-plate,
-.slide.tr-adj-in-fwd .ledger-3 { animation: lcLeadGlideFwd 0.30s var(--ease-smooth) backwards; }
-.slide.tr-adj-in-fwd .open-telemetry,
-.slide.tr-adj-in-fwd .p03-side,
-.slide.tr-adj-in-fwd .legend-open,
-.slide.tr-adj-in-fwd .ed-point-list,
-.slide.tr-adj-in-fwd .p05-inspector-panel,
-.slide.tr-adj-in-fwd .pareto-bar-open,
-.slide.tr-adj-in-fwd .metric-ledger-3 { animation: lcSubInFwd 0.30s var(--ease-smooth) 0.05s backwards; }
-
-.slide.tr-adj-in-bwd .ed-head,
-.slide.tr-adj-in-bwd .plate-wrap,
-.slide.tr-adj-in-bwd .svg-data-plate,
-.slide.tr-adj-in-bwd .ledger-3 { animation: lcLeadGlideBwd 0.30s var(--ease-smooth) backwards; }
-.slide.tr-adj-in-bwd .open-telemetry,
-.slide.tr-adj-in-bwd .p03-side,
-.slide.tr-adj-in-bwd .legend-open,
-.slide.tr-adj-in-bwd .ed-point-list,
-.slide.tr-adj-in-bwd .p05-inspector-panel,
-.slide.tr-adj-in-bwd .pareto-bar-open,
-.slide.tr-adj-in-bwd .metric-ledger-3 { animation: lcSubInBwd 0.30s var(--ease-smooth) 0.05s backwards; }
-
 /* 2. Cross-Chapter Non-Adjacent Jump (220ms restrained pure cross-fade) */
 .slide.tr-jump-out { animation: lcFadeOut 0.20s ease forwards; }
 .slide.tr-jump-in  { animation: lcFadeIn 0.22s ease both; }
 
-/* 3. Signature 01 <-> 02 (450ms Observatory FLIP Shared-Element Morph) */
-.slide.tr-obs-out { animation: lcFadeOut 0.20s ease forwards; }
-.slide.tr-obs-in .ed-head,
-.slide.tr-obs-in .hero-grid > div:first-child { animation: lcSubInFwd 0.34s var(--ease-smooth) 0.11s both; }
-.slide.tr-obs-in .ed-point-list,
-.slide.tr-obs-in .obs-bar-open { animation: lcSubInFwd 0.34s var(--ease-smooth) 0.16s both; }
-.obs-morph-hidden { opacity: 0 !important; }
+/* Fade the original annotations over the aligned, fully opaque destination. */
+.slide.tr-obs-out { z-index: 3; animation: lcFadeOut .095s ease forwards; }
 
-.lc-morph-obs {
-  position: fixed;
-  z-index: 62;
-  pointer-events: none;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  background: #060B17;
-  box-shadow: var(--obs-shadow);
-  will-change: left, top, width, height;
-  transition: left 0.45s var(--ease-smooth), top 0.45s var(--ease-smooth), width 0.45s var(--ease-smooth), height 0.45s var(--ease-smooth);
-}
-.lc-morph-obs .morph-layer-a,
-.lc-morph-obs .morph-layer-b {
-  position: absolute; inset: 0; width: 100%; height: 100%;
-  transition: opacity 0.36s ease;
-}
-.lc-morph-obs .morph-layer-b { opacity: 0; }
-.lc-morph-obs.morph-go .morph-layer-a { opacity: 0; }
-.lc-morph-obs.morph-go .morph-layer-b { opacity: 1; }
-.lc-morph-obs img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-.lc-morph-obs svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.tr-obs-in .obs-stage { transform-origin: 0 0; z-index: 1; }
+.tr-obs-in .obs-stage .obs-3d-img { object-fit: fill; }
+.tr-obs-in #obs-stage .obs-3d-img { transition: none; }
 
 /* 4. Signature 04 <-> 05 (400ms Architecture Layer Accent Beacon -> Target Node Resolve) */
 .slide.tr-arch-out { animation: lcFadeOut 0.13s ease forwards; }
@@ -1954,12 +1902,6 @@ body {
   isolation: auto;
   border-radius: 0;
 }
-/* Do NOT animate transform on .plate-wrap (which wraps SVG) -> prevents temporary stacking context -> maxRGBdiff = 0! */
-.slide.tr-adj-in-fwd .plate-wrap,
-.slide.tr-adj-in-bwd .plate-wrap {
-  animation: none !important;
-}
-
 /* Dark Mode Refined Gallery Paper Matte Frame (§07: softens white-plate contrast shock without inverting SVG!) */
 html[data-theme="dark"] .svg-blend-plate {
   background: #F1F3F6;
@@ -2541,15 +2483,6 @@ html[data-theme="dark"] .p10-weight-pill { color: var(--ch-tone); }
   background: var(--ch-tone); color: var(--ch-ink-on);
   font-family: var(--font-mono); font-size: 11px; font-weight: 800;
 }
-.weight-morph-pill {
-  position: fixed; z-index: 98; pointer-events: none;
-  padding: 6px 12px; border-radius: 999px;
-  background: #13795E; color: #FFFFFF;
-  font-family: var(--font-mono); font-size: 12px; font-weight: 700;
-  box-shadow: 0 10px 26px rgba(11, 22, 51, 0.24);
-  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.42s ease, opacity 0.22s ease;
-}
-
 /* ==================== PAGE 11: LOCK TOGGLE & PRESET-CONDITIONAL SPATIAL VISIBILITY ==================== */
 :is(#svg-act4,[data-preview-of="svg-act4"]).p11-lock-off .p11-lock-visual { opacity: 0.14; filter: grayscale(1); }
 :is(#svg-act4,[data-preview-of="svg-act4"]).p11-no-spatial .p11-spatial-visual { opacity: 0.26; }
@@ -10505,7 +10438,7 @@ window.LIGANDCHORUS_RESULTS = {
     railFill.style.width = `${((curPage / TOTAL_PAGES) * 100).toFixed(1)}%`;
   }
   const TR_CLASSES = [
-    'leaving', 'tr-adj-out-fwd', 'tr-adj-out-bwd', 'tr-adj-in-fwd', 'tr-adj-in-bwd',
+    'leaving',
     'tr-jump-out', 'tr-jump-in', 'tr-obs-out', 'tr-obs-in', 'tr-arch-out', 'tr-arch-in',
     'tr-data-out', 'tr-data-in', 'from-hero'
   ];
@@ -10515,7 +10448,7 @@ window.LIGANDCHORUS_RESULTS = {
     if (activeTrTimer) { clearTimeout(activeTrTimer); activeTrTimer = null; }
     if (activeMorphEl) { activeMorphEl.remove(); activeMorphEl = null; }
     document.body.classList.remove('lc-transitioning');
-    document.querySelectorAll('.obs-morph-hidden').forEach(n => n.classList.remove('obs-morph-hidden'));
+    for (const effect of turnEffects.splice(0)) effect.cancel();
     document.querySelectorAll('.arch-resolve-dim, .arch-resolve-focus').forEach(n => n.classList.remove('arch-resolve-dim', 'arch-resolve-focus'));
     document.querySelectorAll('.slide').forEach(s => {
       s.classList.remove(...TR_CLASSES);
@@ -10530,40 +10463,107 @@ window.LIGANDCHORUS_RESULTS = {
   }
   window.addEventListener('resize', cancelActiveTransition);
 
-  function runObsMorph(fromSlide, toSlide, durMs) {
-    const fromObs = fromSlide.querySelector('.obs-stage'), toObs = toSlide.querySelector('.obs-stage');
-    if (!fromObs || !toObs) return;
-    const r1 = fromObs.getBoundingClientRect(), r2 = toObs.getBoundingClientRect();
-    if (!r1.width || !r2.width) return;
+  // Only own page-turn effects. In-page controls keep their own animations.
+  const turnEffects = [];
+  function turn(el, frames, duration, delay = 0, easing = 'cubic-bezier(.22,.72,.24,1)') {
+    if (!el) return;
+    turnEffects.push(el.animate(frames, { duration, delay, easing, fill: 'both' }));
+  }
 
-    const ghost = document.createElement('div');
-    ghost.className = 'lc-morph-obs';
-    ghost.style.left = r1.left + 'px'; ghost.style.top = r1.top + 'px';
-    ghost.style.width = r1.width + 'px'; ghost.style.height = r1.height + 'px';
-
-    const layA = document.createElement('div'); layA.className = 'morph-layer-a';
-    layA.innerHTML = fromObs.innerHTML;
-    layA.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
-    const layB = document.createElement('div'); layB.className = 'morph-layer-b';
-    layB.innerHTML = toObs.innerHTML;
-    layB.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
-    ghost.appendChild(layA); ghost.appendChild(layB);
-    document.body.appendChild(ghost);
-    activeMorphEl = ghost;
-
-    fromObs.classList.add('obs-morph-hidden');
-    toObs.classList.add('obs-morph-hidden');
-
-    ghost.getBoundingClientRect();
-    requestAnimationFrame(() => {
-      ghost.classList.add('morph-go');
-      ghost.style.left = r2.left + 'px'; ghost.style.top = r2.top + 'px';
-      ghost.style.width = r2.width + 'px'; ghost.style.height = r2.height + 'px';
+  function runObsMorph(from, to) {
+    const source = from.querySelector('.obs-stage'), dest = to.querySelector('.obs-stage');
+    const a = source.getBoundingClientRect(), b = dest.getBoundingClientRect();
+    const img = dest.querySelector('img');
+    if (!a.width || !b.width || !img.naturalWidth ||
+        source.dataset.obsAct > 0 || (innerWidth < 840 && Math.abs(a.y-b.y) > innerHeight*.5)) {
+      from.classList.add('tr-jump-out');
+      to.classList.add('tr-jump-in');
+      return;
+    }
+    // Keep one opaque image throughout. Compensate for the changing crop of
+    // object-fit:cover so the molecule retains its proportions at every size.
+    from.classList.add('tr-obs-out');
+    to.classList.add('tr-obs-in');
+    const sx = a.width/b.width, sy = a.height/b.height;
+    const dx = a.x-b.x, dy = a.y-b.y;
+    const aspect = img.naturalWidth/img.naturalHeight;
+    const frames = Array.from({length: 25}, (_,i) => {
+      const t = 1-i/24, x = 1+(sx-1)*t, y = 1+(sy-1)*t;
+      const s = Math.max(b.width*x, b.height*y*aspect);
+      return {transform: 'scale(' + s/(b.width*x) + ',' + s/(aspect*b.height*y) + ')'};
     });
-    /* Reveal real destination .obs-stage cleanly before removing ghost -> zero 1-frame dark blink */
-    setTimeout(() => {
-      if (toObs) toObs.classList.remove('obs-morph-hidden');
-    }, Math.max(200, durMs - 65));
+    const ease = 'cubic-bezier(.42,0,.18,1)';
+    turn(dest, [{transform: 'translate('+dx+'px,'+dy+'px) scale('+sx+','+sy+')'},
+                {transform: 'none'}], 405, 95, ease);
+    turn(img, frames, 405, 95, ease);
+    to.querySelectorAll('.obs-stage > :not(img)').forEach(el => turn(el, [{opacity:0},{}], 155, 355));
+    to.querySelectorAll('.ed-head,.ed-point-list,.hero-grid > :first-child,.obs-bar-open,.ed-drawer')
+      .forEach(el => turn(el, [{opacity:0,translate:'0 9px'},{opacity:1,translate:'0 0'}], 225, 267));
+  }
+
+  // Key transitions by chapter boundary. Reverse navigation uses the same
+  // visual language and reverses the reading direction.
+  function runChapterTurn(from, to, dir) {
+    const edge = Math.min(+from.dataset.page, +to.dataset.page);
+    const kind = ({
+      2:'focus',3:'layers',4:'trace',5:'decode',6:'focus',7:'layers',
+      8:'fields',9:'trace',10:'gates',11:'inference',12:'ledger',
+      13:'focus',14:'ledger',16:'trace',17:'rows',18:'rows',19:'closing'
+    })[edge];
+    activeTrType = kind + (dir > 0 ? '_fwd' : '_bwd');
+    const small = innerWidth < 840;
+    const step = dir * (small ? 9 : 20);
+    const q = sel => to.querySelector(sel);
+    const enter = (node, x, y, delay, ms=265) =>
+      turn(node, [{opacity:0,translate:x+'px '+y+'px'},{opacity:1,translate:'0 0'}], ms, delay);
+    const sweep = (node, start, delay=85) =>
+      turn(node, [{opacity:0,clipPath:'inset('+start+')'},{opacity:1,clipPath:'inset(0% 0% 0% 0%)'}],325,delay);
+    const stagger = (nodes, horizontal=false) => {
+      const list = [...nodes].filter(el => el.offsetWidth);
+      if (dir < 0) list.reverse();
+      list.forEach((el,i) => enter(el,horizontal?step:0,horizontal?0:step*.7,96+Math.min(i,4)*39,235));
+    };
+    turn(from.querySelector('.slide-inner'), [{opacity:1},{opacity:0}], 135, 0, 'ease-in');
+    turn(to, [{opacity:0},{opacity:1}], 175, 40, 'ease-in-out');
+    const inner = q('.slide-inner');
+    const head = q('.ed-head,.finale-head');
+    const chart = q('.plate-wrap,.svg-data-plate,.obs-stage,.pareto-bar-open');
+    const side = q('.theater-split > .ed-point-list,.p03-side,.layer-index,.p05-inspector-panel,.open-telemetry,.legend-open,.p09-left,.p17-facts-list');
+    const rows = q('.p18-matrix,.p19-bands,.p20-dir-grid');
+    const gates = q('.pareto-gates-row');
+    if (head && !side?.contains(head)) enter(head,0,kind==='inference'?0:step*.4,65,215);
+    if (kind==='inference') {
+      // Switch from pair filtering to inference without a floating label.
+      sweep(chart,'0% 47% 0% 47%',105);
+      enter(side || q('.p10-handoff-bar'),0,step*.6,185);
+    } else if (rows) {
+      stagger(rows.children,kind==='closing');
+    } else if (gates) {
+      stagger(gates.children,true);
+    } else if (kind==='fields' || kind==='layers') {
+      enter(chart,-step,kind==='layers'?step*.6:0,80,305);
+      enter(side,step,0,135);
+    } else if (kind==='decode') {
+      sweep(chart,dir>0?'0% 0% 0% 82%':'0% 82% 0% 0%',115);
+      enter(side,0,-step*.7,65);
+    } else if (kind==='focus') {
+      sweep(chart,'22% 22% 22% 22%');
+      enter(side,0,step*.65,170);
+    } else if (kind==='ledger') {
+      sweep(chart,dir>0?'0% 0% 86% 0%':'86% 0% 0% 0%');
+      enter(side,step,0,140);
+    } else {
+      sweep(chart,dir>0?'0% 94% 0% 0%':'0% 0% 0% 94%');
+      if (side?.matches('.p17-facts-list')) stagger(side.children);
+      else enter(side,step,0,145);
+    }
+    // Secondary captions should never precede the main illustration.
+    for (const el of inner.children) {
+      if (el.matches('.mob-drawer-backdrop,.as-mob-drawer') && small) continue;
+      if ([head,chart,side,rows,gates].some(n => n && el.contains(n))) continue;
+      if (kind==='inference' && el.matches('.p10-handoff-bar')) continue;
+      enter(el,0,6,el.matches('.p10-hero-strip,.data-toolbar,.rates-inline-strip')?90:175,210);
+    }
   }
 
   function runArchBeaconMorph(fromSlide, toSlide, modKey) {
@@ -10605,25 +10605,6 @@ window.LIGANDCHORUS_RESULTS = {
       toSlide.querySelectorAll('.arch-resolve-dim').forEach(el => el.classList.remove('arch-resolve-dim'));
       if (beacon.isConnected) beacon.style.opacity = '0';
     }, 240);
-  }
-
-  function runWeightMorph(fromSlide, toSlide) {
-    const a = fromSlide.querySelector('#p10-weight-pill'), b = toSlide.querySelector('#p11-stage-badge');
-    if (!a || !b) return;
-    const r1 = a.getBoundingClientRect(), r2 = b.getBoundingClientRect();
-    if (!r1.width || !r2.width) return;
-    const pill = document.createElement('div');
-    pill.className = 'weight-morph-pill';
-    pill.textContent = 'V3-M5';
-    pill.style.left = r1.left + 'px'; pill.style.top = r1.top + 'px';
-    document.body.appendChild(pill);
-    activeMorphEl = pill;
-    pill.getBoundingClientRect();
-    requestAnimationFrame(() => {
-      pill.style.transform = `translate3d(${(r2.left - r1.left).toFixed(1)}px, ${(r2.top - r1.top).toFixed(1)}px, 0)`;
-      pill.style.backgroundColor = '#3949AB';
-    });
-    setTimeout(() => { if (pill.isConnected) pill.style.opacity = '0'; }, 310);
   }
 
   function resetPageToDefault(pageNum) {
@@ -10737,7 +10718,7 @@ window.LIGANDCHORUS_RESULTS = {
     }
     const entryOffset = el => reason === 'return_restore' ? (opts.snapshot?.scrollTop || 0) : opts.landAtBottom ? el.scrollHeight : 0;
     const dir = opts.dir !== undefined ? opts.dir : Math.sign(curPage - prev);
-    const animate = !isMotionPaused() && prev !== curPage && opts.instant !== true && reason !== 'initial' && fromSlide;
+    const animate = !isMotionPaused() && typeof toSlide.animate === "function" && prev !== curPage && opts.instant !== true && reason !== 'initial' && fromSlide;
 
     if (!animate) {
       document.querySelectorAll('.slide').forEach(s => {
@@ -10763,7 +10744,7 @@ window.LIGANDCHORUS_RESULTS = {
     if (isObsPair) { activeTrType = `obs_${prev}_to_${curPage}`; durMs = 520; }
     else if (isArchPair) { activeTrType = `arch_${prev}_to_${curPage}`; durMs = 450; }
     else if (isDataPair) { activeTrType = `data_${prev}_to_${curPage}`; durMs = 390; }
-    else if (isAdjacent) { activeTrType = dir >= 0 ? 'adj_fwd' : 'adj_bwd'; durMs = 390; }
+    else if (isAdjacent) { durMs = 510; }
     else { activeTrType = 'jump_fade'; durMs = 260; }
 
     document.body.classList.add('lc-transitioning');
@@ -10777,9 +10758,7 @@ window.LIGANDCHORUS_RESULTS = {
     toSlide.scrollTop = entryOffset(toSlide);
 
     if (isObsPair) {
-      fromSlide.classList.add('tr-obs-out');
-      toSlide.classList.add('tr-obs-in');
-      runObsMorph(fromSlide, toSlide, durMs);
+      runObsMorph(fromSlide, toSlide);
     } else if (isArchPair) {
       fromSlide.classList.add('tr-arch-out');
       toSlide.classList.add('tr-arch-in');
@@ -10788,9 +10767,7 @@ window.LIGANDCHORUS_RESULTS = {
       fromSlide.classList.add('tr-data-out');
       toSlide.classList.add('tr-data-in');
     } else if (isAdjacent) {
-      fromSlide.classList.add(dir >= 0 ? 'tr-adj-out-fwd' : 'tr-adj-out-bwd');
-      toSlide.classList.add(dir >= 0 ? 'tr-adj-in-fwd' : 'tr-adj-in-bwd');
-      if (prev === 11 && curPage === 12) runWeightMorph(fromSlide, toSlide);
+      runChapterTurn(fromSlide, toSlide, dir < 0 ? -1 : 1);
     } else {
       fromSlide.classList.add('tr-jump-out');
       toSlide.classList.add('tr-jump-in');

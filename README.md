@@ -1,61 +1,71 @@
-# LigandChorus
+[![LigandChorus](assets/ligandchorus-header.svg)](https://allure0071.github.io/LigandChorus/?lang=en)
 
-给定蛋白质骨架和配体的三维结构，LigandChorus 并行生成候选氨基酸序列，用于酶序列设计。
+<div align="center">
 
-**[在线浏览交互式论文主页 ↗](https://allure0071.github.io/LigandChorus/)** · **[V4.2 Base 进展](#current)** · **[V3-M5 历史结果](#v3-m5)** · **[文档与归档](#docs)**
+**English** · [简体中文](README_CN.md)
 
-| 要查什么 | 从这里开始 |
-| --- | --- |
-| 模型名称、历史别名与权重 | [模型版本对照](docs/MODEL_VERSIONS.md) |
-| 数据集划分、公开文件和封存范围 | [V4.1 数据集](reproduction/dataset_v4_1/README.md) |
-| V3-M5 的评测依据 | [EnzBench-Dev 十模型对照表](reproduction/enzbench_dev/README.md#dev-comparison) · [M5 后训练报告](reproduction/2026-12-06/README.md) |
-| 交互式论文主页 | [在线浏览 V3-M5 · 20 页](https://allure0071.github.io/LigandChorus/) · [源码与图件](https://github.com/Allure0071/LigandChorus/tree/showcase/paper-homepage-r2/docs) |
+**[Project page](https://allure0071.github.io/LigandChorus/?lang=en)** · [Results](#v3-m5) · [Version history](CHANGELOG.md) · [Archive](reproduction/README.md)
+
+![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3068ba) ![PyTorch 2.5.1+](https://img.shields.io/badge/PyTorch-2.5.1%2B-b74629) [![Package 3.0.0](https://img.shields.io/badge/Package-3.0.0-13795e)](pyproject.toml)
+
+</div>
+
+**LigandChorus** proposes amino acid sequences for a fixed protein backbone using the 3D positions of ligands in the pocket. Its parallel decoder predicts multiple residues at once.
+
+The [20-page walkthrough](https://allure0071.github.io/LigandChorus/?lang=en) covers **V3-M5**. The current research track is [V4.2 Base](#current), with results pending.
 
 <a id="current"></a>
 <a id="v42-base"></a>
 
-## V4.2 Base 进展
+## V4.2 Base
 
-V4.2 Base 沿用 V4.1 Base 的架构和训练策略，使用 **V4.1 数据集**重训，结果待公布。已有的 V4.1 Base 和 V4.1-M5 权重早于 2026-12-18 冻结的数据划分。
+V4.2 Base retains the V4.1 Base architecture and training strategy for a new run on **dataset V4.1**, frozen on 2026-12-18. The older V4.1 Base and V4.1-M5 checkpoints predate this split.
 
-| 划分 | 规模 | 组成与用途 |
-| --- | ---: | --- |
-| 训练 | 100,122 条 | 通用结构 62,166 条，酶结构 37,956 条 |
-| 验证 | 343 条 | 已见家族 186 条，新家族 157 条 |
-| 主测试 | 158 条 | General-93 用于常规评测，Blind-65 继续封存 |
+- **Training · 100,122** records from 62,166 general and 37,956 enzyme structures.
+- **Validation · 343** records from seen (186) and novel (157) families.
+- **Primary evaluation · 158** records across General-93 and the sealed Blind-65 panel.
 
-Clean-64 和非酶回归面板单独报告。[查看各面板的关系与重叠](reproduction/dataset_v4_1/README.md#panels)
+Clean-64 and the non-enzyme panel are reported separately. [Dataset coverage and overlap](reproduction/dataset_v4_1/README.md#panels) · [Model names and checkpoints](docs/MODEL_VERSIONS.md)
 
 <a id="v3-m5"></a>
 
-## V3-M5 历史结果
+## V3-M5 · Historical benchmark
 
-V3-M5 冻结 LigandMPNN 编码器，通过并行解码器同时预测多个残基。催化壳层适配器引入活性位点附近的原子信息，M5 后训练再结合进化和量子化学信号。
+V3-M5 combines a frozen LigandMPNN encoder with a parallel decoder and a local adapter. Its M5 post-training uses evolutionary and quantum chemistry signals.
 
-下表来自已退出常规评测的 EnzBench-Dev。V3-M5 使用 `v3_m5_warm_8p2`，各行的统计范围不同。
+These results use `v3_m5_warm_8p2` on **EnzBench-Dev**, a retired benchmark. Each row covers a different sample.
 
-| 指标 | 统计范围 | LigandMPNN (AR) | V3-M5 |
+| Metric | Sample | LigandMPNN (AR) | V3-M5 |
 | --- | --- | ---: | ---: |
-| 推理总耗时 ↓ | 141 个结构，每个生成 10 条序列 | 149.3 秒 | 38.9 秒 |
-| 平均口袋序列恢复率 ↑ | 81 个酶 | 56.48% | 56.90% |
-| 配体归位率（ligC ≤ 3 Å）↑ | 62 个酶，124 个回折预测 | 57.26% | 60.48% |
+| Total inference time ↓ | 141 structures × 10 sequences | 149.3 s | 38.9 s |
+| Mean pocket recovery ↑ | 81 enzymes | 56.48% | 56.90% |
+| Ligand placement (ligC ≤ 3 Å) ↑ | 62 enzymes, 124 predictions | 57.26% | 60.48% |
 
-在 RTX 5090 上，实测耗时比为 **3.84×**。官方 AR 使用 FP32，V3-M5 使用 BF16，精度差异也会影响耗时。上表不能作为 V4.2 Base 的结果。
+The **3.84×** timing ratio on an RTX 5090 includes a precision difference (AR FP32, V3-M5 BF16). These computational results establish neither experimental activity nor V4.2 performance.
+
+[Ten-model comparison](reproduction/enzbench_dev/README.md#dev-comparison) · [M5 report](reproduction/2026-12-06/README.md) · [Evaluation protocol](docs/EVALUATION_PROTOCOL.md)
+
+<details>
+<summary>View the V3 architecture diagram</summary>
+
+![LigandChorus V3](assets/ligandchorus_v3_architecture.png)
+
+</details>
 
 <a id="docs"></a>
 
-## 文档与归档
+## Documentation and archives
 
-| 主题 | 内容 |
+| Topic | Resources |
 | --- | --- |
-| 工程 | [架构图](assets/ligandchorus_v3_architecture.png) · [工程说明](ARCHITECTURE.md) · [推理预设](configs/decoding_presets.json) |
-| 评测 | [历史评测协议](docs/EVALUATION_PROTOCOL.md) · [EnzBench-Dev 报告目录](reproduction/enzbench_dev/README.md) |
-| 旧版资料 | [完整历史表格、输入格式与复现说明（固定快照）](https://github.com/Allure0071/LigandChorus/blob/0a135bd95264861c7ccb3391d7e3693eb37e8e5a/README.md) |
+| Engineering | [Architecture](ARCHITECTURE.md) · [Presets](configs/decoding_presets.json) |
+| Provenance | [Version history](CHANGELOG.md) · [GitHub Releases](https://github.com/Allure0071/LigandChorus/releases) · [Project page source](https://github.com/Allure0071/LigandChorus/tree/showcase/paper-homepage-r2/docs) |
+| Historical records | [Archive index](reproduction/README.md) · [EnzBench-Dev](reproduction/enzbench_dev/README.md) · [Legacy tables and input formats](https://github.com/Allure0071/LigandChorus/blob/0a135bd95264861c7ccb3391d7e3693eb37e8e5a/README.md) |
 
 <details>
-<summary>使用 V3-M5 生成序列</summary>
+<summary>V3-M5 example and prerequisites</summary>
 
-在仓库根目录安装依赖，另行准备结构文件 `structure.npz` 和 V3-M5 权重 `v3_stage2_m5_last.pt`。
+The example runs from the repository root and requires a separate structure file `structure.npz` and V3-M5 checkpoint `v3_stage2_m5_last.pt`.
 
 ```sh
 python -m pip install -e ".[dev]"

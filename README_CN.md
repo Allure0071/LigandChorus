@@ -1,0 +1,78 @@
+[![LigandChorus](assets/ligandchorus-header.svg)](https://allure0071.github.io/LigandChorus/)
+
+<div align="center">
+
+[English](README.md) · **简体中文**
+
+**[在线论文主页](https://allure0071.github.io/LigandChorus/)** · [历史结果](#v3-m5) · [版本沿革](CHANGELOG.md) · [资料归档](reproduction/README.md)
+
+![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3068ba) ![PyTorch 2.5.1+](https://img.shields.io/badge/PyTorch-2.5.1%2B-b74629) [![Package 3.0.0](https://img.shields.io/badge/Package-3.0.0-13795e)](pyproject.toml)
+
+</div>
+
+**LigandChorus** 根据固定的蛋白质骨架和口袋内配体的三维位置，并行预测多个残基，生成候选氨基酸序列。
+
+[20 页交互展示](https://allure0071.github.io/LigandChorus/)介绍的是 **V3-M5**。当前研究版本为 [V4.2 Base](#current)，结果待公布。
+
+<a id="current"></a>
+<a id="v42-base"></a>
+
+## V4.2 Base
+
+V4.2 Base 沿用 V4.1 Base 的架构和训练策略，使用 2026-12-18 冻结的 **V4.1 数据集**重训。已有的 V4.1 Base 和 V4.1-M5 权重早于这次划分。
+
+- **训练共 100,122 条**，含 62,166 条通用结构和 37,956 条酶结构。
+- **验证共 343 条**，其中 186 条来自已见家族，157 条来自新家族。
+- **主测试共 158 条**，General-93 用于常规评测，Blind-65 继续封存。
+
+Clean-64 和非酶回归面板单独报告。[面板范围与重叠](reproduction/dataset_v4_1/README.md#panels) · [模型与权重对照](docs/MODEL_VERSIONS.md)
+
+<a id="v3-m5"></a>
+
+## V3-M5 · 历史评测
+
+V3-M5 冻结 LigandMPNN 编码器，结合并行解码器和局部壳层适配器。M5 后训练引入进化和量子化学信号。
+
+下表使用 `v3_m5_warm_8p2`，来自已退出常规评测的 **EnzBench-Dev**。每一行的统计范围不同。
+
+| 指标 | 统计范围 | LigandMPNN (AR) | V3-M5 |
+| --- | --- | ---: | ---: |
+| 推理总耗时 ↓ | 141 个结构 × 10 条序列 | 149.3 秒 | 38.9 秒 |
+| 平均口袋序列恢复率 ↑ | 81 个酶 | 56.48% | 56.90% |
+| 配体归位率（ligC ≤ 3 Å）↑ | 62 个酶，124 个回折预测 | 57.26% | 60.48% |
+
+RTX 5090 上的 **3.84×** 耗时比包含精度差异（AR 为 FP32，V3-M5 为 BF16）。这些计算结果不能证明实验活性，也不能代表 V4.2 的表现。
+
+[十模型主表](reproduction/enzbench_dev/README.md#dev-comparison) · [M5 后训练报告](reproduction/2026-12-06/README.md) · [历史评测协议](docs/EVALUATION_PROTOCOL.md)
+
+<details>
+<summary>查看 V3 架构图</summary>
+
+![LigandChorus V3](assets/ligandchorus_v3_architecture.png)
+
+</details>
+
+<a id="docs"></a>
+
+## 文档与归档
+
+| 主题 | 资料 |
+| --- | --- |
+| 工程 | [工程架构](ARCHITECTURE.md) · [推理预设](configs/decoding_presets.json) |
+| 版本来源 | [版本沿革](CHANGELOG.md) · [GitHub Releases](https://github.com/Allure0071/LigandChorus/releases) · [展示页源码](https://github.com/Allure0071/LigandChorus/tree/showcase/paper-homepage-r2/docs) |
+| 历史记录 | [归档索引](reproduction/README.md) · [EnzBench-Dev](reproduction/enzbench_dev/README.md) · [旧版表格与输入格式](https://github.com/Allure0071/LigandChorus/blob/0a135bd95264861c7ccb3391d7e3693eb37e8e5a/README.md) |
+
+<details>
+<summary>V3-M5 示例与前置条件</summary>
+
+在仓库根目录运行原有示例。需另行准备结构文件 `structure.npz` 和 V3-M5 权重 `v3_stage2_m5_last.pt`。
+
+```sh
+python -m pip install -e ".[dev]"
+python -m ligandchorus.infer \
+  --input structure.npz --weights v3_stage2_m5_last.pt \
+  --preset v3_m5_warm_8p2 --samples 10 \
+  --output samples.npy --fasta samples.fasta
+```
+
+</details>

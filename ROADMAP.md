@@ -17,6 +17,7 @@
 | V3-M5 | Interactive showcase and historical results / 交互展示与历史结果 | [Project page](https://allure0071.github.io/LigandChorus/) · [Results](RESULTS.md) |
 | V4.1 Base & V4.1-M5 | Prior models archived / 历史模型 | [Version map](docs/MODEL_VERSIONS.md) |
 | Dataset V4.1 | Split frozen on 2026-12-18 / 划分冻结 | [Dataset](reproduction/dataset_v4_1/README.md) |
+| RoadA-WT74 | WT panel confirmed, model results pending / 天然序列复折子集已核验，模型成绩待测 | [M5 discussion notes / M5 讨论记录 · 2026-12-18](docs/M5_DISCUSSION_2026-12-18.md) |
 
 ## Planned work / 后续计划
 

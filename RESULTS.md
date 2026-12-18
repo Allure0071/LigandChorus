@@ -10,11 +10,15 @@ The table summarizes the [archived ten-model comparison](reproduction/enzbench_d
 
 ## V3 comparison / 同批次比较
 
+![V3-M5 minus AR, in percentage points / V3-M5 相对 AR 的百分点差值](assets/dev-comparison.svg)
+
+[Availability / 公开范围](AVAILABILITY.md) · [Panel overlap / 样本交集](#panels)
+
 | Metric / 指标 | Sample / 范围 | LigandMPNN AR | V3 Stage 1 | V3 Stage 2 | V3-M5 |
 | --- | --- | ---: | ---: | ---: | ---: |
 | Mean pocket recovery ↑ / 平均口袋恢复率 | 81 enzymes | 56.48% | 54.63% | 56.90% | 56.90% |
 | Median pocket recovery ↑ / 口袋恢复率中位数 | 81 enzymes | 58.33% | 55.50% | 56.56% | 57.14% |
-| Ligand placement ↑ / 配体定位达标率 | 62 enzymes × 2 | 57.26% | 55.65% | 54.84% | 60.48% |
+| Ligand placement ↑ / 配体归位率 | 62 enzymes × 2 | 57.26% | 55.65% | 54.84% | 60.48% |
 | HoloPass ↑ / 复合物通过率 | 62 enzymes × 2 | 62.10% | 59.68% | 57.26% | 60.48% |
 | Total inference time ↓ / 总推理耗时 | 141 structures × 10 | 149.3 s | 38.9 s | 38.8 s | 38.9 s |
 
@@ -35,6 +39,8 @@ The table summarizes the [archived ten-model comparison](reproduction/enzbench_d
 | V3-M5 | [Dec 6](reproduction/2026-12-06/README.md) · [Dec 7](reproduction/enzbench_dev/README.md#dev-comparison) | Different batches / 首页采用 12 月 7 日主表 |
 | V4.1 Base & V4.1-M5 | [Checkpoint history](docs/MODEL_VERSIONS.md#history) | Earlier split / 旧划分归档 |
 | V4.2 Base | [Dataset V4.1](reproduction/dataset_v4_1/README.md#panels) | Pending / 尚无本轮公开成绩 |
+
+<a id="panels"></a>
 
 ## Panel overlap / 样本交集
 

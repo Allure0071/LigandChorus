@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="382" viewBox="0 0 1120 382" role="img" aria-labelledby="title"><title id="title">EnzBench-Dev · V3-M5 vs LigandMPNN AR · 历史评测</title><rect width="1120" height="382" rx="16" fill="#f6f9fe"/><g font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="26" y="40" fill="#142d50" font-size="25" font-weight="700" text-anchor="start">EnzBench-Dev   /   2026-12-07</text>
+<text x="1089" y="39" fill="#2056c8" font-size="22" font-weight="700" text-anchor="end">V3-M5  −  LigandMPNN AR</text>
+<text x="26" y="81" fill="#506684" font-size="18" font-weight="600" text-anchor="start">Metric / 指标</text>
+<text x="400" y="81" fill="#506684" font-size="18" font-weight="600" text-anchor="start">AR</text>
+<text x="519" y="81" fill="#506684" font-size="18" font-weight="600" text-anchor="start">V3-M5</text>
+<text x="675" y="81" fill="#506684" font-size="18" font-weight="600" text-anchor="start">Δ  pp / 百分点</text>
+<rect x="16" y="91" width="1088" height="40" rx="6" fill="white"/>
+<text x="26" y="118" fill="#142d50" font-size="20" font-weight="600" text-anchor="start">Mean recovery · 平均恢复率</text>
+<text x="400" y="118" fill="#142d50" font-size="20" font-weight="500" text-anchor="start">56.48%</text>
+<text x="519" y="118" fill="#2056c8" font-size="20" font-weight="700" text-anchor="start">56.90%</text>
+<rect x="830" y="93" width="2" height="38" rx="0" fill="#c1cde0"/>
+<rect x="831" y="105" width="19.32" height="14" rx="3" fill="#007667"/>
+<text x="1090" y="118" fill="#007667" font-size="20" font-weight="700" text-anchor="end">+0.42</text>
+<rect x="16" y="134" width="1088" height="40" rx="6" fill="white"/>
+<text x="26" y="161" fill="#142d50" font-size="20" font-weight="600" text-anchor="start">Median recovery · 恢复率中位数</text>
+<text x="400" y="161" fill="#142d50" font-size="20" font-weight="500" text-anchor="start">58.33%</text>
+<text x="519" y="161" fill="#2056c8" font-size="20" font-weight="700" text-anchor="start">57.14%</text>
+<rect x="830" y="136" width="2" height="38" rx="0" fill="#c1cde0"/>
+<rect x="776.26" y="148" width="54.74" height="14" rx="3" fill="#a54b12"/>
+<text x="1090" y="161" fill="#a54b12" font-size="20" font-weight="700" text-anchor="end">-1.19</text>
+<rect x="16" y="177" width="1088" height="40" rx="6" fill="white"/>
+<text x="26" y="204" fill="#142d50" font-size="20" font-weight="600" text-anchor="start">Ligand placement · 配体归位率</text>
+<text x="400" y="204" fill="#142d50" font-size="20" font-weight="500" text-anchor="start">57.26%</text>
+<text x="519" y="204" fill="#2056c8" font-size="20" font-weight="700" text-anchor="start">60.48%</text>
+<rect x="830" y="179" width="2" height="38" rx="0" fill="#c1cde0"/>
+<rect x="831" y="191" width="148.12" height="14" rx="3" fill="#007667"/>
+<text x="1090" y="204" fill="#007667" font-size="20" font-weight="700" text-anchor="end">+3.22</text>
+<rect x="16" y="220" width="1088" height="40" rx="6" fill="white"/>
+<text x="26" y="247" fill="#142d50" font-size="20" font-weight="600" text-anchor="start">HoloPass · 复合物通过率</text>
+<text x="400" y="247" fill="#142d50" font-size="20" font-weight="500" text-anchor="start">62.10%</text>
+<text x="519" y="247" fill="#2056c8" font-size="20" font-weight="700" text-anchor="start">60.48%</text>
+<rect x="830" y="222" width="2" height="38" rx="0" fill="#c1cde0"/>
+<rect x="756.48" y="234" width="74.52" height="14" rx="3" fill="#a54b12"/>
+<text x="1090" y="247" fill="#a54b12" font-size="20" font-weight="700" text-anchor="end">-1.62</text>
+<text x="26" y="289" fill="#506684" font-size="18" font-weight="500" text-anchor="start">Recovery · 81 enzymes / 酶       Placement + HoloPass · 62 enzymes × 2 predictions / 每酶 2 次预测</text>
+<rect x="16" y="306" width="1088" height="60" rx="6" fill="#e5edff"/>
+<text x="29" y="343" fill="#142d50" font-size="21" font-weight="700" text-anchor="start">RTX 5090   ·   141 × 10</text>
+<text x="304" y="343" fill="#506684" font-size="20" font-weight="600" text-anchor="start">AR  FP32   149.3 s</text>
+<text x="536" y="343" fill="#2056c8" font-size="20" font-weight="700" text-anchor="start">V3-M5  BF16   38.9 s</text>
+<text x="1086" y="343" fill="#142d50" font-size="18" font-weight="600" text-anchor="end">3.84×   ·   different precision / 精度不同</text>
+</g></svg>

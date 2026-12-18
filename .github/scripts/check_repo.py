@@ -1,4 +1,5 @@
 """Static publication checks. Never import project code or request external URLs."""
+from decimal import Decimal
 import json
 import posixpath
 import re
@@ -98,6 +99,39 @@ else:
     def metrics(name):
         return re.findall(r"\d+(?:\.\d+)?%", (root / name).read_text(encoding="utf8"))
     check(metrics(a) == metrics(b), a, "bilingual percentage mismatch")
+
+    # Compare the historical table by metric, preserving the order of the chart.
+    def rows(name):
+        headings = {a: "### Historical benchmark", b: "### 历史评测", "RESULTS.md": "## V3 comparison"}
+        table = (root / name).read_text(encoding="utf8").split(headings[name])[-1]
+        table = table.split("\n| ", 1)[1].split("\n\n", 1)[0]
+        return [[cell.strip() for cell in line.strip("| ").split("|")] for line in table.splitlines()[2:]]
+
+    def value(cell):
+        return Decimal(cell.split()[0].rstrip("%"))
+
+    def numbers(cell):
+        return re.findall(r"\d+", cell)
+
+    source = rows("RESULTS.md")
+    chart = "assets/dev-comparison.svg"
+    labels = " ".join(ET.parse(root / chart).getroot().itertext())
+    check(len(source) == 5, "RESULTS.md", "expected four rates and one timing row")
+    for name in (a, b):
+        data = rows(name)
+        check(len(data) == len(source), name, "benchmark row count differs")
+        for entry, reference in zip(data, source[-1:] + source[:-1]):
+            sample = numbers(reference[1])
+            if "× 2" in reference[1]:
+                sample[1] = str(int(sample[0]) * int(sample[1]))
+            check(numbers(entry[1]) == sample, name, "sample size mismatch")
+            check([value(entry[2]), value(entry[-1])] == [value(reference[2]), value(reference[-1])],
+                  name, "AR or V3-M5 value differs from RESULTS.md")
+    expected = []
+    for entry in source[:-1]:
+        expected.extend([entry[2], entry[-1], f"{value(entry[-1]) - value(entry[2]):+.2f}"])
+    expected.extend([source[-1][2], source[-1][-1], f"{value(source[-1][2]) / value(source[-1][-1]):.2f}×"])
+    check(re.findall(r"[+-]\d+\.\d+|\d+\.\d+(?:%| s|×)", labels) == expected, chart, "results chart differs from RESULTS.md")
 
 if errors:
     sys.exit("\n".join(errors))

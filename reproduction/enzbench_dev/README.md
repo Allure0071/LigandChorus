@@ -142,6 +142,8 @@
 
 <a id="dev-comparison"></a>
 
+> **计时说明**　下表 AR FP32 与 V3-M5 BF16 的耗时包含精度差异。详见[同批次指标解释](../../RESULTS.md)。
+
 ### 2. 统一 `EnzBench-Dev` 10 模型全量主表（141 结构序列/催化 + 62 酶 True-Holo `Protenix-Mini-ISM -e 5`）
 
 > 含 4 个外部基线（`Official ProteinMPNN`, `Official LigandMPNN AR`, `LASErMPNN`, `ADFLIP`）与 6 个 LigandChorus 变体；最后 4 行均使用**同一份 `V3-M5 (On-Policy)` 权重**，仅切换推理预设（`8+2 / 3+1 / 5+1`）。

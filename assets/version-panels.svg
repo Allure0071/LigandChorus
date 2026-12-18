@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="555" viewBox="0 0 1120 555" role="img" aria-labelledby="title"><title id="title">Model history and V4.1 dataset panels / 模型版本与数据集关系</title><rect width="1120" height="555" rx="16" fill="#f6f9fe"/><g font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="27" y="42" fill="#142d50" font-size="26" font-weight="700" text-anchor="start">Model history  /  模型沿革</text>
+<text x="1090" y="41" fill="#506684" font-size="19" font-weight="500" text-anchor="end">Package / 软件包  3.0.0</text>
+<rect x="59" y="79" width="989" height="3" rx="6" fill="#c1cee8"/>
+<circle cx="58" cy="80" r="11" fill="#506684"/>
+<circle cx="58" cy="80" r="4" fill="white"/>
+<text x="58" y="122" fill="#506684" font-size="24" font-weight="700" text-anchor="start">V2.3</text>
+<text x="58" y="153" fill="#506684" font-size="19" font-weight="500" text-anchor="start">Archive · 归档</text>
+<circle cx="296" cy="80" r="11" fill="#2056c8"/>
+<circle cx="296" cy="80" r="4" fill="white"/>
+<text x="296" y="122" fill="#2056c8" font-size="24" font-weight="700" text-anchor="start">V3-M5</text>
+<text x="296" y="153" fill="#506684" font-size="19" font-weight="500" text-anchor="start">Showcase · 展示</text>
+<circle cx="538" cy="80" r="11" fill="#506684"/>
+<circle cx="538" cy="80" r="4" fill="white"/>
+<text x="538" y="122" fill="#506684" font-size="24" font-weight="700" text-anchor="start">V4.1 Base / V4.1-M5</text>
+<text x="538" y="153" fill="#506684" font-size="19" font-weight="500" text-anchor="start">Prior split · 旧划分</text>
+<circle cx="842" cy="80" r="11" fill="#007667"/>
+<circle cx="842" cy="80" r="4" fill="white"/>
+<text x="842" y="122" fill="#007667" font-size="24" font-weight="700" text-anchor="start">V4.2 Base</text>
+<text x="842" y="153" fill="#506684" font-size="19" font-weight="500" text-anchor="start">Pending · 成绩待公布</text>
+<rect x="26" y="178" width="1067" height="2" rx="6" fill="#dae3f2"/>
+<text x="27" y="220" fill="#142d50" font-size="25" font-weight="700" text-anchor="start">Dataset V4.1  /  数据划分</text>
+<text x="1090" y="219" fill="#007667" font-size="22" font-weight="700" text-anchor="end">2026-12-18    →    V4.2 Base</text>
+<rect x="26" y="244" width="344" height="167" rx="10" fill="white"/>
+<text x="46" y="279" fill="#506684" font-size="21" font-weight="600" text-anchor="start">Train / 训练</text>
+<text x="46" y="324" fill="#2056c8" font-size="34" font-weight="700" text-anchor="start">100,122</text>
+<text x="46" y="360" fill="#142d50" font-size="20" font-weight="500" text-anchor="start">62,166   General · 通用</text>
+<text x="46" y="390" fill="#142d50" font-size="20" font-weight="500" text-anchor="start">37,956   Enzyme · 酶</text>
+<rect x="387" y="244" width="344" height="167" rx="10" fill="white"/>
+<text x="407" y="279" fill="#506684" font-size="21" font-weight="600" text-anchor="start">Validation / 验证</text>
+<text x="407" y="324" fill="#2056c8" font-size="34" font-weight="700" text-anchor="start">343</text>
+<text x="407" y="360" fill="#142d50" font-size="20" font-weight="500" text-anchor="start">186   Seen · 族内</text>
+<text x="407" y="390" fill="#142d50" font-size="20" font-weight="500" text-anchor="start">157   Novel · 新家族</text>
+<rect x="748" y="244" width="344" height="167" rx="10" fill="white"/>
+<text x="768" y="279" fill="#506684" font-size="21" font-weight="600" text-anchor="start">Primary / 主测试</text>
+<text x="768" y="324" fill="#2056c8" font-size="34" font-weight="700" text-anchor="start">158</text>
+<text x="768" y="360" fill="#142d50" font-size="20" font-weight="500" text-anchor="start">93   General · 常规</text>
+<text x="768" y="390" fill="#142d50" font-size="20" font-weight="500" text-anchor="start">65   Blind · 封存</text>
+<text x="27" y="454" fill="#142d50" font-size="21" font-weight="700" text-anchor="start">General-93   =   Dev-81   +   Rare-12</text>
+<text x="1090" y="454" fill="#142d50" font-size="20" font-weight="600" text-anchor="end">Separate / 单列     Clean-64   ·   Non-enzyme-60</text>
+<rect x="26" y="477" width="1067" height="55" rx="6" fill="#e2f4f1"/>
+<text x="559" y="511" fill="#007667" font-size="20" font-weight="600" text-anchor="middle">Clean-64 and General-93 share 24 PDB entries   /   两面板共享 24 个 PDB，不可直接相加</text>
+</g></svg>

@@ -13,3 +13,4 @@ dist/
 *.pdb
 *.cif
 .env*
+/dist-check/

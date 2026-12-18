@@ -1,6 +1,6 @@
 # Research archives · 研究资料索引
 
-[Path placeholders / 归档路径变量说明](../CONTRIBUTING.md#public-paths--公开路径)
+[Availability / 材料公开范围](../AVAILABILITY.md) · [Path placeholders / 归档路径变量说明](../CONTRIBUTING.md#public-paths--公开路径)
 
 [English](../README.md) · [中文](../README_CN.md) · [Version history / 版本沿革](../CHANGELOG.md) · [Checkpoint names / 权重名称](../docs/MODEL_VERSIONS.md)
 

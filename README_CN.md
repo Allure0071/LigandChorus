@@ -43,13 +43,22 @@ V3-M5 冻结 LigandMPNN 编码器，结合并行解码器和局部壳层适配�
 
 ### 历史评测
 
-下表使用 `v3_m5_warm_8p2`，来自已退出常规评测的 **EnzBench-Dev**。每一行的统计范围不同。
+已退役的历史面板 **EnzBench-Dev** · `v3_m5_warm_8p2`。配体归位率比 AR 高 3.22 个百分点，HoloPass 低 1.62 个百分点。
+
+[![V3-M5 与 AR 历史指标及耗时对比](assets/dev-comparison.svg)](RESULTS.md)
+
+<details>
+<summary>查看数据表与统计范围</summary>
 
 | 指标 | 统计范围 | LigandMPNN (AR) | V3-M5 |
 | --- | --- | ---: | ---: |
 | 推理总耗时 ↓ | 141 个结构 × 10 条序列 | 149.3 秒 | 38.9 秒 |
 | 平均口袋序列恢复率 ↑ | 81 个酶 | 56.48% | 56.90% |
+| 口袋恢复率中位数 ↑ | 81 个酶 | 58.33% | 57.14% |
 | 配体归位率（ligC ≤ 3 Å）↑ | 62 个酶，124 个回折预测 | 57.26% | 60.48% |
+| HoloPass ↑ | 62 个酶，124 个回折预测 | 62.10% | 60.48% |
+
+</details>
 
 RTX 5090 上的 **3.84×** 耗时比包含精度差异（AR 为 FP32，V3-M5 为 BF16）。这些计算结果不能证明实验活性，也不能代表 V4.2 的表现。
 
@@ -61,6 +70,7 @@ RTX 5090 上的 **3.84×** 耗时比包含精度差异（AR 为 FP32，V3-M5 为
 
 | 主题 | 资料 |
 | --- | --- |
+| 材料与反馈 | [公开状态](AVAILABILITY.md) · [版本与数据集](assets/version-panels.svg) · [安全反馈](SECURITY.md) |
 | 工程 | [工程架构](ARCHITECTURE.md) · [推理预设](configs/decoding_presets.json) |
 | 版本来源 | [版本沿革](CHANGELOG.md) · [GitHub Releases](https://github.com/Allure0071/LigandChorus/releases) · [展示页源码](https://github.com/Allure0071/LigandChorus/tree/showcase/paper-homepage-r2/docs) |
 | 历史记录 | [归档索引](reproduction/README.md) · [EnzBench-Dev](reproduction/enzbench_dev/README.md) · [旧版表格与输入格式](https://github.com/Allure0071/LigandChorus/blob/0a135bd95264861c7ccb3391d7e3693eb37e8e5a/README.md) |

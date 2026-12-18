@@ -43,17 +43,26 @@ V3-M5 combines a frozen LigandMPNN encoder with a parallel decoder and a local a
 
 ### Historical benchmark
 
-These results use `v3_m5_warm_8p2` on **EnzBench-Dev**, a retired benchmark. Each row covers a different sample.
+**EnzBench-Dev** (retired) · `v3_m5_warm_8p2`. Compared with AR, ligand placement rose 3.22 percentage points and HoloPass fell 1.62 points.
+
+[![V3-M5 vs AR on the historical panel](assets/dev-comparison.svg)](RESULTS.md)
+
+<details>
+<summary>View values and sample sizes</summary>
 
 | Metric | Sample | LigandMPNN (AR) | V3-M5 |
 | --- | --- | ---: | ---: |
 | Total inference time ↓ | 141 structures × 10 sequences | 149.3 s | 38.9 s |
 | Mean pocket recovery ↑ | 81 enzymes | 56.48% | 56.90% |
+| Median pocket recovery ↑ | 81 enzymes | 58.33% | 57.14% |
 | Ligand placement (ligC ≤ 3 Å) ↑ | 62 enzymes, 124 predictions | 57.26% | 60.48% |
+| HoloPass ↑ | 62 enzymes, 124 predictions | 62.10% | 60.48% |
+
+</details>
 
 The **3.84×** timing ratio on an RTX 5090 includes a precision difference (AR FP32, V3-M5 BF16). These computational results establish neither experimental activity nor V4.2 performance.
 
-[Ten-model comparison](reproduction/enzbench_dev/README.md#dev-comparison) · [M5 report](reproduction/2026-12-06/README.md) · [Evaluation protocol](docs/EVALUATION_PROTOCOL.md)
+[Ten-model comparison](reproduction/enzbench_dev/README.md#dev-comparison) · [M5 report](reproduction/2026-12-06/README.md) · [Historical evaluation protocol](docs/EVALUATION_PROTOCOL.md)
 
 <a id="docs"></a>
 
@@ -61,6 +70,7 @@ The **3.84×** timing ratio on an RTX 5090 includes a precision difference (AR F
 
 | Topic | Resources |
 | --- | --- |
+| Access and support | [Availability](AVAILABILITY.md) · [Version and dataset map](assets/version-panels.svg) · [Security](SECURITY.md) |
 | Engineering | [Architecture](ARCHITECTURE.md) · [Presets](configs/decoding_presets.json) |
 | Provenance | [Version history](CHANGELOG.md) · [GitHub Releases](https://github.com/Allure0071/LigandChorus/releases) · [Project page source](https://github.com/Allure0071/LigandChorus/tree/showcase/paper-homepage-r2/docs) |
 | Historical records | [Archive index](reproduction/README.md) · [EnzBench-Dev](reproduction/enzbench_dev/README.md) · [Legacy tables and input formats](https://github.com/Allure0071/LigandChorus/blob/0a135bd95264861c7ccb3391d7e3693eb37e8e5a/README.md) |

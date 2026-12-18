@@ -63,10 +63,12 @@ flowchart LR
     S2["Stage 2: CatalyticShellAdapter\nZero-init 48-atom shell-gated cross-attn (306K)\nPhase 2A (35k Enzyme V3) -> Phase 2B (15k Tier-1)"]
     S3["Stage 3: M5 Pareto-Spatial Post-Train\nFull-chain Mode-B EvoRL x ThermoMPNN hinge\n+ Pocket-masked 5-modality OrbQM-DPO"]
     INF["Unified Inference CLI\nligandchorus-infer / --preset\nBF16 parallel decoding (3+1 / 5+1 / 8+2)"]
-    EVAL["4-Axis Evaluation\n1. EnzBench-Dev Seq & Metal H/C/D/E\n2. 5-Judge Evo+QM\n3. True-Holo Protenix-Mini-ISM (-e 5)\n4. Same-GPU BF16 Latency"]
+    EVAL["4-Axis Evaluation\n1. EnzBench-Dev Seq & Metal H/C/D/E\n2. 5-Judge Evo+QM\n3. True-Holo Protenix-Mini-ISM (-e 5)\n4. RTX 5090 timing · AR FP32 vs V3-M5 BF16"]
 
     ENC --> S1 --> S2 --> S3 --> INF --> EVAL
 ```
+
+The [historical timing comparison](RESULTS.md) uses different numerical precisions on the same GPU. Its 3.84× ratio includes both model and precision effects.
 
 ## 3. Architectural Invariants
 
@@ -110,7 +112,7 @@ flowchart LR
 
 ## 6. Verification & Testing
 
-Run the full deterministic test suite offline without external checkpoints or server mounts:
+The [publication and packaging checks](CONTRIBUTING.md) do not run the model test suite. The separate test command is
 
 ```sh
 pytest -v

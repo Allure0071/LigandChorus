@@ -6,6 +6,8 @@
 
 > **V4.1 评测更新**　Dev-141（EnzBench-Dev）已退出常规评测。其 81 条酶样本纳入 General-93，非酶回归单独报告。旧面板、脚本、历史分数和隔离记录保留供复核。
 
+> **历史计时口径**　下文同精度要求是评测规范。2026-12-07 的[历史主表](../RESULTS.md)使用同一张 RTX 5090，AR 为 FP32，V3-M5 为 BF16。3.84× 是当时配置下的耗时比，不能作为同精度架构加速比引用。
+
 评测表按[模型版本对照](MODEL_VERSIONS.md)标注权重。原 `v4_base_55k__mode_a__locked` 显示为 **V4.1 Base · A · locked**。模型、解码模式、锁定条件和评测版本分别记录。
 
 本文件定义 **LigandChorus v3.0.0** 及后续迭代的双轨验证规范：**Road A（真实酶/蛋白数据集基准）**的正式评审标准、3D 折叠裁判去留规则与酶催化物理映射，以及 **Road B（催化位点锁定重设计 / Catalytic-Site Scaffolding & RFD3 土壤氨基酸脱氨酶闭环，详案见 [ROAD_B_CATALYTIC_INPAINTING_PLAN.md](ROAD_B_CATALYTIC_INPAINTING_PLAN.md)）** 的兼容协议。历史阶段数据（`val128` 109 例 `ESMFold`、`val_v3` 14 酶无 MSA `Boltz-2` 与旧 25 酶 5 裁判、`test140`）统一归档于 [reproduction/LEGACY_BENCHMARK_ARCHIVE.md](../reproduction/LEGACY_BENCHMARK_ARCHIVE.md)。

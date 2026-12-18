@@ -28,6 +28,20 @@ python .github/scripts/check_repo.py
 - **Showcase** — Check both languages, navigation and figure selection. 修改页面后同步更新展示分支的 `docs/SHOWCASE_DELIVERY_NOTES.md` 和文件校验值。分享图改名时同步更新页面与检查脚本。
 - **Scope** — Static checks cover Python syntax and whitespace, JSON/JSONL, local Markdown links, SVGs, files over 20 MiB and common token patterns. 外链、真实凭据泄露、运行时行为和论文结论仍需人工核对。请记录已测与未测内容。
 
+## Packaging and dependencies / 打包与依赖
+
+The main-branch workflow builds a source archive, builds a wheel from it and checks the packaged modules, dependency metadata, command entries and vendor notice. This job does not publish packages or run the model. 主分支检查源码包和 wheel，核对模块、依赖声明、命令入口与第三方声明，不发布软件包，也不运行模型。
+
+In a separate Python 3.12 environment, use a fresh output directory for each build. 请为每次本地构建指定一个空输出目录。
+
+```sh
+python -m pip install "build>=1.2,<2" "packaging>=24"
+python -m build --outdir dist-check
+python .github/scripts/check_distribution.py dist-check
+```
+
+[Dependabot](.github/dependabot.yml) checks Python and Actions dependencies monthly. Review proposed changes and CI results before merging. 依赖更新以 PR 提议，未配置自动合并。敏感问题请遵循 [Security / 安全反馈](SECURITY.md)。
+
 ## Public paths · 公开路径
 
 | Placeholder | Meaning / 含义 |

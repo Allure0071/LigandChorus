@@ -4,6 +4,10 @@
 
 **Current research / 当前研究** — V4.2 Base on dataset V4.1. Results pending. 数据划分已冻结，模型结果待公布。
 
+![Model timeline and panel overlap / 版本沿革与面板交集](assets/version-panels.svg)
+
+[Availability / 材料公开范围](AVAILABILITY.md) · [Split definitions / 划分依据](reproduction/dataset_v4_1/README.md)
+
 ## Recorded milestones / 已有记录
 
 | Milestone | Status / 状态 | Reference / 依据 |

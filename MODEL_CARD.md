@@ -36,6 +36,8 @@ V3-M5 使用旧版 EnzBench-Dev 评测。新划分沿用了部分旧样本，跨
 
 ## Availability and attribution / 公开范围与引用
 
+[Material inventory / 材料公开状态表](AVAILABILITY.md)
+
 - **Code / 代码** — [Source](ligandchorus/) and [reports](reproduction/README.md) are available separately from model weights. 仓库包含代码和报告，运行所需权重与结构文件需单独核对。
 - **Weights / 权重** — [Release assets](https://github.com/Allure0071/LigandChorus/releases) cover earlier milestones. 已列出的早期发布附件不能替代 V3-M5 权重。
 - **Data / 数据** — Published manifests have narrower coverage than the original data. 划分清单与原始结构的公开范围不同，Blind-65 仅公开计数与集合指纹。

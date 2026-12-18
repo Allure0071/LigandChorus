@@ -4,7 +4,7 @@
 
 **English** · [简体中文](README_CN.md)
 
-**[Project page](https://allure0071.github.io/LigandChorus/?lang=en)** · [Results](#v3-m5) · [Version history](CHANGELOG.md) · [Archive](reproduction/README.md)
+**[Project page](https://allure0071.github.io/LigandChorus/?lang=en)** · [Model card](MODEL_CARD.md) · [Results](RESULTS.md) · [Roadmap](ROADMAP.md) · [Archive](reproduction/README.md)
 
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3068ba) ![PyTorch 2.5.1+](https://img.shields.io/badge/PyTorch-2.5.1%2B-b74629) [![Package 3.0.0](https://img.shields.io/badge/Package-3.0.0-13795e)](pyproject.toml)
 
@@ -31,9 +31,17 @@ Clean-64 and the non-enzyme panel are reported separately. [Dataset coverage and
 
 <a id="v3-m5"></a>
 
-## V3-M5 · Historical benchmark
+## V3-M5
 
 V3-M5 combines a frozen LigandMPNN encoder with a parallel decoder and a local adapter. Its M5 post-training uses evolutionary and quantum chemistry signals.
+
+### V3-M5 architecture
+
+![Inference flow above the three training stages](assets/v3-overview-en.svg)
+
+[中文图](assets/v3-overview-zh.svg) · [Full topology](https://github.com/Allure0071/LigandChorus/blob/298316b64d2b88ba672fe5ce69c25e47b63761d6/docs/figures/fig_arch_topology_en.svg) · [Engineering guide](ARCHITECTURE.md)
+
+### Historical benchmark
 
 These results use `v3_m5_warm_8p2` on **EnzBench-Dev**, a retired benchmark. Each row covers a different sample.
 
@@ -46,13 +54,6 @@ These results use `v3_m5_warm_8p2` on **EnzBench-Dev**, a retired benchmark. Eac
 The **3.84×** timing ratio on an RTX 5090 includes a precision difference (AR FP32, V3-M5 BF16). These computational results establish neither experimental activity nor V4.2 performance.
 
 [Ten-model comparison](reproduction/enzbench_dev/README.md#dev-comparison) · [M5 report](reproduction/2026-12-06/README.md) · [Evaluation protocol](docs/EVALUATION_PROTOCOL.md)
-
-<details>
-<summary>View the V3 architecture diagram</summary>
-
-![LigandChorus V3](assets/ligandchorus_v3_architecture.png)
-
-</details>
 
 <a id="docs"></a>
 

@@ -4,7 +4,7 @@
 
 [English](README.md) · **简体中文**
 
-**[在线论文主页](https://allure0071.github.io/LigandChorus/)** · [历史结果](#v3-m5) · [版本沿革](CHANGELOG.md) · [资料归档](reproduction/README.md)
+**[在线论文主页](https://allure0071.github.io/LigandChorus/)** · [模型卡](MODEL_CARD.md) · [成果总览](RESULTS.md) · [路线图](ROADMAP.md) · [资料归档](reproduction/README.md)
 
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3068ba) ![PyTorch 2.5.1+](https://img.shields.io/badge/PyTorch-2.5.1%2B-b74629) [![Package 3.0.0](https://img.shields.io/badge/Package-3.0.0-13795e)](pyproject.toml)
 
@@ -31,9 +31,17 @@ Clean-64 和非酶回归面板单独报告。[面板范围与重叠](reproductio
 
 <a id="v3-m5"></a>
 
-## V3-M5 · 历史评测
+## V3-M5
 
 V3-M5 冻结 LigandMPNN 编码器，结合并行解码器和局部壳层适配器。M5 后训练引入进化和量子化学信号。
+
+### V3-M5 架构
+
+![上方为推理数据流，下方为训练阶段](assets/v3-overview-zh.svg)
+
+[English figure](assets/v3-overview-en.svg) · [查看完整拓扑图](https://github.com/Allure0071/LigandChorus/blob/298316b64d2b88ba672fe5ce69c25e47b63761d6/docs/figures/fig_arch_topology_zh.svg) · [工程说明](ARCHITECTURE.md)
+
+### 历史评测
 
 下表使用 `v3_m5_warm_8p2`，来自已退出常规评测的 **EnzBench-Dev**。每一行的统计范围不同。
 
@@ -46,13 +54,6 @@ V3-M5 冻结 LigandMPNN 编码器，结合并行解码器和局部壳层适配�
 RTX 5090 上的 **3.84×** 耗时比包含精度差异（AR 为 FP32，V3-M5 为 BF16）。这些计算结果不能证明实验活性，也不能代表 V4.2 的表现。
 
 [十模型主表](reproduction/enzbench_dev/README.md#dev-comparison) · [M5 后训练报告](reproduction/2026-12-06/README.md) · [历史评测协议](docs/EVALUATION_PROTOCOL.md)
-
-<details>
-<summary>查看 V3 架构图</summary>
-
-![LigandChorus V3](assets/ligandchorus_v3_architecture.png)
-
-</details>
 
 <a id="docs"></a>
 

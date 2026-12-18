@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+<defs>
+  <linearGradient id="field" x2="1" y2=".3"><stop stop-color="#f3f8ff"/><stop offset=".55" stop-color="#ebf3ff"/><stop offset="1" stop-color="#cfdefe"/></linearGradient>
+  <linearGradient id="wave"><stop offset=".4" stop-color="#245bdb" stop-opacity="0"/><stop offset=".56" stop-color="#214bcc"/><stop offset=".7" stop-color="#2366e4"/><stop offset="1" stop-color="#32aee2"/></linearGradient>
+  <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#7397c7" opacity=".32"/></pattern>
+  <clipPath id="frame"><rect width="1280" height="640" rx="0"/></clipPath>
+</defs>
+<g clip-path="url(#frame)">
+<rect width="1280" height="640" fill="url(#field)"/>
+<rect x="650" width="550" height="640" fill="url(#grid)"/>
+
+<g transform="translate(-750 70) scale(1.85)"><g fill="none" stroke="url(#wave)" stroke-width="1.7">
+<path opacity="0.42" d="M580 176 C750 245 770 -115 928 103.0 S1110 342 1240 140"/>
+<path opacity="0.44" d="M580 174 C750 236 770 -98 928 105.6 S1110 324 1240 136"/>
+<path opacity="0.46" d="M580 172 C750 227 770 -81 928 108.2 S1110 306 1240 132"/>
+<path opacity="0.48" d="M580 170 C750 218 770 -64 928 110.8 S1110 288 1240 128"/>
+<path opacity="0.50" d="M580 168 C750 209 770 -47 928 113.4 S1110 270 1240 124"/>
+<path opacity="0.52" d="M580 166 C750 200 770 -30 928 116.0 S1110 252 1240 120"/>
+<path opacity="0.54" d="M580 164 C750 191 770 -13 928 118.6 S1110 234 1240 116"/>
+<path opacity="0.56" d="M580 162 C750 182 770 4 928 121.2 S1110 216 1240 112"/>
+<path opacity="0.58" d="M580 160 C750 173 770 21 928 123.8 S1110 198 1240 108"/>
+<path opacity="0.60" d="M580 158 C750 164 770 38 928 126.4 S1110 180 1240 104"/>
+<path opacity="0.62" d="M580 156 C750 155 770 55 928 129.0 S1110 162 1240 100"/>
+<path opacity="0.64" d="M580 154 C750 146 770 72 928 131.6 S1110 144 1240 96"/>
+<path opacity="0.66" d="M580 152 C750 137 770 89 928 134.2 S1110 126 1240 92"/>
+<path opacity="0.67" d="M580 150 C750 128 770 106 928 136.8 S1110 108 1240 88"/>
+<path opacity="0.69" d="M580 148 C750 119 770 123 928 139.4 S1110 90 1240 84"/>
+<path opacity="0.71" d="M580 146 C750 110 770 140 928 142.0 S1110 72 1240 80"/>
+<path opacity="0.73" d="M580 144 C750 101 770 157 928 144.6 S1110 54 1240 76"/>
+<path opacity="0.75" d="M580 142 C750 92 770 174 928 147.2 S1110 36 1240 72"/>
+<path opacity="0.77" d="M580 140 C750 83 770 191 928 149.8 S1110 18 1240 68"/>
+<path opacity="0.79" d="M580 138 C750 74 770 208 928 152.4 S1110 0 1240 64"/>
+<path opacity="0.81" d="M580 136 C750 65 770 225 928 155.0 S1110 -18 1240 60"/>
+<path opacity="0.83" d="M580 134 C750 56 770 242 928 157.6 S1110 -36 1240 56"/>
+<path opacity="0.85" d="M580 132 C750 47 770 259 928 160.2 S1110 -54 1240 52"/>
+<path opacity="0.87" d="M580 130 C750 38 770 276 928 162.8 S1110 -72 1240 48"/>
+<path opacity="0.89" d="M580 128 C750 29 770 293 928 165.4 S1110 -90 1240 44"/></g>
+<g fill="none" stroke="#245bdb" stroke-width="1.5">
+<circle cx="928" cy="134" r="102" stroke-dasharray="3 7" opacity=".55"/>
+<circle cx="928" cy="134" r="70" stroke-opacity=".20" fill="#f3f8ff" fill-opacity=".84"/>
+<path d="M876 124L902 91L949 98L973 139L947 177L896 169Z M902 91L928 134L973 139M928 134L896 169" stroke-width="3" stroke-linejoin="round"/>
+</g>
+<g fill="#245bdb" stroke="#f6faff" stroke-width="3">
+<circle cx="876" cy="124" r="9"/><circle cx="902" cy="91" r="12"/><circle cx="949" cy="98" r="8"/><circle cx="973" cy="139" r="13" fill="#069fac"/>
+<circle cx="947" cy="177" r="8"/><circle cx="896" cy="169" r="11"/><circle cx="928" cy="134" r="14" fill="#ed952d"/>
+</g></g>
+<g transform="translate(64 91) scale(1.35)" fill="none">
+  <!-- L ribbon: fixed backbone scaffold -->
+  <path d="M13 13V41.5C13 48.4 18.2 52.5 25.5 52.5H33.5" stroke="#0B1633" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- C ribbon: catalytic pocket arc embracing the active site -->
+  <path d="M51.5 18.8C48.1 14.9 43.1 13 37.8 13.6C30.4 14.4 25.4 20.8 25.4 28.4C25.4 36.1 30.6 42.3 38.2 42.9C43.5 43.3 48.2 41.2 51.5 37.6" stroke="#245BDB" stroke-width="6.8" stroke-linecap="round"/>
+  <!-- Multi-ligand coordination vector + primary & secondary ligand nodes -->
+  <line x1="41.5" y1="28.3" x2="52.8" y2="28.3" stroke="#38BDF8" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="40.5" cy="28.3" r="4.6" fill="#245BDB"/>
+  <circle cx="53.6" cy="28.3" r="3.1" fill="#38BDF8"/>
+</g>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#102145">
+<text x="163" y="146" font-size="25" font-weight="700" fill="#245bdb" letter-spacing="4">ALLURE0071  /  GITHUB</text>
+<text x="72" y="303" font-size="104" font-weight="750" letter-spacing="-5">Ligand<tspan fill="#245bdb">Chorus</tspan></text>
+<text x="79" y="384" font-size="41" font-weight="600">Parallel enzyme sequence design</text>
+<text x="80" y="448" font-size="32" fill="#365379">Fixed backbones · Multiple ligands</text>
+<path d="M80 517h52" stroke="#245bdb" stroke-width="5"/>
+<text x="154" y="526" fill="#245bdb" font-size="25" font-weight="600">Code   /   Benchmarks   /   Documentation</text>
+</g></g></svg>

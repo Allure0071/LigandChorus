@@ -52,7 +52,9 @@ LigandChorus/
 
 ## 2. Three-Stage Decoupled Pipeline
 
-![LigandChorus v3.0.0 Architecture](assets/ligandchorus_v3_architecture.png)
+![V3-M5 inference and training](assets/v3-overview-en.svg)
+
+[中文架构图](assets/v3-overview-zh.svg) · [Model card](MODEL_CARD.md) · [Original diagram with historical benchmark annotations](assets/ligandchorus_v3_architecture.png)
 
 ```mermaid
 flowchart LR

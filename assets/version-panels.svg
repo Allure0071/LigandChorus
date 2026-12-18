@@ -1,53 +1,75 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="675" viewBox="0 0 1120 675" role="img" aria-labelledby="title"><title id="title">Model history and V4.1 dataset panels / 模型版本与数据集关系 · General-93 → RoadA-WT74</title><rect width="1120" height="675" rx="16" fill="#f6f9fe"/><g font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
-<text x="27" y="42" fill="#142d50" font-size="26" font-weight="700" text-anchor="start">Model history  /  模型沿革</text>
-<text x="1090" y="41" fill="#506684" font-size="19" font-weight="500" text-anchor="end">Package / 软件包  3.0.0</text>
-<rect x="59" y="79" width="989" height="3" rx="6" fill="#c1cee8"/>
-<circle cx="58" cy="80" r="11" fill="#506684"/>
-<circle cx="58" cy="80" r="4" fill="white"/>
-<text x="58" y="122" fill="#506684" font-size="24" font-weight="700" text-anchor="start">V2.3</text>
-<text x="58" y="153" fill="#506684" font-size="19" font-weight="500" text-anchor="start">Archive · 归档</text>
-<circle cx="296" cy="80" r="11" fill="#2056c8"/>
-<circle cx="296" cy="80" r="4" fill="white"/>
-<text x="296" y="122" fill="#2056c8" font-size="24" font-weight="700" text-anchor="start">V3-M5</text>
-<text x="296" y="153" fill="#506684" font-size="19" font-weight="500" text-anchor="start">Showcase · 展示</text>
-<circle cx="538" cy="80" r="11" fill="#506684"/>
-<circle cx="538" cy="80" r="4" fill="white"/>
-<text x="538" y="122" fill="#506684" font-size="24" font-weight="700" text-anchor="start">V4.1 Base / V4.1-M5</text>
-<text x="538" y="153" fill="#506684" font-size="19" font-weight="500" text-anchor="start">Prior split · 旧划分</text>
-<circle cx="842" cy="80" r="11" fill="#007667"/>
-<circle cx="842" cy="80" r="4" fill="white"/>
-<text x="842" y="122" fill="#007667" font-size="24" font-weight="700" text-anchor="start">V4.2 Base</text>
-<text x="842" y="153" fill="#506684" font-size="19" font-weight="500" text-anchor="start">Pending · 成绩待公布</text>
-<rect x="26" y="178" width="1067" height="2" rx="6" fill="#dae3f2"/>
-<text x="27" y="220" fill="#142d50" font-size="25" font-weight="700" text-anchor="start">Dataset V4.1  /  数据划分</text>
-<text x="1090" y="219" fill="#007667" font-size="22" font-weight="700" text-anchor="end">2026-12-18    →    V4.2 Base</text>
-<rect x="26" y="244" width="344" height="167" rx="10" fill="white"/>
-<text x="46" y="279" fill="#506684" font-size="21" font-weight="600" text-anchor="start">Train / 训练</text>
-<text x="46" y="324" fill="#2056c8" font-size="34" font-weight="700" text-anchor="start">100,122</text>
-<text x="46" y="360" fill="#142d50" font-size="20" font-weight="500" text-anchor="start">62,166   General · 通用</text>
-<text x="46" y="390" fill="#142d50" font-size="20" font-weight="500" text-anchor="start">37,956   Enzyme · 酶</text>
-<rect x="387" y="244" width="344" height="167" rx="10" fill="white"/>
-<text x="407" y="279" fill="#506684" font-size="21" font-weight="600" text-anchor="start">Validation / 验证</text>
-<text x="407" y="324" fill="#2056c8" font-size="34" font-weight="700" text-anchor="start">343</text>
-<text x="407" y="360" fill="#142d50" font-size="20" font-weight="500" text-anchor="start">186   Seen · 族内</text>
-<text x="407" y="390" fill="#142d50" font-size="20" font-weight="500" text-anchor="start">157   Novel · 新家族</text>
-<rect x="748" y="244" width="344" height="167" rx="10" fill="white"/>
-<text x="768" y="279" fill="#506684" font-size="21" font-weight="600" text-anchor="start">Primary / 主测试</text>
-<text x="768" y="324" fill="#2056c8" font-size="34" font-weight="700" text-anchor="start">158</text>
-<text x="768" y="360" fill="#142d50" font-size="20" font-weight="500" text-anchor="start">93   General · 常规</text>
-<text x="768" y="390" fill="#142d50" font-size="20" font-weight="500" text-anchor="start">65   Blind · 封存</text>
-<text x="27" y="454" fill="#142d50" font-size="21" font-weight="700" text-anchor="start">General-93   =   Dev-81   +   Rare-12</text>
-<text x="1090" y="454" fill="#142d50" font-size="20" font-weight="600" text-anchor="end">Separate / 单列     Clean-64   ·   Non-enzyme-60</text>
-<g id="wt74">
-<rect x="26" y="477" width="1067" height="105" rx="8" fill="#e6efff"/>
-<text x="48" y="517" fill="#142d50" font-size="23" font-weight="700">General-93</text>
-<path d="M190 509H415m-10 -8 10 8 -10 8" stroke="#2056c8" stroke-width="2.5" fill="none"/>
-<text x="302" y="500" text-anchor="middle" fill="#2056c8" font-size="18" font-weight="600">WT scTM ≥ 0.80</text>
-<text x="439" y="517" fill="#2056c8" font-size="24" font-weight="700">RoadA-WT74</text>
-<text x="1070" y="516" text-anchor="end" fill="#142d50" font-size="20" font-weight="600">62 from Dev-81  +  12 from Rare-12</text>
-<text x="48" y="558" fill="#435878" font-size="19">WT coverage / 天然序列达标   74/93 (79.57%)</text>
-<text x="1070" y="558" text-anchor="end" fill="#435878" font-size="19">WT74 model results pending / 模型三维成绩待测</text>
-</g>
-<rect x="26" y="597" width="1067" height="55" rx="6" fill="#e2f4f1"/>
-<text x="559" y="631" fill="#007667" font-size="20" font-weight="600" text-anchor="middle">Clean-64 and General-93 share 24 PDB entries   /   两面板共享 24 个 PDB</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="742" viewBox="0 0 1200 742" role="img" aria-labelledby="title"><title id="title">LigandChorus · Model history and dataset panels / 版本与数据集</title>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" orient="auto" refX="6.4" refY="3.5"><path d="M0 0L7 3.5 0 7Z" fill="#314c5b"/></marker></defs>
+<rect width="1200" height="742" fill="white"/><g font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="22" y="42" font-size="30" fill="#101a23" font-weight="700" text-anchor="start">a</text>
+<text x="58" y="42" font-size="24" fill="#162937" font-weight="700" text-anchor="start">Model history   /   模型沿革</text>
+<text x="1176" y="41" font-size="20" fill="#485e69" font-weight="500" text-anchor="end">LigandChorus     ·     Package 3.0.0</text>
+<path d="M22 62H1178" stroke="#162937" stroke-width="1.6" fill="none" stroke-dasharray="none"/>
+<path d="M105 138H1070" stroke="#a4b5bf" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<text x="105" y="108" font-size="24" fill="#485e69" font-weight="700" text-anchor="middle">V2.3</text>
+<circle cx="105" cy="138" r="9" fill="#485e69" stroke="white" stroke-width="2"/>
+<text x="105" y="180" font-size="20" fill="#485e69" font-weight="400" text-anchor="middle">Early study</text>
+<text x="105" y="210" font-size="19" fill="#485e69" font-weight="400" text-anchor="middle">早期研究</text>
+<text x="331" y="108" font-size="24" fill="#485e69" font-weight="700" text-anchor="middle">V3</text>
+<circle cx="331" cy="138" r="9" fill="#485e69" stroke="white" stroke-width="2"/>
+<text x="331" y="180" font-size="20" fill="#485e69" font-weight="400" text-anchor="middle">Stage 1 → Stage 2</text>
+<text x="331" y="210" font-size="19" fill="#485e69" font-weight="400" text-anchor="middle">两阶段架构</text>
+<text x="565" y="108" font-size="24" fill="#15568b" font-weight="700" text-anchor="middle">V3-M5</text>
+<circle cx="565" cy="138" r="9" fill="#15568b" stroke="white" stroke-width="2"/>
+<text x="565" y="180" font-size="20" fill="#15568b" font-weight="600" text-anchor="middle">Published snapshot</text>
+<text x="565" y="210" font-size="19" fill="#15568b" font-weight="400" text-anchor="middle">代码与文档已发布</text>
+<text x="815" y="108" font-size="24" fill="#485e69" font-weight="700" text-anchor="middle">V4.1 Base / M5</text>
+<circle cx="815" cy="138" r="9" fill="#485e69" stroke="white" stroke-width="2"/>
+<text x="815" y="180" font-size="20" fill="#485e69" font-weight="400" text-anchor="middle">Previous split</text>
+<text x="815" y="210" font-size="19" fill="#485e69" font-weight="400" text-anchor="middle">旧划分归档</text>
+<text x="1070" y="108" font-size="24" fill="#007c74" font-weight="700" text-anchor="middle">V4.2 Base</text>
+<circle cx="1070" cy="138" r="16" fill="white" stroke="#007c74" stroke-width="2"/>
+<circle cx="1070" cy="138" r="9" fill="#007c74" stroke="white" stroke-width="2"/>
+<text x="1070" y="180" font-size="20" fill="#007c74" font-weight="600" text-anchor="middle">Current research</text>
+<text x="1070" y="210" font-size="19" fill="#007c74" font-weight="400" text-anchor="middle">当前研究</text>
+<path d="M22 240H1178" stroke="#d3dce1" stroke-width="1.4" fill="none" stroke-dasharray="none"/>
+<text x="22" y="284" font-size="30" fill="#101a23" font-weight="700" text-anchor="start">b</text>
+<text x="58" y="284" font-size="24" fill="#162937" font-weight="700" text-anchor="start">Dataset V4.1   /   数据划分</text>
+<text x="1176" y="282" font-size="20" fill="#485e69" font-weight="500" text-anchor="end">Frozen / 冻结    2026-12-18</text>
+<text x="25" y="337" font-size="22" fill="#162937" font-weight="600" text-anchor="start">Training / 训练</text>
+<text x="375" y="337" font-size="30" fill="#15568b" font-weight="700" text-anchor="end">100,122</text>
+<rect x="25" y="356" width="350" height="10" fill="#d7e1e6" stroke="none" stroke-width="1.7"/>
+<rect x="25" y="356" width="217.3" height="10" fill="#15568b" stroke="none" stroke-width="1.7"/>
+<circle cx="31" cy="397" r="6" fill="#15568b" stroke="none" stroke-width="2"/>
+<text x="51" y="404" font-size="20" fill="#162937" font-weight="400" text-anchor="start">62,166   General / 通用</text>
+<circle cx="31" cy="430" r="6" fill="#c1cfd7" stroke="none" stroke-width="2"/>
+<text x="51" y="437" font-size="20" fill="#162937" font-weight="400" text-anchor="start">37,956   Enzyme / 酶</text>
+<text x="419" y="337" font-size="22" fill="#162937" font-weight="600" text-anchor="start">Validation / 验证</text>
+<text x="769" y="337" font-size="30" fill="#007c74" font-weight="700" text-anchor="end">343</text>
+<rect x="419" y="356" width="350" height="10" fill="#d7e1e6" stroke="none" stroke-width="1.7"/>
+<rect x="419" y="356" width="189.8" height="10" fill="#007c74" stroke="none" stroke-width="1.7"/>
+<circle cx="425" cy="397" r="6" fill="#007c74" stroke="none" stroke-width="2"/>
+<text x="445" y="404" font-size="20" fill="#162937" font-weight="400" text-anchor="start">186   Seen families / 族内</text>
+<circle cx="425" cy="430" r="6" fill="#c1cfd7" stroke="none" stroke-width="2"/>
+<text x="445" y="437" font-size="20" fill="#162937" font-weight="400" text-anchor="start">157   Novel families / 新家族</text>
+<text x="818" y="337" font-size="22" fill="#162937" font-weight="600" text-anchor="start">Primary / 主测试</text>
+<text x="1168" y="337" font-size="30" fill="#485e69" font-weight="700" text-anchor="end">158</text>
+<rect x="818" y="356" width="350" height="10" fill="#d7e1e6" stroke="none" stroke-width="1.7"/>
+<rect x="818" y="356" width="206.0" height="10" fill="#485e69" stroke="none" stroke-width="1.7"/>
+<circle cx="824" cy="397" r="6" fill="#485e69" stroke="none" stroke-width="2"/>
+<text x="844" y="404" font-size="20" fill="#162937" font-weight="400" text-anchor="start">93   General / 常规</text>
+<circle cx="824" cy="430" r="6" fill="#c1cfd7" stroke="none" stroke-width="2"/>
+<text x="844" y="437" font-size="20" fill="#162937" font-weight="400" text-anchor="start">65   Blind / 封存</text>
+<path d="M22 464H1178" stroke="#d3dce1" stroke-width="1.4" fill="none" stroke-dasharray="none"/>
+<text x="22" y="506" font-size="30" fill="#101a23" font-weight="700" text-anchor="start">c</text>
+<text x="58" y="506" font-size="24" fill="#162937" font-weight="700" text-anchor="start">Road A   /   天然序列复折</text>
+<text x="1176" y="505" font-size="19" fill="#485e69" font-weight="600" text-anchor="end">WT scTM ≥ 0.80   ·   Model results pending / 模型成绩待测</text>
+<text x="25" y="560" font-size="25" fill="#162937" font-weight="700" text-anchor="start">General-93</text>
+<text x="25" y="593" font-size="20" fill="#485e69" font-weight="400" text-anchor="start">Dev-81 + Rare-12</text>
+<text x="430" y="560" font-size="25" fill="#15568b" font-weight="700" text-anchor="start">RoadA-WT74</text>
+<text x="430" y="593" font-size="20" fill="#485e69" font-weight="400" text-anchor="start">62 Dev + 12 Rare</text>
+<text x="840" y="560" font-size="25" fill="#007c74" font-weight="700" text-anchor="start">74 / 93    (79.57%)</text>
+<text x="840" y="593" font-size="20" fill="#485e69" font-weight="400" text-anchor="start">WT coverage / 天然序列达标率</text>
+<path d="M264 553H384" stroke="#314c5b" stroke-width="2" fill="none" stroke-dasharray="none" marker-end="url(#arrow)"/>
+<path d="M769 533V598" stroke="#d3dce1" stroke-width="1.4" fill="none" stroke-dasharray="none"/>
+<path d="M22 621H1178" stroke="#d3dce1" stroke-width="1.4" fill="none" stroke-dasharray="none"/>
+<text x="25" y="661" font-size="20" fill="#162937" font-weight="700" text-anchor="start">Separate panels / 单列面板</text>
+<text x="1176" y="661" font-size="20" fill="#162937" font-weight="600" text-anchor="end">Clean-64   ·   Non-enzyme-60</text>
+<text x="25" y="702" font-size="19" fill="#485e69" font-weight="400" text-anchor="start">Clean-64 and General-93 share 24 PDB entries.   /   Clean-64 与 General-93 共享 24 个 PDB。</text>
+<path d="M22 725H1178" stroke="#162937" stroke-width="1.4" fill="none" stroke-dasharray="none"/>
 </g></svg>

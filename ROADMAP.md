@@ -1,29 +1,43 @@
 # Roadmap · 项目路线图
 
-[English](README.md) · [中文](README_CN.md) · [Model card / 模型卡](MODEL_CARD.md) · [Results / 成果](RESULTS.md) · [Roadmap / 路线图](ROADMAP.md)
+[English](README.md) · [中文](README_CN.md) · [Results / 成果](RESULTS.md) · [Availability / 材料清单](AVAILABILITY.md)
 
-**Current research / 当前研究** — V4.2 Base on dataset V4.1. Results pending. 数据划分已冻结，模型结果待公布。
+**[V3-M5 · Released / 已发布](https://github.com/Allure0071/LigandChorus/releases/tag/v3-m5-snapshot-20261218)**　Code and documentation / 代码与文档　·　**V4.2 Base**　Research in progress / 当前研究
 
-![Model timeline and panel overlap / 版本沿革与面板交集](assets/version-panels.svg)
+![Model history, research status and planned work / 模型沿革、研究进度与后续计划](assets/research-roadmap.svg)
 
-[Availability / 材料公开范围](AVAILABILITY.md) · [Split definitions / 划分依据](reproduction/dataset_v4_1/README.md)
+[Full-size roadmap / 放大路线图](assets/research-roadmap.svg) · [Version history / 版本沿革](CHANGELOG.md) · [V3 architecture / 两阶段架构](ARCHITECTURE.md)
 
-## Recorded milestones / 已有记录
+## Current work · 当前进度
 
-| Milestone | Status / 状态 | Reference / 依据 |
+| Track / 方向 | Status / 状态 | Record / 记录 |
 | --- | --- | --- |
-| V2.3 | Archived post-training study / 后训练历史版本 | [Release](https://github.com/Allure0071/LigandChorus/releases/tag/v2.3-qmdpo-20261204) |
-| V3 Stage 1 → Stage 2 | Two-stage architecture documented / 两阶段架构归档 | [Architecture](ARCHITECTURE.md) |
-| V3-M5 | Interactive showcase and historical results / 交互展示与历史结果 | [Project page](https://allure0071.github.io/LigandChorus/) · [Results](RESULTS.md) |
-| V4.1 Base & V4.1-M5 | Prior models archived / 历史模型 | [Version map](docs/MODEL_VERSIONS.md) |
-| Dataset V4.1 | Split frozen on 2026-12-18 / 划分冻结 | [Dataset](reproduction/dataset_v4_1/README.md) |
-| RoadA-WT74 | WT panel confirmed, model results pending / 天然序列复折子集已核验，模型成绩待测 | [M5 discussion notes / M5 讨论记录 · 2026-12-18](docs/M5_DISCUSSION_2026-12-18.md) |
+| V4.2 Base | Dataset V4.1 frozen on 2026-12-18. Results pending. 数据划分已冻结，成绩待公布。 | [Dataset / 划分](reproduction/dataset_v4_1/README.md#splits) · [Model names / 版本对照](docs/MODEL_VERSIONS.md) |
+| RoadA-WT74 | Wild-type checks complete for General-93. 74 of 93 passed. 天然序列复折达标 74 条，模型成绩待测。 | [Coverage / 覆盖范围](RESULTS.md#wt74) · [Discussion / 讨论记录](docs/M5_DISCUSSION_2026-12-18.md) |
 
-## Planned work / 后续计划
+<details>
+<summary>Dataset composition and panel overlap · 数据集组成与面板交集</summary>
 
-- [ ] **V4.2 Base report** — Publish the panel definitions, sample counts and limitations alongside the results. 成绩公布时单列各面板，注明重叠、样本数与局限。
-- [ ] **Manuscript** — Cross-check figures, tables and supporting reports. 核对论文、展示页、原始报告及版本号，记录投稿状态。
-- [ ] **Research release** — Agree on authorship, licensing and artifact scope before tagging a snapshot. 确认署名、授权和附件范围，整理带校验值的版本清单。
-- [ ] **Project archive** — Link the manuscript, archived code and public documentation to one revision. 整理论文、代码和公开材料的对应关系，供项目结项使用。
+![Training, validation and evaluation panels / 训练、验证与测试面板](assets/version-panels.svg)
 
-[Version history / 版本沿革](CHANGELOG.md) · [Contributing / 协作](CONTRIBUTING.md) · [Release archive / 发布记录](https://github.com/Allure0071/LigandChorus/releases)
+[Full-size figure / 放大图](assets/version-panels.svg) · [Panel definitions / 面板定义](reproduction/dataset_v4_1/README.md#panels)
+
+</details>
+
+<details>
+<summary>Earlier milestones · 历史节点</summary>
+
+- **V2.3**　[Post-training release / 后训练版本](https://github.com/Allure0071/LigandChorus/releases/tag/v2.3-qmdpo-20261204)
+- **V3-M5**　[Interactive showcase / 交互展示](https://allure0071.github.io/LigandChorus/) · [Model card / 模型卡](MODEL_CARD.md) · [Historical results / 历史评测](RESULTS.md)
+- **V4.1 Base & V4.1-M5**　[Archived models / 历史模型](docs/MODEL_VERSIONS.md)
+
+</details>
+
+## Next steps · 后续计划
+
+- [ ] **V4.2 report / 结果报告**　Report sample counts, overlaps and limitations for each panel. 分面板列出成绩、样本数、交集与局限。
+- [ ] **Manuscript / 论文投稿**　Match each figure and table to its source report. 核对图表、原始报告与模型版本。
+- [ ] **Paper release / 论文配套发布**　Confirm authorship, licensing and the files to include. 确认署名、授权和附件范围，整理校验值。
+- [ ] **Project archive / 项目结项**　Link the manuscript and documentation to a fixed code revision. 归档论文、文档和对应代码版本。
+
+[Earlier releases / 历史发布](https://github.com/Allure0071/LigandChorus/releases) · [Contributing / 协作指南](CONTRIBUTING.md)

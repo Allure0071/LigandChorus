@@ -53,3 +53,11 @@ python .github/scripts/check_distribution.py dist-check
 | `REMOTE_HOST` | Host alias · 自行配置的远程主机别名 |
 
 Use relative links for repository files. These placeholders are examples only. 变量仅表示环境相关的位置，仓库不会自动设置。分享日志、截图与路径前请移除个人目录、内网地址及访问凭据。发现凭据泄露时请私下联系维护者并及时撤销凭据，勿在公开 Issue 中粘贴原文。
+
+## Documentation maintenance / 文档维护
+
+After staging Markdown changes, run `python .github/scripts/docs_index.py --write` and stage [the directory](docs/README.md). CI checks that it matches the tracked headings. 新增文档时请核对目录分类，必要时更新脚本中的分类规则。历史报告按成文时间解读，封存范围见[材料清单](AVAILABILITY.md)。
+
+The [link check](.github/workflows/links.yml) runs weekly on main and supports manual dispatch. Run `python .github/scripts/check_external.py` locally. 重试后仍返回 404 或 410 的链接会使任务失败。限流、超时及未列入允许名单的域名会标记为待核对。外链检查不在 PR 中联网运行。
+
+The install job verifies a wheel in a clean CPU environment on Python 3.10, 3.12 and 3.13. 安装检查在源码树外核对依赖、导入路径与版本，不运行模型或下载权重。

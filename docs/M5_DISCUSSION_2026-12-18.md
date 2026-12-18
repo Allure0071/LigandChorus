@@ -1,5 +1,7 @@
 # M5 后训练与 Road A 评测讨论记录
 
+> **Research records / 研究记录** · [Docs / 文档目录](README.md) · Dated evidence / 仅对应所列版本与日期
+
 2026-12-18 · [项目路线图](../ROADMAP.md) · [V4.1 数据划分](../reproduction/dataset_v4_1/README.md)
 
 本次讨论确定了新版 Road A 三维评测子集。后训练抽样和 CPU 并行度仍为提议，训练配置与运行入口均未变更。

@@ -1,5 +1,7 @@
 # LigandChorus V2.2-Formal (125k) 完整训练、精细校准与 140 冻结基准评测报告
 
+> **Archive / 历史归档** · [Docs / 文档目录](../../docs/README.md) · Historical scope / 数据与结论按原评测范围解读
+
 本文档记录 **LigandChorus V2.2 干净残差底座（Clean-Residual, `clean_residual=True`）** 完成 **125,000 步全量 80/20 混合训练**（50k Plan A 通用复合物 + 7,741 `Enzyme Dataset V2` `<=2025-07-31` 严格时间前清洗酶集）、自适应精细温度校准（`fine_tier`）及 **140 冻结测试集** 正式评测的完整结果。
 
 > **密封测试声明**：**59 家族时间外推酶盲测集（`>= 2025-08-06`）严格保持未启封**，仅在本 V2.2-Formal 基座（`v2_last.pt @ T=0.27/0.41`）正式锁定后一次性启封评测。

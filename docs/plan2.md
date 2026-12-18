@@ -1,5 +1,7 @@
 # 方案二：替换噪声与天然残基交叉熵
 
+> **Archive / 历史归档** · [Docs / 文档目录](README.md) · Historical scope / 数据与结论按原评测范围解读
+
 ## 在固定 E18 面板上比较两种时间轴
 
 `python -m ligandchorus.recovery_benchmark` 沿用既有的训练清单、评测面板、官方冻结编码器及 BLOSUM62 文件。默认运行原五级方案。通过以下选项运行 GraDe-IF 时间轴或同预算对照。

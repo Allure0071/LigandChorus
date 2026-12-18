@@ -1,5 +1,7 @@
 # LigandChorus V2.3-EvoQM Post-Training & 7-Architecture Coupling Benchmark (2026-12-05)
 
+> **Archive / 历史归档** · [Docs / 文档目录](../../docs/README.md) · Historical scope / 数据与结论按原评测范围解读
+
 ## Executive Summary
 
 Starting from the locked `V2.3-200k` checkpoint (`v2_step200000.pt`, commit `26ea835`, `num_ligand_atoms=25`, bitwise-frozen `LigandMPNN` encoder) and evaluated under the `26ea835` scaffold-first precision decoding schedule (`8+2, shell_bonus=-0.15, T_in=0.31, T_out=0.46`) plus `3+1` fast decoding, we upgraded both post-training tracks and systematically benchmarked **7 distinct Evolutionary–Quantum coupling architectures** across 4 orthogonal axes (`EnzBench-Dev`, `val_v3`, held-out 25-enzyme 4-judge Evo+Stability & `OrbMol+ALPB` cross-target audit, and independent **True-Holo `Boltz-2`** 3D co-folding with zero `ESM-2` coupling). `EnzBench-Blind` / `test_blind_v3` (65 post-2025-08 families) remains **100% sealed**.

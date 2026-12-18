@@ -4,7 +4,7 @@
 
 **English** · [简体中文](README_CN.md)
 
-**[Project page](https://allure0071.github.io/LigandChorus/?lang=en)** · [Model card](MODEL_CARD.md) · [Results](RESULTS.md) · [Roadmap](ROADMAP.md) · [Archive](reproduction/README.md)
+**[Project page](https://allure0071.github.io/LigandChorus/?lang=en)** · [Model card](MODEL_CARD.md) · [Results](RESULTS.md) · [Roadmap](ROADMAP.md) · [Docs](docs/README.md)
 
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3068ba) ![PyTorch 2.5.1+](https://img.shields.io/badge/PyTorch-2.5.1%2B-b74629) [![Package 3.0.0](https://img.shields.io/badge/Package-3.0.0-13795e)](pyproject.toml)
 
@@ -14,7 +14,11 @@
 
 **LigandChorus** proposes amino acid sequences for a fixed protein backbone using the 3D positions of ligands in the pocket. Its parallel decoder predicts multiple residues at once.
 
-The [20-page walkthrough](https://allure0071.github.io/LigandChorus/?lang=en) covers **V3-M5**. The current research track is [V4.2 Base](#current), with results pending.
+| Paper showcase | Current research | Dataset | Package |
+| --- | --- | --- | --- |
+| [V3-M5](#v3-m5) | [V4.2 Base](#current) · Results pending | [V4.1](reproduction/dataset_v4_1/README.md) · Frozen | [3.0.0](pyproject.toml) |
+
+**Research updates · 2026-12-18**　[RoadA-WT74](RESULTS.md#wt74) has wild-type coverage results. Model scores are pending. The [V4.1 split](reproduction/dataset_v4_1/README.md#splits) is frozen for V4.2 Base.
 
 <a id="current"></a>
 <a id="v42-base"></a>
@@ -74,6 +78,8 @@ The **3.84×** timing ratio on an RTX 5090 includes a precision difference (AR F
 | Engineering | [Architecture](ARCHITECTURE.md) · [Presets](configs/decoding_presets.json) |
 | Provenance | [Version history](CHANGELOG.md) · [GitHub Releases](https://github.com/Allure0071/LigandChorus/releases) · [Project page source](https://github.com/Allure0071/LigandChorus/tree/showcase/paper-homepage-r2/docs) |
 | Historical records | [Archive index](reproduction/README.md) · [EnzBench-Dev](reproduction/enzbench_dev/README.md) · [Legacy tables and input formats](https://github.com/Allure0071/LigandChorus/blob/0a135bd95264861c7ccb3391d7e3693eb37e8e5a/README.md) |
+
+**Example prerequisites**　Current GitHub Releases do not include the V3-M5 checkpoint. [Check availability](AVAILABILITY.md)
 
 <details>
 <summary>V3-M5 example and prerequisites</summary>

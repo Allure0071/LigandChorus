@@ -25,6 +25,7 @@ jobs:
             python3 .github/scripts/check_repo.py --showcase
           else
             python3 .github/scripts/check_repo.py
+            python3 .github/scripts/docs_index.py
           fi
 
   distribution:
@@ -44,3 +45,37 @@ jobs:
           python -m build
       - name: Verify contents, requirements and entry points
         run: python .github/scripts/check_distribution.py
+
+install:
+    if: (github.base_ref || github.ref_name) == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.10', '3.12', '3.13']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install wheel in a clean CPU environment
+        run: |
+          python -m venv "$RUNNER_TEMP/test-env"
+          source "$RUNNER_TEMP/test-env/bin/activate"
+          python -m pip install "torch>=2.5.1" --index-url https://download.pytorch.org/whl/cpu
+          python -m pip wheel --no-deps --wheel-dir "$RUNNER_TEMP/wheels" .
+          python -m pip install "$RUNNER_TEMP"/wheels/ligandchorus-*.whl
+          python -m pip check
+          cd "$RUNNER_TEMP"
+          python -I - <<'PY'
+          from importlib.metadata import distribution
+          from pathlib import Path
+          import ligandchorus
+          package = distribution("ligandchorus")
+          assert ligandchorus.__version__ == package.version
+          assert Path(ligandchorus.__file__).resolve().is_relative_to(Path(package.locate_file("")).resolve())
+          print("Installed package import OK", package.version)
+          PY

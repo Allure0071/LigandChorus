@@ -1,5 +1,7 @@
 # LigandChorus V2.3-Formal (200k · 60:40 · Enzyme Dataset V3) 正式训练、温度校准与 140 冻结基准评测报告
 
+> **Archive / 历史归档** · [Docs / 文档目录](../../docs/README.md) · Historical scope / 数据与结论按原评测范围解读
+
 本文档记录 **LigandChorus V2.3**（与 V2.2 **零架构改动**：冻结官方 LigandMPNN 编码器 + `1,165,844` 参数 Clean-Residual 并行解码器）在 **Clean Plan A (`48,485`) + Enzyme Dataset V3 全量 (`31,634`)** 上完成 **`200,000` 步 `60:40` 均匀混采**、`val128` 精细温度校准（`fine_tier` + 3-Seed 核验）及 **`test140` 冻结测试集** 正式打榜的完整结果。
 
 > **密封边界声明**：`59` 家族 `T1-Anchor`（`≥2025-08-06`）与 `6` 家族 `T1-Modal-Post202508` 时间外推盲测集严格保持未启封。

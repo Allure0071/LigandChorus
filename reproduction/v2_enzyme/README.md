@@ -1,5 +1,7 @@
 # LigandChorus V2 / V2.1 / V2.2 Enzyme-Aware Architecture
 
+> **Archive / 历史归档** · [Docs / 文档目录](../../docs/README.md) · Historical scope / 数据与结论按原评测范围解读
+
 本目录包含 **LigandChorus V2 / V2.1 / V2.2** 的训练脚本、校准与评测工具、冒烟测试以及各轮完整实验诊断报告。
 
 - 核心模型实现：[ligandchorus/v2_model.py](../../ligandchorus/v2_model.py)

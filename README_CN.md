@@ -4,7 +4,7 @@
 
 [English](README.md) · **简体中文**
 
-**[在线论文主页](https://allure0071.github.io/LigandChorus/)** · [模型卡](MODEL_CARD.md) · [成果总览](RESULTS.md) · [路线图](ROADMAP.md) · [资料归档](reproduction/README.md)
+**[在线论文主页](https://allure0071.github.io/LigandChorus/)** · [模型卡](MODEL_CARD.md) · [成果总览](RESULTS.md) · [路线图](ROADMAP.md) · [文档目录](docs/README.md)
 
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3068ba) ![PyTorch 2.5.1+](https://img.shields.io/badge/PyTorch-2.5.1%2B-b74629) [![Package 3.0.0](https://img.shields.io/badge/Package-3.0.0-13795e)](pyproject.toml)
 
@@ -14,7 +14,11 @@
 
 **LigandChorus** 根据固定的蛋白质骨架和口袋内配体的三维位置，并行预测多个残基，生成候选氨基酸序列。
 
-[20 页交互展示](https://allure0071.github.io/LigandChorus/)介绍的是 **V3-M5**。当前研究版本为 [V4.2 Base](#current)，结果待公布。
+| 论文展示 | 当前研究 | 数据集 | 软件包 |
+| --- | --- | --- | --- |
+| [V3-M5](#v3-m5) | [V4.2 Base](#current) · 成绩待公布 | [V4.1](reproduction/dataset_v4_1/README.md) · 已冻结 | [3.0.0](pyproject.toml) |
+
+**研究动态 · 2026-12-18**　[RoadA-WT74](RESULTS.md#wt74) 已核对天然序列复折结果，模型三维成绩待测。[V4.1 划分](reproduction/dataset_v4_1/README.md#splits)已冻结，用于 V4.2 Base。
 
 <a id="current"></a>
 <a id="v42-base"></a>
@@ -74,6 +78,8 @@ RTX 5090 上的 **3.84×** 耗时比包含精度差异（AR 为 FP32，V3-M5 为
 | 工程 | [工程架构](ARCHITECTURE.md) · [推理预设](configs/decoding_presets.json) |
 | 版本来源 | [版本沿革](CHANGELOG.md) · [GitHub Releases](https://github.com/Allure0071/LigandChorus/releases) · [展示页源码](https://github.com/Allure0071/LigandChorus/tree/showcase/paper-homepage-r2/docs) |
 | 历史记录 | [归档索引](reproduction/README.md) · [EnzBench-Dev](reproduction/enzbench_dev/README.md) · [旧版表格与输入格式](https://github.com/Allure0071/LigandChorus/blob/0a135bd95264861c7ccb3391d7e3693eb37e8e5a/README.md) |
+
+**示例所需材料**　现有 GitHub Releases 未附 V3-M5 权重。[查看材料公开范围](AVAILABILITY.md)
 
 <details>
 <summary>V3-M5 示例与前置条件</summary>

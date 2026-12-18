@@ -1,5 +1,7 @@
 # Results · 研究成果总览
 
+> **Research records / 研究记录** · [Docs / 文档目录](docs/README.md) · Dated evidence / 仅对应所列版本与日期
+
 [English](README.md) · [中文](README_CN.md) · [Model card / 模型卡](MODEL_CARD.md) · [Results / 成果](RESULTS.md) · [Roadmap / 路线图](ROADMAP.md)
 
 **V3-M5 · EnzBench-Dev · 2026-12-07**

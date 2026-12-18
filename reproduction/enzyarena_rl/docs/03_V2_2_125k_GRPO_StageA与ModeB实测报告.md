@@ -1,5 +1,7 @@
 # LigandChorus V2.2-125k 强化学习（Stage-A RL v1.2 + Stage-B Mode-B）完整实测与分析报告
 
+> **Archive / 历史归档** · [Docs / 文档目录](../../../docs/README.md) · Historical scope / 数据与结论按原评测范围解读
+
 - **文档编号**：`enzyarena_rl/docs/03`（对应大创总索引 `11.021`）
 - **实测日期**：2026-12-02（Stage-A & Stage-B 训练于 RTX 4090 D 完成；Stage-B Step-800 与严格同多样性终评于新机 `REMOTE_HOST` RTX 5090 PCI GPU 0 完成）
 - **监督底座起点**：`v2_last.pt`（V2.2-Formal 125k 锁定权重，SHA-256 `3635f943c18bc85ab24084bae4784fee27fe68ef122efb89bb90ec75e3a1281a`，`4-pass r=3+1, sb=0.0`，锁定温度 `0.27 / 0.41`）

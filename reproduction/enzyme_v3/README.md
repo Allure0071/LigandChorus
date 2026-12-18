@@ -1,5 +1,7 @@
 # Enzyme Dataset V3 · 全息酶结构设计数据库总览与构建报告
 
+> **Archive / 历史归档** · [Docs / 文档目录](../../docs/README.md) · Historical scope / 数据与结论按原评测范围解读
+
 - **版本与构建日期**：`Enzyme Dataset V3`（`2026-12-03` 定稿验收）
 - **项目存储目录**：`${ARCHIVE_ROOT}/enzyme_dataset_v3_20261203/`（总占盘仅 **`896 MB`**，全量 NPZ 与 Manifest 已通过 `SHA-256` 校验与 `LigandChorus` 加载测试）
 - **定量验收与校验文件**：[`results/dataset_v3_summary.json`](results/dataset_v3_summary.json) · [`results/sha256.txt`](results/sha256.txt)

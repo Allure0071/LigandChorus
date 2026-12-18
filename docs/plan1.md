@@ -1,5 +1,7 @@
 # 方案一 · 五阶段掩码恢复
 
+> **Archive / 历史归档** · [Docs / 文档目录](README.md) · Historical scope / 数据与结论按原评测范围解读
+
 在冻结的 E18 开发面板上运行 `python -m ligandchorus.recovery_benchmark --plan1 --generation`，传入原比较使用的 `--data`、`--selection`、`--panel`、`--encoder-weights` 和新的 `--out`。正式预算为 25,000 步，batch 4。该模式和方案二共用编码器缓存、数据抽取、解码网络、优化器、检查点和逐结构评分。
 
 **训练。** 对每个组装体等概率抽取第 1–5 轮。若可监督位置数为 L，第 k 轮开始前随机公开 ceil((k−1)L/5) 个天然身份，其余输入 mask。对极短链至多公开 L−1 个，保留训练目标。时间输入取实际公开比例。交叉熵仅在仍被遮盖、有天然身份的设计位置计算，输出归一化使用 20 种有效氨基酸。

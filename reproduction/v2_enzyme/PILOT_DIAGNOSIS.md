@@ -1,5 +1,7 @@
 # LigandChorus V2-Pilot (40k) 实验结果、根因诊断与 V2.1 架构改造记录
 
+> **Archive / 历史归档** · [Docs / 文档目录](../../docs/README.md) · Historical scope / 数据与结论按原评测范围解读
+
 本文档完整记录 **LigandChorus V2-Pilot（40,000 步，Plan A 50k 通用 + 5,044 酶）** 的实验结果、针对“非酶涨分而酶掉分”剪刀差的定量根因诊断，以及据此定型的 **LigandChorus V2.1** 改造方案（同时接入 `Enzyme Dataset V2` 清洗训练集）。
 
 ---

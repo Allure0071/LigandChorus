@@ -1,5 +1,7 @@
 # EnzBench-Dev 历史评测归档
 
+> **Archive / 历史归档** · [Docs / 文档目录](../../docs/README.md) · Historical scope / 数据与结论按原评测范围解读
+
 <a id="report-index"></a>
 
 [← LigandChorus 首页](../../README.md) · [文档与归档](../../README.md#docs)

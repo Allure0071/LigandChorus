@@ -1,5 +1,7 @@
 # Version history · 版本沿革
 
+> **Research records / 研究记录** · [Docs / 文档目录](docs/README.md) · Dated evidence / 仅对应所列版本与日期
+
 [English](README.md) · [中文](README_CN.md) · [Archives / 归档](reproduction/README.md) · [GitHub Releases](https://github.com/Allure0071/LigandChorus/releases)
 
 **Model, dataset and software versions are independent.** 模型、数据集和软件包各自编号。以下按研究节点整理，发布附件另列。

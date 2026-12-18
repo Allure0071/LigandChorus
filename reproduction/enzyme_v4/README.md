@@ -1,5 +1,7 @@
 # Enzyme Dataset V4 · 数据库总览与最终构建验收报告
 
+> **Archive / 历史归档** · [Docs / 文档目录](../../docs/README.md) · Historical scope / 数据与结论按原评测范围解读
+
 > 最新划分见 [V4.1 数据集](../dataset_v4_1/README.md)。本页记录原池及早期模型使用的数据版本。
 
 **模型对应关系**　原始池对应 V4 Pure / LightPin，配额修订池对应 V4.1 Base 和 V4.1-Potts。V4.1-M5 继承 V4.1 Base 权重。数据集仍称 Enzyme Dataset V4，详见[模型版本对照](../../docs/MODEL_VERSIONS.md)。

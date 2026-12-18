@@ -1,5 +1,7 @@
 # 酶数据集 V2：清洗扩充训练集（8,487）与时间外推测试集（59 家族）
 
+> **Archive / 历史归档** · [Docs / 文档目录](../../docs/README.md) · Historical scope / 数据与结论按原评测范围解读
+
 本目录归档 **LigandChorus 酶数据集 V2** 的构造代码、统一加载接口、零泄漏审计证据与使用说明。所有结构化 NPZ、盲测输入与原始 mmCIF 存放在实验服务器 `${LEGACY_ROOT}/enzyme_dataset_v2_20261130/`（总计 1.7 GB），与冻结的 Plan A 数据集（`${WORK_ROOT}/ligandchorus_planA_dataset_20261129/`）完全独立、只读兼容。
 
 ---

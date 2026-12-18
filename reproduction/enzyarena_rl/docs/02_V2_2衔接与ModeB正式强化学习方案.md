@@ -1,5 +1,7 @@
 # LigandChorus V2.2-125k 正式底座衔接与 Mode-B 强化学习方案
 
+> **Archive / 历史归档** · [Docs / 文档目录](../../../docs/README.md) · Historical scope / 数据与结论按原评测范围解读
+
 - **文档编号**：`enzyarena_rl/docs/02`（对应大创总索引 `01.006`）
 - **编制日期**：2026-12-02
 - **前置基线**：

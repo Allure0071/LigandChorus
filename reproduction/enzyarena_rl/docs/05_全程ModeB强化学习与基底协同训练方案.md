@@ -1,5 +1,7 @@
 # 全程 Mode-B 强化学习与基底模型协同训练方案（D05）
 
+> **Archive / 历史归档** · [Docs / 文档目录](../../../docs/README.md) · Historical scope / 数据与结论按原评测范围解读
+
 > **状态**：已定稿并落地代码（`ligandchorus/rl_rewards.py`、`ligandchorus/grpo.py`、`reproduction/enzyarena_rl/train_grpo.py`，13/13 单测通过）  
 > **协同策略**：**方案 2（解耦 SFT → 联合正则化全程 Mode-B GRPO）为主方案**；**方案 3（迭代专家蒸馏 RFT）留存备用**  
 > **前置实验依据**：[`D01`](01_V2_1_GRPO_实验报告与问题复盘.md)（RL v1.2 配方）、[`D03`](03_V2_2_125k_GRPO_StageA与ModeB实测报告.md)（V2.2-125k Stage-A/Mode-B 实测）、[`D04`](04_V2_2_125k_ESMFold独立三维回折验证报告.md)（ESMFold 122 酶三维回折验证）

@@ -1,12 +1,16 @@
 # LigandChorus (v3.0.0)
 
+**[V4.1 数据集总表与下载](reproduction/dataset_v4_1/README.md)** · 训练 100,122 条 · 验证 343 条 · 结构主测试 158 条 · 独立辅助面板 Clean-64 和 Non-enzyme-60
+
+> **V4.1 评测更新**　Dev-141（EnzBench-Dev）已退出常规评测。其 81 条酶样本纳入 General-93，非酶回归单独报告。旧面板、脚本、历史分数和隔离记录保留供复核。
+
 **[模型版本对照 · V4 与 V4.1](docs/MODEL_VERSIONS.md)**　原 Balanced 55k 统一称为 **V4.1 Base**，其 M5 后训练权重称为 **V4.1-M5**。Pure 60k 和 LightPin 60k 保留 **V4**。同批独立训练的 Potts 实验归为 **V4.1-Potts R1 / R2**。
 
-[**工程架构与契约**](ARCHITECTURE.md) · [**评审标准规范 (Road A / Eval v3.0)**](docs/EVALUATION_PROTOCOL.md) · [**Road B 催化位点锁定与 RFD3 脱氨酶方案**](docs/ROAD_B_CATALYTIC_INPAINTING_PLAN.md) · [**EnzBench-Dev 统一基准终榜**](reproduction/enzbench_dev/README.md) · [**V3-M5 后训练四轴报告**](reproduction/2026-12-06/README.md) · [**推理预设配置**](configs/decoding_presets.json) · [**历史评测归档 (Legacy)**](reproduction/LEGACY_BENCHMARK_ARCHIVE.md)
+[**工程架构与契约**](ARCHITECTURE.md) · [**评审标准规范 (Road A / Eval v3.0)**](docs/EVALUATION_PROTOCOL.md) · [**Road B 催化位点锁定与 RFD3 脱氨酶方案**](docs/ROAD_B_CATALYTIC_INPAINTING_PLAN.md) · [**EnzBench-Dev 历史归档**](reproduction/enzbench_dev/README.md) · [**V3-M5 后训练四轴报告**](reproduction/2026-12-06/README.md) · [**推理预设配置**](configs/decoding_presets.json) · [**历史评测归档 (Legacy)**](reproduction/LEGACY_BENCHMARK_ARCHIVE.md)
 
 **LigandChorus** 是面向配体条件固定骨架酶序列设计的**三阶段解耦并行解码与进化–量子联合对齐框架**（`v3.0.0`）。模型全程 **100% 比特级冻结**官方 `ctx=25` LigandMPNN 编码器，一次编码复用结构表征，通过扩容并行解码器（`192d × 6L`）、零初始化壳层门控 48 原子催化适配器（`CatalyticShellAdapter`）以及全五模态 `OrbMol+ALPB` 量子–进化空间解耦后训练（`V3-M5`），在口袋与全链多样性**双超官方自回归 LigandMPNN** 的前提下，兼得 **`3.6×–8.8×` RTX 5090 推理加速**、更优零记忆外推、更高催化金属配位保持率与全息三维配体归位精度。
 
-> **基准统一与盲测纪律**：
+> **V3 历史基准与盲测纪律**：
 > - **表 1–表 4 已 100% 统一收拢至独立测试集 `EnzBench-Dev`**（`81` 独立酶家族 + `60` 非酶 = `141` 例，SHA-256 锁定）；日常迭代与选模**唯一主 3D 裁判**为通过口袋破坏反幻觉验证的 **`Protenix-Mini-ISM v0.5.0 (-e 5)`**（`62/81` WT 可折酶，完整分级门禁与 RFD3 双轨规范见 [docs/EVALUATION_PROTOCOL.md](docs/EVALUATION_PROTOCOL.md)），5 大 Evo+QM 裁判同步在 `EnzBench-Dev` 五模态分层 `25` 酶上与官方 AR 同口径对比。
 > - 早期 `val128`（109 例 `ESMFold`）、`val_v3`（14 酶无 MSA `Boltz-2` 与旧 25 酶 5 裁判）、`V2.3` 与 `E18` 历史数据已全部归档至 [reproduction/LEGACY_BENCHMARK_ARCHIVE.md](reproduction/LEGACY_BENCHMARK_ARCHIVE.md)。
 > - **`EnzBench-Blind`**（`65` 个 `≥2025-08` 独立酶家族）全程 **100% 严格封存未触碰**。

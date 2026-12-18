@@ -1,0 +1,36 @@
+{
+  "version": "Non-enzyme-60 V4.1",
+  "count": 60,
+  "families": 24,
+  "size_histogram": {
+    "3": 12,
+    "2": 12
+  },
+  "unique_pdb": 60,
+  "unique_ligands": 52,
+  "unique_sequences": 53,
+  "original": 43,
+  "changed": 17,
+  "methods": {
+    "X-RAY DIFFRACTION": 44,
+    "ELECTRON MICROSCOPY": 16
+  },
+  "resolution": [
+    1.2,
+    3.0
+  ],
+  "transport_rows": 10,
+  "panel_overlap": {
+    "val": 0,
+    "test158": 0,
+    "dev": 0,
+    "oldval": 0,
+    "clean64": 0,
+    "old_dev": 0,
+    "general": 0,
+    "enzyme": 0
+  },
+  "observed_hits": 0,
+  "observed_chain_count": 145,
+  "pocket_min": 4
+}

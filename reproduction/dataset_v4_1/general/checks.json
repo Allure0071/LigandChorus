@@ -1,0 +1,41 @@
+{
+  "panel_ids": {
+    "val": 343,
+    "test158": 158,
+    "dev": 141,
+    "oldval": 294,
+    "clean64": 64,
+    "v3test": 146,
+    "general93": 93,
+    "rare12": 12
+  },
+  "panel_pdb_hits": {
+    "val": 0,
+    "test158": 0,
+    "dev": 0,
+    "oldval": 0,
+    "clean64": 0,
+    "v3test": 0,
+    "general93": 0,
+    "rare12": 0
+  },
+  "enzyme_pdb_hits": 0,
+  "enzyme_exact_chain_hits": 0,
+  "protected_sequence_hits": 0,
+  "mmseqs_forward_hits": 0,
+  "mmseqs_reverse_hits": 0,
+  "distinct_chain_sets": 62166,
+  "cpu_test_indices": [
+    0,
+    31581,
+    31582,
+    62165,
+    1
+  ],
+  "length_percentiles": [
+    192.0,
+    324.0,
+    576.0,
+    1066.0
+  ]
+}

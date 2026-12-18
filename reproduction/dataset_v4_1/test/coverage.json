@@ -1,0 +1,15 @@
+{
+  "blind_count": 65,
+  "blind_sha256": "1881ef79563f43595d8ef42038ec2c8653985bdf4052296c5468dc83456bd919",
+  "general_clean_overlap": 24,
+  "blind_clean_overlap": 0,
+  "clean_sources": {
+    "cat": 40,
+    "dev": 24
+  },
+  "tier": {
+    "1": 14826,
+    "2": 23130
+  },
+  "enzyme_protected_pdb_hits": 0
+}

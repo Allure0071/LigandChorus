@@ -1,0 +1,61 @@
+family	pdb	chain	ligand	uniprot	protein	method	resolution	pocket	target	total	ligand_atoms	original_candidate	transport_only	structure_url	annotation_url
+NE01	4aml	A	GYU	P10968	Agglutinin isolectin 1	X-RAY DIFFRACTION	1.6	6	171	341	21	1	0	https://www.rcsb.org/structure/4AML	https://www.uniprot.org/uniprotkb/P10968/entry
+NE01	2x52	A	GYT	P10969	Agglutinin isolectin 3	X-RAY DIFFRACTION	1.7	7	171	341	49	1	0	https://www.rcsb.org/structure/2X52	https://www.uniprot.org/uniprotkb/P10969/entry
+NE01	2x3t	A	GYV	P10968	Agglutinin isolectin 1	X-RAY DIFFRACTION	2.749	6	170	336	18	0	0	https://www.rcsb.org/structure/2X3T	https://www.uniprot.org/uniprotkb/P10968/entry
+NE02	7xq0	A	2BA	P41440	Reduced folate transporter	ELECTRON MICROSCOPY	3.0	13	402	402	44	1	1	https://www.rcsb.org/structure/7XQ0	https://www.uniprot.org/uniprotkb/P41440/entry
+NE02	8goe	A	THH	P41440	Reduced folate transporter	ELECTRON MICROSCOPY	3.0	25	407	407	33	1	1	https://www.rcsb.org/structure/8GOE	https://www.uniprot.org/uniprotkb/P41440/entry
+NE02	8gof	A	LYA	P41440	Reduced folate transporter	ELECTRON MICROSCOPY	3.0	22	407	407	31	1	1	https://www.rcsb.org/structure/8GOF	https://www.uniprot.org/uniprotkb/P41440/entry
+NE03	3iis	M	CLA	P80484	Peridinin-chlorophyll a-binding protein 1, chloroplastic	X-RAY DIFFRACTION	1.4	17	151	302	65	1	0	https://www.rcsb.org/structure/3IIS	https://www.uniprot.org/uniprotkb/P80484/entry
+NE03	2x21	M	PID	P80484	Peridinin-chlorophyll a-binding protein 1, chloroplastic	X-RAY DIFFRACTION	1.75	13	151	302	46	1	0	https://www.rcsb.org/structure/2X21	https://www.uniprot.org/uniprotkb/P80484/entry
+NE03	2x20	M	CHL	P80484	Peridinin-chlorophyll a-binding protein 1, chloroplastic	X-RAY DIFFRACTION	1.95	17	151	302	66	1	0	https://www.rcsb.org/structure/2X20	https://www.uniprot.org/uniprotkb/P80484/entry
+NE04	5ojy	A	9XB	A0A0D3RJT7	TetR family transcription regulator	X-RAY DIFFRACTION	1.851	11	222	444	43	1	0	https://www.rcsb.org/structure/5OJY	https://www.uniprot.org/uniprotkb/A0A0D3RJT7/entry
+NE04	2y30	A	SM8	Q9AMH9	Putative repressor SimReg2	X-RAY DIFFRACTION	2.3	13	227	450	66	1	0	https://www.rcsb.org/structure/2Y30	https://www.uniprot.org/uniprotkb/Q9AMH9/entry
+NE04	2y31	A	SMQ	Q9AMH9	Putative repressor SimReg2	X-RAY DIFFRACTION	2.3	12	242	474	52	0	0	https://www.rcsb.org/structure/2Y31	https://www.uniprot.org/uniprotkb/Q9AMH9/entry
+NE05	7ndv	D	U8Q	P58154	Acetylcholine-binding protein	X-RAY DIFFRACTION	1.7	6	203	1011	17	1	0	https://www.rcsb.org/structure/7NDV	https://www.uniprot.org/uniprotkb/P58154/entry
+NE05	6t9r	AAA	MXQ	Q8WSF8	Soluble acetylcholine receptor	X-RAY DIFFRACTION	1.72	7	205	1033	18	1	0	https://www.rcsb.org/structure/6T9R	https://www.uniprot.org/uniprotkb/Q8WSF8/entry
+NE05	2wn9	A	ZY5	Q8WSF8	Soluble acetylcholine receptor	X-RAY DIFFRACTION	1.75	4	209	1053	22	0	0	https://www.rcsb.org/structure/2WN9	https://www.uniprot.org/uniprotkb/Q8WSF8/entry
+NE06	1wpu	A	HIS	P10943	Hut operon positive regulatory protein	X-RAY DIFFRACTION	1.48	5	147	882	10	1	0	https://www.rcsb.org/structure/1WPU	https://www.uniprot.org/uniprotkb/P10943/entry
+NE06	1vea	A	HBN	P10943	Hut operon positive regulatory protein	X-RAY DIFFRACTION	2.8	4	143	861	21	1	0	https://www.rcsb.org/structure/1VEA	https://www.uniprot.org/uniprotkb/P10943/entry
+NE06	4ok9	B	HIS	A4IK89	Hut operon positive regulatory protein	X-RAY DIFFRACTION	1.91	5	146	876	11	1	0	https://www.rcsb.org/structure/4OK9	https://www.uniprot.org/uniprotkb/A4IK89/entry
+NE07	2qeb	A	HSM	Q7PNF2	Short form salivary protein D7R4	X-RAY DIFFRACTION	2.003	13	145	145	8	1	0	https://www.rcsb.org/structure/2QEB	https://www.uniprot.org/uniprotkb/Q7PNF2/entry
+NE07	2qeh	A	SRO	Q7PNF2	Short form salivary protein D7R4	X-RAY DIFFRACTION	2.102	14	145	145	13	1	0	https://www.rcsb.org/structure/2QEH	https://www.uniprot.org/uniprotkb/Q7PNF2/entry
+NE07	2pql	A	TSS	Q7PNF2	Short form salivary protein D7R4	X-RAY DIFFRACTION	2.2	14	144	144	12	1	0	https://www.rcsb.org/structure/2PQL	https://www.uniprot.org/uniprotkb/Q7PNF2/entry
+NE08	2g5r	A	NXD	Q9Y286	Sialic acid-binding Ig-like lectin 7	X-RAY DIFFRACTION	1.6	7	113	113	27	1	0	https://www.rcsb.org/structure/2G5R	https://www.uniprot.org/uniprotkb/Q9Y286/entry
+NE08	6d4a	A	FVP	P20138	Myeloid cell surface antigen CD33	X-RAY DIFFRACTION	1.751	12	123	123	68	1	0	https://www.rcsb.org/structure/6D4A	https://www.uniprot.org/uniprotkb/P20138/entry
+NE09	3gsh	A	ASY	P07597	Non-specific lipid-transfer protein 1	X-RAY DIFFRACTION	1.8	15	91	91	21	1	0	https://www.rcsb.org/structure/3GSH	https://www.uniprot.org/uniprotkb/P07597/entry
+NE09	1fk6	A	LNL	P19656	Non-specific lipid-transfer protein	X-RAY DIFFRACTION	1.9	20	93	93	20	1	0	https://www.rcsb.org/structure/1FK6	https://www.uniprot.org/uniprotkb/P19656/entry
+NE09	1uvc	A	STE	Q0IQK9	Non-specific lipid-transfer protein 1	X-RAY DIFFRACTION	2.0	21	91	182	20	0	0	https://www.rcsb.org/structure/1UVC	https://www.uniprot.org/uniprotkb/Q0IQK9/entry
+NE10	2rkm	A	LYS	P06202	Periplasmic oligopeptide-binding protein OppA	X-RAY DIFFRACTION	1.8	9	517	517	9	1	0	https://www.rcsb.org/structure/2RKM	https://www.uniprot.org/uniprotkb/P06202/entry
+NE10	3o9p	A	MHI	P77348	Periplasmic murein peptide-binding protein MppA	X-RAY DIFFRACTION	2.07	22	509	509	27	1	0	https://www.rcsb.org/structure/3O9P	https://www.uniprot.org/uniprotkb/P77348/entry
+NE11	6xbo	A	5MC	Q61420	CMP-sialic acid transporter	X-RAY DIFFRACTION	1.8	16	319	319	22	1	1	https://www.rcsb.org/structure/6XBO	https://www.uniprot.org/uniprotkb/Q61420/entry
+NE11	6oh2	A	C5P	Q61420	CMP-sialic acid transporter	X-RAY DIFFRACTION	2.58	15	299	299	21	1	1	https://www.rcsb.org/structure/6OH2	https://www.uniprot.org/uniprotkb/Q61420/entry
+NE11	6oh3	A	NCC	Q61420	CMP-sialic acid transporter	X-RAY DIFFRACTION	2.75	23	304	304	41	0	1	https://www.rcsb.org/structure/6OH3	https://www.uniprot.org/uniprotkb/Q61420/entry
+NE12	6fal	A	IOP	P0A881	Trp operon repressor	X-RAY DIFFRACTION	1.2	6	97	194	14	1	0	https://www.rcsb.org/structure/6FAL	https://www.uniprot.org/uniprotkb/P0A881/entry
+NE12	1jhg	A	TRP	P0A881	Trp operon repressor	X-RAY DIFFRACTION	1.3	6	101	202	15	1	0	https://www.rcsb.org/structure/1JHG	https://www.uniprot.org/uniprotkb/P0A881/entry
+NE12	6elg	A	3BO	P0A881	Trp operon repressor	X-RAY DIFFRACTION	1.38	6	105	209	12	1	0	https://www.rcsb.org/structure/6ELG	https://www.uniprot.org/uniprotkb/P0A881/entry
+NE13	7p37	A	ATP	O69980	Transcriptional repressor NrdR	ELECTRON MICROSCOPY	2.96	13	147	1764	31	1	0	https://www.rcsb.org/structure/7P37	https://www.uniprot.org/uniprotkb/O69980/entry
+NE13	9fzf	A	DTP	P0A8D0	Transcriptional repressor NrdR	X-RAY DIFFRACTION	2.444	9	149	298	30	1	0	https://www.rcsb.org/structure/9FZF	https://www.uniprot.org/uniprotkb/P0A8D0/entry
+NE14	8tz1	A	RBV	F1MGR1	Sodium/nucleoside cotransporter	ELECTRON MICROSCOPY	2.54	15	533	1599	17	1	0	https://www.rcsb.org/structure/8TZ1	https://www.uniprot.org/uniprotkb/F1MGR1/entry
+NE14	8tz6	A	U7I	F1MGR1	Sodium/nucleoside cotransporter	ELECTRON MICROSCOPY	2.69	16	533	1599	18	1	0	https://www.rcsb.org/structure/8TZ6	https://www.uniprot.org/uniprotkb/F1MGR1/entry
+NE14	8tz5	A	U56	F1MGR1	Sodium/nucleoside cotransporter	ELECTRON MICROSCOPY	2.74	16	533	1599	18	0	0	https://www.rcsb.org/structure/8TZ5	https://www.uniprot.org/uniprotkb/F1MGR1/entry
+NE15	7rhg	A	CMP	P29973	Cyclic nucleotide-gated channel alpha-1	ELECTRON MICROSCOPY	2.88	12	454	1790	22	1	1	https://www.rcsb.org/structure/7RHG	https://www.uniprot.org/uniprotkb/P29973/entry
+NE15	7rhj	D	5H0	P29973	Cyclic nucleotide-gated channel alpha-1	ELECTRON MICROSCOPY	2.88	7	449	1780	29	1	1	https://www.rcsb.org/structure/7RHJ	https://www.uniprot.org/uniprotkb/P29973/entry
+NE16	7cq5	C	ATP	P51798	H(+)/Cl(-) exchange transporter 7	ELECTRON MICROSCOPY	2.6	17	681	1774	31	1	1	https://www.rcsb.org/structure/7CQ5	https://www.uniprot.org/uniprotkb/P51798/entry
+NE16	7jm7	A	ATP	P51798	H(+)/Cl(-) exchange transporter 7	ELECTRON MICROSCOPY	2.82	16	683	1802	31	1	1	https://www.rcsb.org/structure/7JM7	https://www.uniprot.org/uniprotkb/P51798/entry
+NE16	7jm6	A	ATP	Q5ZL60	Chloride channel protein	ELECTRON MICROSCOPY	2.92	19	667	1334	31	1	0	https://www.rcsb.org/structure/7JM6	https://www.uniprot.org/uniprotkb/Q5ZL60/entry
+NE17	4tkc	A	BMA	I7H471	Mannose recognizing lectin	X-RAY DIFFRACTION	1.29	8	118	236	12	1	0	https://www.rcsb.org/structure/4TKC	https://www.uniprot.org/uniprotkb/I7H471/entry
+NE17	4oit	A	MAN	A0QYH7	Mannose-binding lectin	X-RAY DIFFRACTION	2.24	8	106	213	12	1	0	https://www.rcsb.org/structure/4OIT	https://www.uniprot.org/uniprotkb/A0QYH7/entry
+NE18	2xuz	A	EB4	P40409	Iron-uptake system-binding protein	X-RAY DIFFRACTION	1.9	17	281	281	48	1	0	https://www.rcsb.org/structure/2XUZ	https://www.uniprot.org/uniprotkb/P40409/entry
+NE18	2xv1	A	ECA	P40409	Iron-uptake system-binding protein	X-RAY DIFFRACTION	2.15	16	283	283	42	1	0	https://www.rcsb.org/structure/2XV1	https://www.uniprot.org/uniprotkb/P40409/entry
+NE19	4pop	A	2VY	A2RI47	Thiamine transporter ThiT	X-RAY DIFFRACTION	2.2	15	177	177	17	1	0	https://www.rcsb.org/structure/4POP	https://www.uniprot.org/uniprotkb/A2RI47/entry
+NE19	4pov	A	2VY	A2RI47	Thiamine transporter ThiT	X-RAY DIFFRACTION	2.2	15	178	178	17	0	0	https://www.rcsb.org/structure/4POV	https://www.uniprot.org/uniprotkb/A2RI47/entry
+NE20	8vc1	A	9Z9	B3GTD7	Gustatory receptor	ELECTRON MICROSCOPY	2.85	11	391	1564	30	0	0	https://www.rcsb.org/structure/8VC1	https://www.uniprot.org/uniprotkb/B3GTD7/entry
+NE20	8vv3	A	SOE	B3GTD7	Gustatory receptor	ELECTRON MICROSCOPY	2.61	12	387	1548	12	0	0	https://www.rcsb.org/structure/8VV3	https://www.uniprot.org/uniprotkb/B3GTD7/entry
+NE21	6tfx	A	N72	O50271	ABC transporter substrate-binding protein	X-RAY DIFFRACTION	1.56	19	493	493	21	0	0	https://www.rcsb.org/structure/6TFX	https://www.uniprot.org/uniprotkb/O50271/entry
+NE21	6tfs	A	N7T	O50271	ABC transporter substrate-binding protein	X-RAY DIFFRACTION	2.0	19	493	493	21	0	0	https://www.rcsb.org/structure/6TFS	https://www.uniprot.org/uniprotkb/O50271/entry
+NE22	9ru4	A	SIA	A0A0H2URD1	Sugar ABC transporter, sugar-binding protein	X-RAY DIFFRACTION	1.6	13	398	398	21	0	0	https://www.rcsb.org/structure/9RU4	https://www.uniprot.org/uniprotkb/A0A0H2URD1/entry
+NE22	9s0l	A	SIA	A0A0H2URD1	Sugar ABC transporter, sugar-binding protein	X-RAY DIFFRACTION	1.7	14	401	401	21	0	0	https://www.rcsb.org/structure/9S0L	https://www.uniprot.org/uniprotkb/A0A0H2URD1/entry
+NE23	8jma	A	FRU	Q9V4K2	Gustatory receptor for sugar taste 43a	ELECTRON MICROSCOPY	2.5	12	381	1524	12	0	0	https://www.rcsb.org/structure/8JMA	https://www.uniprot.org/uniprotkb/Q9V4K2/entry
+NE23	8x83	A	FRU	Q9V4K2	Gustatory receptor for sugar taste 43a	ELECTRON MICROSCOPY	2.8	14	380	1520	12	0	0	https://www.rcsb.org/structure/8X83	https://www.uniprot.org/uniprotkb/Q9V4K2/entry
+NE24	5dt6	A	GLU	Q03445	Glutamate receptor 1	X-RAY DIFFRACTION	1.598	11	266	266	10	0	0	https://www.rcsb.org/structure/5DT6	https://www.uniprot.org/uniprotkb/Q03445/entry
+NE24	5ict	A	GLU	Q03445	Glutamate receptor 1	X-RAY DIFFRACTION	1.68	12	266	266	10	0	0	https://www.rcsb.org/structure/5ICT	https://www.uniprot.org/uniprotkb/Q03445/entry

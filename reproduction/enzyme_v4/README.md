@@ -1,5 +1,7 @@
 # Enzyme Dataset V4 · 数据库总览与最终构建验收报告
 
+> 最新划分见 [V4.1 数据集](../dataset_v4_1/README.md)。本页记录原池及早期模型使用的数据版本。
+
 **模型对应关系**　原始池对应 V4 Pure / LightPin，配额修订池对应 V4.1 Base 和 V4.1-Potts。V4.1-M5 继承 V4.1 Base 权重。数据集仍称 Enzyme Dataset V4，详见[模型版本对照](../../docs/MODEL_VERSIONS.md)。
 
 **2026-12-14 更新**　[联合配额修订版 quota_v1](QUOTA_V1.md) 已单独验收，保留 38,299 条及全部 12,021 个 C30 家族，C30 和全局 C95 均无超限。以下为 12 月 13 日原版的数据与路径，复现实验请区分版本。

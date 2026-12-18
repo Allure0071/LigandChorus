@@ -1,0 +1,129 @@
+{
+  "cluster_hashes": {
+    "30": "5fddfaf40ff4f4779effb89b7cf5a59badbf0c40956f45bd8e47d66a1a290c1f",
+    "95": "16c31de9754f9d1139b538e3ecb854bd02022ab0e279b19f3bcaaa1d32391a15"
+  },
+  "cross_family_c30_affected": 158,
+  "cross_family_c95_count": 82,
+  "excluded_reference_ids": {
+    "balanced_jobs": 242,
+    "balanced_pairs": 184,
+    "dev141": 141,
+    "general93": 93,
+    "general_train": 47950,
+    "light_jobs": 238,
+    "light_pairs": 167,
+    "pure_jobs": 239,
+    "pure_pairs": 176,
+    "train_v3": 12425,
+    "v3_preference": 176,
+    "val_v3": 294
+  },
+  "file_root": "enzyme_dataset_v3plus_20261213",
+  "group_scope": "archived joint IDs within V4.1 enzyme pool",
+  "new_pool": 4238,
+  "new_pool_overlaps": {
+    "balanced_jobs": 0,
+    "balanced_pairs": 0,
+    "dev141": 0,
+    "general93": 0,
+    "general_train": 2574,
+    "light_jobs": 0,
+    "light_pairs": 0,
+    "pure_jobs": 0,
+    "pure_pairs": 0,
+    "train_v3": 0,
+    "v3_preference": 0,
+    "val_v3": 0
+  },
+  "per_subset": {
+    "in_family": {
+      "ec1": {
+        "1": 48,
+        "2": 63,
+        "3": 47,
+        "4": 8,
+        "5": 5,
+        "6": 15
+      },
+      "modality": {
+        "catalytic_metal": 6,
+        "covalent": 9,
+        "multi_ligand": 82,
+        "organic_small_mol": 62,
+        "short_peptide": 27
+      }
+    },
+    "novel_family": {
+      "ec1": {
+        "1": 10,
+        "2": 51,
+        "3": 85,
+        "4": 5,
+        "5": 4,
+        "6": 2
+      },
+      "modality": {
+        "catalytic_metal": 7,
+        "covalent": 4,
+        "multi_ligand": 41,
+        "organic_small_mol": 49,
+        "short_peptide": 56
+      }
+    }
+  },
+  "reasons_not_in_val": {
+    "group_ambiguity_or_insufficient_support": 1180,
+    "identity_or_overlap": 2574,
+    "incomplete_or_ambiguous_record": 28,
+    "metadata": 75,
+    "same_family_not_selected": 38
+  },
+  "reference_hashes": {
+    "balanced_jobs": "1018b2aa46b273b897cda5a51fd3cc4aae7a01a9b1512dd272ef73c2dc944baf",
+    "balanced_pairs": "09f503a0496008fb97a5138e8ed4a9911daac5bfa317c4c43d3a428d1245da3f",
+    "dev141": "4e74e8e2ceed2c894b4b3ca929bd9316cebeee39aaa6b6ef00dc1bf978d7d0b9",
+    "general93": "be28f4645f350c7768638263b9f064a1ccee4a04a654ac58700c4b8aea1aaa07",
+    "general_train": "90ea42919fbe3e3bb9b89370882029bcf9aa6e1920fcca7c4f353a5b856b057b",
+    "light_jobs": "3230907ee4f383adcd8db8aa4c4ac6c3554d49f237e4f682ba29473828028cda",
+    "light_pairs": "a1df304c37b899c1bdc1905bfbde166471ae4ae47e9ecec8ee5d433f56e14da2",
+    "pure_jobs": "38a2a6660ad8267ac5ca3972ed703df2404d33b2af4698715c80fee4cf1773dd",
+    "pure_pairs": "56d8a9056f98d84672b95d010dcbdb516d67c5253f05f1f7830102a0856a1f1f",
+    "train_v3": "3861afb83626d493b721964e525a58713e83055401b2810dc5390f8568616622",
+    "v3_preference": "9170b4e62259512008ae8375fa132a94964bbb3e54b658a540846219d6c1719b",
+    "val_v3": "e84d4af51c3593f0a220f788393ecdb5505f85df4a49b1c61c912d87d20e9d8d"
+  },
+  "requires_retraining": true,
+  "seed": "v41-val-20261218",
+  "source": "train_enzyme_v4_pre202508_quota_v1",
+  "source_hashes": {
+    "S.bin": "063d3a94cffee4101831ce260b5cae566ddb7bac9a41f37ed7f1f85a0c4636a9",
+    "audit/index.tsv": "cf41e345fd504fc25e09cdaa57d3326d7f778ddd6b867c7ded0e05a8c94b04a5",
+    "header.json": "20d85ea13f2ccda0e7f33e0553adac6d7d0d4362fa05ad9e2f4c8e550fd88a2c",
+    "meta.jsonl": "cb72bb26b73be4e7e99eb1b675a6db5f60f3bf232e68998c9a27e84da2dc6eb7",
+    "offsets.npy": "af249f173ee23111a5a942381e029c7b5c690cf17442b073c6d827c0dc899f0c",
+    "train_enzyme_v4_metadata.jsonl": "3bc34f70fde637004a17d1e8e2a21e71fa5ca81dea2217be791ec0590f778682"
+  },
+  "source_records": 38299,
+  "subsets": {
+    "in_family": 186,
+    "novel_family": 157
+  },
+  "train": 37956,
+  "val": 343,
+  "val_id_overlap": {
+    "balanced_jobs": 0,
+    "balanced_pairs": 0,
+    "dev141": 0,
+    "general93": 0,
+    "general_train": 0,
+    "light_jobs": 0,
+    "light_pairs": 0,
+    "pure_jobs": 0,
+    "pure_pairs": 0,
+    "train_v3": 0,
+    "v3_preference": 0,
+    "val_v3": 0
+  },
+  "version": "V4.1-val.1"
+}

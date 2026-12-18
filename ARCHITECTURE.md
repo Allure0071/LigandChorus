@@ -1,5 +1,7 @@
 # LigandChorus Engineering & Architecture Guide
 
+> **V4.1 update** Dev-141 is retired from routine evaluation. The EnzBench-Dev references below document the historical workflow.
+
 This document defines the package layout, architectural invariants, checkpoint contracts, and end-to-end training/inference/evaluation pipeline for **LigandChorus v3.0**.
 
 ## 1. Repository Layout

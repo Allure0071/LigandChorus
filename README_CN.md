@@ -18,6 +18,8 @@
 | --- | --- | --- | --- |
 | [V3-M5](#v3-m5) | [V4.2 Base](#current) · 成绩待公布 | [V4.1](reproduction/dataset_v4_1/README.md) · 已冻结 | [3.0.0](pyproject.toml) |
 
+**最新发布**　[V3-M5 代码与文档快照](https://github.com/Allure0071/LigandChorus/releases/tag/v3-m5-snapshot-20261218) · [`df13050`](https://github.com/Allure0071/LigandChorus/commit/df13050fae6652a92cb7991af4dd7dd9695911b6)
+
 **2026-12-18**　[RoadA-WT74](RESULTS.md#wt74) 完成天然序列复折核验，模型成绩待测。
 
 <a id="current"></a>
@@ -45,9 +47,9 @@ V3-M5 冻结 LigandMPNN 编码器，结合并行解码器和局部壳层适配�
 
 ### 历史评测
 
-历史面板 **EnzBench-Dev** · `v3_m5_warm_8p2`。配体归位率比 AR 高 3.22 个百分点，HoloPass 低 1.62 个百分点。
+**EnzBench-Dev** · `v3_m5_warm_8p2`。与 LigandMPNN AR 相比，V3-M5 的配体归位率（≤ 3 Å）高 3.22 个百分点，HoloPass 低 1.62 个百分点。
 
-[![V3-M5 与 AR 历史指标及耗时对比](assets/dev-comparison-zh.svg)](RESULTS.md)
+[![V3-M5 与 AR 历史指标及耗时对比](assets/enzbench-dev-v3-m5-zh.svg)](RESULTS.md)
 
 <details>
 <summary>查看数据表与统计范围</summary>
@@ -62,7 +64,7 @@ V3-M5 冻结 LigandMPNN 编码器，结合并行解码器和局部壳层适配�
 
 </details>
 
-[英文结果图](assets/dev-comparison.svg) · [同批次比较](RESULTS.md)
+[放大结果图](assets/enzbench-dev-v3-m5-zh.svg) · [英文结果图](assets/enzbench-dev-v3-m5-en.svg) · [同批次比较](RESULTS.md)
 
 [十模型主表](reproduction/enzbench_dev/README.md#dev-comparison) · [M5 后训练报告](reproduction/2026-12-06/README.md) · [历史评测协议](docs/EVALUATION_PROTOCOL.md)
 
@@ -77,7 +79,7 @@ V3-M5 冻结 LigandMPNN 编码器，结合并行解码器和局部壳层适配�
 | 版本来源 | [版本沿革](CHANGELOG.md) · [GitHub Releases](https://github.com/Allure0071/LigandChorus/releases) · [展示页源码](https://github.com/Allure0071/LigandChorus/tree/showcase/paper-homepage-r2/docs) |
 | 历史记录 | [归档索引](reproduction/README.md) · [EnzBench-Dev](reproduction/enzbench_dev/README.md) · [旧版表格与输入格式](https://github.com/Allure0071/LigandChorus/blob/0a135bd95264861c7ccb3391d7e3693eb37e8e5a/README.md) |
 
-[示例所需材料](AVAILABILITY.md) · V3-M5 权重需另行获取。
+[示例所需材料](AVAILABILITY.md) · 本次快照包含源码和文档，示例所需的 V3-M5 权重需另行获取。
 
 <details>
 <summary>V3-M5 示例</summary>

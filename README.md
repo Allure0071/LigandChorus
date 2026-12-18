@@ -18,6 +18,8 @@
 | --- | --- | --- | --- |
 | [V3-M5](#v3-m5) | [V4.2 Base](#current) · Results pending | [V4.1](reproduction/dataset_v4_1/README.md) · Frozen | [3.0.0](pyproject.toml) |
 
+**Latest release**　[V3-M5 code and documentation](https://github.com/Allure0071/LigandChorus/releases/tag/v3-m5-snapshot-20261218) · [`df13050`](https://github.com/Allure0071/LigandChorus/commit/df13050fae6652a92cb7991af4dd7dd9695911b6)
+
 **2026-12-18**　[RoadA-WT74](RESULTS.md#wt74) wild-type checks are complete. Model scores are pending.
 
 <a id="current"></a>
@@ -45,9 +47,9 @@ V3-M5 combines a frozen LigandMPNN encoder with a parallel decoder and a local a
 
 ### Historical benchmark
 
-**EnzBench-Dev** (retired) · `v3_m5_warm_8p2`. Compared with AR, ligand placement rose 3.22 percentage points and HoloPass fell 1.62 points.
+**EnzBench-Dev** · `v3_m5_warm_8p2`. Compared with LigandMPNN AR, V3-M5 localized ligands within 3 Å more often (+3.22 percentage points). Its HoloPass rate was 1.62 points lower.
 
-[![V3-M5 vs AR on the historical panel](assets/dev-comparison.svg)](RESULTS.md)
+[![V3-M5 vs AR on the historical panel](assets/enzbench-dev-v3-m5-en.svg)](RESULTS.md)
 
 <details>
 <summary>View values and sample sizes</summary>
@@ -62,7 +64,7 @@ V3-M5 combines a frozen LigandMPNN encoder with a parallel decoder and a local a
 
 </details>
 
-[中文结果图](assets/dev-comparison-zh.svg) · [Full comparison](RESULTS.md)
+[Full-size figure](assets/enzbench-dev-v3-m5-en.svg) · [中文结果图](assets/enzbench-dev-v3-m5-zh.svg) · [Full comparison](RESULTS.md)
 
 [Ten-model comparison](reproduction/enzbench_dev/README.md#dev-comparison) · [M5 report](reproduction/2026-12-06/README.md) · [Historical evaluation protocol](docs/EVALUATION_PROTOCOL.md)
 
@@ -77,7 +79,7 @@ V3-M5 combines a frozen LigandMPNN encoder with a parallel decoder and a local a
 | Provenance | [Version history](CHANGELOG.md) · [GitHub Releases](https://github.com/Allure0071/LigandChorus/releases) · [Project page source](https://github.com/Allure0071/LigandChorus/tree/showcase/paper-homepage-r2/docs) |
 | Historical records | [Archive index](reproduction/README.md) · [EnzBench-Dev](reproduction/enzbench_dev/README.md) · [Legacy tables and input formats](https://github.com/Allure0071/LigandChorus/blob/0a135bd95264861c7ccb3391d7e3693eb37e8e5a/README.md) |
 
-[Example requirements](AVAILABILITY.md) · V3-M5 weights are separate.
+[Example requirements](AVAILABILITY.md) · The V3-M5 release includes source and documentation only. The example requires separate weights.
 
 <details>
 <summary>V3-M5 example</summary>

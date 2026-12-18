@@ -9,9 +9,10 @@ Scope / 收录范围　`main` · [GitHub Releases](https://github.com/Allure0071
 | Material / 材料 | Status / 状态 | Evidence / 依据 |
 | --- | --- | --- |
 | Source and software metadata / 源码与软件版本 | Public / 公开 | [Source](ligandchorus/) · [Package metadata](pyproject.toml) |
+| V3-M5 snapshot / 代码与文档快照 | Public / 已发布 · `3.0.0` | [v3-m5-snapshot-20261218](https://github.com/Allure0071/LigandChorus/releases/tag/v3-m5-snapshot-20261218) · [`df13050`](https://github.com/Allure0071/LigandChorus/commit/df13050fae6652a92cb7991af4dd7dd9695911b6) |
 | V3-M5 figures and reported results / 图件和历史结果 | Public / 公开 | [Model card](MODEL_CARD.md) · [Results](RESULTS.md) · [Showcase](https://allure0071.github.io/LigandChorus/) |
 | Early release attachments / 早期发布附件 | Public / 公开 | [Two-stage 100k](https://github.com/Allure0071/LigandChorus/releases/tag/two-stage-100k-20261129) · [V2.3](https://github.com/Allure0071/LigandChorus/releases/tag/v2.3-qmdpo-20261204) |
-| V3-M5 and V4.2 checkpoints / 权重 | No matching GitHub Release / 未见对应发布附件 | [Release history](CHANGELOG.md) · [Model identities](docs/MODEL_VERSIONS.md) |
+| V3-M5 and V4.2 checkpoints / 权重 | Not included in release assets / 发布附件未包含模型权重 | [Release history](CHANGELOG.md) · [Model identities](docs/MODEL_VERSIONS.md) |
 | Third-party materials / 第三方材料 | Separate terms / 单独核对来源与授权 | [Vendored LigandMPNN notice](ligandchorus/_vendor/LIGANDMPNN_LICENSE) · [Package dependencies](pyproject.toml) |
 
 ## Dataset V4.1 / 数据集 V4.1

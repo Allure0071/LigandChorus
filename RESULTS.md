@@ -8,9 +8,9 @@
 
 ## V3 comparison / 同批次比较
 
-![V3-M5 minus AR, in percentage points / V3-M5 相对 AR 的百分点差值](assets/dev-comparison.svg)
+![V3-M5 minus AR, in percentage points / V3-M5 相对 AR 的百分点差值](assets/enzbench-dev-v3-m5-en.svg)
 
-[中文结果图](assets/dev-comparison-zh.svg) · [Availability / 公开范围](AVAILABILITY.md) · [Panel overlap / 样本交集](#panels)
+[中文结果图](assets/enzbench-dev-v3-m5-zh.svg) · [Availability / 公开范围](AVAILABILITY.md) · [Panel overlap / 样本交集](#panels)
 
 | Metric / 指标 | Sample / 范围 | LigandMPNN AR | V3 Stage 1 | V3 Stage 2 | V3-M5 |
 | --- | --- | ---: | ---: | ---: | ---: |

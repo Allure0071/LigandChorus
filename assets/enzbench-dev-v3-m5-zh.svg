@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="570" viewBox="0 0 1200 570" role="img" aria-labelledby="title"><title id="title">EnzBench-Dev · V3-M5 vs LigandMPNN AR · 2026-12-07</title>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" orient="auto" refX="6.4" refY="3.5"><path d="M0 0L7 3.5 0 7Z" fill="#314c5b"/></marker></defs>
+<rect width="1200" height="570" fill="white"/><g font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="18" y="39" font-size="30" fill="#101a23" font-weight="700" text-anchor="start">a</text>
+<text x="54" y="39" font-size="24" fill="#162937" font-weight="700" text-anchor="start">EnzBench-Dev   /   V3-M5 与 LigandMPNN AR</text>
+<text x="1178" y="39" font-size="20" fill="#485e69" font-weight="500" text-anchor="end">2026 年 12 月 7 日</text>
+<path d="M18 58H1182" stroke="#162937" stroke-width="1.4" fill="none" stroke-dasharray="none"/>
+<text x="408" y="90" font-size="20" fill="#162937" font-weight="600" text-anchor="middle">AR</text>
+<text x="543" y="90" font-size="20" fill="#162937" font-weight="600" text-anchor="middle">V3-M5</text>
+<text x="862" y="90" font-size="20" fill="#162937" font-weight="600" text-anchor="middle">差值（百分点）</text>
+<text x="24" y="90" font-size="20" fill="#485e69" font-weight="600" text-anchor="start">指标</text>
+<path d="M636 108V316" stroke="#d3dce1" stroke-width="1.1" fill="none" stroke-dasharray="none"/>
+<text x="636" y="341" font-size="18" fill="#485e69" font-weight="400" text-anchor="middle">-4</text>
+<path d="M750 108V316" stroke="#d3dce1" stroke-width="1.1" fill="none" stroke-dasharray="none"/>
+<text x="750" y="341" font-size="18" fill="#485e69" font-weight="400" text-anchor="middle">-2</text>
+<path d="M864 108V316" stroke="#485e69" stroke-width="1.7" fill="none" stroke-dasharray="none"/>
+<text x="864" y="341" font-size="18" fill="#485e69" font-weight="400" text-anchor="middle">0</text>
+<path d="M978 108V316" stroke="#d3dce1" stroke-width="1.1" fill="none" stroke-dasharray="none"/>
+<text x="978" y="341" font-size="18" fill="#485e69" font-weight="400" text-anchor="middle">+2</text>
+<path d="M1092 108V316" stroke="#d3dce1" stroke-width="1.1" fill="none" stroke-dasharray="none"/>
+<text x="1092" y="341" font-size="18" fill="#485e69" font-weight="400" text-anchor="middle">+4</text>
+<path d="M18 210H1182" stroke="#d3dce1" stroke-width="1.4" fill="none" stroke-dasharray="none"/>
+<text x="24" y="140" font-size="21" fill="#162937" font-weight="500" text-anchor="start">平均口袋恢复率</text>
+<text x="408" y="140" font-size="22" fill="#485e69" font-weight="400" text-anchor="middle">56.48%</text>
+<text x="543" y="140" font-size="22" fill="#162937" font-weight="600" text-anchor="middle">56.90%</text>
+<path d="M864 133H887.94" stroke="#007c74" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<circle cx="887.94" cy="133" r="8" fill="#007c74" stroke="none" stroke-width="2"/>
+<text x="904.94" y="140" font-size="22" fill="#007c74" font-weight="700" text-anchor="start">+0.42</text>
+<text x="24" y="188" font-size="21" fill="#162937" font-weight="500" text-anchor="start">口袋恢复率中位数</text>
+<text x="408" y="188" font-size="22" fill="#485e69" font-weight="400" text-anchor="middle">58.33%</text>
+<text x="543" y="188" font-size="22" fill="#162937" font-weight="600" text-anchor="middle">57.14%</text>
+<path d="M864 181H796.17" stroke="#a74620" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<circle cx="796.17" cy="181" r="8" fill="#a74620" stroke="none" stroke-width="2"/>
+<text x="779.17" y="188" font-size="22" fill="#a74620" font-weight="700" text-anchor="end">-1.19</text>
+<text x="24" y="247" font-size="21" fill="#162937" font-weight="500" text-anchor="start">配体归位率（≤ 3 Å）</text>
+<text x="408" y="247" font-size="22" fill="#485e69" font-weight="400" text-anchor="middle">57.26%</text>
+<text x="543" y="247" font-size="22" fill="#162937" font-weight="600" text-anchor="middle">60.48%</text>
+<path d="M864 240H1047.54" stroke="#007c74" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<circle cx="1047.54" cy="240" r="8" fill="#007c74" stroke="none" stroke-width="2"/>
+<text x="1064.54" y="247" font-size="22" fill="#007c74" font-weight="700" text-anchor="start">+3.22</text>
+<text x="24" y="296" font-size="21" fill="#162937" font-weight="500" text-anchor="start">复合物通过率 HoloPass</text>
+<text x="408" y="296" font-size="22" fill="#485e69" font-weight="400" text-anchor="middle">62.10%</text>
+<text x="543" y="296" font-size="22" fill="#162937" font-weight="600" text-anchor="middle">60.48%</text>
+<path d="M864 289H771.66" stroke="#a74620" stroke-width="6" fill="none" stroke-dasharray="none"/>
+<circle cx="771.66" cy="289" r="8" fill="#a74620" stroke="none" stroke-width="2"/>
+<text x="754.66" y="296" font-size="22" fill="#a74620" font-weight="700" text-anchor="end">-1.62</text>
+<text x="24" y="375" font-size="19" fill="#485e69" font-weight="400" text-anchor="start">恢复率取自 81 个酶，结构指标取自 62 个酶的 124 次预测。差值为 V3-M5 减去 AR。</text>
+<path d="M18 396H1182" stroke="#162937" stroke-width="1.4" fill="none" stroke-dasharray="none"/>
+<text x="18" y="434" font-size="30" fill="#101a23" font-weight="700" text-anchor="start">b</text>
+<text x="54" y="434" font-size="24" fill="#162937" font-weight="700" text-anchor="start">推理总耗时</text>
+<text x="1178" y="432" font-size="19" fill="#485e69" font-weight="500" text-anchor="end">RTX 5090    ·    141 个结构 × 10 条序列</text>
+<text x="23" y="482" font-size="20" fill="#485e69" font-weight="600" text-anchor="start">LigandMPNN AR</text>
+<text x="290" y="482" font-size="19" fill="#485e69" font-weight="500" text-anchor="end">FP32</text>
+<rect x="337" y="465" width="507.62" height="20" fill="#485e69" stroke="none" stroke-width="1.7"/>
+<text x="861.62" y="482" font-size="21" fill="#485e69" font-weight="700" text-anchor="start">149.3 s</text>
+<text x="23" y="527" font-size="20" fill="#15568b" font-weight="600" text-anchor="start">V3-M5</text>
+<text x="290" y="527" font-size="19" fill="#15568b" font-weight="500" text-anchor="end">BF16</text>
+<rect x="337" y="510" width="132.26" height="20" fill="#15568b" stroke="none" stroke-width="1.7"/>
+<text x="486.26" y="527" font-size="21" fill="#15568b" font-weight="700" text-anchor="start">38.9 s</text>
+<path d="M337 452V540" stroke="#485e69" stroke-width="1.4" fill="none" stroke-dasharray="none"/>
+<text x="1080" y="493" font-size="34" fill="#162937" font-weight="700" text-anchor="middle">3.84×</text>
+<text x="1080" y="524" font-size="18" fill="#485e69" font-weight="400" text-anchor="middle">AR / V3-M5</text>
+<path d="M18 555H1182" stroke="#162937" stroke-width="1.4" fill="none" stroke-dasharray="none"/>
+</g></svg>

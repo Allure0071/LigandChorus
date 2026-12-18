@@ -129,7 +129,7 @@ else:
     for entry in source[:-1]:
         expected.extend([entry[2], entry[-1], f"{value(entry[-1]) - value(entry[2]):+.2f}"])
     expected.extend([source[-1][2], source[-1][-1], f"{value(source[-1][2]) / value(source[-1][-1]):.2f}×"])
-    for chart in ("assets/dev-comparison.svg", "assets/dev-comparison-zh.svg"):
+    for chart in ("assets/enzbench-dev-v3-m5-en.svg", "assets/enzbench-dev-v3-m5-zh.svg"):
         labels = " ".join(ET.parse(root / chart).getroot().itertext())
         check(re.findall(r"[+-]\d+\.\d+|\d+\.\d+(?:%| s|×)", labels) == expected, chart, "results chart differs from RESULTS.md")
 

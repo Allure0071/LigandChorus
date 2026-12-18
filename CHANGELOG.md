@@ -22,9 +22,19 @@
 | 2026-12-07 · EnzBench-Dev | Unified ten-model benchmark. 首页 V3-M5 数值来自[十模型主表](reproduction/enzbench_dev/README.md#dev-comparison)。 | [`81df997`](https://github.com/Allure0071/LigandChorus/commit/81df9971048493297c56fd0cb81840fe1cdbf0bf) |
 | 2026-12-06 · V3-M5 | Earlier cross-generation report. 当日[跨版本报告](reproduction/2026-12-06/README.md)采用较早的评测口径。 | [`b963a06`](https://github.com/Allure0071/LigandChorus/commit/b963a06a672b2c9fd2edcad03a34d858976fb595) |
 
-## Release assets · 正式发布附件
+## Releases · 版本发布
+
+### [V3-M5 · 代码与文档快照](https://github.com/Allure0071/LigandChorus/releases/tag/v3-m5-snapshot-20261218)
+
+`v3-m5-snapshot-20261218` · [`df13050`](https://github.com/Allure0071/LigandChorus/commit/df13050fae6652a92cb7991af4dd7dd9695911b6) · Package / 软件包 `3.0.0`
+
+The snapshot contains source code, bilingual figures and evaluation reports. Model checkpoints are separate.
+
+本次发布收录源代码、中英文图件及评测记录，未附模型权重。[材料清单](AVAILABILITY.md) · [成果总览](RESULTS.md)
+
+### Earlier releases · 历史版本
 
 - [v2.3-qmdpo-20261204](https://github.com/Allure0071/LigandChorus/releases/tag/v2.3-qmdpo-20261204) · V2.3
 - [two-stage-100k-20261129](https://github.com/Allure0071/LigandChorus/releases/tag/two-stage-100k-20261129) · Two-stage 100k / 早期两阶段版本
 
-The [v3-pre-refactor-20261207](https://github.com/Allure0071/LigandChorus/tree/v3-pre-refactor-20261207) tag marks a source snapshot. 该标签用于追溯重构前代码。以上两个 Release 的附件不能作为 V3-M5 或 V4.2 权重引用。
+The [v3-pre-refactor-20261207](https://github.com/Allure0071/LigandChorus/tree/v3-pre-refactor-20261207) tag marks a source snapshot. 该标签用于追溯重构前代码。早期附件对应各自的历史模型。

@@ -10,12 +10,12 @@
 
 - **模型与训练配置**（完整档案见 [`V2_3_TRAINING_PROTOCOL.md`](V2_3_TRAINING_PROTOCOL.md) 与 [`v2_3_formal200k_results/protocol.json`](v2_3_formal200k_results/protocol.json)）：
   - **架构零改动**：冻结官方 `ligandmpnn_v_32_010_25.pt`（完训核验 **`encoder_bitwise_unchanged = true`**），解码器从头随机初始化（`1,165,844` 可训练参数）。
-  - **数据与内存**：扁平二进制 `np.memmap`（`planA_general_clean_48485` `1.45 GB` + `train_enzyme_v3_31634` `0.86 GB`），已回填 `881` 条复用 V2 多链精确 `target_chain_labels`（`+103,808` 监督残基）；静态缓存锁死 `6.0 GB`，全进程稳态 RSS 仅 **`12.0 GB`**（`.60` 整机可用内存始终 `>32 GiB`）。
+  - **数据与内存**：扁平二进制 `np.memmap`（`planA_general_clean_48485` `1.45 GB` + `train_enzyme_v3_31634` `0.86 GB`），已回填 `881` 条复用 V2 多链精确 `target_chain_labels`（`+103,808` 监督残基）；静态缓存锁死 `6.0 GB`，全进程稳态 RSS 仅 **`12.0 GB`**（归档服务器 整机可用内存始终 `>32 GiB`）。
   - **采样、损失与超参**：`200,000` 步、`batch_size = 4`、`60:40`（`12:8` 槽位，两池均无放回均匀采样）；分层损失权重 `通用 1.0 / Tier-1 1.0 / Tier-2 0.8`，`pocket_weight = 1.5`，Tier-2 配体坐标实时高斯轻抖动 `σ = 0.15 Å`；`AdamW(lr=1.5e-4, wd=0.01, grad_clip=1.0)`，`warmup=1,000` + Cosine 衰减至 `1.5e-5`。
 - **累计曝光与吞吐**（详见 [`v2_3_formal200k_results/training_complete.json`](v2_3_formal200k_results/training_complete.json)）：
   - 累计抽取 **`480,000` 次通用结构**（`253.1M` 监督残基，**`9.90` 轮**）+ **`320,000` 次酶结构**（Tier-1 `125,644` 次 / `47.5M` 残基 + Tier-2 `194,356` 次 / `77.9M` 残基，合计 **`10.12` 轮**）。
-  - `.60` `GPU 0`（RTX 5090, 32 GB）稳态吞吐 **`6.585 steps/sec`**（总耗时 ~8.2 小时），峰值显存 `16.04 GB`，GPU 温度 `51–55°C`。
-- **关键权重与校验和（`.60:/data_raid2/lyzhao/ligandchorus_v2_3_formal200k/`）**：
+  - 归档服务器 `GPU 0`（RTX 5090, 32 GB）稳态吞吐 **`6.585 steps/sec`**（总耗时 ~8.2 小时），峰值显存 `16.04 GB`，GPU 温度 `51–55°C`。
+- **关键权重与校验和（`${ARCHIVE_ROOT}/ligandchorus_v2_3_formal200k/`）**：
   - `v2_step200000.pt`（**温度校准锁定权重**）：`sha256 = 6cc8ca6d406c1fb97c002f4f8adcc9609a6b2555194d4069737eaf48f177d08e`
   - `v2_best.pt`（Step 100k，`val_v3` `4-pass` 中位 `60.00%`）：`sha256 = 5bd46f6375520d5e37d0d11e645f34a226e80f4073adca64b3290c256a6818cb`
   - `v2_best_val128.pt`（Step 175k，`val128` `4-pass` 中位 `59.40%`）：`sha256 = 99e77c3cbf8a569800143bbf2fb6347f926bc52162b63324f2631a734bc408b3`

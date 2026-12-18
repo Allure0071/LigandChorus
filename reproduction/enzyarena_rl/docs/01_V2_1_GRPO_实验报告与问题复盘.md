@@ -109,10 +109,10 @@ flowchart LR
 
 ## 四、服务器复现与资产路径
 
-- **评委权重与离线包**：`/data_raid/lyzhao/rl_scorers/`（`esm1v_t33_650M_UR90S_1`、`SaProt_650M_AF2`、`ThermoMPNN`、`wheels_cp311`）
-- **7,741 酶 Mode-A 缓存**：`/data_raid/lyzhao/rl_cache/wt_marginals/`（`284 MB`，`esm1v + saprot + thermompnn`）
+- **评委权重与离线包**：`${LEGACY_ROOT}/rl_scorers/`（`esm1v_t33_650M_UR90S_1`、`SaProt_650M_AF2`、`ThermoMPNN`、`wheels_cp311`）
+- **7,741 酶 Mode-A 缓存**：`${LEGACY_ROOT}/rl_cache/wt_marginals/`（`284 MB`，`esm1v + saprot + thermompnn`）
 - **四轮完整实验目录**：
-  - Pilot-1：`/data_raid/lyzhao/enzyarena_grpo_v2_pilot1/`
-  - Formal Run 1（序列级）：`/data_raid/lyzhao/enzyarena_grpo_v2_40k_formal/`
-  - Formal Run 2（V2.2 混合 `0.65/0.35`）：`/data_raid/lyzhao/enzyarena_grpo_v2_40k_hybrid/`
-  - **Formal Run 3（RL v1.2 进化主导 `0.88/0.12` · 推荐基线）**：`/data_raid/lyzhao/enzyarena_grpo_v1_2_rebalanced/`（`grpo_step400..1600.pt`, `val128_v12_step800_vs_base.json`, `val128_v12_step1600_vs_base.json`, `val128_v12_step1600_divmatched_vs_base.json`）
+  - Pilot-1：`${LEGACY_ROOT}/enzyarena_grpo_v2_pilot1/`
+  - Formal Run 1（序列级）：`${LEGACY_ROOT}/enzyarena_grpo_v2_40k_formal/`
+  - Formal Run 2（V2.2 混合 `0.65/0.35`）：`${LEGACY_ROOT}/enzyarena_grpo_v2_40k_hybrid/`
+  - **Formal Run 3（RL v1.2 进化主导 `0.88/0.12` · 推荐基线）**：`${LEGACY_ROOT}/enzyarena_grpo_v1_2_rebalanced/`（`grpo_step400..1600.pt`, `val128_v12_step800_vs_base.json`, `val128_v12_step1600_vs_base.json`, `val128_v12_step1600_divmatched_vs_base.json`）

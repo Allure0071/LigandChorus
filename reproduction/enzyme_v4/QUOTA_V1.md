@@ -4,7 +4,7 @@
 
 ## 落盘位置
 
-以下路径相对 .60 的 `/data_raid2/lyzhao/`。
+以下路径相对 .60 的 `${ARCHIVE_ROOT}/`。
 
 | 用途 | 位置 |
 |---|---|
@@ -45,11 +45,11 @@ C30 与 C95 的计数来自原始联合聚类表，未重新聚类。旧记录�
 使用个人 rlpt 隔离环境和本次归档的脚本。NetworkX 3.6.1 用于求解，NumPy 用于打包。以下命令只预览和读取，构建新副本时才向修复脚本传入 `--output` 和一个尚不存在的目录。原始 Stage 5 打包器仍按历史版本生成原版。
 
 ```bash
-cd /data_raid2/lyzhao
-PY=/data_raid2/lyzhao/envs/rlpt/bin/python
+cd ${ARCHIVE_ROOT}
+PY=${ARCHIVE_ROOT}/envs/rlpt/bin/python
 S=backups/v4_quota_20261214
 sha256sum --quiet -c "$S/original.sha256"
 (cd "$S/source" && sha256sum --quiet -c ../snapshot.sha256)
 "$PY" -IB "$S/repair_v4_quotas.py" "$S/source"
-"$PY" -IB -c 'import sys,runpy; sys.path.insert(0,"/data_raid2/lyzhao/projects/LigandChorus"); sys.argv=sys.argv[1:]; runpy.run_path(sys.argv[0],run_name="__main__")' "$S/verify_v4_quotas.py" "$PWD" v23_mmap_datasets/train_enzyme_v4_pre202508_quota_v1
+"$PY" -IB -c 'import sys,runpy; sys.path.insert(0,"${ARCHIVE_ROOT}/projects/LigandChorus"); sys.argv=sys.argv[1:]; runpy.run_path(sys.argv[0],run_name="__main__")' "$S/verify_v4_quotas.py" "$PWD" v23_mmap_datasets/train_enzyme_v4_pre202508_quota_v1
 ```

@@ -74,7 +74,7 @@ Archived in [`../v3_two_stage/results/v3_m5_3p1_suite_report.json`](../v3_two_st
 
 ## Directory Structure
 
-- `checkpoints.json` — Complete `.60` paths, SHA-256 hashes, and `encoder_bitwise_unchanged=true` audit for `V3 Stage 2 (50k)`, `V3-Stage2-M5 (Off-Policy)`, and `V3-Stage2-M5 (On-Policy)`.
+- `checkpoints.json` — Archived paths, SHA-256 hashes, and `encoder_bitwise_unchanged=true` audit for `V3 Stage 2 (50k)`, `V3-Stage2-M5 (Off-Policy)`, and `V3-Stage2-M5 (On-Policy)`.
 - `scripts/` — All 5 self-contained training, on-policy pair building, and 4-axis evaluation scripts:
   - `build_v3_onpolicy_pareto_pairs.py`
   - `train_v3_m5_pareto_spatial.py`

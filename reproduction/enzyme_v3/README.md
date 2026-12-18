@@ -1,7 +1,7 @@
 # Enzyme Dataset V3 · 全息酶结构设计数据库总览与构建报告
 
 - **版本与构建日期**：`Enzyme Dataset V3`（`2026-12-03` 定稿验收）
-- **主力落盘目录**：`172.26.19.60:/data_raid2/lyzhao/enzyme_dataset_v3_20261203/`（总占盘仅 **`896 MB`**，全量 NPZ 与 Manifest 已通过 `SHA-256` 校验与 `LigandChorus` 加载测试）
+- **项目存储目录**：`${ARCHIVE_ROOT}/enzyme_dataset_v3_20261203/`（总占盘仅 **`896 MB`**，全量 NPZ 与 Manifest 已通过 `SHA-256` 校验与 `LigandChorus` 加载测试）
 - **定量验收与校验文件**：[`results/dataset_v3_summary.json`](results/dataset_v3_summary.json) · [`results/sha256.txt`](results/sha256.txt)
 - **构建与审计脚本**：[`stage1_curate_v3.py`](stage1_curate_v3.py) · [`stage2_build_tier1_v3.py`](stage2_build_tier1_v3.py) · [`stage2_alphafill_local_v3.py`](stage2_alphafill_local_v3.py) · [`stage4_audit_and_finalize_v3.py`](stage4_audit_and_finalize_v3.py)
 
@@ -117,7 +117,7 @@
 
 ### 事后全链观测序列零泄漏审计实证（Stage 4 实测）
 
-对实际落盘的 `33,131` 条训练 NPZ 解码**全部蛋白链的真实观测序列**（而非仅依赖标注 canonical 序列），在 `.60` 上用 `MMseqs2`（`--min-seq-id 0.3 / 0.95 -c 0.8 --cov-mode 0/1/2 -e 1e-3`）执行事后复审并自动清除任何边界命中：
+对实际落盘的 `33,131` 条训练 NPZ 解码**全部蛋白链的真实观测序列**（而非仅依赖标注 canonical 序列），在归档服务器上用 `MMseqs2`（`--min-seq-id 0.3 / 0.95 -c 0.8 --cov-mode 0/1/2 -e 1e-3`）执行事后复审并自动清除任何边界命中：
 
 - 事后观测序列 `30%/80%` 严格边界清除（多聚体非目标链/局部域交叉命中）：`1,473` 条；
 - 事后观测序列 `95%/80%`（相对 `val_v3_in_family`）清除：`113` 条；
@@ -131,11 +131,11 @@
 
 ## 六、统一数据契约与服务器落盘目录
 
-`.60` 主力机落盘路径：`/data_raid2/lyzhao/enzyme_dataset_v3_20261203/`（总计 `896 MB`）
+主力机落盘路径：`${ARCHIVE_ROOT}/enzyme_dataset_v3_20261203/`（总计 `896 MB`）
 
 - `npz_train/`（`746 MB`）：`31,634` 个已通过 `load_record(allow_pickle=False)` 与 `structure_to_feature_dict` 校验的 `.npz` 文件，严格包含 6 个标准张量：`X (L,4,3 float32)`、`S (L, int64)`、`Y (A,3 float32)`、`Y_t (A, int64)`、`residue_mask (L, float32)`、`chain_labels (L, int64)`。
 - `npz_val/`（`7.3 MB`）：`294` 个 `val_v3` 验证集 `.npz` 文件。
-- `test_cases/{modal_post202508,holdout_v3}/`（`22 MB`）：`87` 个新增测试案例目录（含 `backbone.pdb`、`e18_input.npz`、`native_eval.npz`、`alignment.json`）；另 `59` 个 `T1-Anchor` 密封案例保持原路径 `/data_raid2/lyzhao/enzyme_dataset_v2_20261130/new_test/` 不动。
+- `test_cases/{modal_post202508,holdout_v3}/`（`22 MB`）：`87` 个新增测试案例目录（含 `backbone.pdb`、`e18_input.npz`、`native_eval.npz`、`alignment.json`）；另 `59` 个 `T1-Anchor` 密封案例保持原路径 `${ARCHIVE_ROOT}/enzyme_dataset_v2_20261130/new_test/` 不动。
 - `manifests/`（`33 MB`）：
   - `train_enzyme_v3.jsonl`（训练加载精简清单，含 `tier`、`sample_weight` (`1.0`/`0.8`)、`ec1`、`modality`、`c30_id`、`c95_id`、`target_chain_labels`、`pocket_positions_global`）
   - `train_enzyme_v3_metadata.jsonl`（全字段元数据，含 `pocket_plddt`、`local_rmsd`、`tcs`、`donor_pdbs`、`ligand_ccd`、`release_date`）

@@ -1,6 +1,6 @@
 # V2.3-200k 推理调度诊断与 100k+ 平台排查报告（2026-12-04）
 
-本文档归档基于锁定权重 `v2_step200000.pt`（`sha256: 6cc8ca6d406c1fb97c002f4f8adcc9609a6b2555194d4069737eaf48f177d08e`）的两项零重训诊断实验（`Exp 0` 与 `Exp 0b`）及 `V2.3-200k` 训练后段（`100k–200k`）验证曲线平台排查结论。所有评测均在服务器 `10666` 的 **RTX 5090 (`GPU 2`)** 上完成，`EnzBench-Blind`（65 个 `≥ 2025-08` 独立酶家族）继续严格封存。
+本文档归档基于锁定权重 `v2_step200000.pt`（`sha256: 6cc8ca6d406c1fb97c002f4f8adcc9609a6b2555194d4069737eaf48f177d08e`）的两项零重训诊断实验（`Exp 0` 与 `Exp 0b`）及 `V2.3-200k` 训练后段（`100k–200k`）验证曲线平台排查结论。所有评测均在服务器 的 **RTX 5090 (`GPU 2`)** 上完成，`EnzBench-Blind`（65 个 `≥ 2025-08` 独立酶家族）继续严格封存。
 
 - 复现脚本：[exp0_decoding_schedule_diag.py](scripts/exp0_decoding_schedule_diag.py) · [exp0b_8p2_warm_verify.py](scripts/exp0b_8p2_warm_verify.py)
 - 原始数据：[exp0_val_v3_schedules.json](results/exp0_val_v3_schedules.json) · [exp0b_8p2_warm_full_report.json](results/exp0b_8p2_warm_full_report.json) · [esmfold_109_8p2_sbm15.per_case.jsonl](results/esmfold_109_8p2_sbm15.per_case.jsonl) · [esmfold_109_8p2_warm.per_case.jsonl](results/esmfold_109_8p2_warm.per_case.jsonl)

@@ -1,3 +1,11 @@
+# LigandChorus · 论文主页展示分支
+
+[在线浏览](https://allure0071.github.io/LigandChorus/) · [English](https://allure0071.github.io/LigandChorus/?lang=en) · [第十四轮发布说明](docs/SHOWCASE_DELIVERY_NOTES.md) · [主仓库与当前版本](https://github.com/Allure0071/LigandChorus/tree/main)
+
+此分支维护 20 页 V3-M5 交互展示。下方保留创建展示分支时的项目说明，当前研究进度以主分支为准。
+
+---
+
 # LigandChorus (v3.0.0)
 
 [**工程架构与契约**](ARCHITECTURE.md) · [**评审标准规范 (Road A / Eval v3.0)**](docs/EVALUATION_PROTOCOL.md) · [**Road B 催化位点锁定与 RFD3 脱氨酶方案**](docs/ROAD_B_CATALYTIC_INPAINTING_PLAN.md) · [**EnzBench-Dev 统一基准终榜**](reproduction/enzbench_dev/README.md) · [**V3-M5 后训练四轴报告**](reproduction/2026-12-06/README.md) · [**推理预设配置**](configs/decoding_presets.json) · [**历史评测归档 (Legacy)**](reproduction/LEGACY_BENCHMARK_ARCHIVE.md)

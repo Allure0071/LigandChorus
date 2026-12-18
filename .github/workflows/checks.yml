@@ -1,0 +1,28 @@
+name: Publication checks
+on:
+  push:
+    branches: [main, showcase/paper-homepage-r2]
+  pull_request:
+    branches: [main, showcase/paper-homepage-r2]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Check tracked files and publication assets
+        env:
+          TARGET: ${{ github.base_ref || github.ref_name }}
+        run: |
+          if [[ "$TARGET" == "showcase/paper-homepage-r2" ]]; then
+            python3 .github/scripts/check_repo.py --showcase
+          else
+            python3 .github/scripts/check_repo.py
+          fi

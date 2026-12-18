@@ -16,18 +16,18 @@
 
 | 资料 | 服务器位置 |
 | --- | --- |
-| E18 最佳和末步权重 | `/data_raid/yxhuang/ligandchorus_e18_formal_20261127.HU2EG6/formal/{best,last}.pt` |
-| 训练和验证清单 | `/data_raid/yxhuang/ligandchorus_e18_formal_20261127.HU2EG6/inputs/` |
-| 训练数据分片 | `/data_raid/yxhuang/ligandmpnn_formal_abc/data/shards/`，444 个文件，约 12.24 GB |
-| 正式测试输入与评分参考 | `/data_raid/yxhuang/ligandchorus_baseline_integration_20261127.Q63llc/formal_inputs_20261127.v40feGpQ/` |
-| 正式预测与逐结构计时 | `/data_raid/yxhuang/ligandchorus_baseline_integration_20261127.Q63llc/resident_benchmark_20261127.Y2wmhzPD/formal/` |
+| E18 最佳和末步权重 | `${WORK_ROOT}/ligandchorus_e18_formal_20261127.HU2EG6/formal/{best,last}.pt` |
+| 训练和验证清单 | `${WORK_ROOT}/ligandchorus_e18_formal_20261127.HU2EG6/inputs/` |
+| 训练数据分片 | `${WORK_ROOT}/ligandmpnn_formal_abc/data/shards/`，444 个文件，约 12.24 GB |
+| 正式测试输入与评分参考 | `${WORK_ROOT}/ligandchorus_baseline_integration_20261127.Q63llc/formal_inputs_20261127.v40feGpQ/` |
+| 正式预测与逐结构计时 | `${WORK_ROOT}/ligandchorus_baseline_integration_20261127.Q63llc/resident_benchmark_20261127.Y2wmhzPD/formal/` |
 
 ## 在服务器复现
 
 从仓库根目录运行以下命令。使用项目已有的 Python 3.11.15 和 PyTorch 2.5.1+cu121 环境。正式计时配置固定为服务器的物理 GPU 0（RTX 4090 D）。这些命令需要访问 [assets.json](assets.json) 中的目录。训练、校准和跑批均使用新的输出路径。
 
 ```bash
-PY=/data/yxhuang/anaconda3/envs/ligandmpnn/bin/python
+PY=${TOOLS_ROOT}/anaconda3/envs/ligandmpnn/bin/python
 REPLAY=reproduction/2026-11-27/reproduce.py
 WORK=$(mktemp -d)
 

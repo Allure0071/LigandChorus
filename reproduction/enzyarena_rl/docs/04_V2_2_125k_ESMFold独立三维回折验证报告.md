@@ -2,7 +2,7 @@
 
 - **文档编号**：`enzyarena_rl/docs/04`（对应汇总数据 `R04`：[v2_2_125k_esmfold_val128_summary.json](../results/v2_2_125k_esmfold_val128_summary.json)）
 - **实测日期**：2026-12-03
-- **计算环境**：新服务器 `172.26.19.60:10666` 双 RTX 5090（PCI GPU 0 + GPU 2 并行），`/data_raid2/lyzhao/envs/rlpt`（PyTorch `2.11.0+cu128`、`transformers 5.25.0`、`tmtools`），独立第三方结构预测器 `facebook/esmfold_v1`（`esm.half()` + 动态 `chunk_size=64/32`）
+- **计算环境**：新服务器 `REMOTE_HOST` 双 RTX 5090（PCI GPU 0 + GPU 2 并行），`${ARCHIVE_ROOT}/envs/rlpt`（PyTorch `2.11.0+cu128`、`transformers 5.25.0`、`tmtools`），独立第三方结构预测器 `facebook/esmfold_v1`（`esm.half()` + 动态 `chunk_size=64/32`）
 - **评测脚本**：[`../eval_esmfold_refold.py`](../eval_esmfold_refold.py)
 
 ---

@@ -46,7 +46,7 @@ jobs:
       - name: Verify contents, requirements and entry points
         run: python .github/scripts/check_distribution.py
 
-install:
+  install:
     if: (github.base_ref || github.ref_name) == 'main'
     runs-on: ubuntu-latest
     timeout-minutes: 12

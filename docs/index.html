@@ -3070,8 +3070,43 @@ body.static-mode .p09-card-pane { transition: none !important; }
   overflow: visible !important;
 }
 @media (max-height: 750px) and (min-width: 840px) {
-  #page-14 .sub14-svg-stage { max-height: calc(100vh - 356px); }
-  #page-14.is-cat-mode .sub14-svg-stage { max-height: calc(100vh - 402px); }
+  #page-14 .sub14-svg-stage { max-height: calc(100vh - 364px); }
+  #page-14.is-cat-mode .sub14-svg-stage { max-height: calc(100vh - 412px); }
+}
+
+/* ---------- 5. SHORT-HEIGHT / 16:10 LAPTOP VIEWPORT GUARD (1280x600..752, P01 & P07 ZERO SCROLL) ---------- */
+#page-7 .ed-head { max-width: none; }
+@media (max-height: 780px) and (min-width: 840px) {
+  #page-7 .svg-blend-plate svg { max-height: min(56vh, calc(100vh - 270px)); width: auto; max-width: 100%; margin: 0 auto; }
+}
+@media (max-height: 750px) and (min-width: 840px) {
+  #page-1 .obs-stage {
+    max-height: calc(100vh - 264px);
+    height: auto;
+    width: auto;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+  #page-1 .obs-bar-open { margin-top: 8px; }
+  #page-1 .hero-lead { margin-bottom: 12px; }
+  #page-1 .hero-cta-row { margin-bottom: 12px; }
+}
+@media (max-height: 660px) and (min-width: 840px) {
+  #page-1 .obs-stage { max-height: calc(100vh - 260px); }
+  #page-1 .obs-bar-open { margin-top: 6px; }
+  #page-1 .hero-brand-row { margin-bottom: 6px; }
+  #page-1 .hero-sub-title { margin-bottom: 6px; }
+  #page-1 .hero-lead { margin-bottom: 8px; }
+  #page-1 .hero-cta-row { margin-bottom: 8px; }
+  #page-1 .hero-specs-open { padding-top: 8px; margin-bottom: 6px; }
+  #page-1 .hero-scroll-cue { margin-top: 4px; }
+  #page-7 .svg-blend-plate svg { max-height: calc(100vh - 272px); }
+  #page-7 .legend-open { gap: 2px; }
+  #page-7 .leg-item { padding: 3px 8px; }
+  #page-7 .leg-t { font-size: 15px; line-height: 1.25; }
+  #page-7 .leg-d { font-size: 12.2px; line-height: 1.32; }
+  #page-7 .p07-zone-bar { padding: 3px 8px; font-size: 12.5px; line-height: 1.34; }
+  #page-7 .ed-drawer { margin-top: 3px; }
 }
 
 /* Singletons collapsible <details>: flat inline bar on desktop, collapsed drawer on mobile <=839px */

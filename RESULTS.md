@@ -8,6 +8,8 @@ The table summarizes the [archived ten-model comparison](reproduction/enzbench_d
 
 下表摘自历史十模型主表，采用 V3-M5 的 `v3_m5_warm_8p2` 行。全部为已有计算结果，本页未新增评测。
 
+**3D results / 三维成绩**　The historical ligand placement and HoloPass rows cover **62 enzymes (124 predictions)**. Model results for [RoadA-WT74](#wt74) are pending. 历史配体归位率与 HoloPass 仍按 **62 个酶、124 次预测**报告，不能外推至 74 条。
+
 ## V3 comparison / 同批次比较
 
 ![V3-M5 minus AR, in percentage points / V3-M5 相对 AR 的百分点差值](assets/dev-comparison.svg)
@@ -39,6 +41,22 @@ The table summarizes the [archived ten-model comparison](reproduction/enzbench_d
 | V3-M5 | [Dec 6](reproduction/2026-12-06/README.md) · [Dec 7](reproduction/enzbench_dev/README.md#dev-comparison) | Different batches / 首页采用 12 月 7 日主表 |
 | V4.1 Base & V4.1-M5 | [Checkpoint history](docs/MODEL_VERSIONS.md#history) | Earlier split / 旧划分归档 |
 | V4.2 Base | [Dataset V4.1](reproduction/dataset_v4_1/README.md#panels) | Pending / 尚无本轮公开成绩 |
+
+<a id="wt74"></a>
+
+## RoadA-WT74 · WT coverage / 天然序列复折覆盖
+
+[Discussion record / 讨论记录 · 2026-12-18](docs/M5_DISCUSSION_2026-12-18.md) · [File availability / 文件公开状态](AVAILABILITY.md#wt74-files)
+
+| Source / 来源 | WT evaluated / 已复折 | WT scTM ≥ 0.80 | Below threshold / 未达标 |
+| --- | ---: | ---: | ---: |
+| Dev-81 | 81 | 62 | 19 |
+| Rare-12 | 12 | 12 | 0 |
+| **General-93** | **93** | **74** | **19** |
+
+RoadA-WT74 is a subset of General-93. The **74/93 (79.57%)** figure measures wild-type fold coverage. No model-generated sequence scores have been reported for the expanded panel.
+
+RoadA-WT74 是 General-93 的子集，由原有 62 条和 Rare-12 的 12 条组成。**74/93（79.57%）** 表示天然序列整体折叠达标比例。Rare-12 全部达到折叠阈值，其中 6 条的配体质心偏差不超过 3 Å。扩展面板的模型生成序列三维成绩仍待测。
 
 <a id="panels"></a>
 

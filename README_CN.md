@@ -37,9 +37,9 @@ V3-M5 冻结 LigandMPNN 编码器，结合并行解码器和局部壳层适配�
 
 ### V3-M5 架构
 
-![上方为推理数据流，下方为训练阶段](assets/v3-overview-zh.svg)
+![V3-M5 神经网络拓扑、门控残差、推理与训练阶段](assets/v3-overview-zh.svg)
 
-[English figure](assets/v3-overview-en.svg) · [查看完整拓扑图](https://github.com/Allure0071/LigandChorus/blob/298316b64d2b88ba672fe5ce69c25e47b63761d6/docs/figures/fig_arch_topology_zh.svg) · [工程说明](ARCHITECTURE.md)
+[放大中文版](assets/v3-overview-zh.svg) · [English figure](assets/v3-overview-en.svg) · [论文主页第五页原图](https://github.com/Allure0071/LigandChorus/blob/298316b64d2b88ba672fe5ce69c25e47b63761d6/docs/figures/fig_arch_topology_zh.svg) · [工程说明](ARCHITECTURE.md)
 
 ### 历史评测
 

@@ -37,9 +37,9 @@ V3-M5 combines a frozen LigandMPNN encoder with a parallel decoder and a local a
 
 ### V3-M5 architecture
 
-![Inference flow above the three training stages](assets/v3-overview-en.svg)
+![V3-M5 neural topology, gated residual, inference and training stages](assets/v3-overview-en.svg)
 
-[中文图](assets/v3-overview-zh.svg) · [Full topology](https://github.com/Allure0071/LigandChorus/blob/298316b64d2b88ba672fe5ce69c25e47b63761d6/docs/figures/fig_arch_topology_en.svg) · [Engineering guide](ARCHITECTURE.md)
+[Full-size figure](assets/v3-overview-en.svg) · [中文图](assets/v3-overview-zh.svg) · [Page 5 original](https://github.com/Allure0071/LigandChorus/blob/298316b64d2b88ba672fe5ce69c25e47b63761d6/docs/figures/fig_arch_topology_en.svg) · [Engineering guide](ARCHITECTURE.md)
 
 ### Historical benchmark
 

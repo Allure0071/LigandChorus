@@ -1,80 +1,287 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 690" width="1200" height="690">
-<rect width="1200" height="690" rx="20" fill="#f7faff"/>
-<g font-family="Segoe UI, Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
-<text x="32" y="48" font-size="31" font-weight="700" text-anchor="start" fill="#12294d">LigandChorus   /   V3-M5</text>
-<text x="1166" y="46" font-size="19" font-weight="700" text-anchor="end" fill="#245bdb">MODEL ARCHITECTURE</text>
-<rect x="22" y="73" width="1156" height="352" rx="14" fill="#ffffff" stroke="#dbe4f4" stroke-width="1.6"/>
-<text x="46" y="115" font-size="26" font-weight="700" text-anchor="start" fill="#245bdb">01    Inference</text>
-<text x="1152" y="113" font-size="20" font-weight="500" text-anchor="end" fill="#435878">One checkpoint  ·  Parallel predictions</text>
-<rect x="44" y="161" width="184" height="212" rx="14" fill="#f1f5fc" stroke="none" stroke-width="1.6"/>
-<path d="M67 224q29 -81 72 -19t66 -20M66 206q28 48 67 -3t70 23" fill="none" stroke="#245bdb" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="85" cy="194" r="7" fill="#245bdb" stroke="white" stroke-width="2"/>
-<circle cx="120" cy="186" r="7" fill="#245bdb" stroke="white" stroke-width="2"/>
-<circle cx="148" cy="216" r="7" fill="#245bdb" stroke="white" stroke-width="2"/>
-<circle cx="185" cy="215" r="7" fill="#245bdb" stroke="white" stroke-width="2"/>
-<circle cx="118" cy="228" r="7" fill="#ac4f0c" stroke="white" stroke-width="2"/>
-<circle cx="156" cy="181" r="7" fill="#007465" stroke="white" stroke-width="2"/>
-<text x="136" y="282" font-size="23" font-weight="600" text-anchor="middle" fill="#12294d">Backbone</text>
-<text x="136" y="314" font-size="22" font-weight="600" text-anchor="middle" fill="#12294d">+ ligands</text>
-<text x="136" y="350" font-size="18" font-weight="400" text-anchor="middle" fill="#435878">3D coordinates</text>
-<path d="M228 267H249V197H268M249 267V333H268" fill="none" stroke="#435878" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M258 197h15m-9 -7l9 7 -9 7" fill="none" stroke="#435878" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="277" y="145" width="260" height="104" rx="14" fill="#e4f7f1" stroke="#007465" stroke-width="1.6"/>
-<text x="407" y="192" font-size="24" font-weight="700" text-anchor="middle" fill="#007465">Frozen encoder</text>
-<text x="407" y="225" font-size="19" font-weight="500" text-anchor="middle" fill="#12294d">LigandMPNN · 25 atoms</text>
-<path d="M258 333h15m-9 -7l9 7 -9 7" fill="none" stroke="#435878" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="277" y="281" width="260" height="104" rx="14" fill="#f2edff" stroke="#6942bc" stroke-width="1.6"/>
-<text x="407" y="328" font-size="24" font-weight="700" text-anchor="middle" fill="#6942bc">Local adapter</text>
-<text x="407" y="361" font-size="19" font-weight="500" text-anchor="middle" fill="#12294d">Gated shell · 48 atoms</text>
-<path d="M407 249v28m-6 -7l6 7 6 -7M537 197H564V333H537M564 267H579" fill="none" stroke="#435878" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="598" cy="267" r="19" fill="#ebf0ff" stroke="#245bdb" stroke-width="2"/>
-<path d="M589 267h18M598 258v18" fill="none" stroke="#245bdb" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M617 267h30m-9 -7l9 7 -9 7" fill="none" stroke="#435878" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="651" y="153" width="278" height="228" rx="14" fill="#fff5e9" stroke="#d47322" stroke-width="1.6"/>
-<text x="790" y="193" font-size="25" font-weight="700" text-anchor="middle" fill="#ac4f0c">Parallel decoder</text>
-<rect x="680" y="215" width="220" height="49" rx="8" fill="#fffdf9" stroke="#e0a566" stroke-width="1.6"/>
-<rect x="680" y="227" width="220" height="49" rx="8" fill="#fffdf9" stroke="#e0a566" stroke-width="1.6"/>
-<rect x="680" y="239" width="220" height="49" rx="8" fill="#fffdf9" stroke="#e0a566" stroke-width="1.6"/>
-<text x="790" y="271" font-size="20" font-weight="600" text-anchor="middle" fill="#ac4f0c">192 dim  ×  6 layers</text>
-<text x="790" y="325" font-size="19" font-weight="600" text-anchor="middle" fill="#12294d">Node + edge updates</text>
-<text x="790" y="355" font-size="19" font-weight="400" text-anchor="middle" fill="#435878">Residue logits</text>
-<path d="M929 267h34m-9 -7l9 7 -9 7" fill="none" stroke="#435878" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="968" y="161" width="188" height="212" rx="14" fill="#eaf1ff" stroke="none" stroke-width="1.6"/>
-<rect x="987" y="198" width="19" height="16" rx="4" fill="#245bdb" stroke="none" stroke-width="1.6"/>
-<rect x="1013" y="198" width="19" height="16" rx="4" fill="#9fbafa" stroke="none" stroke-width="1.6"/>
-<rect x="1039" y="198" width="19" height="16" rx="4" fill="#245bdb" stroke="none" stroke-width="1.6"/>
-<rect x="1065" y="198" width="19" height="16" rx="4" fill="#9fbafa" stroke="none" stroke-width="1.6"/>
-<rect x="1091" y="198" width="19" height="16" rx="4" fill="#245bdb" stroke="none" stroke-width="1.6"/>
-<rect x="1117" y="198" width="19" height="16" rx="4" fill="#9fbafa" stroke="none" stroke-width="1.6"/>
-<rect x="987" y="222" width="19" height="16" rx="4" fill="#9fbafa" stroke="none" stroke-width="1.6"/>
-<rect x="1013" y="222" width="19" height="16" rx="4" fill="#becdf6" stroke="none" stroke-width="1.6"/>
-<rect x="1039" y="222" width="19" height="16" rx="4" fill="#becdf6" stroke="none" stroke-width="1.6"/>
-<rect x="1065" y="222" width="19" height="16" rx="4" fill="#9fbafa" stroke="none" stroke-width="1.6"/>
-<rect x="1091" y="222" width="19" height="16" rx="4" fill="#9fbafa" stroke="none" stroke-width="1.6"/>
-<rect x="1117" y="222" width="19" height="16" rx="4" fill="#becdf6" stroke="none" stroke-width="1.6"/>
-<rect x="987" y="246" width="19" height="16" rx="4" fill="#3b8a9c" stroke="none" stroke-width="1.6"/>
-<rect x="1013" y="246" width="19" height="16" rx="4" fill="#9fbafa" stroke="none" stroke-width="1.6"/>
-<rect x="1039" y="246" width="19" height="16" rx="4" fill="#3b8a9c" stroke="none" stroke-width="1.6"/>
-<rect x="1065" y="246" width="19" height="16" rx="4" fill="#9fbafa" stroke="none" stroke-width="1.6"/>
-<rect x="1091" y="246" width="19" height="16" rx="4" fill="#3b8a9c" stroke="none" stroke-width="1.6"/>
-<rect x="1117" y="246" width="19" height="16" rx="4" fill="#9fbafa" stroke="none" stroke-width="1.6"/>
-<text x="1062" y="311" font-size="22" font-weight="700" text-anchor="middle" fill="#245bdb">Candidate</text>
-<text x="1062" y="340" font-size="22" font-weight="700" text-anchor="middle" fill="#245bdb">sequences</text>
-<rect x="22" y="447" width="1156" height="219" rx="14" fill="#ebf1fc" stroke="none" stroke-width="1.6"/>
-<text x="46" y="490" font-size="26" font-weight="700" text-anchor="start" fill="#12294d">02    Training history</text>
-<text x="1152" y="488" font-size="20" font-weight="500" text-anchor="end" fill="#435878">Each stage updates the model before inference</text>
-<rect x="45" y="515" width="344" height="125" rx="14" fill="#ffffff" stroke="none" stroke-width="1.6"/>
-<rect x="60" y="535" width="6" height="84" rx="3" fill="#ac4f0c" stroke="none" stroke-width="1.6"/>
-<text x="82" y="566" font-size="23" font-weight="700" text-anchor="start" fill="#ac4f0c">Stage 1   /   General</text>
-<text x="82" y="605" font-size="20" font-weight="500" text-anchor="start" fill="#435878">Parallel decoding</text>
-<path d="M394 577h27m-9 -7l9 7 -9 7" fill="none" stroke="#435878" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="428" y="515" width="344" height="125" rx="14" fill="#ffffff" stroke="none" stroke-width="1.6"/>
-<rect x="443" y="535" width="6" height="84" rx="3" fill="#6942bc" stroke="none" stroke-width="1.6"/>
-<text x="465" y="566" font-size="23" font-weight="700" text-anchor="start" fill="#6942bc">Stage 2   /   Enzymes</text>
-<text x="465" y="605" font-size="20" font-weight="500" text-anchor="start" fill="#435878">Local adapter + fine-tuning</text>
-<path d="M777 577h27m-9 -7l9 7 -9 7" fill="none" stroke="#435878" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="811" y="515" width="344" height="125" rx="14" fill="#ffffff" stroke="none" stroke-width="1.6"/>
-<rect x="826" y="535" width="6" height="84" rx="3" fill="#007465" stroke="none" stroke-width="1.6"/>
-<text x="848" y="566" font-size="23" font-weight="700" text-anchor="start" fill="#007465">M5   /   Post-training</text>
-<text x="848" y="605" font-size="20" font-weight="500" text-anchor="start" fill="#435878">Evolution + QM signals</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="980" viewBox="0 0 1320 980" role="img" aria-labelledby="title">
+<title id="title">LigandChorus V3-M5 neural architecture</title>
+<defs>
+    <marker id="arr-b-en" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1D5A9E"/></marker>
+    <marker id="arr-s-en" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#475569"/></marker>
+    <marker id="arr-a-en" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#B45D04"/></marker>
+    <marker id="arr-g-en" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#13795E"/></marker>
+    <marker id="arr-i-en" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#3949AB"/></marker>
+  </defs>
+<rect width="1320" height="980" fill="white"/><g font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="28" y="47" text-anchor="start" fill="#132841" font-size="35" font-weight="700">LigandChorus</text>
+<text x="281" y="46" text-anchor="start" fill="#1D5A9E" font-size="30" font-weight="700">V3-M5</text>
+<circle cx="550" cy="37" r="7" fill="#13795E"/>
+<text x="566" y="44" text-anchor="start" fill="#13795E" font-size="19" font-weight="600">Frozen</text>
+<circle cx="711" cy="37" r="7" fill="#A54C0B"/>
+<text x="727" y="44" text-anchor="start" fill="#A54C0B" font-size="19" font-weight="600">Trainable</text>
+<circle cx="903" cy="37" r="7" fill="#6741AC"/>
+<text x="919" y="44" text-anchor="start" fill="#6741AC" font-size="19" font-weight="600">Local adapter</text>
+<circle cx="1123" cy="37" r="7" fill="#1D5A9E"/>
+<text x="1139" y="44" text-anchor="start" fill="#1D5A9E" font-size="19" font-weight="600">Decoder</text>
+<path d="M28 70H1292" fill="none" stroke="#cbd7e6" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="none"/>
+<g id="forward">
+<rect x="28" y="90" width="30" height="30" rx="6" fill="#132841" stroke="none" stroke-width="1.6"/>
+<text x="43" y="112" text-anchor="middle" fill="white" font-size="20" font-weight="700">a</text>
+<text x="71" y="113" text-anchor="start" fill="#132841" font-size="24" font-weight="700">Forward pass</text>
+<text x="1292" y="111" text-anchor="end" fill="#43566E" font-size="18" font-weight="500">Solid arrows · feature flow      Dashed arrows · conditioning</text>
+<rect x="26" y="145" width="178" height="325" rx="10" fill="#f2f6fb" stroke="none" stroke-width="1.6"/>
+<text x="115" y="178" text-anchor="middle" fill="#132841" font-size="21" font-weight="700">Backbone</text>
+<path d="M50 245L68 202" fill="none" stroke="#83a4cc" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M68 202L103 225" fill="none" stroke="#83a4cc" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M103 225L138 199" fill="none" stroke="#83a4cc" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M138 199L172 227" fill="none" stroke="#83a4cc" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M172 227L147 260" fill="none" stroke="#83a4cc" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M147 260L91 268" fill="none" stroke="#83a4cc" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M91 268L50 245" fill="none" stroke="#83a4cc" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M103 225L91 268" fill="none" stroke="#83a4cc" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M103 225L147 260" fill="none" stroke="#83a4cc" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="none"/>
+<circle cx="50" cy="245" r="7" fill="#1D5A9E"/>
+<circle cx="68" cy="202" r="7" fill="#1D5A9E"/>
+<circle cx="103" cy="225" r="7" fill="#1D5A9E"/>
+<circle cx="138" cy="199" r="7" fill="#1D5A9E"/>
+<circle cx="172" cy="227" r="7" fill="#1D5A9E"/>
+<circle cx="147" cy="260" r="7" fill="#1D5A9E"/>
+<circle cx="91" cy="268" r="7" fill="#1D5A9E"/>
+<circle cx="126" cy="236" r="10" fill="#A54C0B"/>
+<circle cx="98" cy="242" r="6" fill="#13795E"/>
+<text x="115" y="303" text-anchor="middle" fill="#132841" font-size="19" font-weight="500">X  [L × 4 × 3]</text>
+<path d="M43 325h144" fill="none" stroke="#c2d2e4" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="115" y="358" text-anchor="middle" fill="#132841" font-size="21" font-weight="700">Ligands</text>
+<text x="115" y="393" text-anchor="middle" fill="#6741AC" font-size="22" font-weight="700">≤25  /  ≤48</text>
+<text x="115" y="423" text-anchor="middle" fill="#43566E" font-size="17" font-weight="500">Per residue</text>
+<text x="115" y="448" text-anchor="middle" fill="#43566E" font-size="17" font-weight="500">May overlap</text>
+<path d="M204 222H247" fill="none" stroke="#43566E" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#arr-s-en)"/>
+<path d="M204 382H219 M227 382H235V260H247" fill="none" stroke="#13795E" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#arr-g-en)"/>
+<rect x="249" y="145" width="234" height="154" rx="10" fill="#ebf8f3" stroke="#13795E" stroke-width="1.6"/>
+<text x="366" y="178" text-anchor="middle" fill="#13795E" font-size="23" font-weight="700">LigandMPNN</text>
+<path d="M288 200L342 200" fill="none" stroke="#91c8b6" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M288 200L342 221" fill="none" stroke="#91c8b6" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M288 200L342 242" fill="none" stroke="#91c8b6" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M288 221L342 200" fill="none" stroke="#91c8b6" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M288 221L342 221" fill="none" stroke="#91c8b6" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M288 221L342 242" fill="none" stroke="#91c8b6" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M288 242L342 200" fill="none" stroke="#91c8b6" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M288 242L342 221" fill="none" stroke="#91c8b6" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M288 242L342 242" fill="none" stroke="#91c8b6" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M342 200L396 200" fill="none" stroke="#91c8b6" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M342 200L396 221" fill="none" stroke="#91c8b6" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M342 200L396 242" fill="none" stroke="#91c8b6" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M342 221L396 200" fill="none" stroke="#91c8b6" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M342 221L396 221" fill="none" stroke="#91c8b6" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M342 221L396 242" fill="none" stroke="#91c8b6" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M342 242L396 200" fill="none" stroke="#91c8b6" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M342 242L396 221" fill="none" stroke="#91c8b6" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M342 242L396 242" fill="none" stroke="#91c8b6" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="none"/>
+<circle cx="288" cy="200" r="5" fill="#13795E"/>
+<circle cx="288" cy="221" r="5" fill="#13795E"/>
+<circle cx="288" cy="242" r="5" fill="#13795E"/>
+<circle cx="342" cy="200" r="5" fill="#13795E"/>
+<circle cx="342" cy="221" r="5" fill="#13795E"/>
+<circle cx="342" cy="242" r="5" fill="#13795E"/>
+<circle cx="396" cy="200" r="5" fill="#13795E"/>
+<circle cx="396" cy="221" r="5" fill="#13795E"/>
+<circle cx="396" cy="242" r="5" fill="#13795E"/>
+<text x="439" y="229" text-anchor="middle" fill="#13795E" font-size="22" font-weight="700">×3</text>
+<text x="366" y="278" text-anchor="middle" fill="#13795E" font-size="19" font-weight="500">128d  ·  ctx ≤ 25</text>
+<path d="M366 299V333" fill="none" stroke="#43566E" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#arr-s-en)"/>
+<rect x="249" y="335" width="234" height="135" rx="10" fill="#fff6eb" stroke="#A54C0B" stroke-width="1.6"/>
+<text x="366" y="366" text-anchor="middle" fill="#A54C0B" font-size="21" font-weight="700">Projection</text>
+<rect x="278" y="382" width="11" height="10" fill="#A54C0B" opacity="0.22"/>
+<rect x="291" y="382" width="11" height="10" fill="#A54C0B" opacity="0.52"/>
+<rect x="304" y="382" width="11" height="10" fill="#A54C0B" opacity="0.82"/>
+<rect x="317" y="382" width="11" height="10" fill="#A54C0B" opacity="0.22"/>
+<rect x="330" y="382" width="11" height="10" fill="#A54C0B" opacity="0.52"/>
+<rect x="278" y="394" width="11" height="10" fill="#A54C0B" opacity="0.37"/>
+<rect x="291" y="394" width="11" height="10" fill="#A54C0B" opacity="0.6699999999999999"/>
+<rect x="304" y="394" width="11" height="10" fill="#A54C0B" opacity="0.97"/>
+<rect x="317" y="394" width="11" height="10" fill="#A54C0B" opacity="0.37"/>
+<rect x="330" y="394" width="11" height="10" fill="#A54C0B" opacity="0.6699999999999999"/>
+<rect x="278" y="406" width="11" height="10" fill="#A54C0B" opacity="0.52"/>
+<rect x="291" y="406" width="11" height="10" fill="#A54C0B" opacity="0.82"/>
+<rect x="304" y="406" width="11" height="10" fill="#A54C0B" opacity="0.22"/>
+<rect x="317" y="406" width="11" height="10" fill="#A54C0B" opacity="0.52"/>
+<rect x="330" y="406" width="11" height="10" fill="#A54C0B" opacity="0.82"/>
+<rect x="393" y="382" width="11" height="10" fill="#A54C0B" opacity="0.22"/>
+<rect x="406" y="382" width="11" height="10" fill="#A54C0B" opacity="0.52"/>
+<rect x="419" y="382" width="11" height="10" fill="#A54C0B" opacity="0.82"/>
+<rect x="432" y="382" width="11" height="10" fill="#A54C0B" opacity="0.22"/>
+<rect x="445" y="382" width="11" height="10" fill="#A54C0B" opacity="0.52"/>
+<rect x="393" y="394" width="11" height="10" fill="#A54C0B" opacity="0.37"/>
+<rect x="406" y="394" width="11" height="10" fill="#A54C0B" opacity="0.6699999999999999"/>
+<rect x="419" y="394" width="11" height="10" fill="#A54C0B" opacity="0.97"/>
+<rect x="432" y="394" width="11" height="10" fill="#A54C0B" opacity="0.37"/>
+<rect x="445" y="394" width="11" height="10" fill="#A54C0B" opacity="0.6699999999999999"/>
+<rect x="393" y="406" width="11" height="10" fill="#A54C0B" opacity="0.52"/>
+<rect x="406" y="406" width="11" height="10" fill="#A54C0B" opacity="0.82"/>
+<rect x="419" y="406" width="11" height="10" fill="#A54C0B" opacity="0.22"/>
+<rect x="432" y="406" width="11" height="10" fill="#A54C0B" opacity="0.52"/>
+<rect x="445" y="406" width="11" height="10" fill="#A54C0B" opacity="0.82"/>
+<text x="366" y="447" text-anchor="middle" fill="#A54C0B" font-size="18" font-weight="500">Nodes + edges · 192d</text>
+<path d="M483 401H507V222H540" fill="none" stroke="#43566E" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#arr-s-en)"/>
+<rect x="542" y="145" width="233" height="154" rx="10" fill="#f5f1ff" stroke="#6741AC" stroke-width="1.6"/>
+<text x="659" y="179" text-anchor="middle" fill="#6741AC" font-size="22" font-weight="700">Shell adapter</text>
+<rect x="569" y="196" width="37" height="37" rx="5" fill="#dfd2fb" stroke="#6741AC" stroke-width="1.6"/>
+<text x="587" y="221" text-anchor="middle" fill="#6741AC" font-size="16" font-weight="700">H1</text>
+<rect x="616" y="196" width="37" height="37" rx="5" fill="#dfd2fb" stroke="#6741AC" stroke-width="1.6"/>
+<text x="634" y="221" text-anchor="middle" fill="#6741AC" font-size="16" font-weight="700">H2</text>
+<rect x="663" y="196" width="37" height="37" rx="5" fill="#dfd2fb" stroke="#6741AC" stroke-width="1.6"/>
+<text x="681" y="221" text-anchor="middle" fill="#6741AC" font-size="16" font-weight="700">H3</text>
+<rect x="710" y="196" width="37" height="37" rx="5" fill="#dfd2fb" stroke="#6741AC" stroke-width="1.6"/>
+<text x="728" y="221" text-anchor="middle" fill="#6741AC" font-size="16" font-weight="700">H4</text>
+<text x="659" y="260" text-anchor="middle" fill="#6741AC" font-size="18" font-weight="500">4 heads  ·  ctx ≤ 48</text>
+<text x="659" y="284" text-anchor="middle" fill="#43566E" font-size="16" font-weight="500">Detail b</text>
+<path d="M115 470V495H522V486 M522 478V272H540" fill="none" stroke="#6741AC" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#arr-i-en)"/>
+<rect x="542" y="335" width="233" height="135" rx="10" fill="#f2f7fe" stroke="#1D5A9E" stroke-width="1.6"/>
+<text x="659" y="366" text-anchor="middle" fill="#1D5A9E" font-size="21" font-weight="700">Virtual Cβ</text>
+<text x="659" y="401" text-anchor="middle" fill="#1D5A9E" font-size="19" font-weight="500">36d geometry</text>
+<text x="659" y="440" text-anchor="middle" fill="#43566E" font-size="18" font-weight="500">vcb_gate × shell</text>
+<path d="M204 279H223V482H534V401H540" fill="none" stroke="#1D5A9E" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#arr-b-en)"/>
+<path d="M775 222H795" fill="none" stroke="#1D5A9E" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#arr-b-en)"/>
+<circle cx="811" cy="222" r="15" fill="#1D5A9E"/>
+<circle cx="811" cy="222" r="13" fill="white"/>
+<path d="M804 222h14M811 215v14" fill="none" stroke="#1D5A9E" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M775 402H811V239" fill="none" stroke="#1D5A9E" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#arr-b-en)"/>
+<path d="M827 222H850" fill="none" stroke="#1D5A9E" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#arr-b-en)"/>
+<rect x="851" y="145" width="239" height="325" rx="10" fill="#eff6ff" stroke="#8aafd7" stroke-width="1.6"/>
+<text x="971" y="178" text-anchor="middle" fill="#1D5A9E" font-size="22" font-weight="700">Parallel decoder</text>
+<rect x="903" y="194" width="156" height="42" rx="5" fill="#cedff8" stroke="#1D5A9E" stroke-width="1.6"/>
+<circle cx="919" cy="205" r="3.6" fill="#1D5A9E"/>
+<circle cx="936" cy="205" r="3.6" fill="#1D5A9E"/>
+<circle cx="953" cy="205" r="3.6" fill="#1D5A9E"/>
+<circle cx="970" cy="205" r="3.6" fill="#1D5A9E"/>
+<circle cx="987" cy="205" r="3.6" fill="#1D5A9E"/>
+<rect x="898" y="214" width="156" height="42" rx="5" fill="#cedff8" stroke="#1D5A9E" stroke-width="1.6"/>
+<circle cx="914" cy="225" r="3.6" fill="#1D5A9E"/>
+<circle cx="931" cy="225" r="3.6" fill="#1D5A9E"/>
+<circle cx="948" cy="225" r="3.6" fill="#1D5A9E"/>
+<circle cx="965" cy="225" r="3.6" fill="#1D5A9E"/>
+<circle cx="982" cy="225" r="3.6" fill="#1D5A9E"/>
+<rect x="893" y="234" width="156" height="42" rx="5" fill="#cedff8" stroke="#1D5A9E" stroke-width="1.6"/>
+<circle cx="909" cy="245" r="3.6" fill="#1D5A9E"/>
+<circle cx="926" cy="245" r="3.6" fill="#1D5A9E"/>
+<circle cx="943" cy="245" r="3.6" fill="#1D5A9E"/>
+<circle cx="960" cy="245" r="3.6" fill="#1D5A9E"/>
+<circle cx="977" cy="245" r="3.6" fill="#1D5A9E"/>
+<rect x="888" y="254" width="156" height="42" rx="5" fill="#cedff8" stroke="#1D5A9E" stroke-width="1.6"/>
+<circle cx="904" cy="265" r="3.6" fill="#1D5A9E"/>
+<circle cx="921" cy="265" r="3.6" fill="#1D5A9E"/>
+<circle cx="938" cy="265" r="3.6" fill="#1D5A9E"/>
+<circle cx="955" cy="265" r="3.6" fill="#1D5A9E"/>
+<circle cx="972" cy="265" r="3.6" fill="#1D5A9E"/>
+<rect x="883" y="274" width="156" height="42" rx="5" fill="#cedff8" stroke="#1D5A9E" stroke-width="1.6"/>
+<circle cx="899" cy="285" r="3.6" fill="#1D5A9E"/>
+<circle cx="916" cy="285" r="3.6" fill="#1D5A9E"/>
+<circle cx="933" cy="285" r="3.6" fill="#1D5A9E"/>
+<circle cx="950" cy="285" r="3.6" fill="#1D5A9E"/>
+<circle cx="967" cy="285" r="3.6" fill="#1D5A9E"/>
+<rect x="878" y="294" width="156" height="42" rx="5" fill="#fff" stroke="#1D5A9E" stroke-width="1.6"/>
+<circle cx="894" cy="305" r="3.6" fill="#1D5A9E"/>
+<circle cx="911" cy="305" r="3.6" fill="#1D5A9E"/>
+<circle cx="928" cy="305" r="3.6" fill="#1D5A9E"/>
+<circle cx="945" cy="305" r="3.6" fill="#1D5A9E"/>
+<circle cx="962" cy="305" r="3.6" fill="#1D5A9E"/>
+<text x="956" y="326" text-anchor="middle" fill="#1D5A9E" font-size="19" font-weight="700">192d  ×  6</text>
+<path d="M1057 196h11V335h-11" fill="none" stroke="#1D5A9E" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="970" y="369" text-anchor="middle" fill="#1D5A9E" font-size="19" font-weight="700">Edge updates</text>
+<text x="970" y="396" text-anchor="middle" fill="#43566E" font-size="17" font-weight="500">Between layers</text>
+<text x="970" y="443" text-anchor="middle" fill="#1D5A9E" font-size="20" font-weight="700">W_out → 20 AA</text>
+<path d="M1090 308H1120" fill="none" stroke="#1D5A9E" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#arr-b-en)"/>
+<rect x="1122" y="145" width="171" height="325" rx="10" fill="#f3f6fb" stroke="none" stroke-width="1.6"/>
+<text x="1208" y="181" text-anchor="middle" fill="#132841" font-size="21" font-weight="700">Site logits</text>
+<rect x="1141" y="286" width="10" height="24" rx="2" fill="#9cb7df" stroke="none" stroke-width="1.6"/>
+<rect x="1155" y="255" width="10" height="55" rx="2" fill="#9cb7df" stroke="none" stroke-width="1.6"/>
+<rect x="1169" y="272" width="10" height="38" rx="2" fill="#9cb7df" stroke="none" stroke-width="1.6"/>
+<rect x="1183" y="210" width="10" height="100" rx="2" fill="#1D5A9E" stroke="none" stroke-width="1.6"/>
+<rect x="1197" y="270" width="10" height="40" rx="2" fill="#9cb7df" stroke="none" stroke-width="1.6"/>
+<rect x="1211" y="292" width="10" height="18" rx="2" fill="#9cb7df" stroke="none" stroke-width="1.6"/>
+<rect x="1225" y="244" width="10" height="66" rx="2" fill="#1D5A9E" stroke="none" stroke-width="1.6"/>
+<rect x="1239" y="295" width="10" height="15" rx="2" fill="#9cb7df" stroke="none" stroke-width="1.6"/>
+<rect x="1253" y="258" width="10" height="52" rx="2" fill="#9cb7df" stroke="none" stroke-width="1.6"/>
+<rect x="1267" y="284" width="10" height="26" rx="2" fill="#9cb7df" stroke="none" stroke-width="1.6"/>
+<path d="M1137 313h145" fill="none" stroke="#43566E" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="1140" y="345" width="16" height="15" rx="3" fill="#1D5A9E" stroke="none" stroke-width="1.6"/>
+<rect x="1160" y="345" width="16" height="15" rx="3" fill="#93b3da" stroke="none" stroke-width="1.6"/>
+<rect x="1180" y="345" width="16" height="15" rx="3" fill="#1D5A9E" stroke="none" stroke-width="1.6"/>
+<rect x="1200" y="345" width="16" height="15" rx="3" fill="#93b3da" stroke="none" stroke-width="1.6"/>
+<rect x="1220" y="345" width="16" height="15" rx="3" fill="#1D5A9E" stroke="none" stroke-width="1.6"/>
+<rect x="1240" y="345" width="16" height="15" rx="3" fill="#93b3da" stroke="none" stroke-width="1.6"/>
+<rect x="1260" y="345" width="16" height="15" rx="3" fill="#1D5A9E" stroke="none" stroke-width="1.6"/>
+<rect x="1140" y="367" width="16" height="15" rx="3" fill="#93b3da" stroke="none" stroke-width="1.6"/>
+<rect x="1160" y="367" width="16" height="15" rx="3" fill="#c4d6ed" stroke="none" stroke-width="1.6"/>
+<rect x="1180" y="367" width="16" height="15" rx="3" fill="#c4d6ed" stroke="none" stroke-width="1.6"/>
+<rect x="1200" y="367" width="16" height="15" rx="3" fill="#93b3da" stroke="none" stroke-width="1.6"/>
+<rect x="1220" y="367" width="16" height="15" rx="3" fill="#93b3da" stroke="none" stroke-width="1.6"/>
+<rect x="1240" y="367" width="16" height="15" rx="3" fill="#c4d6ed" stroke="none" stroke-width="1.6"/>
+<rect x="1260" y="367" width="16" height="15" rx="3" fill="#c4d6ed" stroke="none" stroke-width="1.6"/>
+<rect x="1140" y="389" width="16" height="15" rx="3" fill="#13795E" stroke="none" stroke-width="1.6"/>
+<rect x="1160" y="389" width="16" height="15" rx="3" fill="#93b3da" stroke="none" stroke-width="1.6"/>
+<rect x="1180" y="389" width="16" height="15" rx="3" fill="#13795E" stroke="none" stroke-width="1.6"/>
+<rect x="1200" y="389" width="16" height="15" rx="3" fill="#93b3da" stroke="none" stroke-width="1.6"/>
+<rect x="1220" y="389" width="16" height="15" rx="3" fill="#13795E" stroke="none" stroke-width="1.6"/>
+<rect x="1240" y="389" width="16" height="15" rx="3" fill="#93b3da" stroke="none" stroke-width="1.6"/>
+<rect x="1260" y="389" width="16" height="15" rx="3" fill="#13795E" stroke="none" stroke-width="1.6"/>
+<text x="1208" y="441" text-anchor="middle" fill="#132841" font-size="19" font-weight="700">Sequences</text>
+<text x="820" y="508" text-anchor="middle" fill="#43566E" font-size="19" font-weight="600">Sₜ  +  t_emb</text>
+<path d="M890 502H970V472" fill="none" stroke="#43566E" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#arr-s-en)"/>
+</g>
+<g id="adapter-detail">
+<rect x="26" y="542" width="634" height="207" rx="10" fill="#f8f5ff" stroke="none" stroke-width="1.6"/>
+<rect x="46" y="558" width="30" height="30" rx="6" fill="#132841" stroke="none" stroke-width="1.6"/>
+<text x="61" y="580" text-anchor="middle" fill="white" font-size="20" font-weight="700">b</text>
+<text x="89" y="581" text-anchor="start" fill="#132841" font-size="24" font-weight="700">Gated residual</text>
+<text x="636" y="580" text-anchor="end" fill="#6741AC" font-size="18" font-weight="600">ShellAdapter  ·  306K</text>
+<path d="M79 670V613H580V666" fill="none" stroke="#6741AC" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#arr-i-en)"/>
+<text x="79" y="692" text-anchor="middle" fill="#6741AC" font-size="22" font-weight="700">h</text>
+<path d="M94 684H128" fill="none" stroke="#6741AC" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#arr-i-en)"/>
+<rect x="130" y="650" width="184" height="67" rx="10" fill="white" stroke="#6741AC" stroke-width="1.6"/>
+<text x="222" y="680" text-anchor="middle" fill="#6741AC" font-size="18" font-weight="700">Cross-attention</text>
+<text x="222" y="704" text-anchor="middle" fill="#43566E" font-size="16" font-weight="500">4 heads</text>
+<path d="M314 684H348" fill="none" stroke="#6741AC" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#arr-i-en)"/>
+<rect x="350" y="650" width="181" height="67" rx="10" fill="white" stroke="#6741AC" stroke-width="1.6"/>
+<text x="440" y="679" text-anchor="middle" fill="#6741AC" font-size="19" font-weight="700">Channel gate</text>
+<text x="440" y="704" text-anchor="middle" fill="#43566E" font-size="16" font-weight="500">Shell only</text>
+<path d="M531 684H563" fill="none" stroke="#6741AC" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#arr-i-en)"/>
+<circle cx="580" cy="684" r="15" fill="#6741AC"/>
+<circle cx="580" cy="684" r="13" fill="white"/>
+<path d="M573 684h14M580 677v14" fill="none" stroke="#6741AC" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M595 684H636" fill="none" stroke="#6741AC" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#arr-i-en)"/>
+</g>
+<g id="training">
+<rect x="26" y="771" width="1267" height="184" rx="10" fill="#f4f7fb" stroke="none" stroke-width="1.6"/>
+<rect x="46" y="789" width="30" height="30" rx="6" fill="#132841" stroke="none" stroke-width="1.6"/>
+<text x="61" y="811" text-anchor="middle" fill="white" font-size="20" font-weight="700">d</text>
+<text x="89" y="812" text-anchor="start" fill="#132841" font-size="24" font-weight="700">Training stages</text>
+<text x="1268" y="811" text-anchor="end" fill="#43566E" font-size="18" font-weight="500">Offline parameter updates</text>
+<rect x="48" y="834" width="383" height="99" rx="10" fill="white" stroke="none" stroke-width="1.6"/>
+<rect x="48" y="845" width="5" height="77" rx="2" fill="#A54C0B" stroke="none" stroke-width="1.6"/>
+<text x="70" y="873" text-anchor="start" fill="#A54C0B" font-size="21" font-weight="700">01    General base</text>
+<text x="70" y="908" text-anchor="start" fill="#43566E" font-size="19" font-weight="500">Decoder + virtual Cβ</text>
+<path d="M433 883h28" fill="none" stroke="#43566E" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#arr-s-en)"/>
+<rect x="465" y="834" width="383" height="99" rx="10" fill="white" stroke="none" stroke-width="1.6"/>
+<rect x="465" y="845" width="5" height="77" rx="2" fill="#6741AC" stroke="none" stroke-width="1.6"/>
+<text x="487" y="873" text-anchor="start" fill="#6741AC" font-size="21" font-weight="700">02    Enzyme specialization</text>
+<text x="487" y="908" text-anchor="start" fill="#43566E" font-size="19" font-weight="500">Decoder + shell adapter</text>
+<path d="M850 883h28" fill="none" stroke="#43566E" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#arr-s-en)"/>
+<rect x="882" y="834" width="383" height="99" rx="10" fill="white" stroke="none" stroke-width="1.6"/>
+<rect x="882" y="845" width="5" height="77" rx="2" fill="#13795E" stroke="none" stroke-width="1.6"/>
+<text x="904" y="873" text-anchor="start" fill="#13795E" font-size="21" font-weight="700">03    M5 post-training</text>
+<text x="904" y="908" text-anchor="start" fill="#43566E" font-size="19" font-weight="500">Evolution + QM signals</text>
+</g>
+<g id="inference">
+<rect x="680" y="542" width="613" height="207" rx="10" fill="#edf8f6" stroke="none" stroke-width="1.6"/>
+<rect x="700" y="558" width="30" height="30" rx="6" fill="#132841" stroke="none" stroke-width="1.6"/>
+<text x="715" y="580" text-anchor="middle" fill="white" font-size="20" font-weight="700">c</text>
+<text x="743" y="581" text-anchor="start" fill="#132841" font-size="24" font-weight="700">Inference</text>
+<text x="1270" y="580" text-anchor="end" fill="#13795E" font-size="18" font-weight="600">Fixed weights</text>
+<rect x="704" y="611" width="159" height="62" rx="10" fill="white" stroke="#13795E" stroke-width="1.6"/>
+<text x="783" y="650" text-anchor="middle" fill="#13795E" font-size="20" font-weight="700">V3-M5</text>
+<path d="M863 642h42" fill="none" stroke="#13795E" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#arr-g-en)"/>
+<rect x="907" y="611" width="159" height="62" rx="10" fill="white" stroke="#13795E" stroke-width="1.6"/>
+<text x="986" y="650" text-anchor="middle" fill="#13795E" font-size="20" font-weight="700">Decode</text>
+<path d="M1066 642h42" fill="none" stroke="#13795E" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#arr-g-en)"/>
+<rect x="1110" y="611" width="159" height="62" rx="10" fill="white" stroke="#13795E" stroke-width="1.6"/>
+<text x="1189" y="650" text-anchor="middle" fill="#13795E" font-size="20" font-weight="700">Refine</text>
+<text x="986" y="718" text-anchor="end" fill="#43566E" font-size="18" font-weight="500">Decoding rounds</text>
+<text x="1016" y="718" text-anchor="start" fill="#13795E" font-size="20" font-weight="700">3+1   /   5+1   /   8+2</text>
+</g>
 </g></svg>

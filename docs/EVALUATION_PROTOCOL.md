@@ -1,100 +1,111 @@
-# LigandChorus 评审标准与双轨验证规范（Eval v3.0 · 收紧锁定版）
+# LigandChorus 评测标准与双裁判验证规范（Eval v4.0）
 
-**Archive / 历史归档** · [Docs / 文档目录](README.md)
+**Current / 当前规范** · [Docs / 文档目录](README.md) · [数据集划分](../reproduction/dataset_v4_1/README.md) · [模型版本对照](MODEL_VERSIONS.md)
 
-[← LigandChorus 首页](../README.md) · [文档与归档](../README.md#docs)
+[← LigandChorus 首页](../README.md) · [中文首页](../README_CN.md) · [V4.2 评测入口](../reproduction/v4_2_eval/README.md)
 
-[现行面板](../reproduction/dataset_v4_1/README.md#panels) · [历史基准](../reproduction/enzbench_dev/README.md#dev-comparison)
-
-> **V4.1 评测更新**　Dev-141（EnzBench-Dev）已退出常规评测。其 81 条酶样本纳入 General-93，非酶回归单独报告。旧面板、脚本、历史分数和隔离记录保留供复核。
-
-## V4.1 报告覆盖范围
-
-| 任务 | 报告核验清单 | 分组 | V4.1-M5 归档核对 |
-|---|---|---|---|
-| Road A | [General-93 来源池](../reproduction/dataset_v4_1/test/general93.tsv) | Dev-81、Rare-12 | 历史三份三维报告各覆盖旧 WT 子集的 62/62；新版 WT 子集为 **RoadA-WT74**（62+12），见[Rare-12 WT 复折报告](../reproduction/road_a_rare12_20261218/README.md) |
-| Road B-1 | [Clean-64](../reproduction/dataset_v4_1/test/clean64.tsv) | CatInpaint 40、Dev 24 | 12 月 18 日四份补测报告各覆盖 64/64，分组相符 |
-
-General-93 与 Clean-64 共用 24 个 PDB，两个完整面板合计 133 个不同 PDB。该交集只适用于完整面板。Dev-141 退出常规评测，非酶回归单列，Blind-65 继续封存。旧的 62 例和 70 例结果保留原标签。
-
-### Road A 三维报告的分母
-
-2026-12-18 已用同一 Protenix-Mini-ISM v0.5.0 默认参数、相同零 MSA True-Holo 流程与 `scTM ≥ 0.80` 标准补测 Rare-12：**12/12 通过**（scTM 0.8224–0.9885，均值 0.9443、中位 0.9585）。新版三维子集命名为 **RoadA-WT74**，由历史 Dev-81 的 62 条 + Rare-12 的 12 条组成，共 **74 条**；其余 19 条 Dev-81 仍留在 General-93 来源池但不在 WT 三维子集。完整结果与限制见 [Rare-12 WT 复折报告](../reproduction/road_a_rare12_20261218/README.md)及 [WT74 清单](../reproduction/road_a_rare12_20261218/results/road_a_wt74.tsv)。
-
-[报告核验工具](../reproduction/dataset_v4_1/README.md#报告覆盖核验)只检查已归档结果的样本覆盖。生成和评分脚本仍沿用各自的历史输入，核验不改变它们的运行配置。
-
-> **历史计时口径**　下文同精度要求是评测规范。2026-12-07 的[历史主表](../RESULTS.md)使用同一张 RTX 5090，AR 为 FP32，V3-M5 为 BF16。3.84× 是当时配置下的耗时比，不能作为同精度架构加速比引用。
-
-评测表按[模型版本对照](MODEL_VERSIONS.md)标注权重。原 `v4_base_55k__mode_a__locked` 显示为 **V4.1 Base · A · locked**。模型、解码模式、锁定条件和评测版本分别记录。
-
-本文件定义 **LigandChorus v3.0.0** 及后续迭代的双轨验证规范：**Road A（真实酶/蛋白数据集基准）**的正式评审标准、3D 折叠裁判去留规则与酶催化物理映射，以及 **Road B（催化位点锁定重设计 / Catalytic-Site Scaffolding & RFD3 土壤氨基酸脱氨酶闭环，详案见 [ROAD_B_CATALYTIC_INPAINTING_PLAN.md](ROAD_B_CATALYTIC_INPAINTING_PLAN.md)）** 的兼容协议。历史阶段数据（`val128` 109 例 `ESMFold`、`val_v3` 14 酶无 MSA `Boltz-2` 与旧 25 酶 5 裁判、`test140`）统一归档于 [reproduction/LEGACY_BENCHMARK_ARCHIVE.md](../reproduction/LEGACY_BENCHMARK_ARCHIVE.md)。
+本文件为 **LigandChorus 唯一现行权威评测标准（Eval v4.0，2026-12-21 锁定）**。现行口径统一基于冻结的 **V4.1 Dataset** 面板，并将 3D 全息（True-Holo）复折从单裁判升级为 **`Protenix-Mini-ISM v0.5.0` + `SimpleFold2-850M` 异构双裁判**。所有历史阶段分数（`Dev-141`、`val128`、`val_v3`、`test140`、`ESMFold` Apo）仅作归档溯源，不得与 Eval v4.0 混表比较。
 
 ---
 
-## 一、核心原则与硬性门禁（Gate-0 & Fairness Gate）
+## 一、硬性门禁（Gate-0 & 公平性）
 
-任何模型权重与解码预设进入正式对比表前，必须满足以下一票否决项：
+任何权重或解码预设进入正式对比表前，必须满足以下硬约束：
 
 1. **编码器比特级冻结**：`verify_encoder_frozen(model, reference)` 返回 `True`（`model.ligandmpnn` 全张量 `torch.equal` 官方 `ctx=25` LigandMPNN 编码器）。
-2. **零泄露与时间边界**：全部训练/后训练池强制 `max_release_date <= 2025-07-31`，并与验证/测试集经双向 MMseqs2（`30% / 80%`）零簇重叠。
-3. **盲测集严格密封**：`EnzBench-Blind`（65 个 `≥2025-08` 独立酶家族）在全部迭代、调温、选权与后训练中禁止读取，仅在全方案定稿后一次性启封。
-4. **多样性公平对齐**：新权重须先在独立验证集 `val128` 上锁定 `(T_in, T_out)`，使口袋与全链两两多样性与官方 LigandMPNN (`T=0.10`) 对齐（偏差 `≤ 1.0 pp` 或双超 AR）；所有主表须同步列示口袋/全链多样性，并在同一精度配置（默认 BF16）下同时汇报精度与同卡耗时。
+2. **零泄漏与时间边界**：全部训练与后训练样本来自 `V4.1` 训练索引（`max_release_date <= 2025-07-31`），与验证/公开测试面板零 key/C95 重叠、与 `novel_family` 零 C30 重叠、与公开测试面板零 PDB 重叠。
+3. **盲测集严格密封**：**`Blind-65`**（59 个 `>= 2025-08` 时间盲测家族 + 6 个新增模态家族）在全部开发、调温、选权与后训练中禁止读取，仅在全方案定稿后一次性启封。
+4. **同口径温度校准与外部对照标注**：内部模型须先在 **`V4.1-val.1`（343 条）** 上以 `3+1` BF16、10 条/结构校准 `(T_in, T_out)`（目标口袋多样性 `15.10%`、全链多样性 `20.00%`）。外部对照（Official LigandMPNN / ProteinMPNN / LASErMPNN / ADFLIP）保持原生参数且仅报 Unlocked，不与内部 Locked 混比，也不作调温后因果比较。
+5. **同精度计时**：速度对比必须在同一张 GPU、同一精度（默认 BF16）下测量。历史上 FP32 与 BF16 跨精度比值不得作为同精度架构加速比引用。
 
 ---
 
-## 二、3D 全息折叠裁判收紧规则（Eval v3.0 最终锁定）
+## 二、现行冻结测试面板（V4.1 Dataset）
 
-在 `EnzBench-Dev` 全量 81 个真实天然晶体酶（WT，零 MSA True-Holo）上的横向实测已明确区分两类架构：无 pLM 的纯 Pairformer（`Boltz-2` `12/81 = 14.8%`、`Chai-1 no-ESM` `0/20`、`Protenix-Base v1.0.0` `0/20`）在单序列零 MSA 下普遍折叠坍塌；内置结构微调 pLM 的 `Protenix-Mini-ISM v0.5.0` 覆盖率达 **`62/81`（76.5%）**、单结构仅 **`3.3–6.4 s`**，并通过口袋破坏负对照（`WT 9/10` → `PocketBroken 1/10` → `GlobalMut50 0/10`）与 112 条同序列抗 Goodhart 交叉核验。
+完整清单与核验指纹见 [reproduction/dataset_v4_1/README.md](../reproduction/dataset_v4_1/README.md#panels)。
 
-据此将四个候选折叠器收紧为两档：**唯一主裁判** vs **终审防身位**（其余直接淘汰/划掉）：
+| 面板 | 规模 | 组成与评测用途 | 分母与注意事项 |
+|---|---:|---|---|
+| **`V4.1-val.1`** | 343 | 新增 Tier-1（族内 186 + 新家族 157） | 仅用于温度校准、后训练验证与选权 |
+| **`General-93`** | 93 | Road A 来源池（`Dev-81` + `Rare-12`） | 序列恢复率与多样性主面板（10 条/结构） |
+| **`RoadA-WT74`** | 74 | `Protenix-Mini-ISM` WT 可折子集（`Dev-81` 中 62 + `Rare-12` 中 12） | 每酶 `K=2` 生成；须保留原始分母并说明是 WT 可折子集，非全部 93 条 |
+| **`WT_SF2` / `WT_both`** | 待全量审计 | `SimpleFold2-850M` WT 可折集合（`WT_SF2`）与交集（`WT_both = WT74 ∩ WT_SF2`） | 双裁判配对对比同时汇报 `common_all` 与 `wt_both`（注明 `n_both / n_all`） |
+| **`Clean-64`** | 64 | Eval v3.2 独立族（`CatInpaint 40` + `Dev 24`） | Locked/Unlocked 双跑；`Equal5` 为主，与 `General-93` 共享 **24 个 PDB**；标注 1 例错配 `dev_4m7t`（另报对齐 63 族） |
+| **`Non-enzyme-60 V4.1`** | 60 | 非酶回归（24 个目标链序列簇） | **主口径为 24 簇宏平均**，同时留存 60 条原样本均值 |
+| **`Blind-65`** | 65 | 59 个时间盲测家族 + 6 个新增模态家族 | **永久封存**，未到终审严禁读取 |
 
-| 折叠器 | 正式定位 | 去留规则与适用条件 |
-| :--- | :--- | :--- |
-| **`Protenix-Mini-ISM v0.5.0 (-e 5)`** | **唯一主力 3D 裁判（Tier-A / Tier-B / Tier-C）** | **日常迭代、超参选择与全部大版本晋级的唯一 3D Holo 裁判**。固定在 `EnzBench-Dev` 62 个 WT 可折酶上按 `K=2`、5 步 ODE × 5 轨迹盲选 Top-1 `ranking_score` 评测，核心看 `scTM`、`scRMSD`、`pkt_global`、`ligC ≤ 3.0 Å`、**`pass_phys_strict`（`scTM≥0.80 & pktG≤2.0 Å & ligC≤3.0 Å`）** 与 `ipTM / HoloPass`。 |
-| **`Boltz-2`（0% ESM，禁用亲和力头）** | **终审 0%-ESM 防身位（仅特定终审调用）** | **天然酶主榜彻底淘汰，日常迭代不跑**。仅在 **RFD3 *de novo* 终审**（规整 *de novo* 骨架上无 MSA 折叠率回升，提供 100% 零 ESM 血统终审背书）或**含 `VespaG` 训练的最终定版大版本**需要“0% ESM 血统仍成立”的终审背书时调用一次。 |
-| **`Chai-1 (+ESM-2 3B)`** | **已从常规标准划掉（仅审稿人备用）** | 速度慢 6 倍（`19.8 s/酶`）、金属单原子 `ipTM` 失真、且用未微调原版 `ESM-2 3B`。日常与常规终审均不跑；仅在论文终稿若审稿人明确索要“第二套非蒸馏全尺寸 100 步扩散模型互证”时启用（若终稿已具备 `Protenix-Mini-ISM` 天然酶 + `Boltz-2` RFD3 *de novo* 双架构，则无需调用）。 |
-| **`ESMFold`（Apo-only）** | **彻底退役** | 无配体 Apo + 2022 旧架构 + 原版 `ESM-2 3B`，不再进入任何新轮次评审。 |
-
----
-
-## 三、分级门禁规范（Tier-A / Tier-B / Tier-C）
-
-全部四轴主榜已 100% 统一收拢至独立测试集 **`EnzBench-Dev`**（`81` 独立酶家族 + `60` 非酶 = `141` 例）：
-
-| 评审级别 | 适用时机 | 单卡 RTX 5090 耗时 | 必测项目与脚本 |
-| :--- | :--- | :---: | :--- |
-| **Tier-A：日常开发快筛** | 每次修改架构、损失、数据配比或后训练超参 | **~5–8 分钟** | 1. **Gate-0**：`verify_encoder_frozen` + `pytest -v`（22/22）<br>2. **Fairness**：`val128` 温度锁定 `(T_in, T_out)`<br>3. **Axis 1 & 催化位点 & 吞吐**：`val_v3`（294 酶含 `oracle_loo`）+ `scripts/eval_enzbench_dev_3d.py --stage seq`（141 例恢复率/多样性/BF16 耗时、`post-LMPNN 12`、`NonEnz-60` 7 族宏均值、最内层催化壳 `inner_45`、金属配位 `metal_hcde`） |
-| **Tier-B：大版本晋级全检** | 通过 Tier-A，拟替代当前 SOTA | **~15–25 分钟** | 全部 Tier-A +<br>4. **唯一主 3D Holo 裁判**：`scripts/eval_enzbench_dev_3d.py --stage protenix,summary`（`EnzBench-Dev` 62 酶 `Protenix-Mini-ISM -e 5` + 10,000 次 Paired Bootstrap 95% CI）<br>5. **Axis 2（跨目标泛化与量子物理）**：`scripts/eval_enzbench_dev_5judge.py`（`EnzBench-Dev` 五模态分层 25 酶：`VespaG v2` / `ProSST-2048 3D` / `ESM3-open 3D` / `ThermoMPNN-2025` / `OrbMol+ALPB`） |
-| **Tier-C：论文/结题一次性终审** | 全方案定稿、所有代码与超参冻结后 | 一次性执行 | 1. 启封 **`EnzBench-Blind`（65 个 `≥2025-08` 零记忆家族）**：跑齐决赛预设 + `Official LigandMPNN` + `LASErMPNN` + `ADFLIP` 的全套序列、催化位点、5 裁判与 **`Protenix-Mini-ISM (-e 5)`**；<br>2. **0%-ESM 防身位**：在 **Road B RFD3 *de novo* 闭环** 或 **含 `VespaG` 最终定版模型** 上调用一次 **`Boltz-2`**（可选配 `g-xTB v2.0.1` 量子抽检）。 |
+**已退役旧面板 / 旧工具**：`Dev-141`（整体退役）、`val128`、`val_v3`、`test140`、Apo-only `ESMFold`。历史数据留存于 [reproduction/LEGACY_BENCHMARK_ARCHIVE.md](../reproduction/LEGACY_BENCHMARK_ARCHIVE.md) 与 [reproduction/enzbench_dev/README.md](../reproduction/enzbench_dev/README.md)。
 
 ---
 
-## 四、Eval v3.0 如何评判“酶”能力（5 道物理关卡映射）
+## 三、3D 全息复折双裁判规范（Eval v4.0 核心）
 
-| 酶催化物理关卡 | Eval v3.0 对应指标 | 实测覆盖边界 |
-| :--- | :--- | :--- |
-| **1. 正确折叠与热稳定性**（$\Delta G_{\text{fold}} \ll 0$） | `Protenix-Mini-ISM` 全链 `scTM / scRMSD / pLDDT`、`ThermoMPNN-2025`、`NonEnz-60` | 已通过 `GlobalMut50` 负对照验证，可靠筛除不可折叠序列 |
-| **2. 口袋预组织与底物结合**（$K_M$ / $\Delta G_{\text{bind}}$） | `pkt_global`、`pkt_local`、`ligC ≤ 3.0 Å`、`ipTM`、`pass_phys_strict`、`OrbMol + GFN2-ALPB` 五模态水相结合能 | 已通过 `PocketBroken` 负对照验证；Eval v3.1 将补充重原子 `ligand_RMSD` 与 `clash_score` |
-| **3. 催化核心身份与配位**（决定 $k_{\text{cat}}$ 归零风险） | 金属配位 `H/C/D/E`（`≤ 5.0 Å`）精准/化学保持率、最内层催化壳 `≤ 4.5 Å`（`inner_45`）、五大催化模态分拆 | 金属酶实现零 DL 偏差直测；非金属催化三联体待补 M-CSA 湿实验位点注释 |
-| **4. 进化适应度与隐式催化微环境** | `VespaG v2` + `ProSST-2048 3D` + `ESM3-open 3D`、零记忆 `post-LMPNN 12` 酶恢复率 | 天然家族上的强代理，并受“多样性 ≥ AR”锁约束 |
-| **5. 过渡态稳定与催化周转**（$\Delta G^\ddagger = G_{\text{TS}} - G_{\text{ES}}$） | 当前天然晶体主榜仅测基态配体结合 | 通过下方 **Road B（催化位点锁定重设计 + RFD3 脱氨酶 + GROMACS MD `NAC%` + `OrbMol/g-xTB` 反应势垒）** 补齐催化原子亚埃预组织、动态近攻击构象与反应能垒检验 |
+单序列逆折叠评估强制**零 MSA、零模板、True-Holo（蛋白 + 真实配体/金属/短肽）**。为消除与 `M5.1` 强化学习裁判（`VespaG v2` 冻结 `ESM-2 3B`、`ESM3-sm-open-v1 1.4B`）的同源表示耦合，Eval v4.0 启用**结构架构与语言模型双异构**的双裁判组合：
+
+### 3.1 裁判席位与去留（2026-12-20 20 酶五模态零 MSA 海选锁定）
+
+| 折叠器 | Eval v4.0 定位 | 核心架构与 pLM | 与 M5.1 RL 裁判重叠 | 20 酶 WT 零 MSA 实测（`n=20`，无缺配体） | 标准推理配置 |
+|---|---|---|---|---|---|
+| **`Protenix-Mini-ISM v0.5.0`** | **第一主裁判（高速常规）** | Pairformer + 5 步 ODE 全原子扩散；`ISM 3B` | 低–中（同起源于 ESM-2 3B，经结构微调） | `s=1`: `scTM=0.9143`, `med=0.9773`, `Phys=9/20`, `6.26s`<br>`s=5`: `scTM=0.9217`, `med=0.9723`, `Phys=8/20`, `6.45s` | `-s 101 -e 5 -d bf16 --use_msa false --use_template false --trimul_kernel torch --triatt_kernel torch --use_default_params true` |
+| **`SimpleFold2-850M`** | **第二主裁判（异构交叉核验）** | 纯 Flow-Matching Transformer（无 Pairformer / 三角注意力）；`ESMC-6B + E1-600M` | **低（无 ESM-2 3B、无 ESM3）** | **`med=0.9852`**, **`pktG<=2Å=16/20`**, **`Phys=10/20`**, `multi_ligand` 唯一通过 **`2/4`**, `25.66s`, `28.10 GiB` | `--msa-mode single --offload-plm --num-samples 1 --seeds 42`（`HF_HUB_OFFLINE=1`） |
+| `ESMFold2-Experimental-Fast-Cutoff2025` | 可选高速备选 | 24L Experimental Trunk + 扩散；`ESMC-6B` | 低（无 ESM-2 3B、无 ESM3） | `scTM=0.8899`, `med=0.9714`, `Phys=6/20`, `9.73s`, `16.45 GiB` | 仅低显存快速筛查或辅助复核 `ipTM` 时启用 |
+| `Boltz-2`（0% pLM） | 终审 0%-ESM 防身位 | Pairformer + 扩散；无 pLM | **0%** | WT20: `TM>=0.80=5/20`, `Phys=1/20`（Dev-81: `12/81`） | 日常不跑；仅用于 RFD3 *de novo* 终审或定版 0%-ESM 锚点 |
+| `Chai-1 (+ESM-2 3B)` | 常规划掉（仅审稿人备用） | Pairformer + 100 步扩散；冻结 `ESM-2 3B` | **高（共享冻结 ESM-2 3B）** | `scTM=0.9189`, `Phys=8/20`, `21.58s`（金属 `ipTM` 严重偏低） | 日常与常规终审均不跑 |
+| `OpenFold3 / OpenBind-0` | 已淘汰 | Pairformer + 扩散；0% pLM | 0% | `scTM=0.2933`, `0/20`, `12.56s` | 零 MSA 下折叠坍塌 |
+| `Protenix-Base v1.0.0 / 20250630` | 已淘汰 | Pairformer + 扩散；0% pLM | 0% | `v1`: `0.2956` (`0/20`); `20250630`: `0.2660` (`0/20`) | 零 MSA 下折叠坍塌（`protenix-v2.pt` 闭源 403） |
+| `Chai-1 (zero-ESM)` / Apo `ESMFold` | 已淘汰 / 退役 | 无 pLM / 无配体 Apo | — | `Chai-1 no-ESM`: `0/20` | 不可用 |
+
+> *注：`SimpleFold2-850M` 与 `Protenix-Mini-ISM (s=1)` 在 WT20 的 `scTM >= 0.80` 上 `17/17` 完全一致，在 `PhysHoloPass` 上并集达 **`11/20`**（`SimpleFold2` 独有解决 `multi_ligand` 的 `3wwc`、`4m7t`）。*
+
+### 3.2 统一几何口径与防偏差判定规则
+
+1. **主物理门控（`PhysHoloPass`）**：
+   - `pass_tm08`: `scTM >= 0.80`
+   - `pass_pktg2`: `pass_tm08` 且 `pkt_global_RMSD <= 2.0 Å`
+   - `pass_lig3`: `pass_tm08` 且 `lig_centroid_err <= 3.0 Å`（缺配体原子时强制判负，`n_missing_ligand_atoms` 单独汇报）
+   - **`pass_phys_strict`（即 `PhysHoloPass`）**：同时满足 `pass_pktg2` 与 `pass_lig3`。
+2. **禁止跨裁判混合置信度**：`ipTM`、`pLDDT`、`ranking_score` 仅用于各自模型内部解释或 `Protenix` 同候选轨迹选择，严禁将不同预测器的置信度合成为一个总分。`SimpleFold2-850M` 默认不启用置信度头，以纯物理几何指标对齐。
+3. **同序列配对与统计检验**：双裁判必须评测**完全相同的生成序列文件**（`sequences_general93/<model>.json`，每酶 `K=2`）。对版本差值 `B - A` 分别在两个裁判下独立执行 **`20,000` 次配对 Bootstrap（种子 `20261219`）** 汇报均值差值、95% CI 与胜/平/负。
+4. **双裁判结论四档判定**（以 `pass_phys_strict`、`pkt_global`、`scTM` 为核心）：
+   - `consistent_improve`：两裁判 95% CI 均不跨零且同向更优 → 结论稳健；
+   - `consistent_regress`：两裁判 95% CI 均不跨零且同向退化 → 明确回退；
+   - `referee_disagreement`：任一裁判显著而另一裁判反向 → 标记评价器依赖性，不得单边宣称胜出；
+   - `single_referee_only` / `neutral`：仅单裁判显著或均跨零 → 如实限定结论适用范围。
+5. **覆盖与失败分列**：运行失败、长度不匹配、缺配体原子与几何未通过必须分开计数，禁止静默丢弃失败样本。
 
 ---
 
-## 五、双轨扩展规划：Road B（催化位点锁定重设计 & RFD3 脱氨酶闭环）
+## 四、三级评审流程（Tier-A / Tier-B / Tier-C）
 
-与 **Road A（真实天然酶与蛋白基准）** 平行，**Road B** 聚焦 **Catalytic-Site Scaffolding / Inpainting（催化位点锁定重设计）**，直接检验离散掩码扩散相对自回归（AR）的架构优势并接入 **RFdiffusion3（RFD3）**，完整方案见 [ROAD_B_CATALYTIC_INPAINTING_PLAN.md](ROAD_B_CATALYTIC_INPAINTING_PLAN.md)：
+| 级别 | 适用时机 | 必测项目 |
+|---|---|---|
+| **Tier-A：日常快筛** | 修改架构、损失、数据配比或后训练超参 | Gate-0 冻结校验 + `pytest -q` → `V4.1-val.1`（343）温度校准与护栏 → `General-93` + `Non-enzyme-60 V4.1`（24 簇宏平均）序列指标与 BF16 耗时 |
+| **Tier-B：大版本晋级（双裁判）** | 通过 Tier-A，拟晋级或宣称超越基底/前代 | 全部 Tier-A + **`RoadA-WT74`（`Protenix-Mini-ISM -e 5`）** + **`SimpleFold2-850M` 异构双裁判配对复核**（同时报 `common_all` 与 `wt_both`）+ **`Clean-64` Eval v3.2**（Locked/Unlocked `Equal5` + 对齐 63 族 + `clash_free`） |
+| **Tier-C：论文/结题终审** | 全部代码、权重与超参永久冻结后 | 一次性启封 **`Blind-65`**，并排跑齐决赛模型与外部基线（`Official LigandMPNN` / `ProteinMPNN` / `LASErMPNN` / `ADFLIP`）的全套序列、催化位点与双裁判 True-Holo；在 RFD3 *de novo* 闭环或定版模型上补充一次 **`Boltz-2`（0% pLM）** 终审锚点 |
 
-- **Road B-1（真实酶催化位点锁定对照）**：在 `EnzBench-Dev` 上仅固定催化核心（金属 `H/C/D/E` 与 M-CSA 催化核，占全链 `1–3%`），平行重设计二壳层、口袋与骨架，对比 `V3-M5` vs `Official AR` vs `ProteinMPNN` vs 外部基线的锚点净增益 $\Delta_{\text{inpaint}}$、二壳层恢复与 `motif_allatom_RMSD`；
-- **Road B-2（RFD3 土壤氨基酸脱氨酶端到端闭环）**：以 RFD3 统一生成/重塑脱氨酶骨架，多模型固定催化核心平行设计，执行 **L1（`Protenix-Mini-ISM` + `0%-ESM Boltz-2`）→ L2（GROMACS 显式水 MD：底物滞留 + `NAC%` / $\Delta G_{\text{NAC}}^\circ$）→ L3（NAC 簇 `OrbMol / g-xTB` 反应能垒 $\Delta E^\ddagger$）** 三级纯计算物理评测，排除不可外推的监督式 $k_{\text{cat}}$ 回归模型；
-- **与 Road A 的兼容规则**：100% 复用 `Protenix-Mini-ISM`、`0%-ESM Boltz-2`、`OrbMol + GFN2-ALPB`、`ProSST/ESM3`、多样性、RTX 5090 吞吐与 Paired Bootstrap；在 RFD3 *de novo* 子轨停用依赖天然全链序列 $S_{\text{nat}}$ 的全链恢复率、`VespaG v2` 与相对 WT 的 `ThermoMPNN sum(-ddG)`。
+**Road B 兼容规则**：催化位点锁定重设计（`Clean-64` 与 [ROAD_B_CATALYTIC_INPAINTING_PLAN.md](ROAD_B_CATALYTIC_INPAINTING_PLAN.md)）复用同一 `Protenix-Mini-ISM`、`SimpleFold2-850M` 与 `0%-ESM Boltz-2` 几何口径；RFD3 *de novo* 子轨停用依赖天然全链序列的恢复率指标，改由 MD（`NAC%`）与量子势垒（`OrbMol / g-xTB`）评估催化周转。
 
 ---
 
-## 六、Eval v3.1 工程清单完成状态（2026-12-08 更新）
+## 五、标准脚本入口与核验清单
 
-1. [x] 在 `scripts/eval_road_a_v31_audit.py` 中补齐口袋对齐重原子 **`ligand_RMSD`** 与蛋白–配体 **`clash_score`**（`< 2.0 Å`）及四重严格全息通过率。
-2. [x] 修正 `multi_ligand` 原生配体共价连通分量分实体解析与 `short_peptide` 整链实体聚合，汇报每实体均值/最大偏移与全实体同时 `≤ 3.0 Å` 通过率。
-3. [x] 为 Stage A 序列与催化指标（`enz81`、`post12`、`nonenz60`、`inner_45`、`metal_hcde`、`mcsa`）补齐 10,000 次 Paired Bootstrap 95% CI。
-4. [x] 补齐 **EMBL-EBI M-CSA + UniProt `ACT_SITE` 非金属催化关键残基**保留率（`23` 酶 / `21` 非金属酶）；**`g-xTB v2.0.1 (CPCM-X)`** 独立量子抽检保留为 Tier-C 终审选配项。
-5. [x] 补齐外部基线（`ProteinMPNN` / `LASErMPNN` / `ADFLIP`）在 `EnzBench-Dev` 的同口径打榜，并重构 `eval_enzbench_dev_3d.py` 直接读取 `BUILTIN_PRESETS` / `configs/decoding_presets.json`。
+| 步骤 | 脚本 | 说明 |
+|---|---|---|
+| 1. 温度校准 | [`reproduction/v4_2_eval/calibrate_base_models.py`](../reproduction/v4_2_eval/calibrate_base_models.py) | `V4.1-val.1`（343）3+1 BF16 校准并写 `presets.json` |
+| 2. 序列面板 | [`reproduction/v4_2_eval/eval_base_sequences.py`](../reproduction/v4_2_eval/eval_base_sequences.py) | `General-93` 与 `Non-enzyme-60 V4.1` |
+| 3. 裁判 1（Protenix） | [`reproduction/v4_2_eval/eval_base_road_a.py`](../reproduction/v4_2_eval/eval_base_road_a.py) | `RoadA-WT74`（`-e 5`, `seed 101`, zero-MSA） |
+| 4. 裁判 2（SimpleFold2） | [`reproduction/v4_2_eval/eval_road_a_simplefold2.py`](../reproduction/v4_2_eval/eval_road_a_simplefold2.py) | 支持 `--mode wt`（审计 WT 覆盖）、`--mode eval`（K=2 复折）、`--mode compare`（双裁判 20k Bootstrap 配对判定） |
+| 5. 催化重设计 | [`reproduction/v4_2_eval/eval_base_clean64.py`](../reproduction/v4_2_eval/eval_base_clean64.py) | `Clean-64` Eval v3.2（Locked / Unlocked） |
+| 6. 总表汇总 | [`reproduction/v4_2_eval/summarize_base_eval.py`](../reproduction/v4_2_eval/summarize_base_eval.py) | 自动汇总全部面板并在存在 `road_a_simplefold2` 时附加双裁判列 |
+| 7. 覆盖与仓库核验 | [`reproduction/dataset_v4_1/audit_road_reports.py`](../reproduction/dataset_v4_1/audit_road_reports.py) · [`reproduction/dataset_v4_1/verify.py`](../reproduction/dataset_v4_1/verify.py) | 核对报告分母覆盖、划分指纹、隔离与链接完整性 |
+
+---
+
+## 六、评测体系版本沿革
+
+| 版本 | 日期 | 主要面板 | 3D 折叠裁判 | 与现行口径差异 |
+|---|---|---|---|---|
+| **v1–v2** | 2026-11 ~ 12-04 | `val128` / `val_v3` / `test140` | Apo `ESMFold` / 零 MSA `Boltz-2` | 无配体或低覆盖，已退役 |
+| **v3.0–v3.1** | 2026-12-07 ~ 12-08 | `Dev-141`（`EnzBench-Dev` 81+60） | 单裁判 `Protenix-Mini-ISM`（62 WT 可折） | 新增重原子 `ligRMSD` / `clash_score` / M-CSA |
+| **v3.2** | 2026-12-18 | `General-93` / `RoadA-WT74` / `Clean-64` / `Non-enzyme-60 V4.1` | 单裁判 `Protenix-Mini-ISM` | `Dev-141` 退役，引入 `Rare-12` 与 24 簇非酶宏平均 |
+| **v4.0（现行）** | **2026-12-21** | 同 v3.2（新增 `WT_SF2` 与 `WT_both` 交集口径） | **双异构裁判：`Protenix-Mini-ISM` + `SimpleFold2-850M`** | 消除单一 ESM-2 衍生裁判盲区，统一四档双裁判判定规则与脚本入口 |

@@ -22,7 +22,7 @@ def group(name):
         return "records"
     if name in {"reproduction/README.md", "reproduction/dataset_v4_1/README.md"}:
         return "current"
-    if name.startswith("reproduction/") or name in {"docs/plan1.md", "docs/plan2.md", "docs/EVALUATION_PROTOCOL.md"}:
+    if name.startswith("reproduction/") or name in {"docs/plan1.md", "docs/plan2.md"}:
         return "archive"
     return "current"
 

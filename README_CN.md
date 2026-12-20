@@ -66,7 +66,7 @@ V3-M5 冻结 LigandMPNN 编码器，结合并行解码器和局部壳层适配�
 
 [放大结果图](assets/enzbench-dev-v3-m5-zh.svg) · [英文结果图](assets/enzbench-dev-v3-m5-en.svg) · [同批次比较](RESULTS.md)
 
-[十模型主表](reproduction/enzbench_dev/README.md#dev-comparison) · [M5 后训练报告](reproduction/2026-12-06/README.md) · [历史评测协议](docs/EVALUATION_PROTOCOL.md)
+[十模型主表](reproduction/enzbench_dev/README.md#dev-comparison) · [M5 后训练报告](reproduction/2026-12-06/README.md) · [评测标准与双裁判规范（Eval v4.0）](docs/EVALUATION_PROTOCOL.md)
 
 <a id="docs"></a>
 

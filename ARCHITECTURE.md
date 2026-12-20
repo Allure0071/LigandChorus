@@ -44,7 +44,7 @@ LigandChorus/
 │   ├── eval_road_a_v31_audit.py # Road A Eval v3.1 heavy-atom ligRMSD, clash, multi-ligand & M-CSA audit
 │   └── eval_road_b1_inpainting.py # Road B-1 catalytic-site inpainting benchmark (7 models, Protenix 3D & delta_inpaint)
 ├── docs/                       # Evaluation protocol (Road A) and Road B inpainting/RFD3 plan
-│   ├── EVALUATION_PROTOCOL.md  # Road A Eval v3.0 tightened Tier-A/B/C rules & dual-road bridge
+│   ├── EVALUATION_PROTOCOL.md  # Eval v4.0 authoritative dual-referee rules (Protenix-Mini-ISM + SimpleFold2-850M)
 │   └── ROAD_B_CATALYTIC_INPAINTING_PLAN.md # Road B catalytic-site inpainting & RFD3 deaminase MD/QM plan
 ├── tests/                      # Deterministic offline pytest suite (CPU & optional CUDA)
 └── reproduction/               # Immutable historical paper & experiment archive

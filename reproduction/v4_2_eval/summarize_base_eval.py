@@ -102,6 +102,12 @@ def main() -> None:
                         gm[mk] = round(statistics.mean(vals), 4) if vals else None
                     by_src[grp] = gm
             row["road_a_wt74"]["by_source_subset"] = by_src
+        sp = root / "road_a_simplefold2" / key / "road_a_simplefold2_summary.json"
+        if sp.is_file():
+            sr = load(sp)
+            row["road_a_simplefold2"] = {
+                k: sr[k] for k in sr if k.startswith("mean_") or k.endswith("_pct") or k in ("n", "n_missing_ligand_atoms", "panel", "protocol", "referee")
+            }
         for mode in ("locked", "unlocked"):
             cp = root / "clean64" / "scored_64" / f"{key}__{mode}.json"
             if external:
@@ -112,16 +118,21 @@ def main() -> None:
         out["models"][key] = row
     (root / "eval_summary.json").write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
-    headers = ["model", "T_in/out", "Val pkt/chn", "G93 pkt/chn/div", "NonEnz60 famPkt/allPkt", "WT74 scTM/scRMSD/ligC", "WT74 physStrict", "Clean64 eq5 L/U"]
+    has_sf2 = any("road_a_simplefold2" in r for r in out["models"].values())
+    headers = ["model", "T_in/out", "Val pkt/chn", "G93 pkt/chn/div", "NonEnz60 famPkt/allPkt", "WT74 scTM/scRMSD/ligC", "WT74 physStrict"]
+    if has_sf2:
+        headers.append("SF2 scTM/physStrict")
+    headers.append("Clean64 eq5 L/U")
     lines = ["| " + " | ".join(headers) + " |", "|" + "|".join(["---"] * len(headers)) + "|"]
     for key, r in out["models"].items():
         cal = r.get("calibration", {})
         g = r.get("general93", {})
         ne = r.get("nonenzyme60_v41", {})
         ra = r.get("road_a_wt74", {})
+        sf2 = r.get("road_a_simplefold2", {})
         cl = r.get("clean64_locked", {})
         cu = r.get("clean64_unlocked", {})
-        lines.append("| " + " | ".join([
+        cells = [
             r["display_name"],
             f"{cal.get('inside','—')}/{cal.get('outside','—')}" if cal else "—",
             f"{cal.get('pkt_rec','—')}/{cal.get('chn_rec','—')}" if cal else "—",
@@ -129,8 +140,11 @@ def main() -> None:
             f"{ne.get('family_macro_pocket_recovery_mean_pct','—')}/{ne.get('pocket_recovery_mean_pct','—')}" if ne else "—",
             f"{ra.get('mean_scTM','—')}/{ra.get('mean_scRMSD','—')}/{ra.get('mean_ligC','—')}" if ra else "—",
             fmt(ra.get("pass_phys_strict_pct"), "%") if ra else "—",
-            f"{fmt(cl.get('equal5_pct'),'%')}/{fmt(cu.get('equal5_pct'),'%')}",
-        ]) + " |")
+        ]
+        if has_sf2:
+            cells.append(f"{sf2.get('mean_scTM','—')}/{fmt(sf2.get('pass_phys_strict_pct'),'%')}" if sf2 else "—")
+        cells.append(f"{fmt(cl.get('equal5_pct'),'%')}/{fmt(cu.get('equal5_pct'),'%')}")
+        lines.append("| " + " | ".join(cells) + " |")
     (root / "eval_summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
 

@@ -15,6 +15,7 @@ Blind-65 · Sealed / 封存
 - [LigandChorus · 中文](../README_CN.md)
 - [Roadmap · 项目路线图](../ROADMAP.md)
 - [Security reporting · 安全反馈](../SECURITY.md)
+- [LigandChorus 评测标准与双裁判验证规范（Eval v4.0）](../docs/EVALUATION_PROTOCOL.md)
 - [LigandChorus 模型版本对照](../docs/MODEL_VERSIONS.md)
 - [V4.2 Base 实验登记](../docs/V4_2_EXPERIMENT.md)
 - [Research archives · 研究资料索引](../reproduction/README.md)
@@ -32,7 +33,6 @@ Blind-65 · Sealed / 封存
 
 ## Archive / 历史归档
 
-- [LigandChorus 评审标准与双轨验证规范（Eval v3.0 · 收紧锁定版）](../docs/EVALUATION_PROTOCOL.md)
 - [方案一 · 五阶段掩码恢复](../docs/plan1.md)
 - [方案二：替换噪声与天然残基交叉熵](../docs/plan2.md)
 - [E18 正式训练与四模型复现](../reproduction/2026-11-27/README.md)

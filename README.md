@@ -66,7 +66,7 @@ V3-M5 combines a frozen LigandMPNN encoder with a parallel decoder and a local a
 
 [Full-size figure](assets/enzbench-dev-v3-m5-en.svg) · [中文结果图](assets/enzbench-dev-v3-m5-zh.svg) · [Full comparison](RESULTS.md)
 
-[Ten-model comparison](reproduction/enzbench_dev/README.md#dev-comparison) · [M5 report](reproduction/2026-12-06/README.md) · [Historical evaluation protocol](docs/EVALUATION_PROTOCOL.md)
+[Ten-model comparison](reproduction/enzbench_dev/README.md#dev-comparison) · [M5 report](reproduction/2026-12-06/README.md) · [Evaluation protocol (Eval v4.0)](docs/EVALUATION_PROTOCOL.md)
 
 <a id="docs"></a>
 

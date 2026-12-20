@@ -30,7 +30,7 @@ General 允许部分酶，19,517 条来自带 EC 注释的 PDB。通用池与完
 
 | 面板 | 数量 | 组成与用途 |
 |---|---:|---|
-| [General-93](test/general93.tsv) | 93 | Dev-81 和 Rare-12，常规结构评测 |
+| [General-93](test/general93.tsv) | 93 | Road A 来源池，Dev-81 和 Rare-12。2026-12-18 已补测 Rare-12 WT 复折（12/12 通过）；新版三维子集 **RoadA-WT74** 含历史 62 + 新 12 = 74 条，见[评测规范](../../docs/EVALUATION_PROTOCOL.md)与[复折报告](../road_a_rare12_20261218/README.md) |
 | [Blind-65](test/coverage.json) | 65 | 59 个时间盲测家族和 6 个新增模态家族，封存 |
 | [Clean-64](test/clean64.tsv) | 64 | 40 条 CatInpaint 和 24 条 Dev，催化几何辅助评测 |
 | [Non-enzyme-60 V4.1](test/nonenzyme60.tsv) | 60 | 非酶回归，24 个目标链序列簇，12 簇各 2 条、12 簇各 3 条 |
@@ -40,6 +40,19 @@ General-93 与 Blind-65 组成主面板。Clean-64 与 General-93 共享 24 个 
 [非酶数据包](test/nonenzyme60.zip)包含 60 套输入、骨架、对齐、独立参考和来源记录。输入路径相对解压根目录，参考文件含原生序列，仅供评测。10 条仅注释跨膜转运、无已知化学转化反应的记录标为 transport_only。来源见清单中的 RCSB PDB 与 UniProt 链接。
 
 <a id="availability"></a>
+
+## 报告覆盖核验
+
+工具的 A 模式按完整 General-93 统计来源覆盖。历史 Road A 三维报告在此口径下是 62/93，按当时 WT 子集核对则是 62/62。`missing` 只统计未出现在报告里的来源记录，不能直接当作复折失败数或待补测数。
+
+在仓库根目录核对已有三维报告，每份 JSON 对应一种条件，包含 `per_enzyme` 数组。工具优先读取 `raw_key`，其次读取 `key`。只检查成员和 `samples` 列表是否非空，不验证具体分数、候选数或模型身份。
+
+```sh
+python reproduction/dataset_v4_1/audit_road_reports.py A road_a_report.json
+python reproduction/dataset_v4_1/audit_road_reports.py B-1 road_b1_report.json
+```
+
+可同时传入多份同一任务的报告，逐份输出 JSON。缺项、多余、重复、空样本或提供的 B-1 来源标签与清单冲突时，`coverage_ok` 为 false，进程返回 1。两条路线的报告分别统计，缺失记录单列。工具只读取公开名单与指定报告。
 
 ## 发布范围与核验
 

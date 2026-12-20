@@ -1,0 +1,218 @@
+[
+  {
+    "name": "1w2l",
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "MPLAELGARLYREKACFSCHSIDGSRLVGPSFKGLYGSTRTFEDGTTAVADENYLRESILQPGAKVVQGYPNVMPASYASLSEREVAALIEFIKQQQ",
+          "count": 1
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "CCD_HEC",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "8wkd",
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "ALVIAFIGKNGAVMAGDMREITFEGEKPDREKLEKELYSGSIVTDEEMQKKAEEFGVKITVADCKEKVSERNGVLVGEVSSAEGGVVKKRRLYASAGNFAIAELINTEMTLTSQGKGSNFIAFGNEFTKQVANKCFKDNWTKKSNLQDAVKILILCMETVARKTASVSKQFMIVQTASNADVLKVVEKDRNS",
+          "count": 1
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "ASKDPG",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "8bee",
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "NFTLNFGPQHPAAHGVLRLVLEMNGEVVERAEPHIGLLHRGTEKLIEYKTYLQALPYFDRLDYVSMMAQEHAYSLAVEKLLNCEVPLRAQYIRVLFCEITRILNHLLALTTHAMDVGALTPFLWAFEEREKLLEFYERVSGARMHASFIRPGGVAQDLPLGLCRDIDSFTQQFASRIDELEEMLTGNRIWKQRLVDIGTVTAQQAKDWGFSGVMLRGSGVCWDLRRAAPYDVYDQLDFDVPVGTRGDCYDRYCIRIEEMRQSLRIIVQCLNQMPSGMIKADDRKLCPPSRCRMKLSMESLIHHFELYTEGFSVPASSTYTAVEAPKGEFGVFLVSNGSNRPYRCKIRAPGFAHSQGLDFMSKHHMLADVVTIIGTQDIVFGEVDR",
+          "count": 1
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "PVRYARR",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "4qbb",
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "MELTLYNGEKKTFYSRPNNHDNCWLNAILQLFRYVEEPFFDWVYSSPENLTLEAIKQLEDLTGLELHEGGPPALVIWNIKHLLHTGIGTASRPSEVCVVDGTDMCLADFHAGIFLKGQEHAVFACVTSNGWYAIDDEDFYPWTPDPSDVLVFVPYDQEP",
+          "count": 1
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "CCD_E69",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "4ntd",
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "NGFTHEGGIDVVVIGAGAGGLNAALVLARARRRVVLVDSGAPRNAPSAHMQGFLSRDGMAPSALLETGRAEVSGYGAEFIRGEVDDVEREGEDDAPRFTVRLVGGVALSTRRVVVATGLRDELPDIPGVRERWGKDLLHCPYCHGYEVSDQPLGVLGTSPGAVRHALLLRQWSDDVVLFRHGLELTDDDRRALSARQVPVIEGTVKRLVVEDDRLRGVELAEDSGVARSTVFVVPRMVPRDGLLTALGCERGADGWIATDRSGLTSVPGVWAVGNVVDPRALVVSSAGMGSAAAFALNHQLVDEDVASAVRAAARTVA",
+          "count": 1
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "CCD_FAD",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "1cv8",
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "NEQYVNKLENFKIRETQGNNGWCAGYTMSALLNATYNTNKYHAEAVMRFLHPNLQGQQFQFTGLTPREMIYFGQTQGRSPQLLNRMTTYNEVDNLTKNNKGIAILGSRVESRNGMHAGHAMAVVGNAKLNNGQEVIIIWNPWDNGFMTQDAKNNVIPVSNGDHYQWYSSIYGY",
+          "count": 1
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "CCD_E64",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "1mfg",
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "GSMEIRVRVEKDPELGFSISGGVGGRGNPFRPDDDGIFVTRVQPEGPASKLLQPGDKIIQANGYSFINIEHGQAVSLLKTFQNTVELIIVREVSS",
+          "count": 1
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "EYLGLDVPV",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "2pie",
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "GAHMAGGRSWCLRRVGMSAGWLLLEDGCEVTVGRGFGVTYQLVSKICPLMISRNHCVLKQNPEGQWTIMDNKSLNGVWLNRARLEPLRVYSIHQGDYIQLGVPLENKENAEYEYEVTEEDWETIYPCLSPKN",
+          "count": 1
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "ELKTERY",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "2w9r",
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "QLAEEKVRDALKPPSMYKVILVNDDYTPMEFVIDVLQKFFSYDVERATQLMLAVHYQGKAICGVFTAEVAETKVAMVNKYARENEHPLLCTLEKAGA",
+          "count": 1
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "LVKSKATNLLY",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "8bf3",
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "RIISPEIMPDNKVTFRVYSKDASKVTITGEWQTGPGGVEELVKNDTGMFSITVGPLKPELYAYNFTVDGVKALDANNVQVRRDGTNYQNFFIIPGPESDLYFHKNNVPHGTVTKVWYKSSVIGFDRRMYVYTPAGYEGDTQRYPVFYLLHGAGGDEDAWTNMGRTAQIMDNLIAQGKAKPMIVVMTNGNANQAGAQNEVPPVPMTGKFEEHLVKDVVPFIEKNFRALTGKDNRAIAGLSMGGGHTQTITNDNPGMFSYIGVFSMGIMEKERDAKIEALKKSGYKLYWIACGKDDFVYQSALTLRNTLDKHNFKYVYRESTGGHTWANWRIYLSEFAPMLFK",
+          "count": 1
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "CCD_XYP",
+          "count": 2
+        }
+      }
+    ]
+  },
+  {
+    "name": "4yzx",
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "HHVGTNTGGVLVITDTIIVKSGQTYDGKGIKIIAQGMGDGSQSENQKPIFKLEKGANLKNVIIGAPGCDGIHCYGDNVVENVVWEDVGEDALTVKSEGVVEVIGGSAKEAANAVFQLNAPCTFKVKNFTATNIGKLVRQNGNTTFKVVIYLEDVTLNNVKSCVAKSDSPVSELWYHNLNVNNCKTLFEFPSQSQIHQY",
+          "count": 1
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "CCD_ADA",
+          "count": 1
+        }
+      },
+      {
+        "ion": {
+          "ion": "CA",
+          "count": 2
+        }
+      }
+    ]
+  },
+  {
+    "name": "3rl4",
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "VTITVDEYSSNPTQAFTHYNINQSRFQPPHVHMVDPIPYDTPKPAGHTRFVCISDTHSRTDGIQMPYGDILLHTGDFTELGLPSEVKKFNDWLGNLPYEYKIVIAGNHELTFDKEFMADLVFPSVSKLKPEDFDNVQSLLTNSIYLQDSEVTVKGFRIYGAPWTPWFNGWGFNLPRGQSLLDKWNLIPEGTDILMTHGPPLGFRDWVPKELQRVGCVELLNTVQRRVRPKLHVFGHIHEGYGTMTDGYTTYINASTCTVSFQPTNPPIIFDLPNP",
+          "count": 1
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "CCD_5GP",
+          "count": 1
+        }
+      },
+      {
+        "ion": {
+          "ion": "MN",
+          "count": 2
+        }
+      }
+    ]
+  }
+]

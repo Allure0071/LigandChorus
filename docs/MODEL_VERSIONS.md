@@ -4,7 +4,7 @@
 
 | 名称 | 指代 | 状态 |
 | --- | --- | --- |
-| V4.2 Base | 本轮重训模型 | 使用 [V4.1 数据集](../reproduction/dataset_v4_1/README.md)，结果待公布 |
+| V4.2 Base | 本轮重训模型 | 使用 [V4.1 数据集](../reproduction/dataset_v4_1/README.md) 完成训练（`v4_2_stage2_last.pt`，`479cdcbee6d6`），见[实验登记](V4_2_EXPERIMENT.md)与[十模型评测汇总](../reproduction/v4_2_eval/results/eval_summary.md) |
 | V4.1 Base / V4.1-M5 | 已归档模型 | 早于本次划分，见下方权重表 |
 | V4.1 数据集 | 2026-12-18 冻结的数据划分 | [训练与验证](../reproduction/dataset_v4_1/README.md#splits) · [测试面板](../reproduction/dataset_v4_1/README.md#panels) |
 

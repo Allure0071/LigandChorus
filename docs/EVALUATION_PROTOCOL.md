@@ -8,6 +8,21 @@
 
 > **V4.1 评测更新**　Dev-141（EnzBench-Dev）已退出常规评测。其 81 条酶样本纳入 General-93，非酶回归单独报告。旧面板、脚本、历史分数和隔离记录保留供复核。
 
+## V4.1 报告覆盖范围
+
+| 任务 | 报告核验清单 | 分组 | V4.1-M5 归档核对 |
+|---|---|---|---|
+| Road A | [General-93 来源池](../reproduction/dataset_v4_1/test/general93.tsv) | Dev-81、Rare-12 | 历史三份三维报告各覆盖旧 WT 子集的 62/62；新版 WT 子集为 **RoadA-WT74**（62+12），见[Rare-12 WT 复折报告](../reproduction/road_a_rare12_20261218/README.md) |
+| Road B-1 | [Clean-64](../reproduction/dataset_v4_1/test/clean64.tsv) | CatInpaint 40、Dev 24 | 12 月 18 日四份补测报告各覆盖 64/64，分组相符 |
+
+General-93 与 Clean-64 共用 24 个 PDB，两个完整面板合计 133 个不同 PDB。该交集只适用于完整面板。Dev-141 退出常规评测，非酶回归单列，Blind-65 继续封存。旧的 62 例和 70 例结果保留原标签。
+
+### Road A 三维报告的分母
+
+2026-12-18 已用同一 Protenix-Mini-ISM v0.5.0 默认参数、相同零 MSA True-Holo 流程与 `scTM ≥ 0.80` 标准补测 Rare-12：**12/12 通过**（scTM 0.8224–0.9885，均值 0.9443、中位 0.9585）。新版三维子集命名为 **RoadA-WT74**，由历史 Dev-81 的 62 条 + Rare-12 的 12 条组成，共 **74 条**；其余 19 条 Dev-81 仍留在 General-93 来源池但不在 WT 三维子集。完整结果与限制见 [Rare-12 WT 复折报告](../reproduction/road_a_rare12_20261218/README.md)及 [WT74 清单](../reproduction/road_a_rare12_20261218/results/road_a_wt74.tsv)。
+
+[报告核验工具](../reproduction/dataset_v4_1/README.md#报告覆盖核验)只检查已归档结果的样本覆盖。生成和评分脚本仍沿用各自的历史输入，核验不改变它们的运行配置。
+
 > **历史计时口径**　下文同精度要求是评测规范。2026-12-07 的[历史主表](../RESULTS.md)使用同一张 RTX 5090，AR 为 FP32，V3-M5 为 BF16。3.84× 是当时配置下的耗时比，不能作为同精度架构加速比引用。
 
 评测表按[模型版本对照](MODEL_VERSIONS.md)标注权重。原 `v4_base_55k__mode_a__locked` 显示为 **V4.1 Base · A · locked**。模型、解码模式、锁定条件和评测版本分别记录。

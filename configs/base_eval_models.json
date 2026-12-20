@@ -1,0 +1,99 @@
+{
+  "eval_version": "base_eval_v41_panels_20261219",
+  "out_root": "/data_raid2/lyzhao/base_eval_v41_20261219",
+  "gpu_physical_id": 2,
+  "targets": {
+    "pocket_diversity_pct": 15.10,
+    "chain_diversity_pct": 20.00,
+    "pocket_diff_low_pp": -0.45,
+    "pocket_diff_high_pp": 0.55,
+    "chain_diff_low_pp": -0.50,
+    "chain_diff_high_pp": 0.50
+  },
+  "calibration": {
+    "start_inside": 0.30,
+    "start_outside": 0.36,
+    "step_inside": 0.02,
+    "step_outside": 0.02,
+    "min_inside": 0.18,
+    "max_inside": 0.42,
+    "min_outside": 0.24,
+    "max_outside": 0.50,
+    "max_evals": 9,
+    "samples": 10,
+    "rounds": 3,
+    "refine_rounds": 1,
+    "remask_frac": 0.20,
+    "shell_bonus": 0.0
+  },
+  "protocol": {
+    "validation": "/data_raid2/lyzhao/v41_val_20261218/val.jsonl",
+    "general93_panel": "/data_raid2/lyzhao/enzyme_dataset_v3plus_20261213/manifests/test_v4_general_93_panel.jsonl",
+    "general93_refs": "/data_raid2/lyzhao/enzyme_dataset_v3plus_20261213/manifests/test_v4_general_93_references.jsonl",
+    "nonenzyme60_panel": "/data_raid2/lyzhao/nonenzyme60_v41/nonenzyme60_v41_panel.jsonl",
+    "nonenzyme60_refs": "/data_raid2/lyzhao/nonenzyme60_v41/nonenzyme60_v41_references.jsonl",
+    "road_a_keys": "/data_raid2/lyzhao/projects/LigandChorus/reproduction/road_a_rare12_20261218/results/road_a_wt74.tsv",
+    "seed_general93": 20261214,
+    "seed_nonenzyme60": 20261214,
+    "seed_validation": 1000,
+    "seq_samples": 10,
+    "road_a_fold_k": 2,
+    "road_a_protenix_samples": 5,
+    "clean64_seq_samples": 10,
+    "clean64_fold_k": 4,
+    "clean64_protenix_samples": 5,
+    "clean64_seed": 20261208
+  },
+  "models": {
+    "v42_base": {
+      "display_name": "V4.2 Base",
+      "ckpt": "/data_raid2/lyzhao/v42_20261218/stage2_enzyme/v4_2_stage2_last.pt",
+      "sha256": "479cdcbee6d6812877fe11cd7151b64d552dcd4d1790f96d4396a2d84358d94d"
+    },
+    "v41_base": {
+      "display_name": "V4.1 Base",
+      "ckpt": "/data_raid2/yxhuang/v3_v4data_20261214/track_balanced55k_quotav1/stage2_v4_qv1_bal_55k/stage2_v4_last.pt",
+      "sha256": "877bdfed1bbd0296b04401f982a3130e4fd1409a33705529f07a71cc84d36772"
+    },
+    "v4_pure_base": {
+      "display_name": "V4 Pure Base",
+      "ckpt": "/data_raid2/yxhuang/v3_v4data_20261214/stage2_v4_pure_60k/stage2_v4_last.pt",
+      "sha256": "481310269dc8ecfe57b37f8e38a4b87bbd3a7a787f089c20435bf41f32370e67"
+    },
+    "v4_lightpin_base": {
+      "display_name": "V4 LightPin Base",
+      "ckpt": "/data_raid2/yxhuang/v3_v4data_20261214/stage2_v4_lightpin_60k/stage2_v4_last.pt",
+      "sha256": "14e00712be38b057a1e2cb26c352da0ee50f692a09f595cca66f873264267730"
+    },
+    "v31_base": {
+      "display_name": "V3.1 Base",
+      "ckpt": "/data_raid2/yxhuang/v3_two_stage_20261204/stage2_v31_100k_192d6L/stage2_v31_last.pt",
+      "sha256": "8901a02a4dcff028e4092c978c5c1580a8234eaf8c8903f2f9e848dc3abfbc5f"
+    },
+    "v3_base": {
+      "display_name": "V3 Base",
+      "ckpt": "/data_raid2/yxhuang/v3_two_stage_20261204/stage2_enzyme_spec_192d6L/stage2_last.pt",
+      "sha256": "8c10b8a4e77e4c6c98bb2019289534aef885ec8e1f961bc2fa47632d634ea1cf"
+    },
+    "official_ar": {
+      "display_name": "Official LigandMPNN",
+      "external": true,
+      "native_setting": "T=0.10, no side-chain context, unlocked"
+    },
+    "proteinmpnn": {
+      "display_name": "Official ProteinMPNN",
+      "external": true,
+      "native_setting": "v_48_020, T=0.10, unlocked"
+    },
+    "lasermpnn": {
+      "display_name": "LASErMPNN",
+      "external": true,
+      "native_setting": "0.1A split, T=0.10, unlocked"
+    },
+    "adflip": {
+      "display_name": "ADFLIP",
+      "external": true,
+      "native_setting": "fixed dt=0.125, T=0.10, unlocked"
+    }
+  }
+}

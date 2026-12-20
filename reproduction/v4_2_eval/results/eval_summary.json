@@ -1,0 +1,1029 @@
+{
+  "eval_version": "base_eval_v41_panels_20261219",
+  "models": {
+    "v42_base": {
+      "model_key": "v42_base",
+      "display_name": "V4.2 Base",
+      "ckpt_sha256": "479cdcbee6d6812877fe11cd7151b64d552dcd4d1790f96d4396a2d84358d94d",
+      "ckpt": "/data_raid2/lyzhao/v42_20261218/stage2_enzyme/v4_2_stage2_last.pt",
+      "external": false,
+      "calibration": {
+        "preset_name": "v42_base_3p1_v41val",
+        "inside": 0.26,
+        "outside": 0.3,
+        "feasible": true,
+        "n_evals": 4,
+        "pkt_rec": 57.13,
+        "nov_pkt_rec": 55.21,
+        "in_family_pkt_rec": 58.75,
+        "chn_rec": 52.97,
+        "pkt_div": 15.35,
+        "chn_div": 20.12,
+        "elapsed_s": 60.7
+      },
+      "general93": {
+        "n": 93,
+        "pocket_recovery_mean_pct": 57.41,
+        "chain_recovery_mean_pct": 55.41,
+        "pocket_diversity_mean_pct": 16.17,
+        "chain_diversity_mean_pct": 18.04,
+        "by_group": {
+          "T1-Holdout-V3": {
+            "n": 81,
+            "pocket_recovery_mean_pct": 56.23,
+            "chain_recovery_mean_pct": 54.94,
+            "pocket_diversity_mean_pct": 17.09,
+            "chain_diversity_mean_pct": 18.47
+          },
+          "T1-RareSupplement-V4": {
+            "n": 12,
+            "pocket_recovery_mean_pct": 65.33,
+            "chain_recovery_mean_pct": 58.57,
+            "pocket_diversity_mean_pct": 9.97,
+            "chain_diversity_mean_pct": 15.14
+          }
+        }
+      },
+      "nonenzyme60_v41": {
+        "n": 60,
+        "n_families": 24,
+        "pocket_recovery_mean_pct": 51.03,
+        "chain_recovery_mean_pct": 53.86,
+        "pocket_diversity_mean_pct": 16.91,
+        "chain_diversity_mean_pct": 19.62,
+        "family_macro_pocket_recovery_mean_pct": 50.87,
+        "family_macro_chain_recovery_mean_pct": 53.74
+      },
+      "road_a_wt74": {
+        "n": 74,
+        "subset_composition": {
+          "Dev-81": 62,
+          "Rare-12": 12
+        },
+        "protocol": {
+          "fold_k": 2,
+          "protenix_samples": 5,
+          "seed": 101,
+          "model": "protenix_mini_ism_v0.5.0",
+          "use_default_params": true,
+          "msa": false,
+          "template": false
+        },
+        "mean_scTM": 0.9256,
+        "mean_scRMSD": 1.9743,
+        "mean_pkt_global": 1.3809,
+        "mean_pkt_local": 0.8314,
+        "mean_ligC": 7.2518,
+        "mean_ipTM": 0.7405,
+        "mean_pTM": 0.8943,
+        "mean_pLDDT": 88.3102,
+        "mean_ranking_score": 0.7712,
+        "pass_tm08_pct": 93.24,
+        "pass_pktg2_pct": 85.14,
+        "pass_lig3_pct": 54.05,
+        "pass_phys_strict_pct": 50.68,
+        "pass_holo_iptm07_pct": 58.11,
+        "by_source_subset": {
+          "Dev-81": {
+            "n": 62,
+            "scTM": 0.9281,
+            "scRMSD": 1.9669,
+            "pkt_global": 1.4394,
+            "pkt_local": 0.8669,
+            "ligC": 7.5241,
+            "ipTM": 0.7504,
+            "pass_phys_strict": 51.6129
+          },
+          "Rare-12": {
+            "n": 12,
+            "scTM": 0.9127,
+            "scRMSD": 2.0128,
+            "pkt_global": 1.0788,
+            "pkt_local": 0.648,
+            "ligC": 5.8448,
+            "ipTM": 0.6892,
+            "pass_phys_strict": 45.8333
+          }
+        }
+      },
+      "clean64_locked": {
+        "n": 64,
+        "equal5_pct": 49.69,
+        "majority_pct": 49.22
+      },
+      "clean64_unlocked": {
+        "n": 64,
+        "equal5_pct": 50.62,
+        "majority_pct": 51.17
+      }
+    },
+    "v41_base": {
+      "model_key": "v41_base",
+      "display_name": "V4.1 Base",
+      "ckpt_sha256": "877bdfed1bbd0296b04401f982a3130e4fd1409a33705529f07a71cc84d36772",
+      "ckpt": "/data_raid2/yxhuang/v3_v4data_20261214/track_balanced55k_quotav1/stage2_v4_qv1_bal_55k/stage2_v4_last.pt",
+      "external": false,
+      "calibration": {
+        "preset_name": "v41_base_3p1_v41val",
+        "inside": 0.24,
+        "outside": 0.3,
+        "feasible": true,
+        "n_evals": 4,
+        "pkt_rec": 59.61,
+        "nov_pkt_rec": 58.67,
+        "in_family_pkt_rec": 60.39,
+        "chn_rec": 53.87,
+        "pkt_div": 14.76,
+        "chn_div": 20.23,
+        "elapsed_s": 60.7
+      },
+      "general93": {
+        "n": 93,
+        "pocket_recovery_mean_pct": 57.67,
+        "chain_recovery_mean_pct": 55.28,
+        "pocket_diversity_mean_pct": 14.24,
+        "chain_diversity_mean_pct": 18.49,
+        "by_group": {
+          "T1-Holdout-V3": {
+            "n": 81,
+            "pocket_recovery_mean_pct": 56.44,
+            "chain_recovery_mean_pct": 54.5,
+            "pocket_diversity_mean_pct": 14.92,
+            "chain_diversity_mean_pct": 19.03
+          },
+          "T1-RareSupplement-V4": {
+            "n": 12,
+            "pocket_recovery_mean_pct": 65.96,
+            "chain_recovery_mean_pct": 60.59,
+            "pocket_diversity_mean_pct": 9.61,
+            "chain_diversity_mean_pct": 14.83
+          }
+        }
+      },
+      "nonenzyme60_v41": {
+        "n": 60,
+        "n_families": 24,
+        "pocket_recovery_mean_pct": 49.68,
+        "chain_recovery_mean_pct": 53.14,
+        "pocket_diversity_mean_pct": 17.93,
+        "chain_diversity_mean_pct": 20.15,
+        "family_macro_pocket_recovery_mean_pct": 49.6,
+        "family_macro_chain_recovery_mean_pct": 53.08
+      },
+      "road_a_wt74": {
+        "n": 74,
+        "subset_composition": {
+          "Dev-81": 62,
+          "Rare-12": 12
+        },
+        "protocol": {
+          "fold_k": 2,
+          "protenix_samples": 5,
+          "seed": 101,
+          "model": "protenix_mini_ism_v0.5.0",
+          "use_default_params": true,
+          "msa": false,
+          "template": false
+        },
+        "mean_scTM": 0.9252,
+        "mean_scRMSD": 2.0058,
+        "mean_pkt_global": 1.3116,
+        "mean_pkt_local": 0.8182,
+        "mean_ligC": 6.4054,
+        "mean_ipTM": 0.7464,
+        "mean_pTM": 0.8952,
+        "mean_pLDDT": 88.353,
+        "mean_ranking_score": 0.7762,
+        "pass_tm08_pct": 93.92,
+        "pass_pktg2_pct": 86.49,
+        "pass_lig3_pct": 56.76,
+        "pass_phys_strict_pct": 54.05,
+        "pass_holo_iptm07_pct": 61.49,
+        "by_source_subset": {
+          "Dev-81": {
+            "n": 62,
+            "scTM": 0.9317,
+            "scRMSD": 1.9062,
+            "pkt_global": 1.3005,
+            "pkt_local": 0.8236,
+            "ligC": 6.5743,
+            "ipTM": 0.7527,
+            "pass_phys_strict": 54.8387
+          },
+          "Rare-12": {
+            "n": 12,
+            "scTM": 0.892,
+            "scRMSD": 2.5208,
+            "pkt_global": 1.369,
+            "pkt_local": 0.7906,
+            "ligC": 5.5326,
+            "ipTM": 0.7142,
+            "pass_phys_strict": 50.0
+          }
+        }
+      },
+      "clean64_locked": {
+        "n": 64,
+        "equal5_pct": 50.55,
+        "majority_pct": 50.78
+      },
+      "clean64_unlocked": {
+        "n": 64,
+        "equal5_pct": 49.61,
+        "majority_pct": 48.83
+      }
+    },
+    "v4_pure_base": {
+      "model_key": "v4_pure_base",
+      "display_name": "V4 Pure Base",
+      "ckpt_sha256": "481310269dc8ecfe57b37f8e38a4b87bbd3a7a787f089c20435bf41f32370e67",
+      "ckpt": "/data_raid2/yxhuang/v3_v4data_20261214/stage2_v4_pure_60k/stage2_v4_last.pt",
+      "external": false,
+      "calibration": {
+        "preset_name": "v4_pure_base_3p1_v41val",
+        "inside": 0.24,
+        "outside": 0.3,
+        "feasible": true,
+        "n_evals": 4,
+        "pkt_rec": 59.69,
+        "nov_pkt_rec": 58.83,
+        "in_family_pkt_rec": 60.42,
+        "chn_rec": 53.84,
+        "pkt_div": 15.13,
+        "chn_div": 20.32,
+        "elapsed_s": 60.7
+      },
+      "general93": {
+        "n": 93,
+        "pocket_recovery_mean_pct": 58.1,
+        "chain_recovery_mean_pct": 55.37,
+        "pocket_diversity_mean_pct": 13.65,
+        "chain_diversity_mean_pct": 18.43,
+        "by_group": {
+          "T1-Holdout-V3": {
+            "n": 81,
+            "pocket_recovery_mean_pct": 56.9,
+            "chain_recovery_mean_pct": 54.62,
+            "pocket_diversity_mean_pct": 14.3,
+            "chain_diversity_mean_pct": 18.87
+          },
+          "T1-RareSupplement-V4": {
+            "n": 12,
+            "pocket_recovery_mean_pct": 66.2,
+            "chain_recovery_mean_pct": 60.42,
+            "pocket_diversity_mean_pct": 9.28,
+            "chain_diversity_mean_pct": 15.46
+          }
+        }
+      },
+      "nonenzyme60_v41": {
+        "n": 60,
+        "n_families": 24,
+        "pocket_recovery_mean_pct": 50.69,
+        "chain_recovery_mean_pct": 53.32,
+        "pocket_diversity_mean_pct": 18.33,
+        "chain_diversity_mean_pct": 20.28,
+        "family_macro_pocket_recovery_mean_pct": 50.64,
+        "family_macro_chain_recovery_mean_pct": 53.24
+      },
+      "road_a_wt74": {
+        "n": 74,
+        "subset_composition": {
+          "Dev-81": 62,
+          "Rare-12": 12
+        },
+        "protocol": {
+          "fold_k": 2,
+          "protenix_samples": 5,
+          "seed": 101,
+          "model": "protenix_mini_ism_v0.5.0",
+          "use_default_params": true,
+          "msa": false,
+          "template": false
+        },
+        "mean_scTM": 0.9272,
+        "mean_scRMSD": 2.0502,
+        "mean_pkt_global": 1.2721,
+        "mean_pkt_local": 0.7573,
+        "mean_ligC": 7.1452,
+        "mean_ipTM": 0.7509,
+        "mean_pTM": 0.9002,
+        "mean_pLDDT": 88.715,
+        "mean_ranking_score": 0.7807,
+        "pass_tm08_pct": 92.57,
+        "pass_pktg2_pct": 87.16,
+        "pass_lig3_pct": 54.73,
+        "pass_phys_strict_pct": 54.05,
+        "pass_holo_iptm07_pct": 61.49,
+        "by_source_subset": {
+          "Dev-81": {
+            "n": 62,
+            "scTM": 0.9282,
+            "scRMSD": 2.0398,
+            "pkt_global": 1.3331,
+            "pkt_local": 0.803,
+            "ligC": 7.2368,
+            "ipTM": 0.758,
+            "pass_phys_strict": 54.8387
+          },
+          "Rare-12": {
+            "n": 12,
+            "scTM": 0.9223,
+            "scRMSD": 2.1037,
+            "pkt_global": 0.9573,
+            "pkt_local": 0.5208,
+            "ligC": 6.6719,
+            "ipTM": 0.7142,
+            "pass_phys_strict": 50.0
+          }
+        }
+      },
+      "clean64_locked": {
+        "n": 64,
+        "equal5_pct": 52.42,
+        "majority_pct": 55.08
+      },
+      "clean64_unlocked": {
+        "n": 64,
+        "equal5_pct": 48.52,
+        "majority_pct": 47.27
+      }
+    },
+    "v4_lightpin_base": {
+      "model_key": "v4_lightpin_base",
+      "display_name": "V4 LightPin Base",
+      "ckpt_sha256": "14e00712be38b057a1e2cb26c352da0ee50f692a09f595cca66f873264267730",
+      "ckpt": "/data_raid2/yxhuang/v3_v4data_20261214/stage2_v4_lightpin_60k/stage2_v4_last.pt",
+      "external": false,
+      "calibration": {
+        "preset_name": "v4_lightpin_base_3p1_v41val",
+        "inside": 0.24,
+        "outside": 0.3,
+        "feasible": true,
+        "n_evals": 4,
+        "pkt_rec": 59.49,
+        "nov_pkt_rec": 58.53,
+        "in_family_pkt_rec": 60.3,
+        "chn_rec": 53.82,
+        "pkt_div": 14.88,
+        "chn_div": 20.25,
+        "elapsed_s": 60.7
+      },
+      "general93": {
+        "n": 93,
+        "pocket_recovery_mean_pct": 58.13,
+        "chain_recovery_mean_pct": 55.31,
+        "pocket_diversity_mean_pct": 14.05,
+        "chain_diversity_mean_pct": 18.34,
+        "by_group": {
+          "T1-Holdout-V3": {
+            "n": 81,
+            "pocket_recovery_mean_pct": 56.79,
+            "chain_recovery_mean_pct": 54.57,
+            "pocket_diversity_mean_pct": 14.53,
+            "chain_diversity_mean_pct": 18.71
+          },
+          "T1-RareSupplement-V4": {
+            "n": 12,
+            "pocket_recovery_mean_pct": 67.21,
+            "chain_recovery_mean_pct": 60.3,
+            "pocket_diversity_mean_pct": 10.85,
+            "chain_diversity_mean_pct": 15.82
+          }
+        }
+      },
+      "nonenzyme60_v41": {
+        "n": 60,
+        "n_families": 24,
+        "pocket_recovery_mean_pct": 50.45,
+        "chain_recovery_mean_pct": 53.4,
+        "pocket_diversity_mean_pct": 17.42,
+        "chain_diversity_mean_pct": 20.01,
+        "family_macro_pocket_recovery_mean_pct": 50.42,
+        "family_macro_chain_recovery_mean_pct": 53.3
+      },
+      "road_a_wt74": {
+        "n": 74,
+        "subset_composition": {
+          "Dev-81": 62,
+          "Rare-12": 12
+        },
+        "protocol": {
+          "fold_k": 2,
+          "protenix_samples": 5,
+          "seed": 101,
+          "model": "protenix_mini_ism_v0.5.0",
+          "use_default_params": true,
+          "msa": false,
+          "template": false
+        },
+        "mean_scTM": 0.9222,
+        "mean_scRMSD": 2.1151,
+        "mean_pkt_global": 1.3847,
+        "mean_pkt_local": 0.7159,
+        "mean_ligC": 7.0278,
+        "mean_ipTM": 0.7384,
+        "mean_pTM": 0.8944,
+        "mean_pLDDT": 88.3831,
+        "mean_ranking_score": 0.7696,
+        "pass_tm08_pct": 91.22,
+        "pass_pktg2_pct": 84.46,
+        "pass_lig3_pct": 58.11,
+        "pass_phys_strict_pct": 55.41,
+        "pass_holo_iptm07_pct": 57.43,
+        "by_source_subset": {
+          "Dev-81": {
+            "n": 62,
+            "scTM": 0.925,
+            "scRMSD": 2.0861,
+            "pkt_global": 1.4388,
+            "pkt_local": 0.7406,
+            "ligC": 7.5877,
+            "ipTM": 0.739,
+            "pass_phys_strict": 56.4516
+          },
+          "Rare-12": {
+            "n": 12,
+            "scTM": 0.9073,
+            "scRMSD": 2.2653,
+            "pkt_global": 1.105,
+            "pkt_local": 0.5882,
+            "ligC": 4.1346,
+            "ipTM": 0.7354,
+            "pass_phys_strict": 50.0
+          }
+        }
+      },
+      "clean64_locked": {
+        "n": 64,
+        "equal5_pct": 49.45,
+        "majority_pct": 52.34
+      },
+      "clean64_unlocked": {
+        "n": 64,
+        "equal5_pct": 52.66,
+        "majority_pct": 57.03
+      }
+    },
+    "v31_base": {
+      "model_key": "v31_base",
+      "display_name": "V3.1 Base",
+      "ckpt_sha256": "8901a02a4dcff028e4092c978c5c1580a8234eaf8c8903f2f9e848dc3abfbc5f",
+      "ckpt": "/data_raid2/yxhuang/v3_two_stage_20261204/stage2_v31_100k_192d6L/stage2_v31_last.pt",
+      "external": false,
+      "calibration": {
+        "preset_name": "v31_base_3p1_v41val",
+        "inside": 0.24,
+        "outside": 0.3,
+        "feasible": true,
+        "n_evals": 4,
+        "pkt_rec": 57.93,
+        "nov_pkt_rec": 56.12,
+        "in_family_pkt_rec": 59.45,
+        "chn_rec": 53.68,
+        "pkt_div": 15.01,
+        "chn_div": 20.34,
+        "elapsed_s": 60.7
+      },
+      "general93": {
+        "n": 93,
+        "pocket_recovery_mean_pct": 58.28,
+        "chain_recovery_mean_pct": 55.67,
+        "pocket_diversity_mean_pct": 13.58,
+        "chain_diversity_mean_pct": 18.25,
+        "by_group": {
+          "T1-Holdout-V3": {
+            "n": 81,
+            "pocket_recovery_mean_pct": 57.14,
+            "chain_recovery_mean_pct": 54.97,
+            "pocket_diversity_mean_pct": 14.34,
+            "chain_diversity_mean_pct": 18.68
+          },
+          "T1-RareSupplement-V4": {
+            "n": 12,
+            "pocket_recovery_mean_pct": 66.03,
+            "chain_recovery_mean_pct": 60.41,
+            "pocket_diversity_mean_pct": 8.44,
+            "chain_diversity_mean_pct": 15.34
+          }
+        }
+      },
+      "nonenzyme60_v41": {
+        "n": 60,
+        "n_families": 24,
+        "pocket_recovery_mean_pct": 50.32,
+        "chain_recovery_mean_pct": 53.37,
+        "pocket_diversity_mean_pct": 17.94,
+        "chain_diversity_mean_pct": 20.24,
+        "family_macro_pocket_recovery_mean_pct": 50.27,
+        "family_macro_chain_recovery_mean_pct": 53.32
+      },
+      "road_a_wt74": {
+        "n": 74,
+        "subset_composition": {
+          "Dev-81": 62,
+          "Rare-12": 12
+        },
+        "protocol": {
+          "fold_k": 2,
+          "protenix_samples": 5,
+          "seed": 101,
+          "model": "protenix_mini_ism_v0.5.0",
+          "use_default_params": true,
+          "msa": false,
+          "template": false
+        },
+        "mean_scTM": 0.9242,
+        "mean_scRMSD": 2.0351,
+        "mean_pkt_global": 1.31,
+        "mean_pkt_local": 0.7508,
+        "mean_ligC": 6.9681,
+        "mean_ipTM": 0.7416,
+        "mean_pTM": 0.8957,
+        "mean_pLDDT": 88.4165,
+        "mean_ranking_score": 0.7724,
+        "pass_tm08_pct": 95.27,
+        "pass_pktg2_pct": 89.86,
+        "pass_lig3_pct": 56.76,
+        "pass_phys_strict_pct": 55.41,
+        "pass_holo_iptm07_pct": 61.49,
+        "by_source_subset": {
+          "Dev-81": {
+            "n": 62,
+            "scTM": 0.9238,
+            "scRMSD": 2.0538,
+            "pkt_global": 1.3815,
+            "pkt_local": 0.7953,
+            "ligC": 7.4856,
+            "ipTM": 0.7438,
+            "pass_phys_strict": 54.8387
+          },
+          "Rare-12": {
+            "n": 12,
+            "scTM": 0.9266,
+            "scRMSD": 1.9383,
+            "pkt_global": 0.9401,
+            "pkt_local": 0.5206,
+            "ligC": 4.2942,
+            "ipTM": 0.7303,
+            "pass_phys_strict": 58.3333
+          }
+        }
+      },
+      "clean64_locked": {
+        "n": 64,
+        "equal5_pct": 51.8,
+        "majority_pct": 51.95
+      },
+      "clean64_unlocked": {
+        "n": 64,
+        "equal5_pct": 50.86,
+        "majority_pct": 50.0
+      }
+    },
+    "v3_base": {
+      "model_key": "v3_base",
+      "display_name": "V3 Base",
+      "ckpt_sha256": "8c10b8a4e77e4c6c98bb2019289534aef885ec8e1f961bc2fa47632d634ea1cf",
+      "ckpt": "/data_raid2/yxhuang/v3_two_stage_20261204/stage2_enzyme_spec_192d6L/stage2_last.pt",
+      "external": false,
+      "calibration": {
+        "preset_name": "v3_base_3p1_v41val",
+        "inside": 0.24,
+        "outside": 0.3,
+        "feasible": true,
+        "n_evals": 4,
+        "pkt_rec": 57.62,
+        "nov_pkt_rec": 56.25,
+        "in_family_pkt_rec": 58.78,
+        "chn_rec": 53.27,
+        "pkt_div": 14.87,
+        "chn_div": 20.48,
+        "elapsed_s": 60.7
+      },
+      "general93": {
+        "n": 93,
+        "pocket_recovery_mean_pct": 57.45,
+        "chain_recovery_mean_pct": 55.32,
+        "pocket_diversity_mean_pct": 12.71,
+        "chain_diversity_mean_pct": 18.37,
+        "by_group": {
+          "T1-Holdout-V3": {
+            "n": 81,
+            "pocket_recovery_mean_pct": 56.34,
+            "chain_recovery_mean_pct": 54.56,
+            "pocket_diversity_mean_pct": 13.35,
+            "chain_diversity_mean_pct": 18.85
+          },
+          "T1-RareSupplement-V4": {
+            "n": 12,
+            "pocket_recovery_mean_pct": 64.9,
+            "chain_recovery_mean_pct": 60.43,
+            "pocket_diversity_mean_pct": 8.41,
+            "chain_diversity_mean_pct": 15.13
+          }
+        }
+      },
+      "nonenzyme60_v41": {
+        "n": 60,
+        "n_families": 24,
+        "pocket_recovery_mean_pct": 50.04,
+        "chain_recovery_mean_pct": 53.21,
+        "pocket_diversity_mean_pct": 16.88,
+        "chain_diversity_mean_pct": 20.06,
+        "family_macro_pocket_recovery_mean_pct": 50.16,
+        "family_macro_chain_recovery_mean_pct": 53.16
+      },
+      "road_a_wt74": {
+        "n": 74,
+        "subset_composition": {
+          "Dev-81": 62,
+          "Rare-12": 12
+        },
+        "protocol": {
+          "fold_k": 2,
+          "protenix_samples": 5,
+          "seed": 101,
+          "model": "protenix_mini_ism_v0.5.0",
+          "use_default_params": true,
+          "msa": false,
+          "template": false
+        },
+        "mean_scTM": 0.9266,
+        "mean_scRMSD": 1.9759,
+        "mean_pkt_global": 1.3134,
+        "mean_pkt_local": 0.8192,
+        "mean_ligC": 7.3566,
+        "mean_ipTM": 0.734,
+        "mean_pTM": 0.8912,
+        "mean_pLDDT": 88.143,
+        "mean_ranking_score": 0.7654,
+        "pass_tm08_pct": 95.27,
+        "pass_pktg2_pct": 86.49,
+        "pass_lig3_pct": 56.76,
+        "pass_phys_strict_pct": 54.05,
+        "pass_holo_iptm07_pct": 60.81,
+        "by_source_subset": {
+          "Dev-81": {
+            "n": 62,
+            "scTM": 0.9263,
+            "scRMSD": 1.9798,
+            "pkt_global": 1.392,
+            "pkt_local": 0.8841,
+            "ligC": 7.9039,
+            "ipTM": 0.7413,
+            "pass_phys_strict": 52.4194
+          },
+          "Rare-12": {
+            "n": 12,
+            "scTM": 0.9281,
+            "scRMSD": 1.9554,
+            "pkt_global": 0.907,
+            "pkt_local": 0.4836,
+            "ligC": 4.5286,
+            "ipTM": 0.6966,
+            "pass_phys_strict": 62.5
+          }
+        }
+      },
+      "clean64_locked": {
+        "n": 64,
+        "equal5_pct": 50.86,
+        "majority_pct": 49.22
+      },
+      "clean64_unlocked": {
+        "n": 64,
+        "equal5_pct": 52.34,
+        "majority_pct": 50.78
+      }
+    },
+    "official_ar": {
+      "model_key": "official_ar",
+      "display_name": "Official LigandMPNN",
+      "ckpt_sha256": "external",
+      "ckpt": "external",
+      "external": true,
+      "general93": {
+        "n": 93,
+        "pocket_recovery_mean_pct": 56.6,
+        "chain_recovery_mean_pct": 52.86,
+        "pocket_diversity_mean_pct": 16.94,
+        "chain_diversity_mean_pct": 21.12,
+        "by_group": {}
+      },
+      "nonenzyme60_v41": {
+        "n": 60,
+        "n_families": 24,
+        "pocket_recovery_mean_pct": 50.34,
+        "chain_recovery_mean_pct": 49.97,
+        "pocket_diversity_mean_pct": 22.12,
+        "chain_diversity_mean_pct": 23.52,
+        "family_macro_pocket_recovery_mean_pct": 50.1,
+        "family_macro_chain_recovery_mean_pct": 49.75
+      },
+      "road_a_wt74": {
+        "n": 74,
+        "subset_composition": {
+          "Dev-81": 62,
+          "Rare-12": 12
+        },
+        "protocol": {
+          "fold_k": 2,
+          "protenix_samples": 5,
+          "seed": 101,
+          "model": "protenix_mini_ism_v0.5.0",
+          "use_default_params": true,
+          "msa": false,
+          "template": false
+        },
+        "mean_scTM": 0.916,
+        "mean_scRMSD": 2.1415,
+        "mean_pkt_global": 1.4497,
+        "mean_pkt_local": 0.8159,
+        "mean_ligC": 7.4524,
+        "mean_ipTM": 0.7411,
+        "mean_pTM": 0.8892,
+        "mean_pLDDT": 88.503,
+        "mean_ranking_score": 0.7707,
+        "pass_tm08_pct": 93.24,
+        "pass_pktg2_pct": 87.16,
+        "pass_lig3_pct": 59.46,
+        "pass_phys_strict_pct": 57.43,
+        "pass_holo_iptm07_pct": 62.84,
+        "by_source_subset": {
+          "Dev-81": {
+            "n": 62,
+            "scTM": 0.9195,
+            "scRMSD": 2.093,
+            "pkt_global": 1.4949,
+            "pkt_local": 0.8324,
+            "ligC": 7.5044,
+            "ipTM": 0.7493,
+            "pass_phys_strict": 57.2581
+          },
+          "Rare-12": {
+            "n": 12,
+            "scTM": 0.8984,
+            "scRMSD": 2.3922,
+            "pkt_global": 1.2161,
+            "pkt_local": 0.7307,
+            "ligC": 7.1837,
+            "ipTM": 0.6983,
+            "pass_phys_strict": 58.3333
+          }
+        }
+      },
+      "clean64_unlocked": {
+        "n": 64,
+        "equal5_pct": 53.67,
+        "majority_pct": 53.52
+      }
+    },
+    "proteinmpnn": {
+      "model_key": "proteinmpnn",
+      "display_name": "Official ProteinMPNN",
+      "ckpt_sha256": "external",
+      "ckpt": "external",
+      "external": true,
+      "general93": {
+        "n": 93,
+        "pocket_recovery_mean_pct": 38.23,
+        "chain_recovery_mean_pct": 47.25,
+        "pocket_diversity_mean_pct": 30.24,
+        "chain_diversity_mean_pct": 26.73,
+        "by_group": {}
+      },
+      "nonenzyme60_v41": {
+        "n": 60,
+        "n_families": 24,
+        "pocket_recovery_mean_pct": 32.42,
+        "chain_recovery_mean_pct": 44.89,
+        "pocket_diversity_mean_pct": 36.36,
+        "chain_diversity_mean_pct": 27.84,
+        "family_macro_pocket_recovery_mean_pct": 32.12,
+        "family_macro_chain_recovery_mean_pct": 44.82
+      },
+      "road_a_wt74": {
+        "n": 74,
+        "subset_composition": {
+          "Dev-81": 62,
+          "Rare-12": 12
+        },
+        "protocol": {
+          "fold_k": 2,
+          "protenix_samples": 5,
+          "seed": 101,
+          "model": "protenix_mini_ism_v0.5.0",
+          "use_default_params": true,
+          "msa": false,
+          "template": false
+        },
+        "mean_scTM": 0.9194,
+        "mean_scRMSD": 2.0225,
+        "mean_pkt_global": 1.4521,
+        "mean_pkt_local": 0.8336,
+        "mean_ligC": 9.3707,
+        "mean_ipTM": 0.6786,
+        "mean_pTM": 0.8867,
+        "mean_pLDDT": 88.4838,
+        "mean_ranking_score": 0.7203,
+        "pass_tm08_pct": 93.92,
+        "pass_pktg2_pct": 86.49,
+        "pass_lig3_pct": 48.65,
+        "pass_phys_strict_pct": 45.27,
+        "pass_holo_iptm07_pct": 53.38,
+        "by_source_subset": {
+          "Dev-81": {
+            "n": 62,
+            "scTM": 0.9186,
+            "scRMSD": 2.0393,
+            "pkt_global": 1.5367,
+            "pkt_local": 0.8753,
+            "ligC": 9.4699,
+            "ipTM": 0.6876,
+            "pass_phys_strict": 43.5484
+          },
+          "Rare-12": {
+            "n": 12,
+            "scTM": 0.9237,
+            "scRMSD": 1.936,
+            "pkt_global": 1.0149,
+            "pkt_local": 0.6185,
+            "ligC": 8.8585,
+            "ipTM": 0.6321,
+            "pass_phys_strict": 54.1667
+          }
+        }
+      },
+      "clean64_unlocked": {
+        "n": 64,
+        "equal5_pct": 37.73,
+        "majority_pct": 38.28
+      }
+    },
+    "lasermpnn": {
+      "model_key": "lasermpnn",
+      "display_name": "LASErMPNN",
+      "ckpt_sha256": "external",
+      "ckpt": "external",
+      "external": true,
+      "general93": {
+        "n": 93,
+        "pocket_recovery_mean_pct": 53.92,
+        "chain_recovery_mean_pct": 54.01,
+        "pocket_diversity_mean_pct": 22.74,
+        "chain_diversity_mean_pct": 25.55,
+        "by_group": {}
+      },
+      "nonenzyme60_v41": {
+        "n": 60,
+        "n_families": 24,
+        "pocket_recovery_mean_pct": 43.08,
+        "chain_recovery_mean_pct": 49.34,
+        "pocket_diversity_mean_pct": 29.5,
+        "chain_diversity_mean_pct": 27.94,
+        "family_macro_pocket_recovery_mean_pct": 43.23,
+        "family_macro_chain_recovery_mean_pct": 49.3
+      },
+      "road_a_wt74": {
+        "n": 74,
+        "subset_composition": {
+          "Dev-81": 62,
+          "Rare-12": 12
+        },
+        "protocol": {
+          "fold_k": 2,
+          "protenix_samples": 5,
+          "seed": 101,
+          "model": "protenix_mini_ism_v0.5.0",
+          "use_default_params": true,
+          "msa": false,
+          "template": false
+        },
+        "mean_scTM": 0.9018,
+        "mean_scRMSD": 2.5085,
+        "mean_pkt_global": 1.7842,
+        "mean_pkt_local": 0.9752,
+        "mean_ligC": 7.6587,
+        "mean_ipTM": 0.7332,
+        "mean_pTM": 0.8823,
+        "mean_pLDDT": 87.43,
+        "mean_ranking_score": 0.7631,
+        "pass_tm08_pct": 90.54,
+        "pass_pktg2_pct": 81.76,
+        "pass_lig3_pct": 58.11,
+        "pass_phys_strict_pct": 54.73,
+        "pass_holo_iptm07_pct": 62.84,
+        "by_source_subset": {
+          "Dev-81": {
+            "n": 62,
+            "scTM": 0.898,
+            "scRMSD": 2.6097,
+            "pkt_global": 1.9082,
+            "pkt_local": 1.0392,
+            "ligC": 7.6545,
+            "ipTM": 0.7351,
+            "pass_phys_strict": 53.2258
+          },
+          "Rare-12": {
+            "n": 12,
+            "scTM": 0.9219,
+            "scRMSD": 1.9856,
+            "pkt_global": 1.1435,
+            "pkt_local": 0.645,
+            "ligC": 7.6804,
+            "ipTM": 0.7234,
+            "pass_phys_strict": 62.5
+          }
+        }
+      },
+      "clean64_unlocked": {
+        "n": 64,
+        "equal5_pct": 47.5,
+        "majority_pct": 47.66
+      }
+    },
+    "adflip": {
+      "model_key": "adflip",
+      "display_name": "ADFLIP",
+      "ckpt_sha256": "external",
+      "ckpt": "external",
+      "external": true,
+      "general93": {
+        "n": 93,
+        "pocket_recovery_mean_pct": 51.94,
+        "chain_recovery_mean_pct": 50.37,
+        "pocket_diversity_mean_pct": 23.43,
+        "chain_diversity_mean_pct": 24.43,
+        "by_group": {}
+      },
+      "nonenzyme60_v41": {
+        "n": 60,
+        "n_families": 24,
+        "pocket_recovery_mean_pct": 40.08,
+        "chain_recovery_mean_pct": 47.31,
+        "pocket_diversity_mean_pct": 28.11,
+        "chain_diversity_mean_pct": 24.75,
+        "family_macro_pocket_recovery_mean_pct": 39.58,
+        "family_macro_chain_recovery_mean_pct": 47.2
+      },
+      "road_a_wt74": {
+        "n": 74,
+        "subset_composition": {
+          "Dev-81": 62,
+          "Rare-12": 12
+        },
+        "protocol": {
+          "fold_k": 2,
+          "protenix_samples": 5,
+          "seed": 101,
+          "model": "protenix_mini_ism_v0.5.0",
+          "use_default_params": true,
+          "msa": false,
+          "template": false
+        },
+        "mean_scTM": 0.9238,
+        "mean_scRMSD": 1.938,
+        "mean_pkt_global": 1.3308,
+        "mean_pkt_local": 0.7981,
+        "mean_ligC": 7.3122,
+        "mean_ipTM": 0.7305,
+        "mean_pTM": 0.8923,
+        "mean_pLDDT": 88.3779,
+        "mean_ranking_score": 0.7629,
+        "pass_tm08_pct": 92.57,
+        "pass_pktg2_pct": 81.76,
+        "pass_lig3_pct": 51.35,
+        "pass_phys_strict_pct": 45.95,
+        "pass_holo_iptm07_pct": 55.41,
+        "by_source_subset": {
+          "Dev-81": {
+            "n": 62,
+            "scTM": 0.9257,
+            "scRMSD": 1.9372,
+            "pkt_global": 1.3867,
+            "pkt_local": 0.843,
+            "ligC": 7.1934,
+            "ipTM": 0.7379,
+            "pass_phys_strict": 45.1613
+          },
+          "Rare-12": {
+            "n": 12,
+            "scTM": 0.9135,
+            "scRMSD": 1.9421,
+            "pkt_global": 1.0424,
+            "pkt_local": 0.5661,
+            "ligC": 7.9263,
+            "ipTM": 0.6923,
+            "pass_phys_strict": 50.0
+          }
+        }
+      },
+      "clean64_unlocked": {
+        "n": 64,
+        "equal5_pct": 46.02,
+        "majority_pct": 46.48
+      }
+    }
+  }
+}

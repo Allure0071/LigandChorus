@@ -1,0 +1,62 @@
+{
+  "v42_base_3p1_v41val": {
+    "inside": 0.26,
+    "outside": 0.3,
+    "rounds": 3,
+    "refine_rounds": 1,
+    "remask_frac": 0.2,
+    "shell_bonus": 0.0,
+    "use_bf16": true,
+    "description": "V4.2 Base · 3+1 BF16 · diversity-calibrated on V4.1-val.1 (pkt 15.35% / chain 20.12%)"
+  },
+  "v41_base_3p1_v41val": {
+    "inside": 0.24,
+    "outside": 0.3,
+    "rounds": 3,
+    "refine_rounds": 1,
+    "remask_frac": 0.2,
+    "shell_bonus": 0.0,
+    "use_bf16": true,
+    "description": "V4.1 Base · 3+1 BF16 · diversity-calibrated on V4.1-val.1 (pkt 14.76% / chain 20.23%)"
+  },
+  "v4_pure_base_3p1_v41val": {
+    "inside": 0.24,
+    "outside": 0.3,
+    "rounds": 3,
+    "refine_rounds": 1,
+    "remask_frac": 0.2,
+    "shell_bonus": 0.0,
+    "use_bf16": true,
+    "description": "V4 Pure Base · 3+1 BF16 · diversity-calibrated on V4.1-val.1 (pkt 15.13% / chain 20.32%)"
+  },
+  "v4_lightpin_base_3p1_v41val": {
+    "inside": 0.24,
+    "outside": 0.3,
+    "rounds": 3,
+    "refine_rounds": 1,
+    "remask_frac": 0.2,
+    "shell_bonus": 0.0,
+    "use_bf16": true,
+    "description": "V4 LightPin Base · 3+1 BF16 · diversity-calibrated on V4.1-val.1 (pkt 14.88% / chain 20.25%)"
+  },
+  "v31_base_3p1_v41val": {
+    "inside": 0.24,
+    "outside": 0.3,
+    "rounds": 3,
+    "refine_rounds": 1,
+    "remask_frac": 0.2,
+    "shell_bonus": 0.0,
+    "use_bf16": true,
+    "description": "V3.1 Base · 3+1 BF16 · diversity-calibrated on V4.1-val.1 (pkt 15.01% / chain 20.34%)"
+  },
+  "v3_base_3p1_v41val": {
+    "inside": 0.24,
+    "outside": 0.3,
+    "rounds": 3,
+    "refine_rounds": 1,
+    "remask_frac": 0.2,
+    "shell_bonus": 0.0,
+    "use_bf16": true,
+    "description": "V3 Base · 3+1 BF16 · diversity-calibrated on V4.1-val.1 (pkt 14.87% / chain 20.48%)"
+  }
+}

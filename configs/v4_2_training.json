@@ -1,0 +1,80 @@
+{
+  "schema": "ligandchorus.v4_2_training.v1",
+  "experiment": "V4.2 Base",
+  "description": "V4.1 Base architecture and strategy, retrained on the frozen V4.1 Dataset: General V4.1 Cap 12 for 150,000 steps then Enzyme V4.1 Train for 60,000 steps (Phase 2A 30,000 + Phase 2B 30,000).",
+  "data_version": "V4.1 Dataset @ 0a135bd95264861c7ccb3391d7e3693eb37e8e5a",
+  "validation_version": "V4.1-val.1",
+  "repo_root": "/data_raid2/lyzhao/projects/LigandChorus",
+  "run_root": "/data_raid2/lyzhao/v42_20261218",
+  "gpu": {
+    "physical_id": 2,
+    "name": "RTX 5090",
+    "cuda_device_order": "PCI_BUS_ID"
+  },
+  "resources": {
+    "max_idle_gpu_used_mib": 500,
+    "min_available_ram_gib": 24
+  },
+  "stage1": {
+    "general_mmap": "/data_raid2/lyzhao/v23_mmap_datasets/general_v41",
+    "steps": 150000,
+    "batch_size": 4,
+    "hidden_dim": 192,
+    "decoder_layers": 6,
+    "lr": 0.00015,
+    "warmup": 1000,
+    "remask_prob": 0.4,
+    "val_every": 10000,
+    "resume_every": 5000,
+    "cache_gb": 6.0,
+    "seed": 20261204
+  },
+  "stage2": {
+    "tag": "v42_stage2_enzyme_60k",
+    "dataset_dir": "/data_raid2/lyzhao/v23_mmap_datasets/train_enzyme_v4_pre202508_quota_v1",
+    "train_indices": "/data_raid2/lyzhao/v41_val_20261218/train_indices.npy",
+    "general_mmap": "/data_raid2/lyzhao/v23_mmap_datasets/general_v41",
+    "steps": 60000,
+    "phase2a_steps": 30000,
+    "batch_size": 4,
+    "lr_adapter": 0.0002,
+    "lr_gate": 0.0002,
+    "gate_wd": 0.01,
+    "lr_dec": 0.00003,
+    "cat_pin_prob": 0.2,
+    "phase2b_cat_pin_prob": 0.0,
+    "pocket_weight": 1.6,
+    "kl_weight": 0.25,
+    "remask_prob": 0.4,
+    "warmup": 500,
+    "val_every": 5000,
+    "resume_every": 5000,
+    "milestone_step": 45000,
+    "seed": 20261214,
+    "weight_preset": "balanced",
+    "expected_s_sha": "063d3a94cffee4101831ce260b5cae566ddb7bac9a41f37ed7f1f85a0c4636a9",
+    "expected_cat_sha": "f55b4e7eacd2cfe8c61a969239c7b9fdf04f5128163499d4f71a76adb9cbcde3"
+  },
+  "validation": {
+    "version": "V4.1-val.1",
+    "manifest": "/data_raid2/lyzhao/v41_val_20261218/val.jsonl",
+    "detail_metadata": "/data_raid2/lyzhao/enzyme_dataset_v3plus_20261213/manifests/train_enzyme_v4_metadata.jsonl",
+    "source_root": "/data_raid2/lyzhao/enzyme_dataset_v3plus_20261213"
+  },
+  "fingerprints": {
+    "general_count": 62166,
+    "general_header_sha256": "a8db21241946efdc408e10b4606af050d5b36abeaf2fea184a6d8796cc085823",
+    "general_meta_sha256": "92a655909b2de6075d3315b1010a6f9f8edf3a24d2f76622e1ac2017dd16416d",
+    "enzyme_raw_count": 38299,
+    "enzyme_train_count": 37956,
+    "train_indices_sha256": "3e098556830889f0961b00e90aa6750f89a63428e19d8de240dfd37a96ffcc15",
+    "val_indices_sha256": "3f28138d4993a0fed4b0a59142bb56fe378af22fff7e3049baf413fb00339c00",
+    "val_count": 343,
+    "in_family": 186,
+    "novel_family": 157,
+    "val_manifest_sha256": "8f7e1ea10549baa86280985c363d03a312fe88a3c893e89f279104c72d55a188",
+    "val_detail_metadata_sha256": "5e908aa84f15c351783d8dc19bbe4ad6d3822b6f6d752ac3c6bb584a1d4e6ee2",
+    "encoder_weights": "/data_raid2/yxhuang/data_mirror/ligandmpnn_weights/ligandmpnn_v_32_010_25.pt",
+    "encoder_sha256": "161cd264061fda9680cbb940255522ae42f2966c552d045d87913d9452a80970"
+  }
+}

@@ -16,6 +16,7 @@ Blind-65 · Sealed / 封存
 - [Roadmap · 项目路线图](../ROADMAP.md)
 - [Security reporting · 安全反馈](../SECURITY.md)
 - [LigandChorus 模型版本对照](../docs/MODEL_VERSIONS.md)
+- [V4.2 Base 实验登记](../docs/V4_2_EXPERIMENT.md)
 - [Research archives · 研究资料索引](../reproduction/README.md)
 - [V4.1 数据集](../reproduction/dataset_v4_1/README.md)
 
@@ -57,6 +58,7 @@ Blind-65 · Sealed / 封存
 - [单阶段 80/20 混合训练能否超越两阶段微调？](../reproduction/mixed_stage/REPORT.md)
 - [方案一在新版 E18 数据上的正式对照](../reproduction/plan1_formal/README.md)
 - [LigandChorus 后训练评测归档](../reproduction/post_training/README.md)
+- [Road A Rare-12 WT refolding gate (2026-12-18)](../reproduction/road_a_rare12_20261218/README.md)
 - [常规结构预训练 → 酶序列适配](../reproduction/two_stage/README.md)
 - [通用结构预训练能否改善酶序列设计？](../reproduction/two_stage/REPORT.md)
 - [LigandChorus V2-Pilot (40k) 实验结果、根因诊断与 V2.1 架构改造记录](../reproduction/v2_enzyme/PILOT_DIAGNOSIS.md)
@@ -67,3 +69,6 @@ Blind-65 · Sealed / 封存
 - [LigandChorus V2.3-Formal (200k · 60:40 · Enzyme Dataset V3) 正式训练、温度校准与 140 冻结基准评测报告](../reproduction/v2_enzyme/V2_3_FORMAL_200K_REPORT.md)
 - [LigandChorus V2.3（200k · 60:40 · Enzyme Dataset V3 + Clean Plan A）训练设置与技术档案](../reproduction/v2_enzyme/V2_3_TRAINING_PROTOCOL.md)
 - [LigandChorus V3 Two-Stage 架构与实测归档（Stage 1 通用并行底座 + Stage 2 酶催化特化）](../reproduction/v3_two_stage/README.md)
+- [V4.2 Base training (General 150k → Enzyme 60k)](../reproduction/v4_2/README.md)
+- [Base 模型正式评测（V4.1 冻结面板）](../reproduction/v4_2_eval/README.md)
+- [eval_summary](../reproduction/v4_2_eval/results/eval_summary.md)

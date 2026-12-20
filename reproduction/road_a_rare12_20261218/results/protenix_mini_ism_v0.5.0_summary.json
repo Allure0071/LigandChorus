@@ -1,0 +1,360 @@
+{
+  "mode": "protenix_mini_ism_v0.5.0",
+  "elapsed_s": 82.6,
+  "n_total": 12,
+  "n_ok": 12,
+  "n_with_lig": 12,
+  "mean_scTM": 0.9443,
+  "median_scTM": 0.9585,
+  "pass_threshold": 0.8,
+  "n_tm_ge_080": 12,
+  "passed_keys": [
+    "1w2l",
+    "8wkd",
+    "8bee",
+    "4qbb",
+    "4ntd",
+    "1cv8",
+    "1mfg",
+    "2pie",
+    "2w9r",
+    "8bf3",
+    "4yzx",
+    "3rl4"
+  ],
+  "failed_keys": [],
+  "n_pktg_le_2": 11,
+  "n_ligC_le_3": 6,
+  "n_holo_pass": 8,
+  "mean_time_s": 6.88,
+  "panel": "/data_raid2/lyzhao/enzyme_dataset_v3plus_20261213/manifests/test_v4_general_93_panel.jsonl",
+  "refs": "/data_raid2/lyzhao/enzyme_dataset_v3plus_20261213/manifests/test_v4_general_93_references.jsonl",
+  "model_name": "protenix_mini_ism_v0.5.0",
+  "use_default_params": true,
+  "seed": 101,
+  "protenix_exit_code": 0,
+  "protenix_cli_flags": {
+    "samples": 1,
+    "cycles": null,
+    "step": null,
+    "use_default_params": true,
+    "use_msa": false,
+    "use_template": false,
+    "dtype": "bf16",
+    "trimul_kernel": "torch",
+    "triatt_kernel": "torch"
+  },
+  "short_peptide_sequences": {
+    "8wkd": "ASKDPG",
+    "8bee": "PVRYARR",
+    "1mfg": "EYLGLDVPV",
+    "2pie": "ELKTERY",
+    "2w9r": "LVKSKATNLLY"
+  },
+  "nonpeptide_components": {
+    "1w2l": [
+      [
+        "HEC",
+        "ligand",
+        1
+      ]
+    ],
+    "4qbb": [
+      [
+        "E69",
+        "ligand",
+        1
+      ]
+    ],
+    "4ntd": [
+      [
+        "FAD",
+        "ligand",
+        1
+      ]
+    ],
+    "1cv8": [
+      [
+        "E64",
+        "ligand",
+        1
+      ]
+    ],
+    "8bf3": [
+      [
+        "XYP",
+        "ligand",
+        2
+      ]
+    ],
+    "4yzx": [
+      [
+        "ADA",
+        "ligand",
+        1
+      ],
+      [
+        "CA",
+        "ion",
+        2
+      ]
+    ],
+    "3rl4": [
+      [
+        "5GP",
+        "ligand",
+        1
+      ],
+      [
+        "MN",
+        "ion",
+        2
+      ]
+    ]
+  },
+  "scoring_source": "historical run_protenix_wt_audit.py; scTM >= 0.80 gate",
+  "per_enzyme": [
+    {
+      "key": "1w2l",
+      "status": "ok",
+      "modality": "covalent",
+      "length": 97,
+      "is_post_lmpnn": false,
+      "n_lig_atoms": 43,
+      "lig_desc": [
+        "CCD:HECx1"
+      ],
+      "scTM": 0.9885,
+      "scRMSD": 0.395,
+      "pkt_global_RMSD": 0.358,
+      "pkt_local_RMSD": 0.335,
+      "lig_centroid_err": 0.178,
+      "iptm": 0.963,
+      "ptm": 0.9564,
+      "pass_scTM_ge_0.80": true,
+      "cif_path": "/data_raid2/lyzhao/road_a_rare12_wt_audit_20261218/preds/1w2l/seed_101/predictions/1w2l_sample_0.cif"
+    },
+    {
+      "key": "8wkd",
+      "status": "ok",
+      "modality": "short_peptide",
+      "length": 192,
+      "is_post_lmpnn": false,
+      "n_lig_atoms": 40,
+      "lig_desc": [
+        "PEP:ASKDPG"
+      ],
+      "scTM": 0.865,
+      "scRMSD": 2.452,
+      "pkt_global_RMSD": 2.839,
+      "pkt_local_RMSD": 2.544,
+      "lig_centroid_err": 4.114,
+      "iptm": 0.8446,
+      "ptm": 0.8794,
+      "pass_scTM_ge_0.80": true,
+      "cif_path": "/data_raid2/lyzhao/road_a_rare12_wt_audit_20261218/preds/8wkd/seed_101/predictions/8wkd_sample_0.cif"
+    },
+    {
+      "key": "8bee",
+      "status": "ok",
+      "modality": "short_peptide",
+      "length": 385,
+      "is_post_lmpnn": false,
+      "n_lig_atoms": 65,
+      "lig_desc": [
+        "PEP:PVRYARR"
+      ],
+      "scTM": 0.984,
+      "scRMSD": 0.955,
+      "pkt_global_RMSD": 0.763,
+      "pkt_local_RMSD": 0.56,
+      "lig_centroid_err": 21.239,
+      "iptm": 0.1749,
+      "ptm": 0.9418,
+      "pass_scTM_ge_0.80": true,
+      "cif_path": "/data_raid2/lyzhao/road_a_rare12_wt_audit_20261218/preds/8bee/seed_101/predictions/8bee_sample_0.cif"
+    },
+    {
+      "key": "4qbb",
+      "status": "ok",
+      "modality": "covalent",
+      "length": 159,
+      "is_post_lmpnn": false,
+      "n_lig_atoms": 43,
+      "lig_desc": [
+        "CCD:E69x1"
+      ],
+      "scTM": 0.9576,
+      "scRMSD": 1.236,
+      "pkt_global_RMSD": 0.431,
+      "pkt_local_RMSD": 0.396,
+      "lig_centroid_err": 0.738,
+      "iptm": 0.8728,
+      "ptm": 0.9093,
+      "pass_scTM_ge_0.80": true,
+      "cif_path": "/data_raid2/lyzhao/road_a_rare12_wt_audit_20261218/preds/4qbb/seed_101/predictions/4qbb_sample_0.cif"
+    },
+    {
+      "key": "4ntd",
+      "status": "ok",
+      "modality": "covalent",
+      "length": 318,
+      "is_post_lmpnn": false,
+      "n_lig_atoms": 53,
+      "lig_desc": [
+        "CCD:FADx1"
+      ],
+      "scTM": 0.9594,
+      "scRMSD": 2.579,
+      "pkt_global_RMSD": 1.033,
+      "pkt_local_RMSD": 0.621,
+      "lig_centroid_err": 0.876,
+      "iptm": 0.9789,
+      "ptm": 0.9329,
+      "pass_scTM_ge_0.80": true,
+      "cif_path": "/data_raid2/lyzhao/road_a_rare12_wt_audit_20261218/preds/4ntd/seed_101/predictions/4ntd_sample_0.cif"
+    },
+    {
+      "key": "1cv8",
+      "status": "ok",
+      "modality": "covalent",
+      "length": 173,
+      "is_post_lmpnn": false,
+      "n_lig_atoms": 25,
+      "lig_desc": [
+        "CCD:E64x1"
+      ],
+      "scTM": 0.9443,
+      "scRMSD": 1.725,
+      "pkt_global_RMSD": 0.627,
+      "pkt_local_RMSD": 0.496,
+      "lig_centroid_err": 0.486,
+      "iptm": 0.8771,
+      "ptm": 0.936,
+      "pass_scTM_ge_0.80": true,
+      "cif_path": "/data_raid2/lyzhao/road_a_rare12_wt_audit_20261218/preds/1cv8/seed_101/predictions/1cv8_sample_0.cif"
+    },
+    {
+      "key": "1mfg",
+      "status": "ok",
+      "modality": "short_peptide",
+      "length": 95,
+      "is_post_lmpnn": false,
+      "n_lig_atoms": 71,
+      "lig_desc": [
+        "PEP:EYLGLDVPV"
+      ],
+      "scTM": 0.9883,
+      "scRMSD": 0.391,
+      "pkt_global_RMSD": 0.319,
+      "pkt_local_RMSD": 0.231,
+      "lig_centroid_err": 0.412,
+      "iptm": 0.8712,
+      "ptm": 0.9442,
+      "pass_scTM_ge_0.80": true,
+      "cif_path": "/data_raid2/lyzhao/road_a_rare12_wt_audit_20261218/preds/1mfg/seed_101/predictions/1mfg_sample_0.cif"
+    },
+    {
+      "key": "2pie",
+      "status": "ok",
+      "modality": "short_peptide",
+      "length": 132,
+      "is_post_lmpnn": false,
+      "n_lig_atoms": 66,
+      "lig_desc": [
+        "PEP:ELKTERY"
+      ],
+      "scTM": 0.9538,
+      "scRMSD": 1.657,
+      "pkt_global_RMSD": 0.695,
+      "pkt_local_RMSD": 0.62,
+      "lig_centroid_err": 8.181,
+      "iptm": 0.2184,
+      "ptm": 0.8809,
+      "pass_scTM_ge_0.80": true,
+      "cif_path": "/data_raid2/lyzhao/road_a_rare12_wt_audit_20261218/preds/2pie/seed_101/predictions/2pie_sample_0.cif"
+    },
+    {
+      "key": "2w9r",
+      "status": "ok",
+      "modality": "short_peptide",
+      "length": 97,
+      "is_post_lmpnn": false,
+      "n_lig_atoms": 88,
+      "lig_desc": [
+        "PEP:LVKSKATNLLY"
+      ],
+      "scTM": 0.8224,
+      "scRMSD": 1.905,
+      "pkt_global_RMSD": 1.029,
+      "pkt_local_RMSD": 0.123,
+      "lig_centroid_err": 8.088,
+      "iptm": 0.762,
+      "ptm": 0.8592,
+      "pass_scTM_ge_0.80": true,
+      "cif_path": "/data_raid2/lyzhao/road_a_rare12_wt_audit_20261218/preds/2w9r/seed_101/predictions/2w9r_sample_0.cif"
+    },
+    {
+      "key": "8bf3",
+      "status": "ok",
+      "modality": "multi_ligand",
+      "length": 341,
+      "is_post_lmpnn": false,
+      "n_lig_atoms": 20,
+      "lig_desc": [
+        "CCD:XYPx2"
+      ],
+      "scTM": 0.934,
+      "scRMSD": 2.457,
+      "pkt_global_RMSD": 0.916,
+      "pkt_local_RMSD": 0.515,
+      "lig_centroid_err": 10.806,
+      "iptm": 0.5085,
+      "ptm": 0.8368,
+      "pass_scTM_ge_0.80": true,
+      "cif_path": "/data_raid2/lyzhao/road_a_rare12_wt_audit_20261218/preds/8bf3/seed_101/predictions/8bf3_sample_0.cif"
+    },
+    {
+      "key": "4yzx",
+      "status": "ok",
+      "modality": "multi_ligand",
+      "length": 198,
+      "is_post_lmpnn": false,
+      "n_lig_atoms": 15,
+      "lig_desc": [
+        "CCD:ADAx1",
+        "ION:CAx2"
+      ],
+      "scTM": 0.9723,
+      "scRMSD": 1.423,
+      "pkt_global_RMSD": 0.387,
+      "pkt_local_RMSD": 0.267,
+      "lig_centroid_err": 4.271,
+      "iptm": 0.9027,
+      "ptm": 0.9594,
+      "pass_scTM_ge_0.80": true,
+      "cif_path": "/data_raid2/lyzhao/road_a_rare12_wt_audit_20261218/preds/4yzx/seed_101/predictions/4yzx_sample_0.cif"
+    },
+    {
+      "key": "3rl4",
+      "status": "ok",
+      "modality": "multi_ligand",
+      "length": 275,
+      "is_post_lmpnn": false,
+      "n_lig_atoms": 26,
+      "lig_desc": [
+        "CCD:5GPx1",
+        "ION:MNx2"
+      ],
+      "scTM": 0.9625,
+      "scRMSD": 1.59,
+      "pkt_global_RMSD": 0.82,
+      "pkt_local_RMSD": 0.441,
+      "lig_centroid_err": 0.568,
+      "iptm": 0.9736,
+      "ptm": 0.9425,
+      "pass_scTM_ge_0.80": true,
+      "cif_path": "/data_raid2/lyzhao/road_a_rare12_wt_audit_20261218/preds/3rl4/seed_101/predictions/3rl4_sample_0.cif"
+    }
+  ]
+}

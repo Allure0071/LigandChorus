@@ -1,0 +1,87 @@
+{
+  "version": "RoadA-WT74",
+  "gate": {
+    "criterion": "scTM >= 0.80 on WT True-Holo zero-MSA Protenix-Mini-ISM v0.5.0 refolding",
+    "threshold": 0.8,
+    "model": "protenix_mini_ism_v0.5.0",
+    "seed": 101,
+    "use_default_params": true,
+    "note": "same model/algorithm/threshold as the historical Dev-81 WT audit; Rare-12 inputs restored missing peptide identity and native ligand counts"
+  },
+  "general93_source_count": 93,
+  "composition": {
+    "Dev-81": 62,
+    "Rare-12": 12
+  },
+  "total": 74,
+  "historical_dev81": {
+    "n": 81,
+    "passed": 62,
+    "failed": 19,
+    "failed_keys": [
+      "1mo8",
+      "7v5c",
+      "8ips",
+      "1jkv",
+      "7kri",
+      "2kmx",
+      "5nbd",
+      "4kri",
+      "3b4n",
+      "3gs2",
+      "4q0q",
+      "3l9w",
+      "2hvs",
+      "3o5a",
+      "4bt9",
+      "6stx",
+      "9eq5",
+      "8acw",
+      "3e0m"
+    ],
+    "summary_sha256": "c0a350854bb71a3e6c2da4b3e513c470feb0b8756385fec2498776994c47545e"
+  },
+  "rare12": {
+    "n": 12,
+    "passed": 12,
+    "failed": 0,
+    "mean_scTM": 0.9443,
+    "median_scTM": 0.9585,
+    "per_key_scTM": {
+      "1cv8": 0.9443,
+      "1mfg": 0.9883,
+      "1w2l": 0.9885,
+      "2pie": 0.9538,
+      "2w9r": 0.8224,
+      "3rl4": 0.9625,
+      "4ntd": 0.9594,
+      "4qbb": 0.9576,
+      "4yzx": 0.9723,
+      "8bee": 0.984,
+      "8bf3": 0.934,
+      "8wkd": 0.865
+    },
+    "summary_sha256": "0605cae66cdddfd0c4870062f01d3d6c88b31ff4b947cd1919bea7718c4783e1"
+  },
+  "excluded_historical_dev81_keys": [
+    "1mo8",
+    "7v5c",
+    "8ips",
+    "1jkv",
+    "7kri",
+    "2kmx",
+    "5nbd",
+    "4kri",
+    "3b4n",
+    "3gs2",
+    "4q0q",
+    "3l9w",
+    "2hvs",
+    "3o5a",
+    "4bt9",
+    "6stx",
+    "9eq5",
+    "8acw",
+    "3e0m"
+  ]
+}

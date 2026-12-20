@@ -7,6 +7,11 @@ from pathlib import Path
 
 import numpy as np
 
+if __package__:
+    from .audit_road_reports import read_panel
+else:
+    from audit_road_reports import read_panel
+
 root = Path(__file__).resolve().parent
 if not __debug__:
     raise RuntimeError("Run without -O")
@@ -40,12 +45,15 @@ families = {r["c30_id"] for r in train}
 assert Counter(r["val_subset"] for r in val) == {"in_family": 186, "novel_family": 157}
 assert all((r["c30_id"] in families) == (r["val_subset"] == "in_family") for r in val)
 
-a, b, c = map(table, ("test/general93.tsv", "test/clean64.tsv", "test/nonenzyme60.tsv"))
-main = {r["pdb_id"] for r in a}
-clean = {r["pdb_id"] for r in b}
+road_a = read_panel("A")
+road_b1 = read_panel("B-1")
+main = set(road_a)
+clean = set(road_b1)
+c = table("test/nonenzyme60.tsv")
 non = {r["pdb"] for r in c}
 assert len(main) == 93 and len(clean) == 64 and len(non) == 60
 assert len(main & clean) == 24 and not non & (main | clean)
+assert main & clean == {p for p, source in road_b1.items() if source == "dev"}
 assert not (main | clean | non) & (pdb | {r["pdb_id"] for r in val})
 assert Counter(Counter(r["family"] for r in c).values()) == {2: 12, 3: 12}
-print("OK: 62166 + 37956 train, 343 val, 93 / 64 / 60 public panels, 24 shared PDBs")
+print("OK: 62166 + 37956 train, 343 val, Road A General-93, Road B-1 Clean-64, Non-enzyme-60, 24 shared PDBs")

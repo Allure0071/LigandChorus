@@ -127,3 +127,12 @@
 | ADFLIP | 原生 | 51.94 / 50.37 | 39.58 / 40.08 | 0.9238 / 1.9380 / 7.3122 | 45.95% | — / 46.02% |
 
 评测口径：General-93 与 Non-enzyme-60 V4.1 为 10 条生成/结构；RoadA-WT74 为 K=2 生成/酶 × 5 条 Protenix-Mini-ISM v0.5.0 轨迹（每条酶取 Protenix ranking_score 最高的轨迹；74 条 = 旧可折 62 + Rare-12）；Clean-64 为 64 族 × 4 条生成/族 × 5 轨迹，Locked/Unlocked 为锚点条件；Equal5 为 64 族通过率的未加权平均，分母为 64×4×5 轨迹族内等权。RoadA 主指标 mean_scTM；Clean-64 质量核查 aligned=63、mismatch=1、incomplete=0（65 族参考口径中的1对错配旧标签）。外部对照的 Clean-64 只完成原生 Unlocked，因此不能填 Locked 或与内部 Locked 混比。所有外部对照均由只读上游模型从冻结 PDB 重新生成序列，不读取测试原生序列。原始脚本、日志、逐结构指标与 Protenix 预测均在结果根目录及个人远端仓库留档；本轮只改动个人目录与本地工作树，未推送到 GitHub。
+
+## V4.2-M5.1 后训练与正式评测记录（2026-12-20）
+
+入口与复现脚本：[`reproduction/v4_2_m5_1/README.md`](../reproduction/v4_2_m5_1/README.md)；完整汇总见 [`reproduction/v4_2_m5_1/results/eval_summary.md`](../reproduction/v4_2_m5_1/results/eval_summary.md) 与 [`eval_summary.json`](../reproduction/v4_2_m5_1/results/eval_summary.json)。
+
+- **权重与运行**：基于 `V4.2 Base`（SHA-256 `479cdcbee6d6`），使用 `2,064` 个严格 Tier-1 C30 进化缓存 + `3,244` 条严格 Pareto 偏好对（`726` 个独立 C30，`QC 87.97%`）完成 P0/P1 修复版双分支后训练；按 `V4.1-val.1` 护栏选定 `main_2064/best.pt`（`step_0800.pt`，SHA-256 `ada519dddeb5c7c5a9c80f3ab7e4477751dc41c91d7638000b43addaf97d4689`，`probe_kl = 0.000710`，`encoder_bitwise_unchanged=true`）。
+- **校准**：`V4.1-val.1` 选中 `T_in=0.26 / T_out=0.30`（口袋多样性 `15.15%`、全链多样性 `20.07%`），与 `V4.2 Base` 同校准温度。
+- **四公开面板核心结果（20,000 次配对 Bootstrap vs `V4.2 Base`）**：`RoadA-WT74` 严格通过 `50.68% → 54.73%`（`81/148`，`+4.05 pp`），其中 `pass_pktg2`（`+5.41 pp`）、`pass_holo_iptm07`（`+6.08 pp`）、`mean_pkt_global`（`−0.1516 Å`）、`mean_pkt_local`（`−0.1000 Å`）、`mean_ipTM`（`+0.0163`）五项 95% CI 全部跨零显著改善；`General-93` 口袋 `57.26%`（`−0.15 pp`）；`Non-enzyme-60` 24 簇口袋 **`51.22%`**（`+0.35 pp`）；`Clean-64` Locked `Equal5` `49.61%`（对齐 63 族 `49.92%`）、Locked `clash_free` **`76.95%`**（`+5.47 pp`），Unlocked `Equal5` **`51.25%`**（`+0.63 pp`）。
+- **封存声明**：`Blind-65` 全程未读取、未评测。

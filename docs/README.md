@@ -73,3 +73,4 @@ Blind-65 · Sealed / 封存
 - [Base 模型正式评测（V4.1 冻结面板）](../reproduction/v4_2_eval/README.md)
 - [eval_summary](../reproduction/v4_2_eval/results/eval_summary.md)
 - [V4.2-M5.1 Post-Training (P0/P1-Hardened)](../reproduction/v4_2_m5_1/README.md)
+- [V4.2-M5.1 正式评测汇总](../reproduction/v4_2_m5_1/results/eval_summary.md)

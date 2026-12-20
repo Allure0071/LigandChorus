@@ -472,8 +472,49 @@ def stage_precompute_evo(args) -> None:
     del senc
     torch.cuda.empty_cache()
 
-    # 4. ProSST-2048 3D structure tokens [L]
+    # 4. ProSST-2048 3D structure tokens [L] (pure-PyTorch torch_scatter shim)
     t0 = time.monotonic()
+    if "torch_scatter" not in sys.modules:
+        ts_mod = types.ModuleType("torch_scatter")
+
+        def _scatter_add(src, index, dim=0, out=None, dim_size=None):
+            if dim < 0:
+                dim += src.ndim
+            if dim_size is None:
+                dim_size = int(index.max().item()) + 1 if index.numel() > 0 else 0
+            shape = list(src.shape)
+            shape[dim] = dim_size
+            if out is None:
+                out = src.new_zeros(shape)
+            idx = index
+            while idx.ndim < src.ndim:
+                idx = idx.unsqueeze(-1)
+            return out.scatter_add_(dim, idx.expand_as(src), src)
+
+        def _scatter_mean(src, index, dim=0, out=None, dim_size=None):
+            s = _scatter_add(src, index, dim=dim, out=out, dim_size=dim_size)
+            cnt = _scatter_add(torch.ones_like(src), index, dim=dim, dim_size=s.shape[dim]).clamp(min=1)
+            return s / cnt
+
+        def _scatter_max(src, index, dim=0, out=None, dim_size=None):
+            if dim < 0:
+                dim += src.ndim
+            if dim_size is None:
+                dim_size = int(index.max().item()) + 1 if index.numel() > 0 else 0
+            shape = list(src.shape)
+            shape[dim] = dim_size
+            if out is None:
+                out = torch.full(shape, -1e9, dtype=src.dtype, device=src.device)
+            idx = index
+            while idx.ndim < src.ndim:
+                idx = idx.unsqueeze(-1)
+            return out.scatter_reduce(dim, idx.expand_as(src), src, reduce="amax", include_self=False), None
+
+        ts_mod.scatter_add = _scatter_add
+        ts_mod.scatter_mean = _scatter_mean
+        ts_mod.scatter_max = _scatter_max
+        sys.modules["torch_scatter"] = ts_mod
+
     import joblib
     import biotite.structure as _bs
     if not hasattr(_bs, "filter_backbone") and hasattr(_bs, "filter_peptide_backbone"):

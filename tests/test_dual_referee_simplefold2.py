@@ -132,3 +132,73 @@ def test_compare_dual_referee_verdicts_and_wt_both_split():
     md = sf2.render_comparison_markdown(rep)
     assert "consistent_improve" in md
     assert "referee_disagreement" in md
+
+
+CLEAN64_PATH = Path(__file__).resolve().parents[1] / "reproduction" / "v4_2_eval" / "eval_clean64_simplefold2.py"
+c64_spec = importlib.util.spec_from_file_location("eval_clean64_simplefold2", CLEAN64_PATH)
+assert c64_spec is not None and c64_spec.loader is not None
+c64 = importlib.util.module_from_spec(c64_spec)
+sys.modules["eval_clean64_simplefold2"] = c64
+c64_spec.loader.exec_module(c64)
+
+
+def _mock_clean64_fam(key: str, *, passed: bool, passed_ma: bool, sctm: float, lig_rmsd: float, pred_atoms: int = 20) -> dict:
+    return {
+        "key": key,
+        "panel": "dev" if key.startswith("dev_") else "cat",
+        "raw_key": key.split("_", 1)[1],
+        "samples": [
+            {
+                "clash_free": passed,
+                "pass_tm08": sctm >= 0.80,
+                "pass_motif15": passed,
+                "pass_lig3": lig_rmsd <= 3.0,
+                "pass_phys_strict": passed,
+                "scTM": sctm,
+                "scRMSD": 1.2,
+                "pkt_global": 1.0,
+                "motif_bb_global_rmsd": 0.9 if passed else 2.2,
+                "motif_cb_global_rmsd": 1.0,
+                "lig_rmsd_pkt": lig_rmsd,
+                "trajectory_audit": [
+                    {"passed": passed, "passed_metal_aware": passed_ma, "predicted_atoms": pred_atoms}
+                ],
+            }
+        ],
+    }
+
+
+def test_clean64_summarize_aligned63_and_missing_ligand_atoms():
+    fams = [
+        _mock_clean64_fam("dev_4m7t", passed=False, passed_ma=False, sctm=0.85, lig_rmsd=4.0, pred_atoms=0),
+        _mock_clean64_fam("dev_7r8p", passed=True, passed_ma=True, sctm=0.95, lig_rmsd=1.5, pred_atoms=28),
+        _mock_clean64_fam("cat_1gsa", passed=True, passed_ma=True, sctm=0.92, lig_rmsd=1.8, pred_atoms=16),
+    ]
+    s = c64._summarize_condition(fams)
+    assert s["n_families"] == 3
+    assert s["n_samples_total"] == 3
+    assert s["n_missing_ligand_atoms"] == 1
+    assert s["cat_strict_pct"] == round(100.0 * 2.0 / 3.0, 2)
+    assert s["cat_strict_aligned63_pct"] == 100.0
+
+
+def test_compare_clean64_dual_verdicts_and_determinism():
+    keys = ["dev_4m7t", "dev_a", "dev_b", "cat_c", "cat_d", "cat_e"]
+    ptx_a = {"condition": "a", "per_enzyme": [_mock_clean64_fam(k, passed=False, passed_ma=False, sctm=0.88, lig_rmsd=3.5) for k in keys]}
+    ptx_b = {"condition": "b", "per_enzyme": [_mock_clean64_fam(k, passed=True, passed_ma=True, sctm=0.95, lig_rmsd=1.5) for k in keys]}
+    # SF2 agrees on cat_strict/cat_strict_ma, disagrees on lig_rmsd_pkt
+    sf2_a = {"condition": "a", "per_enzyme": [_mock_clean64_fam(k, passed=False, passed_ma=False, sctm=0.90, lig_rmsd=1.2) for k in keys]}
+    sf2_b = {"condition": "b", "per_enzyme": [_mock_clean64_fam(k, passed=True, passed_ma=True, sctm=0.94, lig_rmsd=3.2) for k in keys]}
+    wt_sf2 = set(keys[:-1])
+
+    r1 = c64.compare_clean64_dual(ptx_a, ptx_b, sf2_a, sf2_b, wt_sf2_keys=wt_sf2, n_boot=500, seed=42)
+    r2 = c64.compare_clean64_dual(ptx_a, ptx_b, sf2_a, sf2_b, wt_sf2_keys=wt_sf2, n_boot=500, seed=42)
+    assert r1["confidence_blending"] is False
+    assert r1["all_64"]["n"] == 6
+    assert r1["aligned_63"]["n"] == 5
+    assert r1["wt_both"]["n"] == 5
+    m = r1["all_64"]["metrics"]
+    assert m["cat_strict_pct"]["verdict"] == "consistent_improve"
+    assert m["cat_strict_ma_pct"]["verdict"] == "consistent_improve"
+    assert m["lig_rmsd_pkt"]["verdict"] == "referee_disagreement"
+    assert r1 == r2

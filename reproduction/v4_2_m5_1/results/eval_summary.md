@@ -94,3 +94,4 @@
 - `Blind-65` 全程封存未读取、未校准、未评测。
 - 全部进化与量子偏好对来自 `train_indices.npy` 严格子集，对 `V4.1-val.1`（key/C95/PDB/novelC30）及四个公开测试面板零泄漏。
 - 评测代码基于仓库提交 `cda2e90cfe98dffecf0cf8af00efb7900d39f45f`。
+- 后续 **`SimpleFold2-850M` 异构双裁判验证**（含 `V4.2-M5.1` 与 `baseline_800` 在 `RoadA-WT74` 及 `Clean-64` 上的完整 12 模型对照）见 [`../../v4_2_eval/results/dual_referee_v4_0/README.md`](../../v4_2_eval/results/dual_referee_v4_0/README.md)。

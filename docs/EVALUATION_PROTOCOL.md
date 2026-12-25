@@ -29,7 +29,7 @@
 | **`V4.1-val.1`** | 343 | 新增 Tier-1（族内 186 + 新家族 157） | 仅用于温度校准、后训练验证与选权 |
 | **`General-93`** | 93 | Road A 来源池（`Dev-81` + `Rare-12`） | 序列恢复率与多样性主面板（10 条/结构） |
 | **`RoadA-WT74`** | 74 | `Protenix-Mini-ISM` WT 可折子集（`Dev-81` 中 62 + `Rare-12` 中 12） | 每酶 `K=2` 生成；须保留原始分母并说明是 WT 可折子集，非全部 93 条 |
-| **`WT_SF2` / `WT_both`** | 待全量审计 | `SimpleFold2-850M` WT 可折集合（`WT_SF2`）与交集（`WT_both = WT74 ∩ WT_SF2`） | 双裁判配对对比同时汇报 `common_all` 与 `wt_both`（注明 `n_both / n_all`） |
+| **`WT_SF2` / `WT_both`** | 79 / 74 | `SimpleFold2-850M` WT 可折集合（`WT_SF2` 占 `General-93` 84.9%）与交集（`WT_both = WT74 ∩ WT_SF2`，`ptx_only = []`）；`Clean-64` 下 `WT_SF2 = 63/64`（仅 `cat_3ke6` 未折出） | 双裁判配对对比同时汇报 `common_all` 与 `wt_both`（注明 `n_both / n_all`） |
 | **`Clean-64`** | 64 | Eval v3.2 独立族（`CatInpaint 40` + `Dev 24`） | Locked/Unlocked 双跑；`Equal5` 为主，与 `General-93` 共享 **24 个 PDB**；标注 1 例错配 `dev_4m7t`（另报对齐 63 族） |
 | **`Non-enzyme-60 V4.1`** | 60 | 非酶回归（24 个目标链序列簇） | **主口径为 24 簇宏平均**，同时留存 60 条原样本均值 |
 | **`Blind-65`** | 65 | 59 个时间盲测家族 + 6 个新增模态家族 | **永久封存**，未到终审严禁读取 |
@@ -95,8 +95,9 @@
 | 2. 序列面板 | [`reproduction/v4_2_eval/eval_base_sequences.py`](../reproduction/v4_2_eval/eval_base_sequences.py) | `General-93` 与 `Non-enzyme-60 V4.1` |
 | 3. 裁判 1（Protenix） | [`reproduction/v4_2_eval/eval_base_road_a.py`](../reproduction/v4_2_eval/eval_base_road_a.py) | `RoadA-WT74`（`-e 5`, `seed 101`, zero-MSA） |
 | 4. 裁判 2（SimpleFold2） | [`reproduction/v4_2_eval/eval_road_a_simplefold2.py`](../reproduction/v4_2_eval/eval_road_a_simplefold2.py) | 支持 `--mode wt`（审计 WT 覆盖）、`--mode eval`（K=2 复折）、`--mode compare`（双裁判 20k Bootstrap 配对判定） |
+| 4b. Clean-64 双裁判 | [`reproduction/v4_2_eval/eval_clean64_simplefold2.py`](../reproduction/v4_2_eval/eval_clean64_simplefold2.py) | `Clean-64` Eval v3.2 同序列 `SimpleFold2-850M` 复折与双裁判对比（`--mode wt/eval/compare`） |
 | 5. 催化重设计 | [`reproduction/v4_2_eval/eval_base_clean64.py`](../reproduction/v4_2_eval/eval_base_clean64.py) | `Clean-64` Eval v3.2（Locked / Unlocked） |
-| 6. 总表汇总 | [`reproduction/v4_2_eval/summarize_base_eval.py`](../reproduction/v4_2_eval/summarize_base_eval.py) | 自动汇总全部面板并在存在 `road_a_simplefold2` 时附加双裁判列 |
+| 6. 总表汇总 | [`reproduction/v4_2_eval/summarize_base_eval.py`](../reproduction/v4_2_eval/summarize_base_eval.py) | 自动汇总全部面板并在存在 `road_a_simplefold2` 时附加双裁判列；12 模型双裁判归档见 [`results/dual_referee_v4_0/README.md`](../reproduction/v4_2_eval/results/dual_referee_v4_0/README.md) |
 | 7. 覆盖与仓库核验 | [`reproduction/dataset_v4_1/audit_road_reports.py`](../reproduction/dataset_v4_1/audit_road_reports.py) · [`reproduction/dataset_v4_1/verify.py`](../reproduction/dataset_v4_1/verify.py) | 核对报告分母覆盖、划分指纹、隔离与链接完整性 |
 
 ---

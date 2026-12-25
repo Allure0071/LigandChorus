@@ -8,7 +8,7 @@
 - **四个外部对照**：Official LigandMPNN、Official ProteinMPNN、LASErMPNN、ADFLIP。不调温；沿用历史原生设置（T=0.10，LASEr 0.1A split，ADFLIP fixed dt=0.125），只生成原生 Unlocked 条件，不从测试标签取固定残基。
 - General-93 与 Non-enzyme-60 V4.1：10 条生成/结构；Non-enzyme-60 主口径是 24 个目标链序列簇的族等权平均，并同时保存 60 条原样本均值。
 - RoadA-WT74：每条酶 K=2 生成 × 每条 Protenix 5 条轨迹；Protenix-Mini-ISM v0.5.0，seed 101、zeroMSA/zero-template、bf16、torch kernels。每条酶对每个候选取 ranking_score 最高的轨迹后再在候选中平均。子集为历史可折 Dev-81 的 62 条 + Rare-12 的 12 条；WT74 是 WT 可折子集，不是全部生成序列都通过。
-- 双裁判扩展（Eval v4.0，见 [../../docs/EVALUATION_PROTOCOL.md](../../docs/EVALUATION_PROTOCOL.md)）：`eval_road_a_simplefold2.py` 接入 `SimpleFold2-850M`（`--msa-mode single --offload-plm --num-samples 1`）作为第二异构 3D 裁判，支持 WT 覆盖审计、同序列 K=2 复折及两裁判独立 20,000 次配对 Bootstrap 对比。
+- 双裁判扩展（Eval v4.0，见 [../../docs/EVALUATION_PROTOCOL.md](../../docs/EVALUATION_PROTOCOL.md)）：`eval_road_a_simplefold2.py` 与 `eval_clean64_simplefold2.py` 接入 `SimpleFold2-850M`（`--msa-mode single --offload-plm --num-samples 1`）作为第二异构 3D 裁判，支持 WT 覆盖审计、同序列复折（RoadA `K=2`、Clean-64 `K=4`）及两裁判独立 20,000 次配对 Bootstrap 对比。完整 12 模型双裁判结果归档见 [results/dual_referee_v4_0/README.md](results/dual_referee_v4_0/README.md)。
 - Clean-64 Eval v3.2：64 独立族（Dev24 + CatInpaint40），内部基模跑 Locked/Unlocked；外部对照只有原生 Unlocked。每族 4 条生成 × 每候选 5 条 Protenix 轨迹。Equal5 为 64 个族通过率的未加权平均；质量核查 aligned=63 / mismatch=1 / incomplete=0。
 
 ## 入口与顺序

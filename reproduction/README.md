@@ -19,6 +19,7 @@
 | Record / 资料 | Scope / 范围 |
 | --- | --- |
 | [EnzBench-Dev](enzbench_dev/README.md) | Historical benchmark. [首轮四模型](enzbench_dev/README.md#dev-early) · [统一十模型](enzbench_dev/README.md#dev-comparison) |
+| [Eval v4.0 双裁判 12 模型归档](v4_2_eval/results/dual_referee_v4_0/README.md) | `WT20` 海选、`RoadA-WT74` 与 `Clean-64` 双裁判（`Protenix-Mini-ISM` + `SimpleFold2-850M`）12 模型总表与数据 |
 | [2026-12-06](2026-12-06/README.md) · [V3 two-stage](v3_two_stage/README.md) | V3 stage reports and early M5 comparisons. V3 阶段记录和早期 M5 对照。 |
 | [2026-12-05](2026-12-05/README.md) · [2026-12-04](2026-12-04/README.md) | V2.3 reports. V2.3 后训练与补充评测。 |
 | [2026-11-27](2026-11-27/README.md) · [Legacy benchmarks](LEGACY_BENCHMARK_ARCHIVE.md) | E18 and earlier measurement conventions. E18 与统一评测之前的历史口径。 |
